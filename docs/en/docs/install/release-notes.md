@@ -16,6 +16,34 @@ the evolution path and feature changes of each version.
 *[Skoala]: Dev codename for Microservice Engine
 *[Hydra]: Dev codename for LLM Studio
 
+## 2026-10-31
+
+### v0.46.0
+
+- **Added** support for deployment on SUSE SLES 15 SP7.
+- **Added** support for deployment on openEuler 24.03 LTS.
+- **Added** support for managing multiple sub-clusters in the same managed-clusters Git repository.
+- **Added** support for using an external GitLab in GitOps mode.
+- **Added** support for the GitOps installation mode of Baize Agent, Skoala Agent, and Insight Agent.
+- **Fixed** the issue that the `pvcSizeClusterPedia` configuration of Kpanda MySQL did not take effect.
+- **Fixed** the installation failure caused by hard links used by the preflight tool across file systems.
+- **Fixed** the inconsistency between the default administrator value and Helm when installing Ghippo for the first time in GitOps mode.
+- **Fixed** the issue that the Kubean component did not take effect during a Bootstrap Node upgrade, and enabled Kubean by default in the Token Factory manifest.
+
+## 2026-09-30
+
+### v0.45.0
+
+- **Added** support for the Zestu GitOps installation mode.
+- **Added** support for the Skoala GitOps installation mode.
+- **Added** support for the GitOps installation mode of the Agent component.
+- **Added** support for Copilot installation, the GitOps installation mode, and ExistingSecret.
+- **Added** support for Insight to use ExistingSecret.
+- **Added** support for Ghippo credentials to use an Existing Secret.
+- **Fixed** the installation failure caused by the incompatible `--local` parameter used when importing offline images.
+- **Fixed** the Service Unit startup failure when Kind uses Podman.
+- **Fixed** the issue that the kubectl image registry configuration was not synchronized when upgrading the Redis Cluster Operator.
+
 ## 2026-08-31
 
 ### v0.44.0
