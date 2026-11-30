@@ -1,7 +1,7 @@
 # Offline Upgrade Backup and Restore Module
 
 This page explains how to install or upgrade the backup and restore module after
-[downloading it from the Download Center](../../../download/modules/kcoral.md).
+[downloading it from the Download Center](https://docs.daocloud.io/en/download/modules/kcoral/).
 
 !!! info
 

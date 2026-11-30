@@ -315,6 +315,7 @@ nav:
               - GPU 管理:
                   - GPU 管理概述: drun/kpanda/user-guide/gpu/index.md
                   - GPU 支持矩阵: drun/kpanda/user-guide/gpu/gpu_matrix.md
+                  - 异构 GPU 接入指南: drun/kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU 管理:
                       - NVIDIA GPU模式说明: drun/kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:

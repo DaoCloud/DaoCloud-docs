@@ -40,7 +40,7 @@ Similar to installing gpu-extensions, search for __metax-operator__ and start th
 
 ## Using the GPU
 
-After installation, you can [use the Metax GPU in workloads](../../workloads/create-deployment.md#_5).
+After installation, you can [use the Metax GPU in workloads](../../workloads/create-deployment.md#service-settings).
 When enabling GPU support, be sure to select **Metax GPU** as the GPU type.
 
 ![Using GPU](../images/metax-use.png)
