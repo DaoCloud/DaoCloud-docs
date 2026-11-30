@@ -49,6 +49,14 @@ nav:
                   - Model Management:
                       - Create Model: tf/hydra/models/index.md
                       - Manage Models: tf/hydra/models/model-manage.md
+                  - Model Fine-tuning:
+                      - Fine-tuning Guide: tf/hydra/finetune/index.md
+                      - Model Management: tf/hydra/finetune/create-model.md
+                      - Dataset Management: tf/hydra/finetune/create-dataset.md
+                      - Fine-tune Configuration: tf/hydra/finetune/create-finetune-config.md
+                      - Fine-tune Task: tf/hydra/finetune/create-finetune-task.md
+                      - Evaluation Task: tf/hydra/finetune/create-evaluation-task.md
+                      - Export Task: tf/hydra/finetune/create-export-task.md
                   - Model Service:
                       - Model Service Overview: tf/hydra/deploy/index.md
                       - Deploy New Model: tf/hydra/deploy/deploy.md
@@ -60,6 +68,7 @@ nav:
                       - Remote File Preheat: tf/hydra/file-storage/file-preheat.md
                       - File Storage Scale: tf/hydra/file-storage/file-scale.md
                   - API Key Management: tf/hydra/apikey.md
+                  - Usage Statistics: tf/hydra/usage.md
               - Admin:
                   - Model Plaza Management: tf/hydra/oam/index.md
                   - MaaS Model Management: tf/hydra/oam/maas.md
