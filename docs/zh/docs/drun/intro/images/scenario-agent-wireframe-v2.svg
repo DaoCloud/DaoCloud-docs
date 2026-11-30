@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="企业智能体应用场景示意图">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#6184aa" stroke-width="1.5"/></marker></defs>
+<rect x="1" y="1" width="1198" height="358" rx="16" fill="#fff" stroke="#dce5f1"/>
+<style>.t{font:600 21px sans-serif;fill:#23476e;text-anchor:middle}.s{font:16px sans-serif;fill:#607991;text-anchor:middle}.label{font:17px sans-serif;fill:#456b94;text-anchor:middle}.line{fill:none;stroke:#6184aa;stroke-width:2}.icon{fill:none;stroke:#7195bc;stroke-width:2}</style>
+<rect x="425" y="130" width="350" height="110" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="600.0" y="180.0" class="t">ClawOS</text><text x="600.0" y="208.0" class="s">OpenClaw 实例</text>
+<rect x="60" y="40" width="250" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="185.0" y="75.0" class="t">模型服务</text><text x="185.0" y="103.0" class="s">模型调用</text>
+<rect x="60" y="230" width="250" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="185.0" y="265.0" class="t">Skill 与网络策略</text><text x="185.0" y="293.0" class="s">技能 · 访问控制</text>
+<rect x="890" y="40" width="250" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="1015.0" y="75.0" class="t">知识与文档</text><text x="1015.0" y="103.0" class="s">问答 · 文档处理</text>
+<rect x="890" y="230" width="250" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="1015.0" y="265.0" class="t">协作工具</text><text x="1015.0" y="293.0" class="s">飞书 · Teams</text>
+<path d="M310 80 H360 V160 H415" class="line" marker-end="url(#a)"/>
+<path d="M310 270 H360 V210 H415" class="line" marker-end="url(#a)"/>
+<path d="M775 160 H830 V80 H880" class="line" marker-end="url(#a)"/>
+<path d="M775 210 H830 V270 H880" class="line" marker-end="url(#a)"/>
+<text x="600" y="310" class="label">实例运行与使用情况观察</text>
+</svg>

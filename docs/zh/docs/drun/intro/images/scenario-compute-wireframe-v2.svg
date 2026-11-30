@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-label="企业统一 AI 算力与开发平台场景示意图">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#6184aa" stroke-width="1.5"/></marker></defs>
+<rect x="1" y="1" width="1198" height="368" rx="16" fill="#fff" stroke="#dce5f1"/>
+<style>.t{font:600 21px sans-serif;fill:#23476e;text-anchor:middle}.s{font:16px sans-serif;fill:#607991;text-anchor:middle}.label{font:17px sans-serif;fill:#456b94;text-anchor:middle}.line{fill:none;stroke:#6184aa;stroke-width:2}.icon{fill:none;stroke:#7195bc;stroke-width:2}</style>
+<rect x="45" y="115" width="215" height="130" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="152.5" y="175.0" class="t">异构算力</text><text x="152.5" y="203.0" class="s">集群 · CPU · GPU</text>
+<path class="icon" d="M80 125 h45 v15 h-45z M80 147 h45 v15 h-45z M80 169 h45 v15 h-45z"/>
+<rect x="345" y="125" width="205" height="110" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="447.5" y="175.0" class="t">统一资源池</text><text x="447.5" y="203.0" class="s">队列 · 工作空间</text>
+<path d="M260 180 H335" class="line" marker-end="url(#a)"/>
+<path d="M550 180 H630" class="line" marker-end="url(#a)"/>
+<path class="icon" d="M630 80 V280"/>
+<path d="M630 85 H700" class="line" marker-end="url(#a)"/>
+<rect x="710" y="45" width="400" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="910.0" y="80.0" class="t">研发团队</text><text x="910.0" y="108.0" class="s">Notebook · 数据集</text>
+<path d="M630 185 H700" class="line" marker-end="url(#a)"/>
+<rect x="710" y="145" width="400" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="910.0" y="180.0" class="t">训练团队</text><text x="910.0" y="208.0" class="s">训练任务 · GPU</text>
+<path d="M630 285 H700" class="line" marker-end="url(#a)"/>
+<rect x="710" y="245" width="400" height="80" rx="10" fill="#f8fbff" stroke="#7195bc" stroke-width="2"/><text x="910.0" y="280.0" class="t">服务团队</text><text x="910.0" y="308.0" class="s">推理服务 · 资源配额</text>
+</svg>
