@@ -3,6 +3,20 @@
 This page lists the Release Notes of the d.run AI installer, so that you can
 understand the evolution path and feature changes of each version.
 
+## 2026-10-31
+
+### v0.46.0
+
+- **Added** support for deployment on SUSE SLES 15 SP7.
+- **Added** support for deployment on openEuler 24.03 LTS.
+- **Added** support for managing multiple sub-clusters in the same managed-clusters Git repository.
+- **Added** support for using an external GitLab in GitOps mode.
+- **Added** support for the GitOps installation mode of Baize Agent, Skoala Agent, and Insight Agent.
+- **Fixed** the issue that the `pvcSizeClusterPedia` configuration of Kpanda MySQL did not take effect.
+- **Fixed** the installation failure caused by hard links used by the preflight tool across file systems.
+- **Fixed** the inconsistency between the default administrator value and Helm when installing Ghippo for the first time in GitOps mode.
+- **Fixed** the issue that the Kubean component did not take effect during a Bootstrap Node upgrade, and enabled Kubean by default in the Token Factory manifest.
+
 ## 2026-09-30
 
 ### v0.45.0

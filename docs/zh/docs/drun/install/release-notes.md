@@ -6,10 +6,10 @@
 
 ### v0.46.0
 
-- **新增** 支持 SUSE SLES 15 SP7 系统部署 
-- **新增** 支持 openEuler 24.03 LTS 系统部署 
+- **新增** 支持 SUSE SLES 15 SP7 系统部署
+- **新增** 支持 openEuler 24.03 LTS 系统部署
 - **新增** 支持同一个 managed-clusters Git 仓库管理多个子集群
-- **新增** 支持 GitOps 模式使用外接 GitLab 
+- **新增** 支持 GitOps 模式使用外接 GitLab
 - **新增** 支持 Baize Agent、Skoala Agent、Insight Agent GitOps 模式
 - **修复** Kpanda MySQL 的 pvcSizeClusterPedia 配置不生效的问题
 - **修复** 前置工具使用硬链接导致跨文件系统安装失败的问题
