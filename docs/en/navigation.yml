@@ -365,6 +365,7 @@ nav:
               - GPU Management:
                   - Intro: kpanda/user-guide/gpu/index.md
                   - GPU Matrix: kpanda/user-guide/gpu/gpu_matrix.md
+                  - Integrating a Heterogeneous GPU: kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPUs:
                       - NVIDIA GPU Modes: kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
