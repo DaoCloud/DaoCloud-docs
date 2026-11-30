@@ -3,6 +3,8 @@ nav:
       - Overview: drun/index.md
       - Explore and Install:
           - Introduction:
+              - Product Overview: drun/intro/index.md
+              - Features: drun/intro/features.md
               - DaoCloud is a KCSP: drun/intro/kcsp.md
               - Release Notes:
                   - Index: drun/drun-rn/index.md
