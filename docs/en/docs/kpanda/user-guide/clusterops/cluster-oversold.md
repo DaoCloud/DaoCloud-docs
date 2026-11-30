@@ -11,7 +11,7 @@ This document mainly describes how to use the cluster dynamic resource oversubsc
 - The container management module has [integrated a Kubernetes cluster](../clusters/integrate-cluster.md) or [created a Kubernetes cluster](../clusters/create-cluster.md), and the cluster UI can be accessed.
 - A [namespace has been created](../namespaces/createns.md), and the user has been granted [Cluster Admin](../permissions/permission-brief.md) permissions.
   For details, refer to [Cluster Authorization](../permissions/cluster-ns-auth.md).
-- If you are in an offline environment, you need to import the [Addon offline package](../../../download/addon/history.md), and the cro-operator chart must be available on the Helm Chart page.
+- If you are in an offline environment, you need to import the [Addon offline package](https://docs.daocloud.io/en/download/addon/history/), and the cro-operator chart must be available on the Helm Chart page.
 
 ## Enable Cluster Oversubscription
 

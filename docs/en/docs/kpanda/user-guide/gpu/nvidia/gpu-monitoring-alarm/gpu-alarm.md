@@ -28,7 +28,7 @@ This section introduces commonly used GPU metrics for alerting, divided into two
 | DCGM_FI_DEV_FB_USED | MB | Amount of used GPU memory |
 | DCGM_FI_DEV_GPU_TEMP | °C | Current GPU temperature |
 | DCGM_FI_DEV_POWER_USAGE | W | Device power usage |
-| DCGM_FI_DEV_XID_ERRORS | - | The last XID error code occurred within a time window. XID provides information on GPU hardware, NVIDIA software, or application error types, locations, and codes. More details on [XID info](./gpu-metrics.md#_2) |
+| DCGM_FI_DEV_XID_ERRORS | - | The last XID error code occurred within a time window. XID provides information on GPU hardware, NVIDIA software, or application error types, locations, and codes. More details on [XID info](./gpu-metrics.md#node-level) |
 
 ### Application-Level Metrics
 

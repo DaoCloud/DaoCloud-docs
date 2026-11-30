@@ -6,7 +6,7 @@ Date: 2024-07-11
 # Offline Upgrade for Container Management Module
 
 This page explains how to install or upgrade after
-[downloading the container management module](../../download/modules/kpanda.md).
+[downloading the container management module](https://docs.daocloud.io/en/download/modules/kpanda/).
 
 !!! info
 
