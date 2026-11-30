@@ -51,9 +51,13 @@ With DCE's cloud native DNA, enterprises can fully leverage the advantages of bo
   <div class="tf-arch-layer tf-arch-layer--compute">
     <div class="tf-arch-layer-label">Out-of-box Functional Modules</div>
     <div class="tf-arch-cards">
-      <a class="tf-arch-card tf-arch-card--compute" href="../middleware/">
-        <span class="tf-arch-card-title">Middleware</span>
-        <span class="tf-arch-card-tip">Databases and message queues</span>
+      <a class="tf-arch-card tf-arch-card--compute" href="../amamba/intro/">
+        <span class="tf-arch-card-title">Workbench</span>
+        <span class="tf-arch-card-tip">CI/CD and application delivery</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../kpanda/intro/">
+        <span class="tf-arch-card-title">Container Management</span>
+        <span class="tf-arch-card-tip">Cluster and workload management</span>
       </a>
       <a class="tf-arch-card tf-arch-card--compute" href="../kairship/intro/">
         <span class="tf-arch-card-title">Multicloud Management</span>
@@ -63,34 +67,6 @@ With DCE's cloud native DNA, enterprises can fully leverage the advantages of bo
         <span class="tf-arch-card-title">Container Registry</span>
         <span class="tf-arch-card-tip">Image hosting and integration</span>
       </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../mspider/intro/">
-        <span class="tf-arch-card-title">Service Mesh</span>
-        <span class="tf-arch-card-tip">Non-intrusive service governance</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../skoala/intro/">
-        <span class="tf-arch-card-title">Microservice Engine</span>
-        <span class="tf-arch-card-tip">Microservice governance and gateway</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../amamba/intro/">
-        <span class="tf-arch-card-title">Workbench</span>
-        <span class="tf-arch-card-tip">CI/CD and application delivery</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../kpanda/intro/">
-        <span class="tf-arch-card-title">Container Management</span>
-        <span class="tf-arch-card-tip">Cluster and workload management</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../virtnest/intro/">
-        <span class="tf-arch-card-title">Virtual Machine</span>
-        <span class="tf-arch-card-tip">KubeVirt virtual machine management</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../topohub/intro/">
-        <span class="tf-arch-card-title">Device Management</span>
-        <span class="tf-arch-card-tip">Unified hardware device management</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../kant/intro/">
-        <span class="tf-arch-card-title">Cloud Edge Collaboration</span>
-        <span class="tf-arch-card-tip">Edge node management and collaboration</span>
-      </a>
       <a class="tf-arch-card tf-arch-card--compute" href="../network/intro/">
         <span class="tf-arch-card-title">Cloud Native Network</span>
         <span class="tf-arch-card-tip">Multi-CNI fused network</span>
@@ -98,6 +74,30 @@ With DCE's cloud native DNA, enterprises can fully leverage the advantages of bo
       <a class="tf-arch-card tf-arch-card--compute" href="../storage/">
         <span class="tf-arch-card-title">Cloud Native Storage</span>
         <span class="tf-arch-card-tip">Containerized storage and CSI</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../virtnest/intro/">
+        <span class="tf-arch-card-title">Virtual Machine</span>
+        <span class="tf-arch-card-tip">KubeVirt virtual machine management</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../skoala/intro/">
+        <span class="tf-arch-card-title">Microservice Engine</span>
+        <span class="tf-arch-card-tip">Microservice governance and gateway</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../mspider/intro/">
+        <span class="tf-arch-card-title">Service Mesh</span>
+        <span class="tf-arch-card-tip">Non-intrusive service governance</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../middleware/">
+        <span class="tf-arch-card-title">Middleware</span>
+        <span class="tf-arch-card-tip">Databases and message queues</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../kant/intro/">
+        <span class="tf-arch-card-title">Cloud Edge Collaboration</span>
+        <span class="tf-arch-card-tip">Edge node management and collaboration</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../topohub/intro/">
+        <span class="tf-arch-card-title">Device Management</span>
+        <span class="tf-arch-card-tip">Unified hardware device management</span>
       </a>
     </div>
   </div>

@@ -51,9 +51,13 @@ DaoCloud Enterprise (DCE) 以 K8s 作为开发底座，提供了高度可扩展�
   <div class="tf-arch-layer tf-arch-layer--compute">
     <div class="tf-arch-layer-label">开箱即用的功能模块</div>
     <div class="tf-arch-cards">
-      <a class="tf-arch-card tf-arch-card--compute" href="../middleware/">
-        <span class="tf-arch-card-title">中间件</span>
-        <span class="tf-arch-card-tip">数据库与消息队列</span>
+      <a class="tf-arch-card tf-arch-card--compute" href="../amamba/intro/">
+        <span class="tf-arch-card-title">应用工作台</span>
+        <span class="tf-arch-card-tip">CI/CD 与应用交付</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../kpanda/intro/">
+        <span class="tf-arch-card-title">容器管理</span>
+        <span class="tf-arch-card-tip">集群与工作负载管理</span>
       </a>
       <a class="tf-arch-card tf-arch-card--compute" href="../kairship/intro/">
         <span class="tf-arch-card-title">多云编排</span>
@@ -63,34 +67,6 @@ DaoCloud Enterprise (DCE) 以 K8s 作为开发底座，提供了高度可扩展�
         <span class="tf-arch-card-title">镜像仓库</span>
         <span class="tf-arch-card-tip">镜像托管与集成</span>
       </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../mspider/intro/">
-        <span class="tf-arch-card-title">服务网格</span>
-        <span class="tf-arch-card-tip">非侵入式服务治理</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../skoala/intro/">
-        <span class="tf-arch-card-title">微服务引擎</span>
-        <span class="tf-arch-card-tip">微服务治理与网关</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../amamba/intro/">
-        <span class="tf-arch-card-title">应用工作台</span>
-        <span class="tf-arch-card-tip">CI/CD 与应用交付</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../kpanda/intro/">
-        <span class="tf-arch-card-title">容器管理</span>
-        <span class="tf-arch-card-tip">集群与工作负载管理</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../virtnest/intro/">
-        <span class="tf-arch-card-title">虚拟机</span>
-        <span class="tf-arch-card-tip">KubeVirt 虚拟机管理</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../topohub/intro/">
-        <span class="tf-arch-card-title">设备管理</span>
-        <span class="tf-arch-card-tip">硬件设备统一纳管</span>
-      </a>
-      <a class="tf-arch-card tf-arch-card--compute" href="../kant/intro/">
-        <span class="tf-arch-card-title">云边协同</span>
-        <span class="tf-arch-card-tip">边缘节点纳管与协同</span>
-      </a>
       <a class="tf-arch-card tf-arch-card--compute" href="../network/intro/">
         <span class="tf-arch-card-title">云原生网络</span>
         <span class="tf-arch-card-tip">多 CNI 融合网络</span>
@@ -98,6 +74,30 @@ DaoCloud Enterprise (DCE) 以 K8s 作为开发底座，提供了高度可扩展�
       <a class="tf-arch-card tf-arch-card--compute" href="../storage/">
         <span class="tf-arch-card-title">云原生存储</span>
         <span class="tf-arch-card-tip">容器化存储与 CSI</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../virtnest/intro/">
+        <span class="tf-arch-card-title">虚拟机</span>
+        <span class="tf-arch-card-tip">KubeVirt 虚拟机管理</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../skoala/intro/">
+        <span class="tf-arch-card-title">微服务引擎</span>
+        <span class="tf-arch-card-tip">微服务治理与网关</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../mspider/intro/">
+        <span class="tf-arch-card-title">服务网格</span>
+        <span class="tf-arch-card-tip">非侵入式服务治理</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../middleware/">
+        <span class="tf-arch-card-title">中间件</span>
+        <span class="tf-arch-card-tip">数据库与消息队列</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../kant/intro/">
+        <span class="tf-arch-card-title">云边协同</span>
+        <span class="tf-arch-card-tip">边缘节点纳管与协同</span>
+      </a>
+      <a class="tf-arch-card tf-arch-card--compute" href="../topohub/intro/">
+        <span class="tf-arch-card-title">设备管理</span>
+        <span class="tf-arch-card-tip">硬件设备统一纳管</span>
       </a>
     </div>
   </div>
