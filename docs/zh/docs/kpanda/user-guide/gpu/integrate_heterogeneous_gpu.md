@@ -202,6 +202,20 @@ spec:
 
 > label `operator.insight.io/managed-by: insight` 为 insight 纳管标识，**不可修改**。
 
+### 仪表盘必须支持的参数
+
+kpanda 在生成仪表盘访问地址时，会自动向 URL 注入一组查询参数，以实现按集群、卡、节点的联动展示。因此仪表盘 JSON 中**必须定义对应的 Grafana 模板变量**，否则无法正确过滤数据。
+
+| 注入的查询参数 | 对应模板变量 | 含义 | 是否必须 |
+| --- | --- | --- | --- |
+| `var-cluster_name` | `cluster_name` | 集群展示名 | 是 |
+| `var-gpu` | `gpu` | GPU 卡序号 | 是 |
+| `var-node` | `node` | 节点名称 | 是 |
+| `kiosk` | - | 固定为 `1`，以 kiosk 模式嵌入展示 | 自动注入 |
+| `from` / `to` | - | 查询时间范围 | 自动注入 |
+
+> 仪表盘各面板的 PromQL 查询应使用 `$cluster_name`、`$gpu`、`$node` 这些模板变量进行过滤，变量名需与上表一致，`var-*` 参数才能正确联动。
+
 仪表盘创建后，将其访问地址回填到步骤 1 的 `gpu-type-config` 的 `dashboard_url` 字段：
 
 ```json
