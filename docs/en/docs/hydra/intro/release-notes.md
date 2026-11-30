@@ -4,6 +4,23 @@ This page lists the release notes for LLM Studio, helping you understand version
 
 *[hydra]: Internal codename for DaoCloud's LLM Studio
 
+## 2026-09-30
+
+### v0.19.3
+
+**User View**
+
+- **Added** support for configuring an IP access allowlist for API Keys, to restrict the IP addresses or CIDR ranges that can call models
+- **Added** support for configuring the accessible model scope for API Keys, to restrict the models that can be called
+- **Added** call request statistics in usage statistics, so that detailed information of each call request can be viewed and exported
+- **Added** support for configuring shared memory in model deployment, used by inference service processes to share data and communicate at high speed
+- **Optimized** the data loading speed of usage statistics for a better user experience
+
+**Admin Console**
+
+- **Added** upstream endpoint health status display in MaaS Model Management
+- **Optimized** multimodal forwarding configuration for MaaS models, with updated product interactions
+
 ## 2026-08-31
 
 ### v0.18.3

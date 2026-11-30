@@ -49,6 +49,14 @@ nav:
                   - Model Management:
                       - Create Model: drun/hydra/models/index.md
                       - Manage Models: drun/hydra/models/model-manage.md
+                  - Model Fine-tuning:
+                      - Fine-tuning Guide: drun/hydra/finetune/index.md
+                      - Model Management: drun/hydra/finetune/create-model.md
+                      - Dataset Management: drun/hydra/finetune/create-dataset.md
+                      - Fine-tune Configuration: drun/hydra/finetune/create-finetune-config.md
+                      - Fine-tune Task: drun/hydra/finetune/create-finetune-task.md
+                      - Evaluation Task: drun/hydra/finetune/create-evaluation-task.md
+                      - Export Task: drun/hydra/finetune/create-export-task.md
                   - Model Service:
                       - Model Service Overview: drun/hydra/deploy/index.md
                       - Deploy New Model: drun/hydra/deploy/deploy.md
@@ -60,6 +68,7 @@ nav:
                       - Remote File Preheat: drun/hydra/file-storage/file-preheat.md
                       - File Storage Scale: drun/hydra/file-storage/file-scale.md
                   - API Key Management: drun/hydra/apikey.md
+                  - Usage Statistics: drun/hydra/usage.md
               - Admin:
                   - Model Plaza Management: drun/hydra/oam/index.md
                   - MaaS Model Management: drun/hydra/oam/maas.md

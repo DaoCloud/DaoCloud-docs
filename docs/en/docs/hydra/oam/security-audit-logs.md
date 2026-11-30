@@ -51,6 +51,10 @@ Audit logs are shown in a table. The main fields are:
 
     The UI shows audit records in a list and does not provide a separate detail page. Exported files may include additional fields that are not shown in the table for offline analysis.
 
+!!! note
+
+    For content safety detection policies, the policy type in the logs may appear as **External Detection**, which corresponds to **Content Safety Detection** on the policy management page.
+
 ## Export Logs
 
 1. Set the filters first (cluster, alert level, time range, and search conditions).
