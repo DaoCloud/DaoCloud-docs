@@ -34,7 +34,7 @@ and the cluster health status is not obtained, the cluster will be considered ab
 recover health within the specified time, it will be marked as unhealthy and tainted with NoSchedule.
 If it exceeds the specified eviction tolerance duration, it will be tainted with NoExecute and eventually evicted.
 
-<!-- add screenshot later -->
+<!-- ![Workload eviction timeline](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/you-failover01.png) -->
 
 ## Optimization Configuration for Multicloud Instances
 

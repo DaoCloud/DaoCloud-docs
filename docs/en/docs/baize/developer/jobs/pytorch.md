@@ -20,7 +20,7 @@ Here we use the `baize-notebook` base image and the `associated environment` as 
 
 ### Pytorch Single Jobs
 
-<!-- add screenshot later -->
+<!-- ![PyTorch standalone job](../../images/job05.png) -->
 
 1. Log in to the AI Lab platform, click **Job Center** in the left navigation bar to enter the **Jobs** page.
 2. Click the **Create** button in the upper right corner to enter the job creation page.

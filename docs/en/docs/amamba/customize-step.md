@@ -18,7 +18,7 @@ Additionally, the DCE Workbench offers several built-in custom steps for users.
 
 4. Fill in the declaration file you have prepared according to the [Custom Step Development Guide](./customize-develop.md) into the editor, and then click __Create__.
 
-   <!-- ![cus-step1](./images/custermize1.jpg) -->
+    <!-- ![cus-step1](./images/custermize1.jpg) -->
 
 ## Enabling and Disabling Custom Steps
 

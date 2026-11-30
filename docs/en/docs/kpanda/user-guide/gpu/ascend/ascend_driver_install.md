@@ -166,7 +166,7 @@ At the same time, the corresponding NPU information will also appear on the node
 
 Once everything is ready, you can select the corresponding NPU device when creating a workload through the page, as shown below:
 
-<!-- add screenshot later -->
+<!-- ![Use Ascend NPU](../images/use-ascend-mindxdl.png) -->
 
 !!! note
 
