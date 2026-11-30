@@ -34,7 +34,7 @@ considering factors such as:
 
 These parameters can be set through advanced configurations when creating a job.
 
-<!-- add screenshot later -->
+<!-- ![scheduler01](./images/scheduler01.png) -->
 
 #### Scoring Phase
 
@@ -70,13 +70,13 @@ add the proper scheduler plugin configuration.
 Through the container management UI provided by **Helm Apps** ,
 you can easily deploy scheduler plugins in the cluster.
 
-<!-- add screenshot later -->
+<!-- ![scheduler03](./images/scheduler03.png) -->
 
 Then, click **Install** in the top right corner.
 (If the `baize-agent` has already been deployed, you can update it in the Helm Application list.)
 Add the scheduler.
 
-<!-- add screenshot later -->
+<!-- ![scheduler02](./images/scheduler02.png) -->
 
 Note the parameter hierarchy of the scheduler. After adding, click **OK** .
 
@@ -90,6 +90,6 @@ you can specify the scheduler when creating a job.
 
 If everything is set up correctly, you will see the scheduler plugin you deployed in the scheduler dropdown menu.
 
-<!-- add screenshot later -->
+<!-- ![scheduler04](./images/scheduler04.png) -->
 
 This concludes the instructions for configuring and using the scheduler options in AI Lab.

@@ -44,9 +44,9 @@ You can quickly deploy it using Helm.
 
     ![Sync Repository](./images/lbs02.png)
 
-1. Then navigate to the __Helm Charts__ page, search for `label-studio`, and click the card.
+    <!-- ![Install from the card](./images/lbs03.png) -->
 
-    <!-- add image later -->
+1. Then navigate to the __Helm Charts__ page, search for `label-studio`, and click the card.
 
 1. Choose the latest version and configure the installation parameters as shown below,
    naming it `label-studio`. It is recommended to create a new namespace. Switch the
@@ -68,7 +68,7 @@ You can quickly deploy it using Helm.
           path: /label-studio/version
     ```
 
-    <!-- add image later -->
+    <!-- ![YAML configuration example](./images/lbs04.png) -->
 
 At this point, the installation of Label Studio is complete.
 

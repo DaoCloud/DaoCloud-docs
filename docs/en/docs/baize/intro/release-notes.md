@@ -13,6 +13,19 @@ so that you can learn its evolution path and feature changes.
     Features labeled as Beta may undergo changes; please use them with caution
     and provide prompt feedback if you encounter any issues.
 
+## 2026-10-31
+
+### v0.31.1
+
+- **Enhanced** upgraded kube-snapshot to v0.2.15
+- **Fixed** an issue where the overview dashboard failed to load
+
+## 2026-09-30
+
+### v0.30.0
+
+- **Added** data spaces can be shared with multiple workspaces, with configurable read/write permissions for shared data
+
 ## 2026-08-31
 
 ### v0.29.2

@@ -51,6 +51,8 @@ First, you need to generate an SSH public and private key pair on your computer.
 3. Log in to the system's personal center.
 4. Look for the SSH public key configuration area and paste the copied public key into the designated location.
 5. Save the changes.
+<!-- ![ssh key](../../images/ssh-key.png) -->
+
 
 ## Enable SSH in Notebook
 
@@ -58,6 +60,14 @@ First, you need to generate an SSH public and private key pair on your computer.
 2. Find the Notebook for which you want to enable SSH.
 3. In the Notebook's settings or details page, find the option **Enable SSH** and enable it.
 4. Record or copy the displayed SSH access command. This command will be used in subsequent steps for SSH connection.
+    <!-- ![Enable SSH](../../images/ssh03.png) -->
+
+    <!-- ![Notebook UI](../../images/ssh02.png) -->
+
+    <!-- ![Open the notebook](../../images/ssh01.png) -->
+
+    <!-- ![SSH command](../../images/ssh04.png) -->
+
 
 ## SSH in Different Environments
 

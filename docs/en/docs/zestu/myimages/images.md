@@ -39,7 +39,7 @@ To create a new container instance using a saved image:
 - Go to **Compute Marketplace** -> **Buy Now** or  
 - Go to **Container Instances** -> **Create**, then select **My Images** as the image source.
 
-    <!-- ![Use Image](../images/image09.png) -->
+<!-- ![Use Image](../images/image09.png) -->
 
 ## Delete Image or Image Tags
 

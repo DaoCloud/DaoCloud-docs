@@ -4356,7 +4356,7 @@ For more questions, refer to [Troubleshooting](../baize/troubleshoot/index.md).
     When installing `baize-agent`, ensure to configure the cluster name. This name will be used
     for Insight metrics collection and **is empty by default, requiring manual configuration** .
 
-    <!-- add screenshot later -->
+    <!-- ![baize-agent-install](../baize/troubleshoot/images/baize-agent01.png) -->
 
     **Insight components in the worker cluster are abnormal**
 

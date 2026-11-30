@@ -19,7 +19,7 @@ Check the Insight and edge component information in the edge unit entries:
 - If **Install Now** is displayed, the monitoring component is not installed.
   Click the **Install Now** button to navigate to the proper Helm app details page.
 
-<!-- add screenshot later -->
+<!-- ![Monitoring component status](../../images/edge-observable-01.png) -->
 
 ## Install `insight-agent`
 
@@ -39,24 +39,24 @@ nodeAffinity:
           operator: DoesNotExist
 ```
 
-<!-- add screenshot later -->
+<!-- ![Insight DaemonSet component](../../images/edge-observable-09.png) -->
 
 ## Install Edge Monitoring Component
 
 1. Select **Container Management** -> **Clusters** from the left navigation bar to enter
    the clusters page. Click the cluster name to enter the cluster details page.
 
-    <!-- add screenshot later -->
+    <!-- ![Cluster list](../../images/edge-observable-02.png) -->
 
 2. Select **Helm Apps** -> **Helm Charts** from the left menu.
    Find the `insight-edge-agent` plugin under the addon repository and click to enter the chart details page.
 
-    <!-- add screenshot later -->
+    <!-- ![insight-edge-agent template](../../images/edge-observable-03.png) -->
 
 3. In the top right corner of the page, select the `insight-edge-agent` version and click
    the **Install** button to enter the `insight-edge-agent` installation page.
 
-    <!-- add screenshot later -->
+    <!-- ![Install insight-edge-agent](../../images/edge-observable-04.png) -->
 
 4. Fill in the addresses of the proper data storage components in the global management cluster
    and the edge worker cluster in the form. After confirming that the information is correct, click **OK** .
@@ -77,7 +77,7 @@ nodeAffinity:
             If the default access method for the Prometheus service is ClusterIP,
             please change it to NodePort.
 
-        <!-- add screenshot later -->
+        <!-- ![Get Prometheus service port](../../images/edge-observable-07.png) -->
 
     - Obtain the ElasticSearch service address and port in the **Global Service Cluster**. Currently,
       only NodePort is supported, so the address corresponds to that of the cluster controller node.
@@ -89,13 +89,13 @@ nodeAffinity:
         kubectl get service -n mcamel-system | grep es
         ```
 
-        <!-- add screenshot later -->
+        <!-- ![Get ElasticSearch service port](../../images/edge-observable-06.png) -->
 
         !!! note
 
             Other parameters do not need to be modified by default.
 
-        <!-- add screenshot later -->
+        <!-- ![Install insight-edge-agent](../../images/edge-observable-05.png) -->
 
 5. The system will automatically return to the Helm app list. When the status of **insight-edge-agent**
    changes from **Pending** to **Deployed** , and all component statuses are **Running** ,
@@ -106,4 +106,4 @@ nodeAffinity:
 After the edge components are successfully installed and deployed, wait for a while, and then
 you can enter the **Insight** module from the left navigation bar to view the data of edge resources.
 
-<!-- add screenshot later -->
+<!-- ![View edge resource monitoring data](../../images/edge-observable-08.png) -->

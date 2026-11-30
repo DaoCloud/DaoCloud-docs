@@ -32,7 +32,7 @@ Utilize the dataset management feature provided by DCE AI Lab to quickly preheat
 and persist the data required for fine-tuning large models, reducing GPU resource occupation
 due to data preparation, and improving resource utilization efficiency.
 
-<!-- add image later -->
+<!-- ![Dataset list](./images/fine-tunel-chatglm3-02.png) -->
 
 Create the required data resources on the dataset list page. These resources include
 the ChatGLM3 code and data files, all of which can be managed uniformly through the dataset list.
@@ -44,7 +44,7 @@ released by [zhipuai.cn](https://www.zhipuai.cn/en/) and Tsinghua University KEG
 
 First, pull the ChatGLM3 code repository and download the pre-training model for subsequent fine-tuning tasks.
 
-<!-- add image later -->
+<!-- ![image](./images/fine-tunel-chatglm3-03.png) -->
 
 DCE AI Lab will automatically preheat the data in the background to ensure
 quick data access for subsequent tasks.
@@ -88,12 +88,12 @@ create the environment required for ChatGLM3 fine-tuning for subsequent use.
     2. This fine-tuning does not use the `deepspeed` and `mpi4py` packages.
        It is recommended to comment them out in the `requirements.txt` file to avoid compilation failures.
 
-<!-- add image later -->
+<!-- ![Create the environment](./images/fine-tunel-chatglm3-05.png) -->
 
 In the environment management list, you can quickly create a Python environment and complete
 the environment creation through a simple form configuration; a Python 3.11.x environment is required here.
 
-<!-- add image later -->
+<!-- ![Environment configuration](./images/fine-tunel-chatglm3-06.png) -->
 
 Since CUDA is required for this experiment, GPU resources need to be configured here
 to preheat the necessary resource dependencies.
@@ -111,11 +111,11 @@ You can use the JupyterLab Notebook provided by AI Lab for the ChatGLM3 fine-tun
 
 ### Create JupyterLab Notebook
 
-<!-- add image later -->
+<!-- ![Create the Notebook](./images/fine-tunel-chatglm3-07.png) -->
 
 In the Notebook list, you can create a Notebook according to the page operation guide. Note that you need to configure the corresponding Notebook resource parameters according to the resource requirements mentioned earlier to avoid resource issues affecting the fine-tuning process.
 
-<!-- add image later -->
+<!-- ![Resource configuration](./images/fine-tunel-chatglm3-08.png) -->
 
 !!! note
 
@@ -128,7 +128,7 @@ Note: The ChatGLM3 code files are mounted to the `/home/jovyan/ChatGLM3` directo
 mount the `AdvertiseGen` dataset to the `/home/jovyan/ChatGLM3/finetune_demo/data/AdvertiseGen` directory
 to allow the fine-tuning task to access the data.
 
-<!-- add image later -->
+<!-- ![Mount the code file](./images/fine-tunel-chatglm3-09.png) -->
 
 #### Mount PVC to Model Output Folder
 
@@ -138,7 +138,7 @@ to the dataset for subsequent inference tasks.
 
 After creation, you can see the Notebook interface where you can write, run, and view code results directly in the Notebook.
 
-<!-- add image later -->
+<!-- ![Mount the PVC to model output](./images/fine-tunel-chatglm3-10.png) -->
 
 ### Fine-tune ChatGLM3
 
@@ -148,18 +148,18 @@ option in the Notebook sidebar. Locate the ChatGLM3 folder.
 You will find the fine-tuning code for ChatGLM3 in the `finetune_demo` folder.
 Open the `lora_finetune.ipynb` file, which contains the fine-tuning code for ChatGLM3.
 
-<!-- add image later -->
+<!-- ![Folder](./images/fine-tunel-chatglm3-11.png) -->
 
 First, follow the instructions in the `README.md` file to understand the entire fine-tuning process.
 It is recommended to read it thoroughly to ensure that the basic environment dependencies and
 data preparation work are completed.
 
-<!-- add image later -->
+<!-- ![readme](./images/fine-tunel-chatglm3-12.png) -->
 
 Open the terminal and use `conda` to switch to the preheated environment,
 ensuring consistency with the JupyterLab Kernel for subsequent code execution.
 
-<!-- add image later -->
+<!-- ![Open a terminal and switch the environment](./images/fine-tunel-chatglm3-13.png) -->
 
 ### Preprocess Data
 
@@ -210,7 +210,7 @@ To save debugging time, you can reduce the number of entries in
 `/home/jovyan/ChatGLM3/finetune_demo/data/AdvertiseGen_fix/dev.json` to 50.
 The data is in JSON format, making it easy to process.
 
-<!-- add image later -->
+<!-- ![Code and data](./images/fine-tunel-chatglm3-14.png) -->
 
 ### Local LoRA Fine-tuning Test
 
@@ -218,7 +218,7 @@ After preprocessing the data, you can proceed with the fine-tuning test.
 Configure the fine-tuning parameters in the `/home/jovyan/ChatGLM3/finetune_demo/configs/lora.yaml` file.
 Key parameters to focus on include:
 
-<!-- add image later -->
+<!-- ![Key parameters](./images/fine-tunel-chatglm3-15.png) -->
 
 Open a new terminal window and use the following command for local fine-tuning testing.
 Ensure that the parameter configurations and paths are correct:
@@ -234,11 +234,11 @@ In this command:
 - `./chatglm3-6b` is your pre-trained model path
 - `configs/lora.yaml` is the fine-tuning configuration file
 
-<!-- add image later -->
+<!-- ![Run the command](./images/fine-tunel-chatglm3-16.png) -->
 
 During fine-tuning, you can use the `nvidia-smi` command to check GPU memory usage:
 
-<!-- add image later -->
+<!-- ![View GPU memory usage](./images/fine-tunel-chatglm3-17.png) -->
 
 After fine-tuning is complete, an `output` directory will be generated in the `finetune_demo` directory,
 containing the fine-tuned model files. This way, the fine-tuned model files are saved to the
@@ -256,12 +256,12 @@ you can submit the fine-tuning task to the AI Lab for large-scale training and f
 
 ### Submit Fine-tuning Tasks via UI
 
-<!-- add image later -->
+<!-- ![Job list](./images/fine-tunel-chatglm3-18.png) -->
 
 Use `Pytorch` to create a fine-tuning task. Select the resources of the cluster you need to use
 based on your actual situation. Ensure to meet the resource requirements mentioned earlier.
 
-<!-- add image later -->
+<!-- ![Job resource configuration](./images/fine-tunel-chatglm3-19.png) -->
 
 - Image: You can directly use the model image provided by baizectl.
 - Startup command: Based on your experience using LoRA fine-tuning in the Notebook,
@@ -279,7 +279,7 @@ based on your actual situation. Ensure to meet the resource requirements mention
     - Mount the `AdvertiseGen` dataset to the `/home/jovyan/ChatGLM3/finetune_demo/data/AdvertiseGen` directory
 - Configure sufficient GPU resources to ensure the fine-tuning task runs smoothly
 
-<!-- add image later -->
+<!-- ![Submit the fine-tuning job](./images/fine-tunel-chatglm3-20.png) -->
 
 ### Check Task Status
 
@@ -288,7 +288,7 @@ in real-time in the task list. You can see the task status, resource usage, logs
 
 > View task logs
 
-<!-- add image later -->
+<!-- ![Job logs](./images/fine-tunel-chatglm3-21.png) -->
 
 After the task is completed, you can view the fine-tuned model files in the
 data output dataset for subsequent inference tasks.
@@ -322,12 +322,12 @@ After completing the fine-tuning task, you can use the fine-tuned model for infe
 Here, you can use the inference service provided by AI Lab to create an
 inference service with the output model.
 
-<!-- add image later -->
+<!-- ![Inference job](./images/fine-tunel-chatglm3-22.png) -->
 
 In the inference service list, you can create a new inference service.
 When selecting the model, choose the previously output dataset and configure the model path.
 
-<!-- add image later -->
+<!-- ![Create the inference service](./images/fine-tunel-chatglm3-23.png) -->
 
 Regarding model resource requirements and GPU resource requirements for inference services,
 configure them based on the model size and inference concurrency. Refer to
@@ -343,7 +343,7 @@ Configuring the model runtime is crucial. Currently, DCE AI Lab supports
     vLLM supports a wide range of large language models. Visit [vLLM](https://docs.vllm.ai)
     for more information. These models can be easily used within AI Lab.
 
-<!-- add image later -->
+<!-- ![Model configuration](./images/fine-tunel-chatglm3-24.png) -->
 
 After creation, you can see the created inference service in the inference service list.
 The model service list allows you to get the model's access address directly.
@@ -358,7 +358,7 @@ curl -X POST http://10.20.100.210:31118/v2/models/chatglm3-6b/generate \
   -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \'max_tokens\": 1024｝"｝'
 ```
 
-<!-- add image later -->
+<!-- ![curl command result](./images/fine-tunel-chatglm3-25.png) -->
 
 ## Wrap up
 

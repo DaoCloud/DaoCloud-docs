@@ -9,15 +9,15 @@ If you find a job to be redundant, expired, or no longer needed for any other re
 
 1. Click the **┇** on the right side of the job in the job list, then choose **Delete** from the dropdown menu.
 
-    <!-- add image later -->
+    <!-- ![Delete](../../images/delete01.png) -->
 
 2. In the pop-up window, confirm the job you want to delete, enter the job name, and then click **Delete**.
 
-    <!-- add image later -->
+    <!-- ![Confirm deletion](../../images/delete02.png) -->
 
 3. A confirmation message will appear indicating successful deletion, and the job will disappear from the list.
 
-    <!-- add image later -->
+    <!-- ![Deleted](../../images/delete03.png) -->
 
 !!! caution
 
