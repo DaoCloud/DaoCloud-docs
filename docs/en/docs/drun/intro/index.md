@@ -7,7 +7,7 @@ hide:
 
 **d.run AI OS** is an enterprise-oriented AI infrastructure and service platform that connects compute, models, and applications. Built on Kubernetes, the platform uniformly manages heterogeneous compute and GPU resources, and provides capabilities such as AI development and training, model deployment and inference, Token governance, and agent runtime. With operations and O&M assurance running through the entire lifecycle, it helps enterprises turn raw compute into usable, manageable, and operable AI services.
 
-<!-- ![d.run AI OS architecture](images/drun-architecture.svg) English diagram pending -->
+![d.run AI OS architecture](images/drun-architecture.svg)
 
 Through heterogeneous pooling and optimized scheduling, the platform improves compute utilization; through inference engine optimization, PD disaggregation, KV Cache management, and other techniques, it improves inference efficiency. Combined with usage statistics, smart routing, traffic control, and content safety, the platform delivers Token governance. It also provides model services such as the model plaza, API compatibility, and smart routing to support upper-layer applications such as agents and knowledge bases, helping enterprises carry diverse AI business scenarios on a unified platform.
 
@@ -17,31 +17,31 @@ Through heterogeneous pooling and optimized scheduling, the platform improves co
 
     Integrate clusters and create resource pools and queues to allocate development, training, and inference resources for multiple teams, centrally manage AI infrastructure, and reduce the management burden caused by scattered construction and idle resources.
 
-    <!-- ![Unified AI compute and development platform scenario](images/scenario-compute-v3.svg) English diagram pending -->
+    ![Unified AI compute and development platform scenario](images/scenario-compute-v3.svg)
 
 === "Enterprise-scale Model Services"
 
     Select and deploy models through the model plaza and provide a unified model invocation entry for business systems, managing service access with API keys, quotas and rate limits, and usage statistics.
 
-    <!-- ![Enterprise-scale model services scenario](images/scenario-model-service-v5.svg) English diagram pending -->
+    ![Enterprise-scale model services scenario](images/scenario-model-service-v5.svg)
 
 === "High-performance Inference and Business Applications"
 
     Combine multi-node, multi-GPU deployment with inference acceleration to support high-concurrency, long-context, or larger models, serving knowledge bases, agents, and other business applications.
 
-    <!-- ![High-performance inference and business application scenario](images/scenario-inference-v5.svg) English diagram pending -->
+    ![High-performance inference and business application scenario](images/scenario-inference-v5.svg)
 
 === "Enterprise Agents and Knowledge Services"
 
     Run agents with model services and ClawOS, manage instances, Skills, and network access policies, and deliver knowledge Q&A, document processing, and other capabilities through collaboration tools.
 
-    <!-- ![Enterprise agent and knowledge service scenario](images/scenario-agent-v4.svg) English diagram pending -->
+    ![Enterprise agent and knowledge service scenario](images/scenario-agent-v4.svg)
 
 === "AI Usage and Operations Management"
 
     With usage statistics, the cockpit, and observability, view resource usage, model invocations, and Token consumption to support resource planning, usage management, and troubleshooting.
 
-    <!-- ![AI usage and operations management scenario](images/scenario-operations-v3.svg) English diagram pending -->
+    ![AI usage and operations management scenario](images/scenario-operations-v3.svg)
 
 ## Product Advantages
 
