@@ -264,6 +264,7 @@ nav:
               - GPU Management:
                   - GPU Management Overview: tf/kpanda/user-guide/gpu/index.md
                   - GPU Support Matrix: tf/kpanda/user-guide/gpu/gpu_matrix.md
+                  - Integrating a Heterogeneous GPU: tf/kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU Management:
                       - NVIDIA GPU Mode Notes: tf/kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
