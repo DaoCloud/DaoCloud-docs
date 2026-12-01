@@ -202,6 +202,20 @@ spec:
 
 > The label `operator.insight.io/managed-by: insight` is the insight management identifier and **must not be modified**.
 
+### Required Dashboard Parameters
+
+When generating the dashboard access URL, kpanda automatically injects a set of query parameters into the URL (see the server-side `injectDashboardVars` function) to enable filtering by cluster, card, and node. The dashboard JSON **must therefore define the corresponding Grafana template variables**, otherwise the data cannot be filtered correctly.
+
+| Injected query parameter | Template variable | Description | Required |
+| --- | --- | --- | --- |
+| `var-cluster_name` | `cluster_name` | Cluster display name | Yes |
+| `var-gpu` | `gpu` | GPU card index | Yes |
+| `var-node` | `node` | Node name | Yes |
+| `kiosk` | - | Fixed to `1`, embeds the dashboard in kiosk mode | Auto-injected |
+| `from` / `to` | - | Query time range | Auto-injected |
+
+> The PromQL queries of the dashboard panels should filter using the `$cluster_name`, `$gpu`, and `$node` template variables. The variable names must match the table above so that the `var-*` parameters take effect.
+
 After the dashboard is created, fill its access URL back into the `dashboard_url` field of the `gpu-type-config` from Step 1:
 
 ```json
