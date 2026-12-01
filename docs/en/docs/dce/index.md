@@ -243,6 +243,7 @@ With DCE's cloud native DNA, enterprises can fully leverage the advantages of bo
     - [Install Enterprise Package](../install/commercial/deploy-requirements.md)
     - [Install on Different Linux Distributions](../install/os-install/uos-v20-install-dce5.0.md)
     - [Install on Different K8s Versions](../install/k8s-install/ocp-install-dce5.0.md)
+    - [Download/Install/Upgrade Modules](../install/index.md#offline-upgrade-for-sub-modules)
 
 - :material-microsoft-azure-devops:{ .lg .middle } __Video Tutorials__
 

@@ -243,6 +243,7 @@ DaoCloud Enterprise (DCE) 以 K8s 作为开发底座，提供了高度可扩展�
     - [安装商业版](../install/commercial/deploy-requirements.md)
     - [安装到各种 Linux 发行版](../install/os-install/uos-v20-install-dce5.0.md)
     - [安装到不同 K8s 版本](../install/k8s-install/ocp-install-dce5.0.md)
+    - [下载/安装/升级子模块](../install/index.md#_4)
 
 - :material-microsoft-azure-devops:{ .lg .middle } __视频教程__
 
