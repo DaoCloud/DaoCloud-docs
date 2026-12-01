@@ -81,7 +81,6 @@ end
 start([fa:fa-user DCE 社区版<br>安装和使用流程]) --> first
 start --> second
 
-
 click plan "community/resources/"
 click k8s "community/kind/online/#kind"
 click tools "install-tools/"
@@ -133,6 +132,39 @@ click oracle "os-install/oracleLinux-install-dce5.0/"
 click tencent "os-install/TencentOS-install-dce5.0/"
 click other "os-install/otherlinux/"
 ```
+
+## 离线升级子模块
+
+各子模块提供独立的离线包，可按需下载和升级。
+
+<div class="grid cards" markdown>
+
+- :material-microsoft-azure-devops: [下载应用工作台](../download/modules/amamba.md) · [离线升级步骤](../amamba/offline-upgrade.md)
+- :octicons-container-16: [下载容器管理](../download/modules/kpanda.md) · [离线升级步骤](../kpanda/intro/offline-upgrade.md)
+- :material-cloud-check: [下载多云编排](../download/modules/kairship.md) · [离线升级步骤](../kairship/intro/offline-upgrade.md)
+- :material-warehouse: [下载镜像仓库](../download/modules/kangaroo.md) · [离线升级步骤](../kangaroo/intro/upgrade.md)
+- :material-dot-net: [下载云原生网络](../download/modules/spidernet.md) · [离线升级步骤](../network/intro/offline.md)
+- :material-database: [下载 HwameiStor](https://github.com/hwameistor/hwameistor/releases) · [安装 HwameiStor](https://hwameistor.io/cn/docs/category/installation)
+- :fontawesome-solid-computer: [下载虚拟机](../download/modules/virtnest.md) · [离线升级步骤](../virtnest/install/offline-install.md)
+- :material-engine: [下载微服务引擎](../download/modules/skoala.md) · [离线升级步骤](../skoala/quickstart/skoala-init.md)
+- :material-table-refresh: [下载服务网格](../download/modules/mspider.md) · [离线升级步骤](../mspider/install/offline-upgrade.md)
+- :material-text-search: [下载 Elasticsearch](../download/modules/middleware/elasticsearch.md) · [离线升级步骤](../middleware/elasticsearch/intro/offline-install.md)
+- :material-message-fast: [下载 Kafka](../download/modules/middleware/kafka.md) · [离线升级步骤](../middleware/kafka/intro/offline-install.md)
+- :material-server: [下载 MinIO](../download/modules/middleware/minio.md) · [离线升级步骤](../middleware/minio/intro/offline-install.md)
+- :material-leaf: [下载 MongoDB](../download/modules/middleware/mongodb.md) · [离线升级步骤](../middleware/mongodb/intro/offline-install.md)
+- :material-database: [下载 MySQL](../download/modules/middleware/mysql.md) · [离线升级步骤](../middleware/mysql/intro/offline-install.md)
+- :material-elephant: [下载 PostgreSQL](../download/modules/middleware/postgresql.md) · [离线升级步骤](../middleware/postgresql/intro/offline-install.md)
+- :material-rabbit: [下载 RabbitMQ](../download/modules/middleware/rabbitmq.md) · [离线升级步骤](../middleware/rabbitmq/intro/offline-install.md)
+- :material-lightning-bolt: [下载 Redis](../download/modules/middleware/redis.md) · [离线升级步骤](../middleware/redis/intro/offline-install.md)
+- :material-rocket-launch: [下载 RocketMQ](../download/modules/middleware/rocketmq.md) · [离线升级步骤](../middleware/rocketmq/intro/offline-install.md)
+- :fontawesome-brands-edge-legacy: [下载云边协同](../download/modules/kant.md) · [离线升级步骤](../kant/intro/offline-upgrade.md)
+- :material-devices: [下载设备管理](../download/modules/topohub.md) · [离线升级步骤](../topohub/intro/install.md)
+- :material-monitor-dashboard: [下载可观测性](../download/modules/insight.md) · [离线升级步骤](../insight/quickstart/install/offline-install.md)
+- :fontawesome-solid-user-group: [下载全局管理](../download/modules/ghippo.md) · [离线升级步骤](../ghippo/install/offline-install.md)
+
+</div>
+
+升级子模块后，可能需要[重新灌入 License 并激活](../dce/license0.md)。
 
 ## 联系我们
 
