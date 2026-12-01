@@ -142,6 +142,7 @@ nav:
                   - 镜像列表: tf/zestu/myimages/images.md
                   - 保存镜像: tf/zestu/myimages/image-save.md
               - 常见问题: tf/zestu/faq.md
+              - Release Notes: tf/zestu/release-notes.md
       - 云原生底座:
           - 容器管理:
               - tf/kpanda/intro/index.md
@@ -648,6 +649,7 @@ nav:
               - 代金券: tf/leopard/voucher.md
               - 限额管理: tf/leopard/credit_limit.md
               - 活动中心: tf/leopard/activitycenter.md
+              - Release Notes: tf/leopard/release-notes.md
       - 运维管理:
           - 可观测性:
               - tf/insight/intro/index.md
