@@ -1525,6 +1525,7 @@ nav:
               - Cloud Native AI:
                   - LLM Studio: download/modules/hydra.md
                   - AI Lab: download/modules/baize.md
+                  - Turbo Inference: download/modules/inferx.md
                   - ClawOS: download/modules/agentclaw.md
               - Cloud Edge Collaboration: download/modules/kant.md
               - Management:
