@@ -36,8 +36,10 @@ hide:
 <link rel="stylesheet" href="runner.css">
 <div class="academy-runner" id="academy-runner">
   <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="接词动画：点击画面或使用左右方向键移动，快速按两次并按住可加速"></canvas>
-  <span class="runner-score">积分：<span id="runner-score">0</span></span>
+  <span class="runner-score" aria-live="polite" aria-atomic="true">积分：<span id="runner-score">0</span></span>
   <span class="runner-logo">DaoCloud</span>
+  <button type="button" class="runner-sound" id="runner-sound" aria-pressed="false">音效：关</button>
+  <span class="runner-sound-status" id="runner-sound-status" role="status"></span>
 </div>
 <noscript>启用 JavaScript 后可观看接词动画。</noscript>
 <script src="runner.js" defer></script>

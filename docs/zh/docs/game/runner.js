@@ -5,6 +5,8 @@
   const canvas = document.getElementById("runner-canvas");
   const context = canvas.getContext("2d");
   const scoreLabel = document.getElementById("runner-score");
+  const soundButton = document.getElementById("runner-sound");
+  const soundStatus = document.getElementById("runner-sound-status");
   const words = [
     "baizectl", "CLI", "CRI", "CSI", "DaoCloud", "Docker", "Dynamo", "Git", "Go", "Helm",
     "JSONPath", "jq", "kubectl", "Kustomize", "Linux", "llm-d", "PromQL", "Python", "SGLang", "SQL", "vLLM", "YAML", "Network",
@@ -38,6 +40,68 @@
   let particles = [];
   let rings = [];
   let order = [];
+  let audio = null;
+  let masterGain = null;
+  let soundEnabled = false;
+  let lastSound = -Infinity;
+
+  function playSound(caught) {
+    if (!soundEnabled || audio.state !== "running" || audio.currentTime - lastSound < .12) return;
+    lastSound = audio.currentTime;
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    const now = audio.currentTime;
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(caught ? 660 : 330, now);
+    oscillator.frequency.exponentialRampToValueAtTime(caught ? 990 : 220, now + .12);
+    volume.gain.setValueAtTime(.0001, now);
+    volume.gain.exponentialRampToValueAtTime(.08, now + .015);
+    volume.gain.exponentialRampToValueAtTime(.0001, now + .16);
+    oscillator.connect(volume);
+    volume.connect(masterGain);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      volume.disconnect();
+    };
+    oscillator.start(now);
+    oscillator.stop(now + .17);
+  }
+
+  soundButton.addEventListener("click", async () => {
+    if (soundEnabled) {
+      soundEnabled = false;
+      masterGain.gain.setValueAtTime(0, audio.currentTime);
+      soundButton.setAttribute("aria-pressed", "false");
+      soundButton.textContent = "音效：关";
+      return;
+    }
+
+    soundButton.disabled = true;
+    soundStatus.textContent = "";
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) throw new Error("Web Audio API unavailable");
+      if (!audio) {
+        const newAudio = new AudioContext();
+        const newGain = newAudio.createGain();
+        newGain.gain.value = 0;
+        newGain.connect(newAudio.destination);
+        audio = newAudio;
+        masterGain = newGain;
+      }
+      if (audio.state !== "running") await audio.resume();
+      if (audio.state !== "running") throw new Error("Audio context did not start");
+      masterGain.gain.setValueAtTime(1, audio.currentTime);
+      soundEnabled = true;
+      soundButton.setAttribute("aria-pressed", "true");
+      soundButton.textContent = "音效：开";
+    } catch (error) {
+      console.error("无法开启音效", error);
+      soundStatus.textContent = "音效无法开启，请检查浏览器的声音设置。";
+    } finally {
+      soundButton.disabled = false;
+    }
+  });
 
   function shuffleWords() {
     order = words.slice();
@@ -136,6 +200,7 @@
       item.phase += item.rotationSpeed * dt;
       if (touches(item)) {
         scoreLabel.textContent = String(++score);
+        playSound(true);
         bodyColor = item.color;
         expression = "happy";
         burst(Math.max(x - bodyWidth / 2, Math.min(item.x, x + bodyWidth / 2)),
@@ -144,6 +209,7 @@
       }
       if (item.y >= ground) {
         expression = "sad";
+        playSound(false);
         return false;
       }
       return true;
@@ -259,7 +325,7 @@
   }
 
   function updatePlayback() {
-    canvas.title = "点击画面或使用左右方向键移动，快速按两次并按住可加速";
+    canvas.title = "左右方向键移动，按两次可加速";
     previousTime = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
