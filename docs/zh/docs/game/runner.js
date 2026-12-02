@@ -4,13 +4,17 @@
 
   const canvas = document.getElementById("runner-canvas");
   const context = canvas.getContext("2d");
+  const scoreLabel = document.getElementById("runner-score");
   const words = [
     "baizectl", "CLI", "CRI", "CSI", "DaoCloud", "Docker", "Dynamo", "Git", "Go", "Helm",
     "JSONPath", "jq", "kubectl", "Kustomize", "Linux", "llm-d", "PromQL", "Python", "SGLang", "SQL", "vLLM", "YAML", "Network",
     "CNI", "Container", "Deployment", "etcd", "Gateway", "Ingress", "Istio", "Kubernetes", "Pod", "Service",
     "Agent", "CUDA", "Embedding", "GPU", "Inference", "KV Cache", "LLM", "LoRA", "Model", "Prompt", "RAG", "Token", "Transformer"
   ];
-  const colors = ["#5876e8", "#d7678b", "#2c9b8c", "#a46bc7", "#d78b40"];
+  const colors = [
+    "#3659c9", "#b73f68", "#087b6c", "#8045a4", "#a6570e", "#235eab",
+    "#aa3b36", "#6b599d", "#54732c", "#8c4f6b", "#007986", "#9a5019"
+  ];
   const width = canvas.width;
   const height = canvas.height;
   const ground = height - 23;
@@ -23,7 +27,13 @@
   let x = width / 2;
   let direction = 1;
   let stride = 0;
-  let glow = 0;
+  let bodyColor = "#7c83ed";
+  let expression = "neutral";
+  let score = 0;
+  let manualTarget = null;
+  const heldKeys = new Set();
+  let lastTap = null;
+  let boostedKey = null;
   let falling = [];
   let particles = [];
   let rings = [];
@@ -57,9 +67,25 @@
     const cosine = Math.abs(Math.cos(angle));
     return {
       angle,
-      halfWidth: (item.width * cosine + 28 * sine) / 2,
       bottom: item.y + 14 + (item.width * sine + 28 * cosine) / 2
     };
+  }
+
+  function touches(item) {
+    const angle = bounds(item).angle;
+    const cosine = Math.cos(angle);
+    const sine = Math.sin(angle);
+    const halfBodyWidth = bodyWidth / 2;
+    const top = bodyTop + Math.sin(stride * 2) * 2;
+    const halfBodyHeight = (ground - top) / 2;
+    const dx = item.x - x;
+    const dy = item.y + 14 - (top + halfBodyHeight);
+    const absCos = Math.abs(cosine);
+    const absSin = Math.abs(sine);
+    return Math.abs(dx) <= halfBodyWidth + item.width / 2 * absCos + 14 * absSin &&
+      Math.abs(dy) <= halfBodyHeight + item.width / 2 * absSin + 14 * absCos &&
+      Math.abs(dx * cosine + dy * sine) <= item.width / 2 + halfBodyWidth * absCos + halfBodyHeight * absSin &&
+      Math.abs(-dx * sine + dy * cosine) <= 14 + halfBodyWidth * absSin + halfBodyHeight * absCos;
   }
 
   function burst(cx, cy, color) {
@@ -73,7 +99,6 @@
         size: 2 + Math.random() * 2
       });
     }
-    glow = 1;
   }
 
   function update(dt) {
@@ -89,27 +114,39 @@
       const time = (bodyTop - bottom) / item.speed;
       return !best || time < best.time ? { item, time } : best;
     }, null);
-    if (target) {
-      const delta = target.item.x - x;
-      const step = Math.min(Math.abs(delta), 190 * dt);
+    const keyboardDirection = Number(heldKeys.has("ArrowRight")) - Number(heldKeys.has("ArrowLeft"));
+    const activeKey = keyboardDirection < 0 ? "ArrowLeft" : "ArrowRight";
+    const speed = keyboardDirection && boostedKey === activeKey ? 380 : 190;
+    const destination = heldKeys.size ? x + keyboardDirection * speed * dt :
+      manualTarget !== null ? manualTarget : target?.item.x;
+    if (destination !== undefined) {
+      const boundedDestination = Math.max(bodyWidth / 2, Math.min(width - bodyWidth / 2, destination));
+      const delta = boundedDestination - x;
+      const step = Math.min(Math.abs(delta), speed * dt);
       if (step > .01) {
         direction = Math.sign(delta);
         x += direction * step;
         stride += step / 13;
       }
+      if (!heldKeys.size && manualTarget !== null && Math.abs(boundedDestination - x) < .01) manualTarget = null;
     }
 
     falling = falling.filter(item => {
-      const previousBottom = bounds(item).bottom;
       item.y += item.speed * dt;
       item.phase += item.rotationSpeed * dt;
-      const rotated = bounds(item);
-      if (previousBottom <= bodyTop && rotated.bottom >= bodyTop &&
-          Math.abs(item.x - x) <= rotated.halfWidth + bodyWidth / 2) {
-        burst(Math.max(x - bodyWidth / 2, Math.min(item.x, x + bodyWidth / 2)), bodyTop, item.color);
+      if (touches(item)) {
+        scoreLabel.textContent = String(++score);
+        bodyColor = item.color;
+        expression = "happy";
+        burst(Math.max(x - bodyWidth / 2, Math.min(item.x, x + bodyWidth / 2)),
+          Math.max(bodyTop, Math.min(item.y + 14, ground)), item.color);
         return false;
       }
-      return item.y < ground;
+      if (item.y >= ground) {
+        expression = "sad";
+        return false;
+      }
+      return true;
     });
 
     particles = particles.filter(particle => {
@@ -120,7 +157,6 @@
       return particle.age < particle.life;
     });
     rings = rings.filter(ring => { ring.age += dt; return ring.age < .6; });
-    glow = Math.max(0, glow - dt * 2);
   }
 
   function draw() {
@@ -172,7 +208,7 @@
     context.moveTo(x + 9, ground - 7);
     context.lineTo(x + 13 - Math.sin(stride) * 7, ground);
     context.stroke();
-    context.fillStyle = glow > 0 ? "#a3a5ff" : "#7c83ed";
+    context.fillStyle = bodyColor;
     context.beginPath();
     context.roundRect(x - bodyWidth / 2, bodyTop + bob, bodyWidth, 35, 12);
     context.fill();
@@ -185,7 +221,14 @@
     context.strokeStyle = "#fff";
     context.lineWidth = 2;
     context.beginPath();
-    context.arc(x + direction * 2, bodyTop + 19 + bob, 5, .2, Math.PI - .2);
+    if (expression === "happy") {
+      context.arc(x + direction * 2, bodyTop + 19 + bob, 5, .2, Math.PI - .2);
+    } else if (expression === "sad") {
+      context.arc(x + direction * 2, bodyTop + 27 + bob, 5, Math.PI + .2, 2 * Math.PI - .2);
+    } else {
+      context.moveTo(x - 4 + direction * 2, bodyTop + 24 + bob);
+      context.lineTo(x + 4 + direction * 2, bodyTop + 24 + bob);
+    }
     context.stroke();
 
     rings.forEach(ring => {
@@ -216,8 +259,7 @@
   }
 
   function updatePlayback() {
-    canvas.setAttribute("aria-pressed", String(playing));
-    canvas.title = playing ? "点击暂停动画" : "点击播放动画";
+    canvas.title = "点击画面或使用左右方向键移动，快速按两次并按住可加速";
     previousTime = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
@@ -225,19 +267,48 @@
     if (playing && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  function togglePlayback() {
-    playing = !playing;
-    updatePlayback();
+  function moveTo(target) {
+    manualTarget = Math.max(bodyWidth / 2, Math.min(width - bodyWidth / 2, target));
+    if (!playing) {
+      playing = true;
+      updatePlayback();
+    }
   }
 
-  canvas.addEventListener("click", togglePlayback);
-  canvas.addEventListener("keydown", event => {
-    if ((event.key === "Enter" || event.key === " ") && !event.repeat) {
-      event.preventDefault();
-      togglePlayback();
+  canvas.addEventListener("click", event => {
+    const rect = canvas.getBoundingClientRect();
+    moveTo((event.clientX - rect.left) * width / rect.width);
+  });
+  document.addEventListener("keydown", event => {
+    if ((event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+        event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+        event.target.closest?.("input, textarea, select, button, a, [contenteditable]:not([contenteditable='false'])")) return;
+    event.preventDefault();
+    if (event.repeat || heldKeys.has(event.key)) return;
+    manualTarget = null;
+    const now = performance.now();
+    boostedKey = lastTap && lastTap.key === event.key && now - lastTap.time <= 350 ? event.key : null;
+    lastTap = boostedKey ? null : { key: event.key, time: now };
+    heldKeys.add(event.key);
+    if (!playing) {
+      playing = true;
+      updatePlayback();
     }
   });
-  document.addEventListener("visibilitychange", updatePlayback);
+  document.addEventListener("keyup", event => {
+    heldKeys.delete(event.key);
+    if (boostedKey === event.key) boostedKey = null;
+  });
+  function clearKeys() {
+    heldKeys.clear();
+    lastTap = null;
+    boostedKey = null;
+  }
+  window.addEventListener("blur", clearKeys);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearKeys();
+    updatePlayback();
+  });
   addWord(true);
   updatePlayback();
 })();

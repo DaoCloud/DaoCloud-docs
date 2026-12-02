@@ -1,4 +1,5 @@
 .academy-runner {
+  position: relative;
   margin: 1.2rem 0;
   padding: 18px;
   border: 1px solid #dce5f2;
@@ -8,4 +9,6 @@
 }
 .academy-runner * { box-sizing: border-box; }
 .academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border-radius: 12px; background: #dcecff; cursor: pointer; touch-action: manipulation; }
+.academy-runner .runner-score { position: absolute; top: 26px; left: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
+.academy-runner .runner-logo { position: absolute; top: 26px; right: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
 .academy-runner canvas:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }

@@ -5,14 +5,7 @@ hide:
 
 # 模拟学院练习场
 
-在浏览器中模拟练习命令和代码，完成关卡并积累积分。
-
-<link rel="stylesheet" href="runner.css">
-<div class="academy-runner" id="academy-runner">
-  <canvas id="runner-canvas" width="960" height="260" role="button" tabindex="0" aria-label="播放接词动画，几何体移动并接住落下的技术关键词" aria-pressed="false"></canvas>
-</div>
-<noscript>启用 JavaScript 后可观看接词动画。</noscript>
-<script src="runner.js" defer></script>
+在浏览器中模拟练习命令和代码，完成关卡并积累积分。所有内容仅用于演示，**不会在本机执行，也不会连接真实集群**。
 
 <div class="grid cards" markdown>
 
@@ -39,6 +32,15 @@ hide:
 - :material-lan-connect:{ .lg .middle } [网络排障](network.md)：练习 DNS、端口、HTTP 和容器网络排障
 
 </div>
+
+<link rel="stylesheet" href="runner.css">
+<div class="academy-runner" id="academy-runner">
+  <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="接词动画：点击画面或使用左右方向键移动，快速按两次并按住可加速"></canvas>
+  <span class="runner-score">积分：<span id="runner-score">0</span></span>
+  <span class="runner-logo">DaoCloud</span>
+</div>
+<noscript>启用 JavaScript 后可观看接词动画。</noscript>
+<script src="runner.js" defer></script>
 
 <div class="tf-cta" markdown>
 
