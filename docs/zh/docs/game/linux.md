@@ -4,7 +4,7 @@ hide:
   - navigation
 ---
 
-# Linux 练习场
+# Linux 命令练习场
 
 <link rel="stylesheet" href="../game.css">
 
