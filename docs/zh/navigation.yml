@@ -1692,5 +1692,12 @@ nav:
       - 镜像加速站: community/mirror.md
       - DaoCloud 开源图标库: community/icons/index.md
       - Kubean 集群集成 Karpenter AWS 弹性节点方案: native/knowledge/karpenter.md
+  - 模拟练习场:
+    - game/index.md
+    - Linux 命令: game/linux.md
+    - kubectl 命令: game/kubectl.md
+    - Helm 命令: game/helm.md
+    - Docker 命令: game/docker.md
+    - YAML 配置: game/yaml.md
+    - SQL 查询: game/sql.md
   - DaoCloud 官网: https://daocloud.io/
-
