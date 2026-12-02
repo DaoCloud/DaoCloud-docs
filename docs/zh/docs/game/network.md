@@ -17,7 +17,7 @@ hide:
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
     <input id="game-jump-input" type="number" min="1" max="15" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button><span id="game-jump-error" role="status" aria-live="polite"></span>
+    <button type="submit">Go</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
     <section class="game-mission" aria-labelledby="mission-title">
@@ -41,3 +41,5 @@ hide:
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../network.js" defer></script>
+
+容器网络的故障排查可以结合网络命令检查接口和数据包。参见 [Calico 网络排障](../network/modules/calico/debug.md)。

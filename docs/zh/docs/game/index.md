@@ -17,6 +17,14 @@ hide:
 
     [:arrow_forward: 开始练习](docker.md)
 
+- :material-creation:{ .lg .middle } __Dynamo 命令__
+
+    ---
+
+    通过 30 个任务练习推理前端、工作节点和接口调用。
+
+    [:arrow_forward: 开始练习](dynamo.md)
+
 - :material-git:{ .lg .middle } __Git 命令__
 
     ---
@@ -65,6 +73,14 @@ hide:
 
     [:arrow_forward: 开始练习](linux.md)
 
+- :material-kubernetes:{ .lg .middle } __llm-d 命令__
+
+    ---
+
+    通过 30 个任务练习推理服务部署和状态排查。
+
+    [:arrow_forward: 开始练习](llm-d.md)
+
 - :material-chart-line:{ .lg .middle } __PromQL 查询__
 
     ---
@@ -81,6 +97,14 @@ hide:
 
     [:arrow_forward: 开始练习](python.md)
 
+- :material-creation:{ .lg .middle } __SGLang 命令__
+
+    ---
+
+    通过 30 个任务练习模型服务配置和接口查询。
+
+    [:arrow_forward: 开始练习](sglang.md)
+
 - :material-database:{ .lg .middle } __SQL 查询__
 
     ---
@@ -88,6 +112,14 @@ hide:
     通过 50 个任务练习数据查询、筛选、排序和统计。
 
     [:arrow_forward: 开始练习](sql.md)
+
+- :material-creation:{ .lg .middle } __vLLM 命令__
+
+    ---
+
+    通过 30 个任务练习模型服务启动、并行配置和接口查询。
+
+    [:arrow_forward: 开始练习](vllm.md)
 
 - :material-code-braces:{ .lg .middle } __YAML 配置__
 
@@ -106,3 +138,5 @@ hide:
     [:arrow_forward: 开始练习](network.md)
 
 </div>
+
+这些练习对应[容器管理](../kpanda/intro/features.md)、[应用工作台](../amamba/quickstart/deploy-pipeline.md)、[可观测平台](../insight/reference/span-metrics-alert.md)和[推理平台](../inferx/model-services/index.md)等产品场景；各练习页底部提供相关文档链接。

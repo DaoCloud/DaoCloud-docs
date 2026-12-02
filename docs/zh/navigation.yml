@@ -1695,15 +1695,19 @@ nav:
   - 模拟学院:
     - game/index.md
     - Docker 命令: game/docker.md
+    - Dynamo 命令: game/dynamo.md
     - Git 命令: game/git.md
     - Go 语言: game/go.md
     - Helm 命令: game/helm.md
     - JSONPath / jq 查询: game/jsonpath.md
     - kubectl 命令: game/kubectl.md
     - Linux 命令: game/linux.md
+    - llm-d 命令: game/llm-d.md
     - PromQL 查询: game/promql.md
     - Python 语言: game/python.md
+    - SGLang 命令: game/sglang.md
     - SQL 查询: game/sql.md
+    - vLLM 命令: game/vllm.md
     - YAML 配置: game/yaml.md
     - 网络排障: game/network.md
   - DaoCloud 官网: https://daocloud.io/

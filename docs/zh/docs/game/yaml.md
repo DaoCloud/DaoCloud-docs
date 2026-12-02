@@ -17,7 +17,7 @@ hide:
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
     <input id="game-jump-input" type="number" min="1" max="53" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button><span id="game-jump-error" role="status" aria-live="polite"></span>
+    <button type="submit">Go</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
     <section class="game-mission" aria-labelledby="mission-title">
@@ -45,3 +45,5 @@ hide:
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../yaml.js" defer></script>
+
+容器管理使用 YAML 描述 Kubernetes 资源，应用工作台的 GitOps 也通过 Git 仓库管理 YAML 配置。参见 [Job 参数配置](../kpanda/user-guide/workloads/pod-config/job-parameters.md)和 [GitOps 密钥管理](../amamba/user-guide/gitops/gitops-secret.md)。

@@ -21,7 +21,7 @@ hide:
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
     <input id="game-jump-input" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button>
+    <button type="submit">Go</button>
     <span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
@@ -56,3 +56,5 @@ hide:
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../linux.js" defer></script>
+
+容器管理支持管理 Linux 节点；节点运维和排障时可以使用 Linux 命令。参见[节点环境检查](../kpanda/user-guide/nodes/node-check.md)。
