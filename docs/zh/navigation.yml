@@ -1696,7 +1696,8 @@ nav:
     - game/index.md
     - DaoCloud 工具:
       - baizectl 命令: game/baizectl.md
-      - DaoCloud 安装器命令: game/dce-installer.md
+      - 安装器命令: game/dce-installer.md
+      - dce-cli 命令: game/dce-cli.md
     - 容器与云原生:
       - Docker 命令: game/docker.md
       - Helm 命令: game/helm.md

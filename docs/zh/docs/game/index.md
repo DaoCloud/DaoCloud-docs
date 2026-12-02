@@ -12,7 +12,8 @@ hide:
 - :material-console:{ .lg .middle } [baizectl 命令](baizectl.md)：练习 AI Lab 训练任务和数据集管理
 - :material-console:{ .lg .middle } [CRI 容器排障](cri.md)：练习容器运行时与节点排障
 - :material-database:{ .lg .middle } [CSI 存储排障](csi.md)：练习存储卷及驱动排障
-- :material-console:{ .lg .middle } [DaoCloud 安装器命令](dce-installer.md)：练习配置生成、安装和升级
+- :material-console:{ .lg .middle } [安装器命令](dce-installer.md)：练习配置生成、安装和升级
+- :material-console:{ .lg .middle } [dce-cli 命令](dce-cli.md)：练习平台登录、集群查询和 Helm 安装
 - :material-docker:{ .lg .middle } [Docker 命令](docker.md)：练习镜像构建、容器管理和日志排查
 - :material-creation:{ .lg .middle } [Dynamo 命令](dynamo.md)：练习推理前端、工作节点和接口调用
 - :material-git:{ .lg .middle } [Git 命令](git.md)：练习提交、分支和版本管理
