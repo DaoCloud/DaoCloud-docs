@@ -18,6 +18,31 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
   let bestStreak = 0;
   let copyRequest = 0;
 
+  function celebrate() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const overlay = document.createElement("div");
+    overlay.className = "game-fireworks";
+    overlay.setAttribute("aria-hidden", "true");
+    const bursts = [[15, 25], [78, 20], [48, 37], [25, 64], [85, 60], [57, 72], [10, 48]];
+    const colors = ["#ffdc70", "#ff7196", "#7db6ff", "#83e6cf", "#c5a1ff"];
+    bursts.forEach(([x, y], burstIndex) => {
+      const burst = document.createElement("div");
+      burst.className = "game-firework";
+      burst.style.left = `${x}%`;
+      burst.style.top = `${y}%`;
+      burst.style.animationDelay = `${burstIndex * 0.3}s`;
+      for (let i = 0; i < 16; i++) {
+        const spark = document.createElement("span");
+        spark.style.setProperty("--angle", `${i * 22.5}deg`);
+        spark.style.setProperty("--color", colors[(i + burstIndex) % colors.length]);
+        burst.append(spark);
+      }
+      overlay.append(burst);
+    });
+    document.body.append(overlay);
+    window.setTimeout(() => overlay.remove(), 4000);
+  }
+
   function renderStreak() {
     byId("game-streak").textContent = `连胜：${streak} · 最佳：${bestStreak}`;
   }
@@ -159,7 +184,8 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
     const finished = completedLevels.size;
     const award = firstCompletion ? "积分 +10！" : "本关已得过分，不重复计分。";
     const milestone = firstCompletion && finished % 10 === 0 ? `解锁里程碑：完成 ${finished} 关！` : "";
-    if (index < levels.length - 1) {
+    if (firstCompletion && finished === levels.length) celebrate();
+    if (index < levels.length - 1 && finished < levels.length) {
       index += 1;
       render();
       feedback.textContent = `✓ ${award}${explanation}${milestone}`;
@@ -168,7 +194,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
     }
     byId("game-progress").setAttribute("aria-valuenow", levels.length);
     byId("game-progress-fill").style.width = "100%";
-    byId("game-progress-label").textContent = `已到达第 ${levels.length} 关`;
+    byId("game-progress-label").textContent = finished === levels.length ? `已完成全部 ${levels.length} 关` : `已到达第 ${levels.length} 关`;
     byId("game-score").textContent = `积分：${finished * 10} / ${levels.length * 10}`;
     renderStreak();
     byId("mission-tag").textContent = finished === levels.length ? "任务完成" : "已到达最后一关";

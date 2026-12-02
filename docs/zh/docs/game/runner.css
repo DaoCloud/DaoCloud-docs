@@ -1,0 +1,11 @@
+.academy-runner {
+  margin: 1.2rem 0;
+  padding: 18px;
+  border: 1px solid #dce5f2;
+  border-radius: 18px;
+  background: #f3f6fc;
+  color: #17243b;
+}
+.academy-runner * { box-sizing: border-box; }
+.academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border-radius: 12px; background: #dcecff; cursor: pointer; touch-action: manipulation; }
+.academy-runner canvas:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }
