@@ -1716,9 +1716,9 @@ nav:
       - Python 语言: game/python.md
       - SQL 查询: game/sql.md
     - 系统与运维:
+      - 网络排障: game/network.md
       - CRI 容器排障: game/cri.md
       - CSI 存储排障: game/csi.md
       - Linux 命令: game/linux.md
       - PromQL 查询: game/promql.md
-      - 网络排障: game/network.md
   - DaoCloud 官网: https://daocloud.io/
