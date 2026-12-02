@@ -2,6 +2,45 @@
 
 本页列出 Insight 可观测性的 Release Notes，便于您了解各版本的演进路径和特性变化，[升级注意事项](../quickstart/install/upgrade-note.md)。
 
+## 2026-11-30
+
+### v1.46.0
+
+!!! note
+
+    自本版本起，Insight 主版本号由 0 升为 1，次版本号延续此前的编号。
+
+!!! warning "升级注意"
+
+    - `kpanda_gpu_*` 指标改用独立的 `vendor` 标签表示 GPU 厂商，`mode` 标签只表示计算模式（GPU、VGPU、MIG）。
+      通过 `mode` 标签区分厂商的自定义查询、仪表盘和告警规则，需要改用 `vendor` 标签。
+    - Elasticsearch 8.14 及以上版本的日志流默认改用 Data Stream Lifecycle。如需保留现有 ILM 的滚动阈值，需在迁移前设置
+      `--prefer-data-stream-lifecycle=false`。
+
+#### Insight Server
+
+- **新增** insight 和 insight-agent 的 Helm Chart 同时以 OCI 格式发布，可通过 `oci://release.daocloud.io/insight/charts/insight` 拉取
+- **新增** 昇腾 Ascend 950DT 节点和 Pod 概览仪表盘，可从 Pod 仪表盘跳转到对应节点
+- **优化** 告警列表和触发中的规则列表支持同时按多个告警级别过滤（`severities` 参数）
+- **优化** `GetNodeGPUDashboards` 接口支持异构 GPU
+- **优化** Elasticsearch 8.14 及以上版本的日志流默认使用 Data Stream Lifecycle 管理保留期，迁移时保留原有保留期；Jaeger 和低版本 Elasticsearch 继续使用 ILM
+- **优化** 嵌入页面中隐藏 Grafana 导航栏和仪表盘侧边栏
+- **升级** Grafana 至 13.3.1，JSON API 数据源插件至 1.4.4
+- **升级** Jaeger Query 和 Collector 至基于 Jaeger v2.23.0 的版本
+- **修复** Prometheus 重启或配置了自定义 remote write 时，误报 `PrometheusRemoteWriteLost` 告警的问题
+- **修复** Helm 升级时 VictoriaMetrics CRD 不会自动更新，导致 VMAlert 持续 CrashLoopBackOff 的问题
+- **修复** 内置的 `ClusterLabelConflict` 和 `ClusterNameConflict` 告警扫描全量指标导致 vmselect OOM 的问题，现已移除这两条告警
+- **修复** Ascend NPU Dashboard v2 仪表盘缺少数据源变量的问题
+- **修复** Runbook 镜像中的 CVE-2026-111497、CVE-2026-4738 漏洞，并改用 static-web-server 替代 NGINX
+
+#### Insight Agent
+
+- **新增** 昇腾 GPU 的指标记录规则（recording rules）
+- **新增** NVIDIA MIG 节点的设备级 `kpanda_gpu_device_*` 记录规则
+- **优化** NVIDIA、壁仞、燧原的 GPU 记录规则增加独立的 `vendor` 标签，`mode` 标签只表示计算模式
+- **修复** 沐曦 GPU 记录规则不完整导致节点 GPU 指标为空的问题，现与 NVIDIA 整卡的 13 个标准 `kpanda_gpu_*` 指标保持一致
+- **修复** OTel Python 自动注入镜像升级至 0.66b2，修复 certifi 漏洞（GHSA-6q48-6c7w-9gw2）
+
 ## 2026-05-31
 
 ### v0.42.0
