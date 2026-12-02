@@ -167,7 +167,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
       return;
     }
     input.value = "";
-    appendEntry(command, outputFor(commandIndex));
+    appendEntry(command, outputFor(commandIndex, completed || commandIndex === index));
     if (completed) {
       feedback.textContent = levels[commandIndex].explanation;
       return;

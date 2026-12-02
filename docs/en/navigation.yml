@@ -1660,5 +1660,34 @@ nav:
       - Image Turbo Site: community/mirror.md
       - DaoCloud Icons: community/icons/index.md
       - Integrate Kubean Cluster with Karpenter: native/knowledge/karpenter.md
+  - CLI Playground:
+      - Index: game/index.md
+      - DaoCloud Tools:
+          - Baizectl Commands: game/baizectl.md
+          - DCE Installer Commands: game/dce-installer.md
+          - DCE CLI Commands: game/dce-cli.md
+      - Containers & Cloud Native:
+          - Docker Commands: game/docker.md
+          - Helm Commands: game/helm.md
+          - kubectl Commands: game/kubectl.md
+          - Kustomize Config: game/kustomize.md
+          - YAML Config: game/yaml.md
+      - AI Inference:
+          - Dynamo Commands: game/dynamo.md
+          - llm-d Commands: game/llm-d.md
+          - SGLang Commands: game/sglang.md
+          - vLLM Commands: game/vllm.md
+      - Development & Data:
+          - Git Commands: game/git.md
+          - Go Language: game/go.md
+          - JSONPath and jq Queries: game/jsonpath.md
+          - Python Language: game/python.md
+          - SQL Queries: game/sql.md
+      - Systems & Operations:
+          - Network Troubleshooting: game/network.md
+          - CRI Troubleshooting: game/cri.md
+          - CSI Troubleshooting: game/csi.md
+          - Linux Commands: game/linux.md
+          - PromQL Queries: game/promql.md
   - DaoCloud Website: https://daocloud.io/
 
