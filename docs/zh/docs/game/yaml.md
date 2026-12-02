@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../yaml.js" defer></script>
 
-容器管理使用 YAML 描述 Kubernetes 资源，应用工作台的 GitOps 也通过 Git 仓库管理 YAML 配置。参见 [Job 参数配置](../kpanda/user-guide/workloads/pod-config/job-parameters.md)和 [GitOps 密钥管理](../amamba/user-guide/gitops/gitops-secret.md)。
+容器管理使用 [YAML](https://yaml.org/) 描述资源，参见 [Job 参数配置](../kpanda/user-guide/workloads/pod-config/job-parameters.md)。

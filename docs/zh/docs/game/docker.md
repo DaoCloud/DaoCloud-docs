@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../docker.js" defer></script>
 
-应用工作台的流水线可以使用 Docker 构建和推送容器镜像。参见[快速创建流水线](../amamba/quickstart/deploy-pipeline.md)。
+应用工作台可使用 [Docker](https://www.docker.com/) 构建镜像，参见[流水线](../amamba/quickstart/deploy-pipeline.md)。

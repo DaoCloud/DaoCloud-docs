@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../python.js" defer></script>
 
-应用工作台的流水线节点提供 Python 环境，可用于运行构建和自动化任务。参见[流水线节点](../amamba/user-guide/pipeline/config/agent.md)。
+应用工作台[流水线节点](../amamba/user-guide/pipeline/config/agent.md)提供 [Python](https://www.python.org/) 环境。

@@ -30,4 +30,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../vllm.js" defer></script>
 
-大模型服务 Hydra 支持 vLLM 推理后端，可用于部署模型服务。参见[大模型服务简介](../hydra/intro/index.md)。
+[大模型服务 Hydra](../hydra/intro/index.md) 支持 [vLLM](https://docs.vllm.ai/) 推理后端。

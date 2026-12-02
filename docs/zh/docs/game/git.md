@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../git.js" defer></script>
 
-应用工作台的 GitOps 使用 Git 仓库存放应用配置并同步部署。参见[导入 Git 仓库](../amamba/user-guide/gitops/import-repo.md)。
+应用工作台 GitOps 使用 [Git](https://git-scm.com/) 仓库管理配置，参见[导入仓库](../amamba/user-guide/gitops/import-repo.md)。

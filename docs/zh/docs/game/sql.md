@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../sql.js" defer></script>
 
-中间件 MySQL 的实例排障可以使用 SQL 查询数据库状态。参见 [MySQL 集群排障](../middleware/mysql/faq/mgr-troubleshooting.md)。
+中间件 [MySQL](https://www.mysql.com/) 可使用 SQL 查询状态，参见[集群排障](../middleware/mysql/faq/mgr-troubleshooting.md)。

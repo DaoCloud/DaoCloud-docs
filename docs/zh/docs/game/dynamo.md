@@ -30,4 +30,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../dynamo.js" defer></script>
 
-推理平台 InferX 的模型服务支持使用 Dynamo 编排框架。参见[模型服务](../inferx/model-services/index.md)。
+[InferX 模型服务](../inferx/model-services/index.md)支持 [Dynamo](https://github.com/ai-dynamo/dynamo) 编排。

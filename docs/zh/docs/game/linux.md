@@ -57,4 +57,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../linux.js" defer></script>
 
-容器管理支持管理 Linux 节点；节点运维和排障时可以使用 Linux 命令。参见[节点环境检查](../kpanda/user-guide/nodes/node-check.md)。
+容器管理支持 [Linux](https://www.kernel.org/) 节点，参见[节点环境检查](../kpanda/user-guide/nodes/node-check.md)。

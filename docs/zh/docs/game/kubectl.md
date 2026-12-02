@@ -57,4 +57,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../kubectl.js" defer></script>
 
-容器管理支持通过 CloudShell 或本地 kubectl 访问集群、查询和管理资源。参见[访问集群](../kpanda/user-guide/clusters/access-cluster.md)。
+容器管理支持用 [kubectl](https://kubernetes.io/docs/reference/kubectl/) 来[访问集群](../kpanda/user-guide/clusters/access-cluster.md)。

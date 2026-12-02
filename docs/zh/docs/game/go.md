@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../go.js" defer></script>
 
-应用工作台流水线提供 Go 构建环境，也可以在流水线中编译 Go 应用。参见[流水线节点](../amamba/user-guide/pipeline/config/agent.md)和[快速创建流水线](../amamba/quickstart/deploy-pipeline.md)。
+应用工作台[流水线节点](../amamba/user-guide/pipeline/config/agent.md)提供 [Go](https://go.dev/) 构建环境。

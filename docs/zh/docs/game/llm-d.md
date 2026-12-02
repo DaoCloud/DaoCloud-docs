@@ -30,4 +30,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../llm-d.js" defer></script>
 
-推理平台 InferX 的模型服务支持使用 llm-d 编排框架。参见[模型服务](../inferx/model-services/index.md)。
+[InferX 模型服务](../inferx/model-services/index.md)支持 [llm-d](https://llm-d.ai/) 编排。

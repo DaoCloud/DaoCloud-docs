@@ -42,4 +42,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../promql.js" defer></script>
 
-Insight 可观测平台支持使用 PromQL 编写指标告警规则。参见 [SpanMetrics 告警规则](../insight/reference/span-metrics-alert.md)。
+Insight 支持使用 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 编写[告警规则](../insight/reference/span-metrics-alert.md)。

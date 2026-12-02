@@ -9,6 +9,38 @@ hide:
 
 <div class="grid cards" markdown>
 
+- :material-console:{ .lg .middle } __baizectl 命令__
+
+    ---
+
+    通过 25 个任务练习 AI Lab 训练任务和数据集管理。
+
+    [:arrow_forward: 开始练习](baizectl.md)
+
+- :material-console:{ .lg .middle } __CRI 容器排障__
+
+    ---
+
+    通过 30 个任务练习容器运行时与节点排障。
+
+    [:arrow_forward: 开始练习](cri.md)
+
+- :material-database:{ .lg .middle } __CSI 存储排障__
+
+    ---
+
+    通过 30 个任务练习存储卷及驱动排障。
+
+    [:arrow_forward: 开始练习](csi.md)
+
+- :material-console:{ .lg .middle } __DaoCloud 安装器命令__
+
+    ---
+
+    通过 20 个任务练习配置生成、安装和升级。
+
+    [:arrow_forward: 开始练习](dce-installer.md)
+
 - :material-docker:{ .lg .middle } __Docker 命令__
 
     ---
@@ -64,6 +96,14 @@ hide:
     通过 100 个任务学习 Kubernetes 资源查询、排障和工作负载管理。
 
     [:arrow_forward: 开始练习](kubectl.md)
+
+- :material-file-code:{ .lg .middle } __Kustomize 配置__
+
+    ---
+
+    通过 30 个任务练习资源配置构建与交付。
+
+    [:arrow_forward: 开始练习](kustomize.md)
 
 - :material-console:{ .lg .middle } __Linux 命令__
 
@@ -133,10 +173,9 @@ hide:
 
     ---
 
-    在 3 个故障场景中，结合 DNS、端口和 HTTP 反馈排查问题。
+    通过 45 个任务练习 DNS、端口、HTTP 和容器网络排障。
 
     [:arrow_forward: 开始练习](network.md)
 
 </div>
 
-这些练习对应[容器管理](../kpanda/intro/features.md)、[应用工作台](../amamba/quickstart/deploy-pipeline.md)、[可观测平台](../insight/reference/span-metrics-alert.md)和[推理平台](../inferx/model-services/index.md)等产品场景；各练习页底部提供相关文档链接。

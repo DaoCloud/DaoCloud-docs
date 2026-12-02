@@ -46,4 +46,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../helm.js" defer></script>
 
-容器管理支持通过 Helm 模板安装和管理应用。参见[管理 Helm 应用](../kpanda/user-guide/helm/helm-app.md)。
+容器管理支持安装和[管理 Helm 应用](../kpanda/user-guide/helm/helm-app.md)，参见 [Helm 官网](https://helm.sh/)。

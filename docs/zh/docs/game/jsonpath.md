@@ -42,4 +42,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../jsonpath.js" defer></script>
 
-容器管理的集群运维场景中，可以使用 JSONPath 从 Kubernetes 资源中提取字段。参见[更换首个控制节点](../kpanda/best-practice/replace-first-master-node.md)。
+容器管理的[集群运维](../kpanda/best-practice/replace-first-master-node.md)可使用 [JSONPath](https://kubernetes.io/docs/reference/kubectl/jsonpath/) 提取字段；另参见 [jq 官网](https://jqlang.org/)。

@@ -10,13 +10,13 @@ hide:
 
 <div id="kubectl-game" class="kubectl-game">
   <div class="game-header">
-    <div><span class="game-kicker">NETWORK QUEST</span><h2>网络故障排查任务</h2><p>结合 DNS、端口和 HTTP 反馈排查模拟故障。</p></div>
+    <div><span class="game-kicker">NETWORK QUEST</span><h2>网络故障排查任务</h2><p>练习 DNS、端口、HTTP 和 Kubernetes 容器网络排障。CNI 是容器网络接口规范。</p></div>
     <div class="game-stats"><div class="game-progress-label" id="game-progress-label"></div><div class="game-score" id="game-score"></div><div class="game-streak" id="game-streak"></div></div>
   </div>
-  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
+  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
-    <input id="game-jump-input" type="number" min="1" max="15" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
+    <input id="game-jump-input" type="number" min="1" max="45" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
     <button type="submit">Go</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
@@ -35,11 +35,11 @@ hide:
       </div>
     </section>
   </div>
-  <div class="game-footer"><span>固定故障场景 · 不访问真实网络</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>
+  <div class="game-footer"><span>模拟故障场景 · 不访问真实集群或网络</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>
 </div>
 
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../network.js" defer></script>
 
-容器网络的故障排查可以结合网络命令检查接口和数据包。参见 [Calico 网络排障](../network/modules/calico/debug.md)。
+容器网络使用 [CNI](https://www.cni.dev/)，参见 [Calico 排障](../network/modules/calico/debug.md)和 [Spiderpool](../network/modules/spiderpool/index.md)。
