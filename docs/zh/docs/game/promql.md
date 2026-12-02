@@ -29,7 +29,7 @@ hide:
       <div class="terminal-body">
         <p class="terminal-caption">输入查询，按 Enter 查看模拟结果。</p>
         <div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟查询记录" aria-live="polite" aria-relevant="additions"></div>
-        <form id="game-form"><label for="game-input">你的查询</label><div class="terminal-input"><span aria-hidden="true">&gt;</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="up" required></div></form>
+        <form id="game-form"><label for="game-input">你的查询</label><div class="terminal-input"><span aria-hidden="true">&gt;</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="up" required></textarea></div></form>
         <div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div>
       </div>
     </section>

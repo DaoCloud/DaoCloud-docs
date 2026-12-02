@@ -8,7 +8,7 @@ hide:
 <link rel="stylesheet" href="../game.css">
 <div id="kubectl-game" class="kubectl-game">
   <div class="game-header">
-    <div><span class="game-kicker">LLM-D QUEST</span><h2>集群推理部署任务</h2><p>参考 <a href="https://github.com/llm-d/llm-d/blob/release-1.0/docs/getting-started/quickstart.md">llm-d release-1.0 快速入门</a>。</p></div>
+    <div><span class="game-kicker">LLM-D QUEST</span><h2>集群推理部署任务</h2><p>练习基于 llm-d release-1.0，参见<a href="https://llm-d.ai/docs/getting-started/quickstart">官方快速入门</a>（文档版本可能更新）。</p></div>
     <div class="game-stats"><div id="game-progress-label" class="game-progress-label"></div><div id="game-score" class="game-score"></div><div id="game-streak" class="game-streak"></div></div>
   </div>
   <div id="game-progress" class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span id="game-progress-fill"></span></div>
@@ -20,7 +20,7 @@ hide:
       <p id="mission-description" hidden></p><p id="mission-context" class="game-context"></p><div id="game-frequency" class="game-frequency"></div>
     </section>
     <section class="game-terminal" aria-label="模拟命令行"><div class="terminal-top"><span aria-hidden="true">● ● ●</span> &nbsp; sandbox / llm-d</div>
-      <div class="terminal-body"><p class="terminal-caption">输入命令，按 Enter 执行。</p><div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟终端记录" aria-live="polite" aria-relevant="additions"></div><form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="kubectl ..." required></div></form><div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div></div>
+      <div class="terminal-body"><p class="terminal-caption">输入命令，按 Enter 执行。</p><div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟终端记录" aria-live="polite" aria-relevant="additions"></div><form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="kubectl ..." required></textarea></div></form><div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div></div>
     </section>
   </div>
   <div class="game-footer"><span>独立模拟示例 · 不连接集群或下载模型</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>

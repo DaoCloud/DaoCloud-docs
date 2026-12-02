@@ -20,7 +20,7 @@ hide:
       <p id="mission-description" hidden></p><p id="mission-context" class="game-context"></p><div id="game-frequency" class="game-frequency"></div>
     </section>
     <section class="game-terminal" aria-label="模拟命令行"><div class="terminal-top"><span aria-hidden="true">● ● ●</span> &nbsp; sandbox / kustomize</div>
-      <div class="terminal-body"><p class="terminal-caption">输入命令，按 Enter 执行。</p><div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟终端记录" aria-live="polite" aria-relevant="additions"></div><form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="kubectl kustomize ..." required></div></form><div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div></div>
+      <div class="terminal-body"><p class="terminal-caption">输入命令，按 Enter 执行。</p><div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟终端记录" aria-live="polite" aria-relevant="additions"></div><form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="kubectl kustomize ..." required></textarea></div></form><div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div></div>
     </section>
   </div>
   <div class="game-footer"><span>独立模拟示例 · 不修改文件或连接集群</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>
