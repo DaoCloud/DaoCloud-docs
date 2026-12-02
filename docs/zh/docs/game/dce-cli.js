@@ -1,0 +1,48 @@
+(() => {
+  if (!document.getElementById("kubectl-game")) return;
+  const exercises = [
+    ["入门 · 帮助", "dce --help", "查看 DCE CLI 帮助", "dce 是 DCE 5.0 命令行工具的入口。", "模拟：显示 dce 的命令帮助，包括 auth 和平台模块。", 90, "--help 用于查看命令及其选项。"],
+    ["认证 · 帮助", "dce auth --help", "查看认证命令", "先了解认证入口，再连接平台。", "模拟：显示 dce auth 的帮助。", 85, "auth 用于管理平台认证。"],
+    ["认证 · 登录", "dce auth login --hostname https://dce.example.com", "指定平台地址登录", "dce.example.com 是虚构的示例地址；这里不需要输入凭据。", "模拟：开始登录 https://dce.example.com；未发送请求或保存凭据。", 90, "--hostname 指定目标平台；真实登录会验证认证信息。"],
+    ["集群 · 帮助", "dce kpanda --help", "查看容器管理模块", "kpanda 是 CLI 集成的平台模块之一。", "模拟：显示 kpanda 模块的命令帮助。", 85, "模块命令根据上游接口规范生成。"],
+    ["集群 · 查询帮助", "dce kpanda cluster --help", "查看集群命令", "假设已了解目标平台和访问权限。", "模拟：显示 cluster 命令帮助。", 85, "查询前可通过帮助了解集群相关操作。"],
+    ["集群 · 列表", "dce kpanda cluster list", "列出集群", "假设已登录，平台中有一个示例集群。", "模拟集群列表：\ndemo", 90, "实际返回内容取决于平台、权限和 CLI 版本。"],
+    ["应用 · 帮助", "dce kpanda addon --help", "查看扩展组件命令", "addon 命令组包含 Helm release 安装操作。", "模拟：显示 addon 命令帮助。", 80, "真实操作前请确认目标集群和命名空间。"],
+    ["应用 · 安装帮助", "dce kpanda addon create-helm-release --help", "查看 Helm 安装参数", "仓库示例使用 create-helm-release 安装 Helm Chart。", "模拟：显示 create-helm-release 的帮助，包括 --cluster、--namespace、--file 和 --set。", 85, "--file 读取 JSON 请求体；--set 可逐项构造请求体。"],
+    ["应用 · JSON", "dce kpanda addon create-helm-release --cluster demo --namespace default --file release.json", "从 JSON 文件安装", "假设 demo 集群、default 命名空间和 release.json 已准备；真实命令会修改平台资源。", "模拟：向 demo/default 提交 release.json 中的 Helm release 配置。", 80, "--cluster 和 --namespace 指定目标；文件内容需符合实际接口要求。"],
+    ["应用 · 别名帮助", "dce kpanda addon install-helm --help", "查看安装别名", "install-helm 是 create-helm-release 的别名。", "模拟：显示 Helm release 安装命令的帮助。", 75, "别名与原命令指向同一操作。"],
+    ["应用 · 内联配置", "dce kpanda addon install-helm --cluster demo --namespace default --set name=my-app --set chart=bitnami/nginx", "使用内联参数安装", "假设目标集群、命名空间和 Chart 均可用；真实命令会修改平台资源。", "模拟：向 demo/default 提交名为 my-app 的 Helm release 配置。", 80, "重复使用 --set 可在命令中设置多个请求体字段。"],
+    ["模块 · AI", "dce baize --help", "查看 AI 模块", "baize 是基于上游 Swagger 规范生成的模块。", "模拟：显示 baize 模块帮助。", 75, "可用操作及参数以当前版本帮助为准。"],
+    ["模块 · 全局管理", "dce ghippo --help", "查看全局管理模块", "ghippo 是基于上游 Swagger 规范生成的模块。", "模拟：显示 ghippo 模块帮助。", 75, "实际可用操作取决于生成时使用的接口规范。"],
+    ["模块 · 其他平台能力", "dce leopard --help", "查看 leopard 模块", "leopard 是基于上游 proto 规范生成的模块。", "模拟：显示 leopard 模块帮助。", 70, "使用 --help 探索当前版本提供的子命令。"],
+    ["入门 · 版本", "dce version", "查看 CLI 版本", "假设已安装 dce。", "模拟：显示当前 CLI 版本。", 85, "反馈问题或查看帮助时，可先确认 CLI 版本。"],
+    ["认证 · 状态", "dce auth status", "查看登录状态", "假设本机已有平台认证记录。", "模拟：显示已登录的平台及认证方式，凭据以掩码显示。", 90, "不指定主机时，status 显示已保存的主机。"],
+    ["认证 · 指定状态", "dce auth status --hostname https://dce.example.com", "查看指定平台的登录状态", "示例地址是虚构的；假设该平台已有认证记录。", "模拟：显示 https://dce.example.com 的登录状态。", 80, "--hostname 将状态查询限定到指定平台。"],
+    ["认证 · API Key", "dce auth login --hostname https://dce.example.com --auth-type apikey", "选择 API Key 认证", "这里不会要求或保存真实密钥。", "模拟：开始 API Key 登录，等待输入密钥及请求头名称。", 75, "实际登录会交互式读取密钥，不要将真实密钥放在命令参数中。"],
+    ["认证 · 基本认证", "dce auth login --hostname https://dce.example.com --auth-type basic", "选择基本认证", "这里只模拟流程，不需要真实用户名或密码。", "模拟：开始基本认证，等待输入用户名和密码。", 70, "基本认证需要提供用户名和密码，实际使用时应保护好凭据。"],
+    ["认证 · 标准输入", "dce auth login --hostname https://dce.example.com --with-token", "从标准输入读取令牌", "练习不会读取或保存令牌。", "模拟：等待从标准输入读取令牌。", 75, "--with-token 从标准输入读取令牌；实际操作应使用安全的凭据传递方式。"],
+    ["认证 · 退出", "dce auth logout --hostname https://dce.example.com", "退出指定平台", "假设该平台已有认证记录；示例不会删除任何本地文件。", "模拟：移除该平台的本地认证记录。", 80, "真实退出会删除指定主机的本地认证记录。"],
+    ["输出 · JSON", "dce kpanda cluster list -o json", "以 JSON 查看集群", "假设平台中有示例集群 demo。", "模拟 JSON：\n{\"items\":[{\"name\":\"demo\"}]}", 85, "-o json 以 JSON 格式输出响应。"],
+    ["输出 · YAML", "dce kpanda cluster list -o yaml", "以 YAML 查看集群", "假设平台中有示例集群 demo。", "模拟 YAML：\nitems:\n  - name: demo", 80, "-o yaml 以 YAML 格式输出响应。"],
+    ["输出 · 原始响应", "dce kpanda cluster list -o raw", "查看原始响应", "模拟结果不代表实际 API 响应结构。", "模拟原始响应：{\"items\":[{\"name\":\"demo\"}]}", 70, "-o raw 输出未经格式化的响应。"],
+    ["集群 · 指定平台", "dce kpanda cluster list --hostname https://dce.example.com", "在指定平台查询集群", "假设示例平台已登录并存在 demo 集群。", "模拟：查询 https://dce.example.com 的集群列表。\ndemo", 80, "--hostname 可为单次命令选择目标平台。"],
+    ["AI · 集群", "dce baize clusterservice list-clusters", "列出 AI 模块可用集群", "假设 AI 模块可访问 demo 集群。", "模拟集群列表：\ndemo", 80, "该命令根据 Baize 接口规范生成。"],
+    ["AI · 命名空间", "dce baize clusterservice list-cluster-namespaces --cluster demo", "查看集群命名空间", "假设 demo 集群中有 default 命名空间。", "模拟命名空间列表：\ndefault", 80, "--cluster 指定要查询的集群。"],
+    ["AI · GPU 配置", "dce baize clusterservice get-cluster-gpu-settings --cluster demo", "查看集群 GPU 配置", "假设 demo 集群已经配置 GPU。", "模拟：显示 demo 集群的 GPU 配置。", 75, "该操作查询指定集群的 GPU 设置。"],
+    ["AI · GPU 设备", "dce baize deviceservice list-devices-gp-us", "查看 GPU 设备", "假设平台已发现 GPU 设备；命令名由接口名称自动生成。", "模拟：显示 GPU 设备列表。", 80, "实际可见设备取决于权限和平台环境。"],
+    ["AI · 工作空间", "dce baize workspaceservice list-workspaces", "查看 AI 工作空间", "假设用户可以访问示例工作空间 team-a。", "模拟工作空间列表：\nteam-a", 85, "工作空间用于组织和隔离资源。"],
+    ["AI · 数据集", "dce baize datasetmanagement list-datasets --workspace team-a", "列出工作空间数据集", "假设 team-a 中有示例数据集 training-data。", "模拟数据集列表：\ntraining-data", 85, "--workspace 指定查询的数据集所在工作空间。"],
+    ["AI · 数据集详情", "dce baize datasetmanagement get-dataset --workspace team-a --cluster demo --namespace default --name training-data", "查看数据集详情", "假设示例数据集位于 demo 集群的 default 命名空间。", "模拟：显示数据集 training-data 的详情。", 80, "详情查询需要工作空间、集群、命名空间和名称。"],
+    ["AI · 训练任务", "dce baize jobsmanagement list-jobs --workspace team-a", "列出训练任务", "假设 team-a 中有示例训练任务 train-demo。", "模拟任务列表：\ntrain-demo", 85, "列表按指定工作空间查询任务。"],
+    ["AI · 任务详情", "dce baize jobsmanagement get-job --workspace team-a --cluster demo --namespace default --name train-demo", "查看训练任务详情", "假设 train-demo 位于 demo/default。", "模拟：显示训练任务 train-demo 的详情。", 80, "任务详情需要指定完整资源位置和名称。"],
+    ["AI · 推理服务", "dce baize inferenceservingmanagement list-inference-servings --workspace team-a", "列出推理服务", "假设 team-a 中有示例推理服务 inference-demo。", "模拟推理服务列表：\ninference-demo", 85, "推理服务列表按工作空间查询。"],
+    ["AI · 推理详情", "dce baize inferenceservingmanagement get-inference-serving --workspace team-a --cluster demo --namespace default --name inference-demo", "查看推理服务详情", "假设 inference-demo 位于 demo/default。", "模拟：显示推理服务 inference-demo 的详情。", 80, "详情查询使用工作空间、集群、命名空间和服务名称定位资源。"],
+    ["AI · Notebook", "dce baize notebookservice list-notebooks --workspace team-a", "列出 Notebook", "假设 team-a 中有示例 Notebook notebook-demo。", "模拟 Notebook 列表：\nnotebook-demo", 85, "该命令查询工作空间内的 Notebook。"],
+    ["AI · Notebook 详情", "dce baize notebookservice get-notebook --workspace team-a --cluster demo --namespace default --name notebook-demo", "查看 Notebook 详情", "假设 notebook-demo 位于 demo/default。", "模拟：显示 Notebook notebook-demo 的详情。", 80, "查询详情时需要提供完整资源位置。"],
+    ["AI · 模型", "dce baize modelmanagement list-models --workspace team-a", "列出模型", "假设 team-a 中有示例模型 model-demo。", "模拟模型列表：\nmodel-demo", 85, "模型列表限定在指定工作空间。"],
+    ["AI · 模型详情", "dce baize modelmanagement get-model --workspace team-a --cluster demo --namespace default --name model-demo", "查看模型详情", "假设 model-demo 位于 demo/default。", "模拟：显示模型 model-demo 的详情。", 80, "模型详情根据工作空间、集群、命名空间和名称查询。"],
+    ["AI · 存储", "dce baize clusterservice list-storage-classes --workspace team-a --cluster demo", "查看可用存储类", "假设 team-a 可访问 demo 集群的示例存储类。", "模拟存储类列表：\nstandard", 75, "存储类可用于选择数据集或任务所需的存储。"]
+  ];
+  const levels = exercises.map(([tag, command, title, context, output, frequencyScore, explanation]) => ({ tag, title, context, answers: [command], output, frequencyScore, explanation }));
+  window.startCommandGame({ levels, outputFor: index => levels[index].output, resetEnvironment: () => {}, gameName: "DCE CLI" });
+})();
