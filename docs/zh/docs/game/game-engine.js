@@ -1,4 +1,4 @@
-window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, itemName = "命令", prompt = "$", normalizeAnswer = value => value }) => {
+window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, itemName = "命令", prompt = "$", normalizeAnswer = value => value, prepareInput = value => value.trim().replace(/\s+/g, " ") }) => {
   const byId = id => document.getElementById(id);
   const form = byId("game-form");
   const input = byId("game-input");
@@ -89,6 +89,12 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
     byId("mission-description").hidden = true;
     byId("mission-context").textContent = level.context;
     commandHint.textContent = level.answers[0];
+    if (input.tagName === "TEXTAREA") {
+      const multiline = level.answers[0].includes("\n");
+      input.rows = multiline ? 6 : 1;
+      byId("game-submit").hidden = !multiline;
+      byId("game-caption").textContent = multiline ? "输入完整配置，按 Ctrl/⌘ + Enter 或点击提交。" : "输入单行 YAML 片段，按 Enter 提交。";
+    }
     copyRequest += 1;
     copyStatus.textContent = "";
     hint.hidden = false;
@@ -111,13 +117,22 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
     }
   });
 
+  if (input.tagName === "TEXTAREA") {
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing && (event.ctrlKey || event.metaKey || (!levels[index].answers[0].includes("\n") && !event.shiftKey))) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+  }
+
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const command = input.value.trim().replace(/\s+/g, " ");
+    const command = prepareInput(input.value);
     if (!command) return;
     const commandIndex = levels.findIndex(level => level.answers.some(answer => normalizeAnswer(answer) === normalizeAnswer(command)));
     if (commandIndex === -1) {
-      const suggestion = completed ? "" : suggestCorrection(command, levels[index].answers);
+      const suggestion = completed ? "" : levels[index].answers[0].includes("\n") ? "请检查配置内容和缩进。" : suggestCorrection(command, levels[index].answers);
       appendEntry(command, `未识别此${itemName}。${suggestion ? `\n${suggestion}` : `模拟终端仅支持练习中的${itemName}，请查看关卡提示。`}`);
       if (!completed) streak = 0;
       renderStreak();

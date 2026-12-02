@@ -4,7 +4,7 @@ hide:
   - navigation
 ---
 
-# kubectl 练习场
+# kubectl 命令练习场
 
 <link rel="stylesheet" href="../game.css">
 

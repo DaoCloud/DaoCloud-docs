@@ -4,7 +4,7 @@ hide:
   - navigation
 ---
 
-# SQL 练习场
+# SQL 查询练习场
 
 <link rel="stylesheet" href="../game.css">
 
@@ -13,10 +13,10 @@ hide:
     <div><span class="game-kicker">SQL QUEST</span><h2>数据查询任务</h2><p>从筛选到统计，在模拟数据中练习 SQL。</p></div>
     <div class="game-stats"><div class="game-progress-label" id="game-progress-label"></div><div class="game-score" id="game-score"></div><div class="game-streak" id="game-streak"></div></div>
   </div>
-  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
+  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
-    <input id="game-jump-input" type="number" min="1" max="15" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
+    <input id="game-jump-input" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
     <button type="submit">前往</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">

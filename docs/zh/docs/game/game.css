@@ -35,7 +35,7 @@
 .kubectl-game .game-context { margin: 10px 0; font-size: .75rem; }
 .kubectl-game .game-frequency { color: #355fe5; font-size: .75rem; font-weight: 700; margin-bottom: 10px; }
 .kubectl-game button { cursor: pointer; font: inherit; border-radius: 8px; padding: 9px 16px; font-weight: 700; }
-.kubectl-game button:focus-visible, .kubectl-game input:focus-visible, .kubectl-game .game-transcript:focus-visible { outline: 3px solid #86a6ff; outline-offset: 3px; }
+.kubectl-game button:focus-visible, .kubectl-game input:focus-visible, .kubectl-game textarea:focus-visible, .kubectl-game .game-transcript:focus-visible { outline: 3px solid #86a6ff; outline-offset: 3px; }
 .kubectl-game .game-hint { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #e9efff; }
 .kubectl-game .game-hint code { flex: 1; min-width: 0; padding: 0; background: transparent; color: var(--game-text); white-space: pre-wrap; overflow-wrap: anywhere; }
 .kubectl-game .game-copy { display: flex; padding: 2px; border: 0; background: transparent; color: #52617b; }
@@ -52,7 +52,7 @@
 .kubectl-game .game-transcript:empty::before { content: "模拟终端已就绪。"; color: #a9bad6; }
 .kubectl-game .terminal-entry { margin: 0 0 1em; }
 .kubectl-game .terminal-entry:last-child { margin-bottom: 0; }
-.kubectl-game .terminal-command { color: #91b3ff; overflow-wrap: anywhere; }
+.kubectl-game .terminal-command { color: #91b3ff; overflow-wrap: anywhere; white-space: pre-wrap; }
 .kubectl-game .terminal-notice { color: #a9bad6; }
 .kubectl-game .terminal-output { margin: .25em 0 0; font: inherit; white-space: pre; overflow-x: auto; }
 .kubectl-game form { margin-top: 10px; }
@@ -60,6 +60,9 @@
 .kubectl-game .terminal-input { display: flex; align-items: center; gap: 10px; background: #091426; border: 1px solid #40516e; border-radius: 8px; padding: 0 12px; }
 .kubectl-game .terminal-input span { color: #8eafff; }
 .kubectl-game input { color: #fff; background: transparent; border: 0; padding: 12px 0; width: 100%; min-width: 0; font: .8rem monospace; }
+.kubectl-game textarea { color: #fff; background: transparent; border: 0; padding: 12px 0; width: 100%; min-width: 0; font: .8rem monospace; resize: vertical; }
+.kubectl-game .game-yaml-submit { margin-top: 8px; background: #e9efff; border: 1px solid #e9efff; color: #17243b; }
+.kubectl-game.game-yaml #game-command { max-height: 12rem; overflow: auto; }
 .kubectl-game .game-feedback { white-space: pre-wrap; overflow-wrap: anywhere; color: #c9d8f2; margin-top: 16px; }
 .kubectl-game .game-feedback:empty { display: none; }
 .kubectl-game .game-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: .7rem; }
