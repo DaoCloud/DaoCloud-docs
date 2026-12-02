@@ -10,6 +10,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
   const frequency = byId("game-frequency");
   const jumpInput = byId("game-jump-input");
   const jumpError = byId("game-jump-error");
+  const multilineSubmit = byId("game-submit");
   const completedLevels = new Set();
   let index = 0;
   let completed = false;
@@ -89,16 +90,16 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
     byId("mission-description").hidden = true;
     byId("mission-context").textContent = level.context;
     commandHint.textContent = level.answers[0];
-    if (input.tagName === "TEXTAREA") {
+    if (multilineSubmit) {
       const multiline = level.answers[0].includes("\n");
       input.rows = multiline ? 6 : 1;
-      byId("game-submit").hidden = !multiline;
+      multilineSubmit.hidden = !multiline;
       byId("game-caption").textContent = multiline ? "输入完整配置，按 Ctrl/⌘ + Enter 或点击提交。" : "输入单行 YAML 片段，按 Enter 提交。";
     }
     copyRequest += 1;
     copyStatus.textContent = "";
     hint.hidden = false;
-    frequency.textContent = `使用频率指数：${level.frequencyScore} / 100（主观估计）`;
+    frequency.textContent = `常用指数：${level.frequencyScore} / 100（估算）`;
     frequency.hidden = false;
     feedback.textContent = "";
     input.value = "";
@@ -119,7 +120,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
 
   if (input.tagName === "TEXTAREA") {
     input.addEventListener("keydown", event => {
-      if (event.key === "Enter" && !event.isComposing && (event.ctrlKey || event.metaKey || (!levels[index].answers[0].includes("\n") && !event.shiftKey))) {
+      if (event.key === "Enter" && !event.isComposing && (!multilineSubmit || event.ctrlKey || event.metaKey || (!levels[index].answers[0].includes("\n") && !event.shiftKey))) {
         event.preventDefault();
         form.requestSubmit();
       }

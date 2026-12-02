@@ -1,7 +1,6 @@
 ---
 hide:
   - toc
-  - navigation
 ---
 
 # 网络排障练习场
@@ -10,14 +9,14 @@ hide:
 
 <div id="kubectl-game" class="kubectl-game">
   <div class="game-header">
-    <div><span class="game-kicker">NETWORK QUEST</span><h2>网络故障排查任务</h2><p>结合 DNS、端口和 HTTP 反馈排查模拟故障。</p></div>
+    <div><span class="game-kicker">NETWORK QUEST</span><h2>网络故障排查任务</h2><p>练习 DNS、端口、HTTP 和 Kubernetes 容器网络排障。CNI 是容器网络接口规范。</p></div>
     <div class="game-stats"><div class="game-progress-label" id="game-progress-label"></div><div class="game-score" id="game-score"></div><div class="game-streak" id="game-streak"></div></div>
   </div>
-  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
+  <div class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="game-progress"><span id="game-progress-fill"></span></div>
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
-    <input id="game-jump-input" type="number" min="1" max="15" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button><span id="game-jump-error" role="status" aria-live="polite"></span>
+    <input id="game-jump-input" type="number" min="1" max="45" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
+    <button type="submit">Go</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
     <section class="game-mission" aria-labelledby="mission-title">
@@ -30,14 +29,16 @@ hide:
       <div class="terminal-body">
         <p class="terminal-caption">输入命令，按 Enter 查看模拟结果。</p>
         <div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟排障记录" aria-live="polite" aria-relevant="additions"></div>
-        <form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="dig ..." required></div></form>
+        <form id="game-form"><label for="game-input">你的命令</label><div class="terminal-input"><span aria-hidden="true">$</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="dig ..." required></textarea></div></form>
         <div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div>
       </div>
     </section>
   </div>
-  <div class="game-footer"><span>固定故障场景 · 不访问真实网络</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>
+  <div class="game-footer"><span>模拟故障场景 · 不访问真实集群或网络</span><button type="button" class="game-reset" id="game-reset">重新开始</button></div>
 </div>
 
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../network.js" defer></script>
+
+容器网络使用 [CNI](https://www.cni.dev/)，参见 [Calico 排障](../network/modules/calico/debug.md)和 [Spiderpool](../network/modules/spiderpool/index.md)。

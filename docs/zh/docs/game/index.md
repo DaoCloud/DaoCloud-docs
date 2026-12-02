@@ -9,6 +9,38 @@ hide:
 
 <div class="grid cards" markdown>
 
+- :material-console:{ .lg .middle } __baizectl 命令__
+
+    ---
+
+    通过 25 个任务练习 AI Lab 训练任务和数据集管理。
+
+    [:arrow_forward: 开始练习](baizectl.md)
+
+- :material-console:{ .lg .middle } __CRI 容器排障__
+
+    ---
+
+    通过 30 个任务练习容器运行时与节点排障。
+
+    [:arrow_forward: 开始练习](cri.md)
+
+- :material-database:{ .lg .middle } __CSI 存储排障__
+
+    ---
+
+    通过 30 个任务练习存储卷及驱动排障。
+
+    [:arrow_forward: 开始练习](csi.md)
+
+- :material-console:{ .lg .middle } __DaoCloud 安装器命令__
+
+    ---
+
+    通过 20 个任务练习配置生成、安装和升级。
+
+    [:arrow_forward: 开始练习](dce-installer.md)
+
 - :material-docker:{ .lg .middle } __Docker 命令__
 
     ---
@@ -16,6 +48,14 @@ hide:
     通过 50 个任务练习镜像构建、容器管理和日志排查。
 
     [:arrow_forward: 开始练习](docker.md)
+
+- :material-creation:{ .lg .middle } __Dynamo 命令__
+
+    ---
+
+    通过 30 个任务练习推理前端、工作节点和接口调用。
+
+    [:arrow_forward: 开始练习](dynamo.md)
 
 - :material-git:{ .lg .middle } __Git 命令__
 
@@ -41,7 +81,7 @@ hide:
 
     [:arrow_forward: 开始练习](helm.md)
 
-- :material-code-json:{ .lg .middle } __JSONPath / jq 查询__
+- :material-code-json:{ .lg .middle } __JSONPath 及 jq 查询__
 
     ---
 
@@ -57,6 +97,14 @@ hide:
 
     [:arrow_forward: 开始练习](kubectl.md)
 
+- :material-file-code:{ .lg .middle } __Kustomize 配置__
+
+    ---
+
+    通过 30 个任务练习资源配置构建与交付。
+
+    [:arrow_forward: 开始练习](kustomize.md)
+
 - :material-console:{ .lg .middle } __Linux 命令__
 
     ---
@@ -64,6 +112,14 @@ hide:
     通过 50 个任务练习文件、网络、文本处理和系统排障等常用命令。
 
     [:arrow_forward: 开始练习](linux.md)
+
+- :material-kubernetes:{ .lg .middle } __llm-d 命令__
+
+    ---
+
+    通过 30 个任务练习推理服务部署和状态排查。
+
+    [:arrow_forward: 开始练习](llm-d.md)
 
 - :material-chart-line:{ .lg .middle } __PromQL 查询__
 
@@ -81,6 +137,14 @@ hide:
 
     [:arrow_forward: 开始练习](python.md)
 
+- :material-creation:{ .lg .middle } __SGLang 命令__
+
+    ---
+
+    通过 30 个任务练习模型服务配置和接口查询。
+
+    [:arrow_forward: 开始练习](sglang.md)
+
 - :material-database:{ .lg .middle } __SQL 查询__
 
     ---
@@ -88,6 +152,14 @@ hide:
     通过 50 个任务练习数据查询、筛选、排序和统计。
 
     [:arrow_forward: 开始练习](sql.md)
+
+- :material-creation:{ .lg .middle } __vLLM 命令__
+
+    ---
+
+    通过 30 个任务练习模型服务启动、并行配置和接口查询。
+
+    [:arrow_forward: 开始练习](vllm.md)
 
 - :material-code-braces:{ .lg .middle } __YAML 配置__
 
@@ -101,8 +173,9 @@ hide:
 
     ---
 
-    在 3 个故障场景中，结合 DNS、端口和 HTTP 反馈排查问题。
+    通过 45 个任务练习 DNS、端口、HTTP 和容器网络排障。
 
     [:arrow_forward: 开始练习](network.md)
 
 </div>
+

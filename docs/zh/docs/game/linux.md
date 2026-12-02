@@ -1,7 +1,6 @@
 ---
 hide:
   - toc
-  - navigation
 ---
 
 # Linux 命令练习场
@@ -21,7 +20,7 @@ hide:
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
     <input id="game-jump-input" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button>
+    <button type="submit">Go</button>
     <span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
@@ -44,7 +43,7 @@ hide:
         <div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟终端记录" aria-live="polite" aria-relevant="additions"></div>
         <form id="game-form">
           <label for="game-input">你的命令</label>
-          <div class="terminal-input"><span aria-hidden="true">$</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="输入命令..." required></div>
+          <div class="terminal-input"><span aria-hidden="true">$</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="输入命令..." required></textarea></div>
         </form>
         <div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div>
       </div>
@@ -56,3 +55,5 @@ hide:
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../linux.js" defer></script>
+
+容器管理支持 [Linux](https://www.kernel.org/) 节点，参见[节点环境检查](../kpanda/user-guide/nodes/node-check.md)。

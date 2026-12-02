@@ -1694,16 +1694,30 @@ nav:
       - Kubean 集群集成 Karpenter AWS 弹性节点方案: native/knowledge/karpenter.md
   - 模拟学院:
     - game/index.md
-    - Docker 命令: game/docker.md
-    - Git 命令: game/git.md
-    - Go 语言: game/go.md
-    - Helm 命令: game/helm.md
-    - JSONPath / jq 查询: game/jsonpath.md
-    - kubectl 命令: game/kubectl.md
-    - Linux 命令: game/linux.md
-    - PromQL 查询: game/promql.md
-    - Python 语言: game/python.md
-    - SQL 查询: game/sql.md
-    - YAML 配置: game/yaml.md
-    - 网络排障: game/network.md
+    - DaoCloud 工具:
+      - baizectl 命令: game/baizectl.md
+      - DaoCloud 安装器命令: game/dce-installer.md
+    - 容器与云原生:
+      - Docker 命令: game/docker.md
+      - Helm 命令: game/helm.md
+      - kubectl 命令: game/kubectl.md
+      - Kustomize 配置: game/kustomize.md
+      - YAML 配置: game/yaml.md
+    - AI 推理:
+      - Dynamo 命令: game/dynamo.md
+      - llm-d 命令: game/llm-d.md
+      - SGLang 命令: game/sglang.md
+      - vLLM 命令: game/vllm.md
+    - 开发与数据:
+      - Git 命令: game/git.md
+      - Go 语言: game/go.md
+      - JSONPath及jq 查询: game/jsonpath.md
+      - Python 语言: game/python.md
+      - SQL 查询: game/sql.md
+    - 系统与运维:
+      - CRI 容器排障: game/cri.md
+      - CSI 存储排障: game/csi.md
+      - Linux 命令: game/linux.md
+      - PromQL 查询: game/promql.md
+      - 网络排障: game/network.md
   - DaoCloud 官网: https://daocloud.io/

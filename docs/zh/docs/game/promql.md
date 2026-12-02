@@ -1,7 +1,6 @@
 ---
 hide:
   - toc
-  - navigation
 ---
 
 # PromQL 查询练习场
@@ -17,7 +16,7 @@ hide:
   <form id="game-jump-form" class="game-jump" novalidate>
     <label for="game-jump-input">从第几关开始</label>
     <input id="game-jump-input" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" aria-describedby="game-jump-error">
-    <button type="submit">前往</button><span id="game-jump-error" role="status" aria-live="polite"></span>
+    <button type="submit">Go</button><span id="game-jump-error" role="status" aria-live="polite"></span>
   </form>
   <div class="game-grid">
     <section class="game-mission" aria-labelledby="mission-title">
@@ -30,7 +29,7 @@ hide:
       <div class="terminal-body">
         <p class="terminal-caption">输入查询，按 Enter 查看模拟结果。</p>
         <div id="game-transcript" class="game-transcript" role="log" tabindex="0" aria-label="模拟查询记录" aria-live="polite" aria-relevant="additions"></div>
-        <form id="game-form"><label for="game-input">你的查询</label><div class="terminal-input"><span aria-hidden="true">&gt;</span><input id="game-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="up" required></div></form>
+        <form id="game-form"><label for="game-input">你的查询</label><div class="terminal-input"><span aria-hidden="true">&gt;</span><textarea id="game-input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="up" required></textarea></div></form>
         <div id="game-feedback" class="game-feedback" role="status" aria-live="polite"></div>
       </div>
     </section>
@@ -41,3 +40,5 @@ hide:
 <noscript>请启用 JavaScript 后使用练习场。</noscript>
 <script src="../game-engine.js" defer></script>
 <script src="../promql.js" defer></script>
+
+Insight 支持使用 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 编写[告警规则](../insight/reference/span-metrics-alert.md)。
