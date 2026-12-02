@@ -8,7 +8,7 @@ hide:
 <link rel="stylesheet" href="../game.css">
 <div id="kubectl-game" class="kubectl-game">
   <div class="game-header">
-    <div><span class="game-kicker">DCE CLI QUEST</span><h2>平台命令任务</h2><p>基于 dce-cli 仓库的示例；生成的命令和参数可能随版本变化。</p></div>
+    <div><span class="game-kicker">DCE CLI QUEST</span><h2>平台命令任务</h2><p>输出格式与字段参考 CLI 实现和 API 定义；资源名、状态、时间、账号和凭据均为虚构示例，不代表真实平台数据。实际结果取决于平台、权限和数据；练习不会连接平台。</p></div>
     <div class="game-stats"><div id="game-progress-label" class="game-progress-label"></div><div id="game-score" class="game-score"></div><div id="game-streak" class="game-streak"></div></div>
   </div>
   <div id="game-progress" class="game-progress" role="progressbar" aria-label="当前关卡位置" aria-valuemin="0" aria-valuemax="41" aria-valuenow="0"><span id="game-progress-fill"></span></div>
