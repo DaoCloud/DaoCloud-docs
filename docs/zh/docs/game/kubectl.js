@@ -5,88 +5,68 @@
   const levels = [
     {
       tag: "入门 · 集群", title: "查看集群节点",
-      description: "先认识一下集群：列出所有节点。",
       context: "集群有一个控制平面节点和一个工作节点。",
-      hint: "输入：kubectl get nodes\n作用：列出集群中的节点及其状态。",
       answers: ["kubectl get nodes", "kubectl get node", "kubectl get no"],
       output: "NAME           STATUS   ROLES           AGE\ncontrol-plane  Ready    control-plane   8d\nworker-1       Ready    <none>          8d",
       explanation: "get nodes 用于查看集群节点及其状态。"
     },
     {
       tag: "入门 · Pod", title: "查看当前命名空间的 Pod",
-      description: "列出当前命名空间中的所有 Pod。",
       context: "当前命名空间是 default，包含一个独立的 web Pod 和 Deployment 管理的 Pod。",
-      hint: "输入：kubectl get pods\n作用：列出当前命名空间中的 Pod 及其状态。",
       answers: ["kubectl get pods", "kubectl get pod", "kubectl get po"],
       explanation: "不指定命名空间时，kubectl 使用当前上下文中的命名空间。"
     },
     {
       tag: "基础 · 命名空间", title: "查看指定命名空间",
-      description: "列出 dev 命名空间中的 Pod。",
       context: "dev 命名空间中运行着一个 api Pod。",
-      hint: "输入：kubectl get pods -n dev\n作用：列出 dev 命名空间中的 Pod；-n 用于指定命名空间。",
       answers: ["kubectl get pods -n dev", "kubectl get pod -n dev", "kubectl get po -n dev", "kubectl -n dev get pods", "kubectl -n dev get pod", "kubectl -n dev get po", "kubectl get pods --namespace dev", "kubectl get pod --namespace dev", "kubectl get po --namespace dev", "kubectl get pods --namespace=dev", "kubectl get pod --namespace=dev", "kubectl get po --namespace=dev"],
       output: "NAME   READY   STATUS    RESTARTS   AGE\napi    1/1     Running   0          1h",
       explanation: "-n 用于指定命名空间，不会改变当前上下文。"
     },
     {
       tag: "排障 · 详情", title: "检查 Pod 详情",
-      description: "查看 default 命名空间中 web Pod 的详细信息和事件。",
       context: "Pod 名称是 web；当前命名空间已设置为 default。",
-      hint: "输入：kubectl describe pod web\n作用：查看 web Pod 的详细信息和相关事件，帮助排查问题。",
       answers: ["kubectl describe pod web", "kubectl describe pods web", "kubectl describe po web", "kubectl describe pod/web"],
       output: "Name:   web\nStatus: Running\nEvents: <none>",
       explanation: "describe 是排查调度、启动和事件问题的常用入口。"
     },
     {
       tag: "排障 · 日志", title: "读取应用日志",
-      description: "查看当前命名空间中 web Pod 的日志。",
       context: "web Pod 只有一个容器，正在运行。",
-      hint: "输入：kubectl logs web\n作用：查看 web Pod 中容器的日志。",
       answers: ["kubectl logs web", "kubectl logs pod/web"],
       output: "Server listening on :8080\nGET /healthz 200",
       explanation: "logs 用于读取容器日志；多容器 Pod 可用 -c 指定容器。"
     },
     {
       tag: "基础 · 工作负载", title: "查看 Deployment",
-      description: "列出当前命名空间中的 Deployment。",
       context: "当前命名空间有一个名为 web 的 Deployment。",
-      hint: "输入：kubectl get deployments\n作用：列出当前命名空间中的 Deployment 及其副本状态。",
       answers: ["kubectl get deployments", "kubectl get deployment", "kubectl get deploy"],
       explanation: "Deployment 管理应用副本，并支持声明式更新。"
     },
     {
       tag: "进阶 · 扩容", title: "调整副本数量",
-      description: "将当前命名空间中 web Deployment 的副本数调整为 3。",
       context: "web 初始有 2 个副本。这里的操作仅为模拟。",
-      hint: "输入：kubectl scale deployment web --replicas=3\n作用：将 web Deployment 的期望副本数设置为 3。真实集群中执行前请确认上下文。",
       answers: ["kubectl scale deployment web --replicas=3", "kubectl scale deployment/web --replicas=3", "kubectl scale deploy web --replicas=3", "kubectl scale deployment web --replicas 3", "kubectl scale deployment/web --replicas 3", "kubectl scale deploy web --replicas 3"],
       output: "deployment.apps/web scaled",
       explanation: "scale 会修改期望副本数；真实集群中执行前请确认上下文。"
     },
     {
       tag: "进阶 · 发布", title: "检查发布状态",
-      description: "查看当前命名空间中 web Deployment 的滚动发布状态。",
       context: "web 的新版本已经完成发布。",
-      hint: "输入：kubectl rollout status deployment/web\n作用：查看 web Deployment 的滚动发布是否完成。",
       answers: ["kubectl rollout status deployment/web", "kubectl rollout status deployment web", "kubectl rollout status deploy/web"],
       output: "deployment \"web\" successfully rolled out",
       explanation: "rollout status 用于观察 Deployment 等工作负载的发布进度。"
     },
     {
       tag: "基础 · 服务", title: "查看 Service",
-      description: "列出当前命名空间中的 Service。",
       context: "default 命名空间中有一个为 web 应用提供访问入口的 Service。",
-      hint: "输入：kubectl get services\n作用：列出当前命名空间中的 Service、集群 IP 和端口。",
       answers: ["kubectl get services", "kubectl get service", "kubectl get svc"],
       output: "NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE\nkubernetes   ClusterIP   10.96.0.1       <none>        443/TCP    8d\nweb          ClusterIP   10.96.100.10    <none>        80/TCP     2h",
       explanation: "Service 为一组 Pod 提供稳定的网络访问入口。"
     },
     {
       tag: "基础 · 命名空间", title: "查看命名空间",
-      description: "列出集群中的命名空间。",
       context: "模拟集群包括 default 和 dev 等命名空间。",
-      hint: "输入：kubectl get namespaces\n作用：列出集群中的命名空间及其状态。",
       answers: ["kubectl get namespaces", "kubectl get namespace", "kubectl get ns"],
       output: "NAME          STATUS   AGE\ndefault       Active   8d\ndev           Active   3d\nkube-system   Active   8d",
       explanation: "命名空间用于在同一个集群中组织和隔离资源。"
@@ -96,6 +76,7 @@
   const extraExercises = [
     {
       tag: "集群 · 基础信息",
+      scores: [65, 65, 45, 50, 25, 30, 30, 85, 75, 45],
       entries: [
         ["kubectl version --client", "查看客户端版本", "Client Version: v1.30.0\nKustomize Version: v5.4.1"],
         ["kubectl cluster-info", "查看控制平面地址", "Kubernetes control plane is running at https://127.0.0.1:6443\nCoreDNS is running at https://127.0.0.1:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy"],
@@ -111,6 +92,7 @@
     },
     {
       tag: "Pod · 查询",
+      scores: [95, 90, 85, 55, 60, 35, 90, 50, 80, 75],
       entries: [
         ["kubectl get pod web", "查看指定 Pod 的状态", "NAME   READY   STATUS    RESTARTS   AGE\nweb    1/1     Running   0          2h"],
         ["kubectl get pod web -o wide", "查看 Pod 所在节点和 IP", "NAME   READY   STATUS    RESTARTS   AGE   IP           NODE\nweb    1/1     Running   0          2h    10.244.0.5   node-1"],
@@ -126,6 +108,7 @@
     },
     {
       tag: "Deployment · 查询",
+      scores: [90, 75, 85, 65, 90, 65, 35, 35, 55, 25],
       entries: [
         ["kubectl get deployment web", "查看指定 Deployment", "NAME   READY   UP-TO-DATE   AVAILABLE   AGE\nweb    2/2     2            2           2h"],
         ["kubectl get deployment web -o wide", "查看 Deployment 的镜像和选择器", "NAME   READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES       SELECTOR\nweb    2/2     2            2           2h    web          nginx:1.27   app=web"],
@@ -141,6 +124,7 @@
     },
     {
       tag: "Service · 查询",
+      scores: [85, 70, 80, 65, 60, 35, 35, 30, 55, 35],
       entries: [
         ["kubectl get service web", "查看指定 Service", "NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nweb    ClusterIP   10.96.100.10   <none>        80/TCP    2h"],
         ["kubectl get service web -o wide", "查看 Service 的选择器", "NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR\nweb    ClusterIP   10.96.100.10   <none>        80/TCP    2h    app=web"],
@@ -156,6 +140,7 @@
     },
     {
       tag: "命名空间 · 上下文",
+      scores: [65, 55, 45, 55, 25, 85, 75, 45, 60, 85],
       entries: [
         ["kubectl get namespace default", "查看 default 命名空间", "NAME      STATUS   AGE\ndefault   Active   8d"],
         ["kubectl describe namespace dev", "查看 dev 命名空间详情", "Name:         dev\nLabels:       kubernetes.io/metadata.name=dev\nStatus:       Active\nNo resource quota.\nNo LimitRange resource."],
@@ -171,6 +156,7 @@
     },
     {
       tag: "排障 · 日志与事件",
+      scores: [90, 55, 75, 70, 65, 85, 50, 35, 65, 75],
       entries: [
         ["kubectl logs web --tail=2", "查看 Pod 最后两行日志", "Server listening on :8080\nGET /healthz 200"],
         ["kubectl logs web --timestamps", "查看带时间戳的日志", "2026-01-01T10:00:00Z Server listening on :8080\n2026-01-01T10:01:00Z GET /healthz 200"],
@@ -186,6 +172,7 @@
     },
     {
       tag: "权限 · 只读检查",
+      scores: [65, 55, 40, 35, 35, 35, 55, 45, 45, 45],
       entries: [
         ["kubectl auth can-i get pods", "检查是否有读取 Pod 的权限", "yes"],
         ["kubectl auth can-i list pods -n dev", "检查是否有列出 dev 中 Pod 的权限", "yes"],
@@ -201,6 +188,7 @@
     },
     {
       tag: "工作负载 · 查询",
+      scores: [60, 45, 60, 50, 55, 60, 55, 55, 50, 65],
       entries: [
         ["kubectl get replicasets", "查看 ReplicaSet", "NAME             DESIRED   CURRENT   READY   AGE\nweb-6b9f5d789    2         2         2       2h"],
         ["kubectl delete job backup", "删除指定 Job", "job.batch \"backup\" deleted"],
@@ -216,6 +204,7 @@
     },
     {
       tag: "配置与存储 · 查询",
+      scores: [80, 70, 60, 35, 75, 60, 65, 55, 55, 60],
       entries: [
         ["kubectl get configmaps", "查看 ConfigMap", "NAME         DATA   AGE\napp-config   1      2h"],
         ["kubectl describe configmap app-config", "查看 ConfigMap 的键和值", "Name:         app-config\nNamespace:    default\nData\n====\nLOG_LEVEL:\n----\ninfo\nEvents:  <none>"],
@@ -231,74 +220,24 @@
     }
   ];
 
+  const initialScores = [90, 100, 95, 90, 95, 90, 70, 65, 85, 80];
+  levels.forEach((level, index) => { level.frequencyScore = initialScores[index]; });
+
   for (const group of extraExercises) {
-    for (const [command, effect, output] of group.entries) {
+    for (const [index, [command, effect, output]] of group.entries.entries()) {
       levels.push({
         tag: group.tag,
         title: effect,
-        description: "输入下方命令，观察模拟结果。",
-        context: "本关使用独立的示例场景，假设所需对象和文件已准备好；输出经过精简，操作不会影响其他场景。",
-        hint: `输入：${command}\n作用：${effect}。`,
+        context: "独立模拟场景，操作不影响其他关卡。",
         answers: [command],
         output,
+        frequencyScore: group.scores[index],
         explanation: `${effect}。`
       });
     }
   }
 
-  const frequentCommands = new Set([
-    "kubectl get nodes", "kubectl get pods", "kubectl get pods -n dev",
-    "kubectl describe pod web", "kubectl logs web", "kubectl get deployments",
-    "kubectl get services", "kubectl get namespaces", "kubectl get pod web",
-    "kubectl get pod web -o wide", "kubectl get pod web -o yaml",
-    "kubectl get pods -l app=web", "kubectl get pods --show-labels",
-    "kubectl get deployment web", "kubectl describe deployment web",
-    "kubectl apply -f web.yaml", "kubectl get service web",
-    "kubectl describe service web", "kubectl get pods -A",
-    "kubectl logs web --tail=2", "kubectl get events", "kubectl exec web -- printenv HOSTNAME"
-  ]);
-  const situationalCommands = new Set([
-    "kubectl api-resources --namespaced=false", "kubectl api-resources --namespaced=true",
-    "kubectl api-resources --api-group=apps", "kubectl get pod web -o jsonpath='{.status.phase}'",
-    "kubectl get pods --field-selector=status.phase=Running",
-    "kubectl get deployment web -o jsonpath='{.spec.replicas}'",
-    "kubectl get deployment web -o jsonpath='{.spec.template.spec.containers[0].image}'",
-    "kubectl rollout history deployment/web --revision=2",
-    "kubectl get service web -o name", "kubectl get service web -o jsonpath='{.spec.clusterIP}'",
-    "kubectl get service web -o jsonpath='{.spec.ports[0].port}'",
-    "kubectl get endpointslices -l kubernetes.io/service-name=web",
-    "kubectl get namespace dev -o jsonpath='{.status.phase}'", "kubectl config get-clusters",
-    "kubectl logs web --timestamps", "kubectl get events --sort-by=.lastTimestamp",
-    "kubectl get events --field-selector involvedObject.name=web",
-    "kubectl auth can-i create deployments", "kubectl auth can-i delete pods",
-    "kubectl auth can-i get secrets", "kubectl auth can-i list nodes",
-    "kubectl get serviceaccount web", "kubectl get roles", "kubectl get rolebindings",
-    "kubectl get horizontalpodautoscalers",
-    "kubectl get configmap app-config -o jsonpath='{.data.LOG_LEVEL}'"
-  ]);
-
-  function frequencyFor(command) {
-    if (frequentCommands.has(command)) return "常用";
-    if (situationalCommands.has(command)) return "按需使用";
-    return "较常用";
-  }
-
-  const byId = id => document.getElementById(id);
-  const form = byId("game-form");
-  const input = byId("game-input");
-  const feedback = byId("game-feedback");
-  const transcript = byId("game-transcript");
-  const hint = byId("game-hint");
-  const frequency = byId("game-frequency");
-  let index = 0;
-  let completed = false;
   let replicas = 2;
-  let streak = 0;
-  let bestStreak = 0;
-
-  function renderStreak() {
-    byId("game-streak").textContent = `连胜：${streak} · 最佳：${bestStreak}`;
-  }
 
   function outputFor(levelIndex) {
     if (levelIndex === 1) {
@@ -313,99 +252,9 @@
     return levels[levelIndex].output;
   }
 
-  function appendEntry(command, output) {
-    const entry = document.createElement("div");
-    const commandLine = document.createElement("div");
-    const outputBlock = document.createElement("pre");
-    entry.className = "terminal-entry";
-    commandLine.className = "terminal-command";
-    outputBlock.className = "terminal-output";
-    commandLine.textContent = `$ ${command}`;
-    outputBlock.textContent = output;
-    entry.append(commandLine, outputBlock);
-    transcript.append(entry);
-    if (transcript.childElementCount > 100) transcript.firstElementChild.remove();
-    transcript.scrollTop = transcript.scrollHeight;
-  }
-
-  function render() {
-    const level = levels[index];
-    byId("game-progress-label").textContent = `第 ${index + 1} / ${levels.length} 关`;
-    byId("game-score").textContent = `积分：${index * 10} / ${levels.length * 10}`;
-    renderStreak();
-    byId("game-progress").setAttribute("aria-valuenow", index);
-    byId("game-progress-fill").style.width = `${index / levels.length * 100}%`;
-    byId("mission-tag").textContent = level.tag;
-    byId("mission-title").textContent = level.title;
-    byId("mission-description").textContent = level.description;
-    byId("mission-context").textContent = level.context;
-    hint.textContent = level.hint;
-    hint.hidden = false;
-    frequency.textContent = `使用频率：${frequencyFor(level.answers[0])}（经验估计）`;
-    frequency.hidden = false;
-    feedback.textContent = "";
-    input.value = "";
-  }
-
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const command = input.value.trim().replace(/\s+/g, " ");
-    if (!command) return;
-    input.value = "";
-    const commandIndex = levels.findIndex(level => level.answers.includes(command));
-    if (commandIndex === -1) {
-      appendEntry(command, "未识别此命令。模拟终端仅支持练习中的命令，请查看关卡提示。");
-      if (!completed) streak = 0;
-      renderStreak();
-      feedback.textContent = completed ? "未执行任何操作。" : "未执行任何操作，连胜已中断。";
-      return;
-    }
-    appendEntry(command, outputFor(commandIndex));
-    if (completed) {
-      feedback.textContent = levels[commandIndex].explanation;
-      return;
-    }
-    if (commandIndex !== index) {
-      feedback.textContent = "命令已模拟执行；要完成当前任务，请查看关卡要求。";
-      return;
-    }
-    const explanation = levels[index].explanation;
-    streak += 1;
-    bestStreak = Math.max(bestStreak, streak);
-    const finished = index + 1;
-    const milestone = finished % 10 === 0 ? `解锁里程碑：完成 ${finished} 关！` : "";
-    if (index < levels.length - 1) {
-      index += 1;
-      render();
-      feedback.textContent = `✓ 任务完成，积分 +10！${explanation}${milestone}已进入下一关。`;
-      input.focus();
-      return;
-    }
-    byId("game-progress").setAttribute("aria-valuenow", levels.length);
-    byId("game-progress-fill").style.width = "100%";
-    byId("game-progress-label").textContent = `已完成 ${levels.length} / ${levels.length} 关`;
-    byId("game-score").textContent = `积分：${levels.length * 10} / ${levels.length * 10}`;
-    renderStreak();
-    byId("mission-tag").textContent = "任务完成";
-    byId("mission-title").textContent = "恭喜通关！";
-    byId("mission-description").textContent = "你已完成全部 kubectl 命令练习。";
-    byId("mission-context").textContent = "想再练一次？点击下方的重新开始。";
-    hint.hidden = true;
-    frequency.hidden = true;
-    completed = true;
-    feedback.textContent = `✓ 所有关卡已完成，积分 +10！${explanation}${milestone}你可以继续在模拟终端中练习。`;
-    input.focus();
+  window.startCommandGame({
+    levels, outputFor,
+    resetEnvironment: targetIndex => { replicas = targetIndex > 6 ? 3 : 2; },
+    gameName: "kubectl"
   });
-
-  byId("game-reset").addEventListener("click", () => {
-    index = 0;
-    completed = false;
-    replicas = 2;
-    streak = 0;
-    bestStreak = 0;
-    transcript.replaceChildren();
-    render();
-    input.focus();
-  });
-  render();
 })();
