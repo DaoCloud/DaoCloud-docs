@@ -1,0 +1,18 @@
+.academy-runner {
+  position: relative;
+  margin: 1.2rem 0;
+  padding: 18px;
+  border: 1px solid #dce5f2;
+  border-radius: 18px;
+  background: #f3f6fc;
+  color: #17243b;
+}
+.academy-runner * { box-sizing: border-box; }
+.academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border-radius: 12px; background: #dcecff; cursor: pointer; touch-action: manipulation; }
+.academy-runner .runner-score { position: absolute; top: 26px; left: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
+.academy-runner .runner-logo { position: absolute; top: 26px; right: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
+.academy-runner .runner-sound { position: absolute; right: 30px; bottom: 26px; padding: 4px 8px; border: 1px solid #b8cdea; border-radius: 6px; background: rgba(245, 248, 255, .95); color: #28479f; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; }
+.academy-runner .runner-sound:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }
+.academy-runner .runner-sound-status { display: block; color: #a4262c; font-size: .7rem; }
+.academy-runner .runner-sound-status:empty { display: none; }
+.academy-runner canvas:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }
