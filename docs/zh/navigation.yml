@@ -1696,4 +1696,8 @@ nav:
     - game/index.md
     - Linux 命令: game/linux.md
     - kubectl 命令: game/kubectl.md
+    - Helm 命令: game/helm.md
+    - Docker 命令: game/docker.md
+    - YAML 配置: game/yaml.md
+    - SQL 查询: game/sql.md
   - DaoCloud 官网: https://daocloud.io/

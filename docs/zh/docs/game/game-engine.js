@@ -1,4 +1,4 @@
-window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) => {
+window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, itemName = "命令", prompt = "$", normalizeAnswer = value => value }) => {
   const byId = id => document.getElementById(id);
   const form = byId("game-form");
   const input = byId("game-input");
@@ -34,7 +34,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) =>
     entry.className = "terminal-entry";
     commandLine.className = "terminal-command";
     outputBlock.className = "terminal-output";
-    commandLine.textContent = `$ ${command}`;
+    commandLine.textContent = `${prompt} ${command}`;
     outputBlock.textContent = output;
     entry.append(commandLine, outputBlock);
     appendTranscript(entry);
@@ -106,7 +106,6 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) =>
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(commandHint.textContent);
-      if (request === copyRequest) copyStatus.textContent = "已复制";
     } catch (error) {
       if (request === copyRequest) copyStatus.textContent = "复制失败，请手动选择命令。";
     }
@@ -116,10 +115,10 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) =>
     event.preventDefault();
     const command = input.value.trim().replace(/\s+/g, " ");
     if (!command) return;
-    const commandIndex = levels.findIndex(level => level.answers.includes(command));
+    const commandIndex = levels.findIndex(level => level.answers.some(answer => normalizeAnswer(answer) === normalizeAnswer(command)));
     if (commandIndex === -1) {
       const suggestion = completed ? "" : suggestCorrection(command, levels[index].answers);
-      appendEntry(command, `未识别此命令。${suggestion ? `\n${suggestion}` : "模拟终端仅支持练习中的命令，请查看关卡提示。"}`);
+      appendEntry(command, `未识别此${itemName}。${suggestion ? `\n${suggestion}` : `模拟终端仅支持练习中的${itemName}，请查看关卡提示。`}`);
       if (!completed) streak = 0;
       renderStreak();
       feedback.textContent = `${completed ? "未执行任何操作。" : "未执行任何操作，连胜已中断。"}${suggestion ? ` ${suggestion}` : ""}`;
@@ -133,7 +132,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) =>
       return;
     }
     if (commandIndex !== index) {
-      feedback.textContent = "命令已模拟执行；要完成当前任务，请查看关卡要求。";
+      feedback.textContent = `${itemName}${itemName === "命令" ? "已模拟执行" : "已模拟处理"}；要完成当前任务，请查看关卡要求。`;
       return;
     }
     const explanation = levels[index].explanation;
@@ -158,7 +157,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName }) =>
     renderStreak();
     byId("mission-tag").textContent = finished === levels.length ? "任务完成" : "已到达最后一关";
     byId("mission-title").textContent = finished === levels.length ? "恭喜通关！" : "最后一关已完成！";
-    byId("mission-description").textContent = `本次已完成 ${finished} / ${levels.length} 个 ${gameName} 命令练习。`;
+    byId("mission-description").textContent = `本次已完成 ${finished} / ${levels.length} 个 ${gameName} ${itemName}练习。`;
     byId("mission-description").hidden = false;
     byId("mission-context").textContent = "输入关卡编号可继续练习；点击重新开始可清空本次进度。";
     hint.hidden = true;
