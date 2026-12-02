@@ -36,7 +36,7 @@ hide:
 
 <link rel="stylesheet" href="runner.css">
 <div class="academy-runner" id="academy-runner">
-  <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="左右方向键移动，快速按两次加速"></canvas>
+  <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="接词动画：点击或触碰画面可朝对应位置移动，也可使用左右方向键移动；快速按两次同一方向键并按住第二次可加速"></canvas>
   <span class="runner-score" aria-live="polite" aria-atomic="true">积分：<span id="runner-score">0</span></span>
   <span class="runner-logo">DaoCloud</span>
   <button type="button" class="runner-sound" id="runner-sound" aria-pressed="false">音效：关</button>

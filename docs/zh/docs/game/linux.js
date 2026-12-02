@@ -68,10 +68,10 @@
 
   window.startCommandGame({
     levels,
-    outputFor: index => {
+    outputFor: (index, applyState) => {
       if (index === 0 || index === 3) return directory;
       if (index === 1) return directory === "/home/demo" ? "notes.txt  projects" : "app.log  README.md";
-      if (index === 2) directory = "/home/demo/projects";
+      if (index === 2 && applyState) directory = "/home/demo/projects";
       return levels[index].output;
     },
     resetEnvironment: targetIndex => { directory = targetIndex > 2 ? "/home/demo/projects" : "/home/demo"; },

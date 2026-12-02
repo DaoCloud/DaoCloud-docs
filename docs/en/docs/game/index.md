@@ -36,7 +36,7 @@ Practice commands and code in your browser, complete levels, and earn points. Ev
 
 <link rel="stylesheet" href="runner.css">
 <div class="academy-runner" id="academy-runner">
-  <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="Move with the left and right arrow keys; press either key twice quickly to accelerate"></canvas>
+  <canvas id="runner-canvas" width="960" height="260" role="img" tabindex="0" aria-label="Click or tap to move toward that position, or use the left and right arrow keys. Press the same arrow key twice quickly and hold the second press to accelerate."></canvas>
   <span class="runner-score" aria-live="polite" aria-atomic="true">Score: <span id="runner-score">0</span></span>
   <span class="runner-logo">DaoCloud</span>
   <button type="button" class="runner-sound" id="runner-sound" aria-pressed="false">Sound: Off</button>

@@ -239,7 +239,7 @@
 
   let replicas = 2;
 
-  function outputFor(levelIndex) {
+  function outputFor(levelIndex, applyState) {
     if (levelIndex === 1) {
       const pods = Array.from({ length: replicas }, (_, i) =>
         `web-${i + 1}  1/1     Running   0          2h`);
@@ -248,7 +248,7 @@
     if (levelIndex === 5) {
       return `NAME   READY   UP-TO-DATE   AVAILABLE   AGE\nweb    ${replicas}/${replicas}     ${replicas}            ${replicas}           2h`;
     }
-    if (levelIndex === 6) replicas = 3;
+    if (levelIndex === 6 && applyState) replicas = 3;
     return levels[levelIndex].output;
   }
 

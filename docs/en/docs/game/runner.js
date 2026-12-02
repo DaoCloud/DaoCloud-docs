@@ -325,7 +325,7 @@
   }
 
   function updatePlayback() {
-    canvas.title = "Move with the left and right arrow keys; press either key twice quickly to accelerate";
+    canvas.title = "Click or tap to move, or use the arrow keys. Press the same arrow key twice quickly and hold the second press to accelerate.";
     previousTime = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;

@@ -325,7 +325,7 @@
   }
 
   function updatePlayback() {
-    canvas.title = "左右方向键移动，按两次可加速";
+    canvas.title = "点击或触碰画面移动，或使用左右方向键；快速按两次同一方向键并按住第二次可加速";
     previousTime = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;

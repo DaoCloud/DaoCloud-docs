@@ -29,4 +29,4 @@ hide:
 <script src="../game-engine.js" defer></script>
 <script src="../sglang.js" defer></script>
 
-[Hydra model services](../hydra/intro/index.md) support the [SGLang](https://docs.sglang.ai/) inference backend.
+[Hydra model services](../hydra/intro/index.md) support the [SGLang](https://docs.sglang.io/) inference backend.

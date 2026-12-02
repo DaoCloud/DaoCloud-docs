@@ -12,8 +12,8 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
       itemName = ({ "代码": "code", "查询": "query", "语句": "statement", "配置": "configuration" })[itemName] || "command";
     }
     const originalOutputFor = outputFor;
-    outputFor = index => {
-      let output = String(originalOutputFor(index));
+    outputFor = (index, applyState) => {
+      let output = String(originalOutputFor(index, applyState));
       for (const [source, translation] of [
         ["模拟日志：", "Simulated log: "],
         ["模拟错误：", "Simulated error: "],
@@ -219,7 +219,7 @@ window.startCommandGame = ({ levels, outputFor, resetEnvironment, gameName, item
       return;
     }
     input.value = "";
-    appendEntry(command, outputFor(commandIndex));
+    appendEntry(command, outputFor(commandIndex, completed || commandIndex === index));
     if (completed) {
       feedback.textContent = levels[commandIndex].explanation;
       return;
