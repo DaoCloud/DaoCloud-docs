@@ -81,7 +81,7 @@ hide:
 
     [:arrow_forward: 开始练习](helm.md)
 
-- :material-code-json:{ .lg .middle } __JSONPath / jq 查询__
+- :material-code-json:{ .lg .middle } __JSONPath 及 jq 查询__
 
     ---
 

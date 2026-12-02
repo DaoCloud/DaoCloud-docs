@@ -15,12 +15,12 @@
     ["升级 · 产品", "./offline/dce5-installer cluster-create -c ./offline/sample/clusterConfig.yaml -m ./offline/sample/manifest.yaml --upgrade gproduct", "升级产品功能模块", "假设已完成备份和升级前检查。", "模拟：开始升级产品功能模块。", 80, "gproduct 指定产品组件升级范围。"],
     ["升级 · 基础设施", "./offline/dce5-installer cluster-create -c ./offline/sample/clusterConfig.yaml -m ./offline/sample/manifest.yaml --upgrade infrastructure", "升级基础设施模块", "假设已完成备份和升级前检查。", "模拟：开始升级基础设施模块。", 75, "infrastructure 对应基础设施组件。"],
     ["升级 · 组合", "./offline/dce5-installer cluster-create -c ./offline/sample/clusterConfig.yaml -m ./offline/sample/manifest.yaml --upgrade infrastructure,gproduct", "升级基础设施和产品模块", "假设已确认版本兼容并完成升级准备。", "模拟：开始升级基础设施和产品模块。", 75, "多个升级范围以逗号分隔。"],
-    ["安装 · 步骤", "./dce5-installer cluster-create -c clusterConfig.yaml -m mainfest-enterprise.yaml -j11", "执行安装步骤 11", "假设升级前需执行文档中的数据库准备步骤。", "模拟：开始执行第 11 步。", 65, "步骤编号依赖安装器版本和部署方式，实际操作需查阅指南。"],
+    ["安装 · 步骤", "./dce5-installer cluster-create -c clusterConfig.yaml -m manifest-enterprise.yaml -j11", "执行安装步骤 11", "假设升级前需执行文档中的数据库准备步骤。", "模拟：开始执行第 11 步。", 65, "步骤编号依赖安装器版本和部署方式，实际操作需查阅指南。"],
     ["安装 · 排障", "./dist/dce5-installer cluster-create -c ./sample/clusterConfig.yaml -m ./sample/manifest.yaml --max-tasks 2", "限制并发安装任务", "假设离线部署文件与配置已就绪。", "模拟：开始部署，最大并发任务数为 2。", 70, "--max-tasks 用于控制并发任务数量。"],
     ["离线资源 · ISO", "dce5-installer import-artifact --iso-path=/home/iso/TencentOS-Server-3.1-TK4-x86_64-minimal-2209.3.iso", "导入操作系统 ISO", "假设安装器版本不低于 v0.9.0，ISO 文件存在。", "模拟：开始导入指定 ISO 资源。", 70, "import-artifact 可导入离线资源；实际路径须存在。"],
     ["离线资源 · 软件包", "dce5-installer import-artifact --os-pkgs-path=/home/os-pkgs/os-pkgs-tencent31-v0.6.2.tar.gz", "导入操作系统软件包", "假设安装器版本不低于 v0.9.0，软件包存在。", "模拟：开始导入指定操作系统软件包。", 70, "软件包应与目标操作系统及架构匹配。"],
     ["离线资源 · 目录", "dce5-installer import-artifact --offline-path=/home/offline/", "导入离线资源目录", "假设安装器版本不低于 v0.9.0，离线资源目录存在。", "模拟：开始导入 /home/offline/ 中的离线资源。", 70, "导入前应检查离线资源与目标版本的兼容性。"],
-    ["升级 · 证书", "dce5-installer cluster-create -c clusterconfig.yaml -m mainfest.yaml --update-kind-certs", "更新 kind 证书", "假设符合文档中的证书更新场景，安装器版本至少为 v0.20.0。", "模拟：开始更新 kind 证书。", 60, "证书更新会影响集群访问，实际执行前应查阅对应版本的 FAQ。"]
+    ["升级 · 证书", "dce5-installer cluster-create -c clusterconfig.yaml -m manifest.yaml --update-kind-certs", "更新 kind 证书", "假设符合文档中的证书更新场景，安装器版本至少为 v0.20.0。", "模拟：开始更新 kind 证书。", 60, "证书更新会影响集群访问，实际执行前应查阅对应版本的 FAQ。"]
   ];
   const levels = exercises.map(([tag, command, title, context, output, frequencyScore, explanation]) => ({ tag, title, context, answers: [command], output, frequencyScore, explanation }));
   window.startCommandGame({ levels, outputFor: index => levels[index].output, resetEnvironment: () => {}, gameName: "DaoCloud 安装器" });
