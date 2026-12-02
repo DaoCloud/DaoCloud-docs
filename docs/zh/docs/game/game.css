@@ -68,6 +68,17 @@
 .kubectl-game .game-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: .7rem; }
 .kubectl-game .game-reset { border: 0; background: transparent; color: #355fe5; padding: 6px; }
 .kubectl-game [hidden] { display: none !important; }
+.game-fireworks { position: fixed; inset: 0; z-index: 10000; overflow: hidden; pointer-events: none; }
+.game-firework { position: absolute; width: 0; height: 0; opacity: 0; animation: game-firework-burst 1.8s ease-out both; }
+.game-firework span { position: absolute; width: 8px; height: clamp(50px, 12vmin, 140px); bottom: 0; left: -4px; transform-origin: 50% 100%; transform: rotate(var(--angle)); background: linear-gradient(to top, transparent 20%, var(--color) 85%, white); border-radius: 100%; }
+@keyframes game-firework-burst {
+  0% { opacity: 1; transform: scale(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-fireworks { display: none; }
+}
 @media (max-width: 700px) {
   .kubectl-game .game-grid { grid-template-columns: 1fr; }
   .kubectl-game .game-header { align-items: flex-start; }
