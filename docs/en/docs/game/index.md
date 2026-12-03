@@ -43,8 +43,6 @@ Practice commands and code in your browser, complete levels, and earn points. Ev
   <span class="runner-sound-status" id="runner-sound-status" role="status"></span>
 </div>
 
-Use the arrow keys to move, double-press to accelerate; press Space to jump.
-
 <noscript>Enable JavaScript to view the word-catching game.</noscript>
 <script src="runner.js" defer></script>
 
