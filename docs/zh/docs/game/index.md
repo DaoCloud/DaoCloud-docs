@@ -43,8 +43,6 @@ hide:
   <span class="runner-sound-status" id="runner-sound-status" role="status"></span>
 </div>
 
-左右方向键移动，快速按两次可加速；按空格跳跃；闲置 5 秒恢复自动移动。
-
 <noscript>启用 JavaScript 后可观看接词动画。</noscript>
 <script src="runner.js" defer></script>
 
