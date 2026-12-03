@@ -812,7 +812,8 @@ nav:
                   - 产品优势: insight/intro/benefits.md
                   - 应用场景: insight/intro/scenarios.md
                   - 权限说明: insight/intro/permission.md
-                  - Release Notes: insight/intro/release-notes.md
+                  - 可观测 Release Notes: insight/intro/release-notes.md
+                  - 仪表盘 Release Notes: ipavo/intro/release-notes.md
               - 快速入门:
                   - 部署资源规划:
                       - insight/quickstart/res-plan/index.md
