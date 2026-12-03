@@ -26,6 +26,9 @@ jobs:
       # checkout 用 PAT，凭据会持续到 push 步骤，绕过分支保护
       - uses: actions/checkout@v4
         with:
+          ref: main
+          # 后续 fetch 会补齐 main 新增提交，供 rebase 使用，无需拉取全部历史
+          fetch-depth: 1
           token: ${{ secrets.STATS_PAT }}
 
       - name: Fetch stats from counter worker
@@ -56,5 +59,21 @@ jobs:
             # 不带 [skip ci]：让 deploy-for-main 触发站点构建，把 stats.json 部署到线上
             # （stats.yml 本身只由 cron/workflow_dispatch 触发，不存在递归）
             git commit -m "chore: update visit stats"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::Failed to rebase stats update onto origin/main"
+                git rebase --abort
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "::error::Failed to push stats update after 3 attempts"
+                exit 1
+              fi
+              echo "::warning::Push attempt $attempt failed; retrying with latest origin/main"
+              sleep 5
+            done
           fi
