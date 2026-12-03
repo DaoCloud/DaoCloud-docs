@@ -8,6 +8,46 @@ date: 2025-06-23
 This page lists the Release Notes of Insight, so that you can understand
 the evolution path and feature changes of each version. [Upgrade Notes](../quickstart/install/upgrade-note.md).
 
+## 2026-11-30
+
+### v1.46.0
+
+!!! note
+
+    Starting from this release, the Insight major version moves from 0 to 1, and the minor version continues the previous numbering.
+
+!!! warning "Upgrade Notes"
+
+    - `kpanda_gpu_*` metrics now use a separate `vendor` label for the GPU vendor, and the `mode` label only indicates
+      the compute mode (GPU, VGPU, MIG). Custom queries, dashboards, and alert rules that distinguish vendors by the
+      `mode` label need to switch to the `vendor` label.
+    - Log streams on Elasticsearch 8.14 and later now use Data Stream Lifecycle by default. To keep the rollover
+      thresholds of your existing ILM policy, set `--prefer-data-stream-lifecycle=false` before migration.
+
+#### Insight Server
+
+- **Added** Helm Charts for insight and insight-agent are also published in OCI format and can be pulled from `oci://release.daocloud.io/insight/charts/insight`
+- **Added** Ascend 950DT node and Pod overview dashboards, with navigation from the Pod dashboard to the corresponding node
+- **Improved** the alert list and firing rule list support filtering by multiple severities at once (`severities` parameter)
+- **Improved** the `GetNodeGPUDashboards` API supports heterogeneous GPUs
+- **Improved** log streams on Elasticsearch 8.14 and later use Data Stream Lifecycle to manage retention by default, keeping the existing retention period during migration; Jaeger and older Elasticsearch versions continue to use ILM
+- **Improved** hide the Grafana navigation bar and dashboard sidebar in embedded pages
+- **Upgraded** Grafana to 13.3.1 and the JSON API data source plugin to 1.4.4
+- **Upgraded** Jaeger Query and Collector to versions based on Jaeger v2.23.0
+- **Fixed** false `PrometheusRemoteWriteLost` alerts when Prometheus restarts or a custom remote write is configured
+- **Fixed** VictoriaMetrics CRDs not being updated during Helm upgrade, causing VMAlert to stay in CrashLoopBackOff
+- **Fixed** vmselect OOM caused by the built-in `ClusterLabelConflict` and `ClusterNameConflict` alerts scanning all metrics; these two alerts have been removed
+- **Fixed** missing data source variable in the Ascend NPU Dashboard v2
+- **Fixed** CVE-2026-111497 and CVE-2026-4738 in the Runbook image, and replaced NGINX with static-web-server
+
+#### Insight Agent
+
+- **Added** recording rules for Ascend GPU metrics
+- **Added** device-level `kpanda_gpu_device_*` recording rules for NVIDIA MIG nodes
+- **Improved** GPU recording rules for NVIDIA, Biren, and Enflame add a separate `vendor` label, and the `mode` label only indicates the compute mode
+- **Fixed** empty node GPU metrics caused by incomplete MetaX GPU recording rules; they now align with the 13 standard `kpanda_gpu_*` metrics of NVIDIA full GPUs
+- **Fixed** certifi vulnerability (GHSA-6q48-6c7w-9gw2) by upgrading the OTel Python auto-instrumentation image to 0.66b2
+
 ## 2026-05-31
 
 ### v0.42.0
