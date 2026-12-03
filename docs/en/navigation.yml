@@ -809,7 +809,8 @@ nav:
                   - Benefits: insight/intro/benefits.md
                   - Scenario: insight/intro/scenarios.md
                   - Permissions: insight/intro/permission.md
-                  - Release Notes: insight/intro/release-notes.md
+                  - Insight Release Notes: insight/intro/release-notes.md
+                  - Dashboard Release Notes: ipavo/intro/release-notes.md
               - Quick Start:
                   - Plan to Deploy:
                       - insight/quickstart/res-plan/index.md
