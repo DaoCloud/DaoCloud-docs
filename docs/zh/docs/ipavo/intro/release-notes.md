@@ -1,6 +1,6 @@
-# Ipavo Release Notes
+# 仪表盘 Release Notes
 
-本页列出仪表盘组件 Ipavo 的 Release Notes，便于您了解各版本的演进路径和特性变化。
+本页列出仪表盘（Ipavo）的 Release Notes，便于您了解各版本的演进路径和特性变化。
 
 ## 2026-10-31
 
