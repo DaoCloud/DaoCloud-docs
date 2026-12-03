@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          # 后续 fetch 会补齐 main 新增提交，供 rebase 使用，无需拉取全部历史
+          fetch-depth: 1
           token: ${{ secrets.STATS_PAT }}
 
       - name: Fetch stats from counter worker
