@@ -42,6 +42,10 @@ hide:
 
 </div>
 
+<div class="responsive-video-container">
+<video controls src="https://harbor-test2.cn-sh2.ufileos.com/docs/videos/token-factory-flow.mp4" preload="metadata" poster="./images/token-factory-flow-cover.png"></video>
+</div>
+
 *[DCE]: DaoCloud Enterprise 云原生操作系统的简称，新一代 AI 智算平台
 
 [下载中心](https://docs.daocloud.io/download/){ .md-button }
