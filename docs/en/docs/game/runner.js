@@ -14,8 +14,9 @@
     "Agent", "CUDA", "Embedding", "GPU", "Inference", "KV Cache", "LLM", "LoRA", "Model", "Prompt", "RAG", "Token", "Transformer"
   ];
   const colors = [
-    "#3659c9", "#b73f68", "#087b6c", "#8045a4", "#a6570e", "#235eab",
-    "#aa3b36", "#6b599d", "#54732c", "#8c4f6b", "#007986", "#9a5019"
+    "#d32f2f", "#f44336", "#ef6c00", "#ff9800", "#f9a825", "#ffeb3b",
+    "#2e7d32", "#66bb6a", "#00838f", "#26c6da", "#1565c0", "#42a5f5",
+    "#6a1b9a", "#ab47bc"
   ];
   const width = canvas.width;
   const height = canvas.height;
@@ -29,10 +30,13 @@
   let x = width / 2;
   let direction = 1;
   let stride = 0;
+  let jumpHeight = 0;
+  let jumpVelocity = 0;
   let bodyColor = "#7c83ed";
   let expression = "neutral";
   let score = 0;
-  let manualTarget = null;
+  let manualControl = false;
+  let idleSince = null;
   const heldKeys = new Set();
   let lastTap = null;
   let boostedKey = null;
@@ -111,6 +115,15 @@
     }
   }
 
+  function textColor(color) {
+    const components = [1, 3, 5].map(index => {
+      const value = parseInt(color.slice(index, index + 2), 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = 0.2126 * components[0] + 0.7152 * components[1] + 0.0722 * components[2];
+    return luminance > 0.179 ? "#000" : "#fff";
+  }
+
   function addWord(first = false) {
     if (!order.length) shuffleWords();
     const word = order.pop();
@@ -140,8 +153,8 @@
     const cosine = Math.cos(angle);
     const sine = Math.sin(angle);
     const halfBodyWidth = bodyWidth / 2;
-    const top = bodyTop + Math.sin(stride * 2) * 2;
-    const halfBodyHeight = (ground - top) / 2;
+    const top = bodyTop - jumpHeight + Math.sin(stride * 2) * 2;
+    const halfBodyHeight = (ground - jumpHeight - top) / 2;
     const dx = item.x - x;
     const dy = item.y + 14 - (top + halfBodyHeight);
     const absCos = Math.abs(cosine);
@@ -165,13 +178,25 @@
     }
   }
 
-  function update(dt) {
+  function update(dt, now) {
+    if (jumpVelocity !== 0 || jumpHeight > 0) {
+      jumpHeight += jumpVelocity * dt - 450 * dt * dt;
+      jumpVelocity -= 900 * dt;
+      if (jumpHeight <= 0 && jumpVelocity <= 0) {
+        jumpHeight = 0;
+        jumpVelocity = 0;
+      }
+    }
     spawnIn -= dt;
     if (spawnIn <= 0) {
       addWord();
       spawnIn = .85 + Math.random() * .55;
     }
 
+    if (manualControl && idleSince !== null && now - idleSince >= 5000) {
+      manualControl = false;
+      idleSince = null;
+    }
     const target = falling.reduce((best, item) => {
       const bottom = bounds(item).bottom;
       if (bottom > bodyTop) return best;
@@ -181,8 +206,7 @@
     const keyboardDirection = Number(heldKeys.has("ArrowRight")) - Number(heldKeys.has("ArrowLeft"));
     const activeKey = keyboardDirection < 0 ? "ArrowLeft" : "ArrowRight";
     const speed = keyboardDirection && boostedKey === activeKey ? 380 : 190;
-    const destination = heldKeys.size ? x + keyboardDirection * speed * dt :
-      manualTarget !== null ? manualTarget : target?.item.x;
+    const destination = manualControl ? x + keyboardDirection * speed * dt : target?.item.x;
     if (destination !== undefined) {
       const boundedDestination = Math.max(bodyWidth / 2, Math.min(width - bodyWidth / 2, destination));
       const delta = boundedDestination - x;
@@ -192,7 +216,6 @@
         x += direction * step;
         stride += step / 13;
       }
-      if (!heldKeys.size && manualTarget !== null && Math.abs(boundedDestination - x) < .01) manualTarget = null;
     }
 
     falling = falling.filter(item => {
@@ -204,7 +227,7 @@
         bodyColor = item.color;
         expression = "happy";
         burst(Math.max(x - bodyWidth / 2, Math.min(item.x, x + bodyWidth / 2)),
-          Math.max(bodyTop, Math.min(item.y + 14, ground)), item.color);
+          Math.max(bodyTop - jumpHeight, Math.min(item.y + 14, ground - jumpHeight)), item.color);
         return false;
       }
       if (item.y >= ground) {
@@ -252,7 +275,7 @@
       context.beginPath();
       context.roundRect(-item.width / 2, -14, item.width, 28, 14);
       context.fill();
-      context.fillStyle = "#fff";
+      context.fillStyle = textColor(item.color);
       context.font = "600 16px sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
@@ -260,7 +283,7 @@
       context.restore();
     });
 
-    const bob = Math.sin(stride * 2) * 2;
+    const bob = Math.sin(stride * 2) * 2 - jumpHeight;
     context.fillStyle = "rgba(71, 92, 152, .14)";
     context.beginPath();
     context.ellipse(x, ground + 3, 25, 4, 0, 0, Math.PI * 2);
@@ -269,10 +292,10 @@
     context.lineWidth = 5;
     context.lineCap = "round";
     context.beginPath();
-    context.moveTo(x - 9, ground - 7);
-    context.lineTo(x - 13 + Math.sin(stride) * 7, ground);
-    context.moveTo(x + 9, ground - 7);
-    context.lineTo(x + 13 - Math.sin(stride) * 7, ground);
+    context.moveTo(x - 9, ground - 7 - jumpHeight);
+    context.lineTo(x - 13 + Math.sin(stride) * 7, ground - jumpHeight);
+    context.moveTo(x + 9, ground - 7 - jumpHeight);
+    context.lineTo(x + 13 - Math.sin(stride) * 7, ground - jumpHeight);
     context.stroke();
     context.fillStyle = bodyColor;
     context.beginPath();
@@ -319,13 +342,13 @@
     if (previousTime === null) previousTime = time;
     const dt = Math.min((time - previousTime) / 1000, .05);
     previousTime = time;
-    update(dt);
+    update(dt, time);
     draw();
     frame = requestAnimationFrame(tick);
   }
 
   function updatePlayback() {
-    canvas.title = "Click or tap to move, or use the arrow keys. Press the same arrow key twice quickly and hold the second press to accelerate.";
+    canvas.title = "Use the arrow keys to move, double-press to accelerate; press Space to jump.";
     previousTime = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
@@ -333,39 +356,38 @@
     if (playing && !document.hidden) frame = requestAnimationFrame(tick);
   }
 
-  function moveTo(target) {
-    manualTarget = Math.max(bodyWidth / 2, Math.min(width - bodyWidth / 2, target));
-    if (!playing) {
-      playing = true;
-      updatePlayback();
-    }
-  }
-
-  canvas.addEventListener("click", event => {
-    const rect = canvas.getBoundingClientRect();
-    moveTo((event.clientX - rect.left) * width / rect.width);
-  });
   document.addEventListener("keydown", event => {
-    if ((event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+    const isSpace = event.key === " ";
+    if ((event.key !== "ArrowLeft" && event.key !== "ArrowRight" && !isSpace) ||
         event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
         event.target.closest?.("input, textarea, select, button, a, [contenteditable]:not([contenteditable='false'])")) return;
     event.preventDefault();
     if (event.repeat || heldKeys.has(event.key)) return;
-    manualTarget = null;
+    manualControl = true;
+    idleSince = null;
+    heldKeys.add(event.key);
+    if (isSpace) {
+      if (jumpHeight === 0 && jumpVelocity === 0) jumpVelocity = 330;
+      if (!playing) {
+        playing = true;
+        updatePlayback();
+      }
+      return;
+    }
     const now = performance.now();
     boostedKey = lastTap && lastTap.key === event.key && now - lastTap.time <= 350 ? event.key : null;
     lastTap = boostedKey ? null : { key: event.key, time: now };
-    heldKeys.add(event.key);
     if (!playing) {
       playing = true;
       updatePlayback();
     }
   });
   document.addEventListener("keyup", event => {
-    heldKeys.delete(event.key);
+    if (heldKeys.delete(event.key) && heldKeys.size === 0) idleSince = performance.now();
     if (boostedKey === event.key) boostedKey = null;
   });
   function clearKeys() {
+    if (heldKeys.size) idleSince = performance.now();
     heldKeys.clear();
     lastTap = null;
     boostedKey = null;

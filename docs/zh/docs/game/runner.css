@@ -8,7 +8,7 @@
   color: #17243b;
 }
 .academy-runner * { box-sizing: border-box; }
-.academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border-radius: 12px; background: #dcecff; cursor: pointer; touch-action: manipulation; }
+.academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border-radius: 12px; background: #dcecff; }
 .academy-runner .runner-score { position: absolute; top: 26px; left: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
 .academy-runner .runner-logo { position: absolute; top: 26px; right: 30px; padding: 2px 6px; border-radius: 6px; background: rgba(245, 248, 255, .85); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; }
 .academy-runner .runner-sound { position: absolute; right: 30px; bottom: 26px; padding: 4px 8px; border: 1px solid #b8cdea; border-radius: 6px; background: rgba(245, 248, 255, .95); color: #28479f; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; }
