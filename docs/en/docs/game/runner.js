@@ -251,21 +251,69 @@
   function draw() {
     context.clearRect(0, 0, width, height);
     const sky = context.createLinearGradient(0, 0, 0, height);
-    sky.addColorStop(0, "#e8edff");
-    sky.addColorStop(1, "#f5faff");
+    sky.addColorStop(0, "#a9ddff");
+    sky.addColorStop(.58, "#e6edff");
+    sky.addColorStop(1, "#fff0df");
     context.fillStyle = sky;
     context.fillRect(0, 0, width, height);
 
-    for (let i = 0; i < 15; i++) {
-      context.fillStyle = i % 2 ? "#cbd8f5" : "#dfd4f4";
+    context.fillStyle = "rgba(255, 219, 135, .2)";
+    context.beginPath();
+    context.arc(790, 72, 48, 0, Math.PI * 2);
+    context.fill();
+    const sun = context.createLinearGradient(760, 40, 820, 104);
+    sun.addColorStop(0, "#fff4b8");
+    sun.addColorStop(1, "#ffbd83");
+    context.fillStyle = sun;
+    context.beginPath();
+    context.arc(790, 72, 30, 0, Math.PI * 2);
+    context.fill();
+
+    [[135, 75, .9], [390, 118, .58], [900, 104, .78]].forEach(([cx, cy, scale]) => {
+      context.fillStyle = "rgba(255, 255, 255, .62)";
       context.beginPath();
-      context.arc(35 + i * 64, 28 + (i * 43) % 120, 2 + i % 2, 0, Math.PI * 2);
+      context.ellipse(cx, cy, 31 * scale, 10 * scale, 0, 0, Math.PI * 2);
+      context.ellipse(cx - 16 * scale, cy - 5 * scale, 14 * scale, 13 * scale, 0, 0, Math.PI * 2);
+      context.ellipse(cx + 2 * scale, cy - 10 * scale, 18 * scale, 17 * scale, 0, 0, Math.PI * 2);
+      context.ellipse(cx + 20 * scale, cy - 3 * scale, 14 * scale, 12 * scale, 0, 0, Math.PI * 2);
+      context.fill();
+    });
+
+    context.fillStyle = "rgba(125, 157, 213, .24)";
+    context.beginPath();
+    context.moveTo(0, 207);
+    context.bezierCurveTo(130, 168, 208, 222, 348, 198);
+    context.bezierCurveTo(477, 176, 550, 216, 686, 196);
+    context.bezierCurveTo(806, 178, 886, 218, width, 195);
+    context.lineTo(width, ground);
+    context.lineTo(0, ground);
+    context.closePath();
+    context.fill();
+
+    context.fillStyle = "rgba(117, 190, 170, .3)";
+    context.beginPath();
+    context.moveTo(0, 222);
+    context.bezierCurveTo(150, 195, 260, 231, 405, 214);
+    context.bezierCurveTo(570, 196, 675, 231, 818, 211);
+    context.bezierCurveTo(882, 203, 920, 212, width, 207);
+    context.lineTo(width, ground);
+    context.lineTo(0, ground);
+    context.closePath();
+    context.fill();
+
+    const groundFill = context.createLinearGradient(0, ground, 0, height);
+    groundFill.addColorStop(0, "#c8edcf");
+    groundFill.addColorStop(1, "#d5e8fb");
+    context.fillStyle = groundFill;
+    context.fillRect(0, ground, width, height - ground);
+    context.fillStyle = "#83c99a";
+    context.fillRect(0, ground, width, 3);
+    context.fillStyle = "rgba(72, 160, 112, .48)";
+    for (let i = 0; i < 16; i++) {
+      context.beginPath();
+      context.arc(18 + i * 63, ground + 11 + (i % 3) * 2, 1.5, 0, Math.PI * 2);
       context.fill();
     }
-    context.fillStyle = "#e0eaf7";
-    context.fillRect(0, ground, width, height - ground);
-    context.fillStyle = "#b8cdea";
-    context.fillRect(0, ground, width, 2);
 
     falling.forEach(item => {
       context.save();
