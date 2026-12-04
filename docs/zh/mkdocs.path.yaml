@@ -44,7 +44,7 @@ theme:
     - content.tooltips
     # - navigation.indexes
     - navigation.tabs
-    # - navigation.instant
+    - navigation.instant
     - navigation.prune
     - navigation.sections
     - navigation.tabs.sticky
