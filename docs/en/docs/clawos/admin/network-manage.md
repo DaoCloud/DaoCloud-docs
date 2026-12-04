@@ -92,7 +92,7 @@ Policy configuration is divided into **Ingress Policies** and **Egress Policies*
 
 Click **➕** to start configuring policies. Multiple policies can be configured. The effects of multiple network policies are cumulative, and a connection can be established only when all applicable network policies permit it.
 
-| ConfigMap | Description | Purpose |
+| Configuration Item | Description | Purpose |
 | ------------------- | ---------- | -------- |
 | **podSelector** | Select specific Pods | Allow or restrict access to services with specified labels |
 | **namespaceSelector** | Select specific namespaces | Allow or restrict access to services in a specific namespace |

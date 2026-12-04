@@ -131,26 +131,26 @@ Client Secret 到期前：
 
 ## 常见问题
 
-### Teams 中找不到 Bot
+??? "Teams 中找不到 Bot"
 
-检查 Teams channel 是否启用，以及 Bot 是否已经通过测试链接或 Teams App 添加到 Teams。
+    检查 Teams channel 是否启用，以及 Bot 是否已经通过测试链接或 Teams App 添加到 Teams。
 
-### 发送消息后没有回复
+??? "发送消息后没有回复"
 
-检查以下内容：
+    检查以下内容：
 
-- Messaging endpoint 是否完整；
-- endpoint 是否可以公网访问；
-- Client ID、Client Secret 和 Tenant ID 是否填写正确；
-- Cloud environment 是否选择正确。
+    - Messaging endpoint 是否完整；
+    - endpoint 是否可以公网访问；
+    - Client ID、Client Secret 和 Tenant ID 是否填写正确；
+    - Cloud environment 是否选择正确。
 
-### 出现 401 或 403
+??? "出现 401 或 403"
 
-重点检查：
+    重点检查：
 
-- 是否误填了 Secret ID；
-- Client Secret 是否已过期；
-- Tenant ID 是否属于当前应用注册所在的租户。
+    - 是否误填了 Secret ID；
+    - Client Secret 是否已过期；
+    - Tenant ID 是否属于当前应用注册所在的租户。
 
 ## 参考文档
 

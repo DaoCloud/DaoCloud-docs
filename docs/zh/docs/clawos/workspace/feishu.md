@@ -50,8 +50,6 @@
 
     ![权限配置](../images/permission-config.png)
 
-### 权限配置代码
-
 <details id="permission-config">
 <summary>点击查看权限配置代码</summary>
 
