@@ -175,8 +175,10 @@ nav:
                   - 访问 Gateway API 实例: drun/clawos/reference/gateway-access.md
               - FAQ: drun/clawos/faq.md
           - 推理加速服务:
-              - 什么是推理加速: drun/inferx/index.md
-              - 离线安装: drun/inferx/offline.md
+              - 介绍:
+                  - 什么是推理加速: drun/inferx/index.md
+                  - Release Notes: drun/inferx/release-notes.md
+                  - 离线安装: drun/inferx/offline.md
               - 模型服务:
                   - 介绍: drun/inferx/model-services/index.md
                   - 部署前准备: drun/inferx/model-services/prerequisites.md
