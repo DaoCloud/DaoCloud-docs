@@ -6,6 +6,15 @@ The ClawOS agent governance platform is designed for enterprise-grade AI agent s
 
 ## 2026-11-30
 
+### v0.8.0
+
+- **Added** when creating or updating an OpenClaw instance, the context length, maximum output Token count, and image input support of the primary and fallback models are automatically retrieved from the LLM platform, replacing the previously hardcoded default values. Unset or invalid values fall back to the OpenClaw defaults
+- **Added** the Helm Chart is now also published in OCI format and can be pulled via `oci://release.daocloud.io/agentclaw/charts/agentclaw`
+- **Upgraded** the default OpenClaw image to 2026.7.1-1
+- **Fixed** upgraded Nginx in the SkillHub Web image to 1.31.9 to address security vulnerabilities
+
+## 2026-08-31
+
 ### v0.6.2
 
 - **Added** support for Skill approval and listing/unlisting from the workspace view
