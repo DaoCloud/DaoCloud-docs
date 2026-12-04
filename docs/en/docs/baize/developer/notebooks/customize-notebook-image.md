@@ -62,7 +62,7 @@ First, we need to find the base Notebook image address that the current AI Lab v
 
 === "Graphical Operations"
 
-    1. Log in to DCE, go to **Container Management** -> **Cluster List** from the left navigation bar, and find and click the **kapanda-global-cluster** global service cluster.
+    1. Go to **Container Management** -> **Cluster List** from the left navigation bar, and find and click the **kapanda-global-cluster** global service cluster.
 
         <!-- ![Enter the cluster list](../../images/custom-image-02.png) -->
 
