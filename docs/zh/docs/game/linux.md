@@ -12,7 +12,7 @@ hide:
     <div>
       <span class="game-kicker">LINUX QUEST</span>
       <h2>终端探索任务</h2>
-      <p>从文件操作到系统排查，逐步熟悉 Linux 命令。</p>
+      <p>从文件操作到系统排查，逐步熟悉 Linux 命令；也可以在 Mac 终端运行。</p>
     </div>
     <div class="game-stats"><div class="game-progress-label" id="game-progress-label"></div><div class="game-score" id="game-score"></div><div class="game-streak" id="game-streak"></div></div>
   </div>
