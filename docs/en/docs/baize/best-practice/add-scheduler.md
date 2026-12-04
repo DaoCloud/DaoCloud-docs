@@ -5,7 +5,7 @@ Date: 2024-07-30
 
 # Add Job Scheduler
 
-DCE AI Lab provides a job scheduler to help you better manage jobs.
+AI Lab provides a job scheduler to help you better manage jobs.
 In addition to the basic scheduler, it also supports custom schedulers.
 
 ## Introduction to Job Scheduler
@@ -67,7 +67,7 @@ Note that if you wish to use more scheduler plugins in training jobs, you need t
 them successfully in the worker cluster first. Then, when deploying the `baize-agent` in the cluster,
 add the proper scheduler plugin configuration.
 
-Through the container management UI provided by **Helm Apps** ,
+Through the container management UI provided by **Helm Apps**,
 you can easily deploy scheduler plugins in the cluster.
 
 <!-- ![scheduler03](./images/scheduler03.png) -->
@@ -78,7 +78,7 @@ Add the scheduler.
 
 <!-- ![scheduler02](./images/scheduler02.png) -->
 
-Note the parameter hierarchy of the scheduler. After adding, click **OK** .
+Note the parameter hierarchy of the scheduler. After adding, click **OK**.
 
 > Note: Do not omit this configuration when updating the `baize-agent` in the future.
 

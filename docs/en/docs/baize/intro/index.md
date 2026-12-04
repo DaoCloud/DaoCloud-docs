@@ -9,7 +9,7 @@ hide:
 
 AI Lab (formerly known as Intelligent Computing) is an AI computing platform built on a cloud native
 operating system, delivering an integrated software-hardware AI experience.
-Leveraging DCE, it consolidates heterogeneous computing power, optimizes GPU performance, and enables
+Leveraging DaoCloud, it consolidates heterogeneous computing power, optimizes GPU performance, and enables
 unified scheduling and operation of computing resources to maximize efficiency and reduce costs.
 It also provides optimized AI development frameworks covering the complete workflow — Notebook
 development, training jobs, data management, and model serving — simplifying AI development and
@@ -25,7 +25,7 @@ deployment while accelerating AI adoption across industries.
 
     ---
 
-    Powered by DCE's robust infrastructure, AI Lab supports large-scale computing clusters and
+    Powered by DaoCloud's robust infrastructure, AI Lab supports large-scale computing clusters and
     one-stop management of heterogeneous GPUs, with software-hardware acceleration options such as
     vGPU, pooling CPU, memory, and GPU resources.
 
