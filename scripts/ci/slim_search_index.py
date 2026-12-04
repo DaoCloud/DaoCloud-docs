@@ -9,7 +9,9 @@ with the *exact same* ``title`` and ``text`` exists, which keeps:
 - genuinely unique pages under tf/ and drun/ (intro/, quickstart/,
   install/, *-rn/ are real directories, not symlinks);
 - landing pages such as tf/index.md and drun/index.md, whose stripped
-  path collides with a main path but whose content is different.
+  path collides with a main path but whose content is different;
+- article entries whose page still has a unique section, so Material's
+  document map never maps the base URL to a section document.
 
 Only the generated search index files are rewritten. Source Markdown,
 navigation configs, HTML pages and sitemaps are never touched, so the
@@ -49,7 +51,25 @@ def slim_one(path: Path, dry_run: bool) -> tuple[int, int]:
 
     docs = data["docs"]
     main = {doc["location"]: doc for doc in docs}
-    kept = [doc for doc in docs if not is_mirror_duplicate(doc, main)]
+    keep = [not is_mirror_duplicate(doc, main) for doc in docs]
+
+    # Material's document map keys each base URL by the first document
+    # seen for it. If an article is dropped while a section of the same
+    # mirror page survives (unique content), that section would become
+    # the base document and anchored lookups would break. Keep such
+    # article entries so the document map always starts with a real one.
+    surviving_mirror_bases = {
+        doc["location"].split("#", 1)[0]
+        for doc, retained in zip(docs, keep)
+        if retained and "#" in doc["location"]
+        and doc["location"].startswith(MIRROR_PREFIXES)
+    }
+    for i, doc in enumerate(docs):
+        if (not keep[i] and "#" not in doc["location"]
+                and doc["location"] in surviving_mirror_bases):
+            keep[i] = True
+
+    kept = [doc for doc, retained in zip(docs, keep) if retained]
     dropped = len(docs) - len(kept)
 
     unique_mirrors = 0
