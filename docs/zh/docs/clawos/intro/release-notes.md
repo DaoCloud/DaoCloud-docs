@@ -1,6 +1,8 @@
 # Release Notes
 
-本页列出 ClawOS 的 Release Notes，便于您了解各版本的演进路径和特性变化。ClawOS 智能体面向企业级 AI 智能体使用场景，提供基于 DCE 的 OpenClaw 托管运行能力，帮助用户快速创建、访问和管理自己的 AI 数字员工。OpenClaw 不再只是被动回答问题的 AI 助手，而是能够主动规划任务、调用工具、执行代码、操作文件和完成端到端工作流的智能体运行时。
+本页列出 ClawOS 的 Release Notes，便于您了解各版本的演进路径和特性变化。
+
+ClawOS 智能体治理平台面向企业级 AI 智能体使用场景，提供基于 OpenClaw 托管运行能力，帮助用户快速创建、访问和管理自己的 AI 数字员工。OpenClaw 不再只是被动回答问题的 AI 助手，而是能够主动规划任务、调用工具、执行代码、操作文件和完成端到端工作流的智能体运行时。
 
 ## 2026-11-30
 
@@ -16,27 +18,27 @@
 ### v0.6.2
 
 - **新增** 支持工作空间视角下的 skill 审批和上下架
-- **新增** 支持通过 gateway API 方式访问 openclaw 实例
+- **新增** 支持通过 gateway API 方式访问 OpenClaw 实例
 
 ## 2026-07-31
 
 ### v0.5.3
 
-- **新增** 支持通过 Microsoft teams 与openclaw 实例对话
+- **新增** 支持通过 Microsoft teams 与 OpenClaw 实例对话
 - **新增** ClawOS 支持自定义角色
 - **新增** ClawOS 进安装
 - **新增** ClawOS 进下载站
 - **新增** 支持 OpenClaw 实例通过统一的地址访问
-- **优化** 删除 openclaw 实例同步删除对应的 PVC
+- **优化** 删除 OpenClaw 实例同步删除对应的 PVC
 
 ## 2026-06-30
 
 ### v0.4.1
 
 - **新增** 工作空间视角下的概览页
-- **新增** 支持查看 openclaw实例详情
-- **新增** 创建 openclaw 实例支持选择备用模型
-- **新增** 支持创建网络策略管理 openclaw 实例
+- **新增** 支持查看 OpenClaw 实例详情
+- **新增** 创建 OpenClaw 实例支持选择备用模型
+- **新增** 支持创建网络策略管理 OpenClaw 实例
 
 ## 2026-05-31
 
@@ -72,8 +74,8 @@
 #### AgentClaw Server
 
 - **新增** `ListWorkspaceAgentImage` API，支持列举可用的 Agent 容器镜像
-- **新增** Agent 实例（**AgentInstance**）完整 CRUD 接口：创建、查询、更新、删除
-- **新增** Grafana 总览（**Overview**）仪表盘
+- **新增** Agent 实例（AgentInstance）完整 CRUD 接口：创建、查询、更新、删除
+- **新增** Grafana 总览（Overview）仪表盘
 - **修复** 列举 Agent 实例时 Token 为空（nil）导致的异常
 - **修复** Agent 实例列表分页（Pagination）错误
 - **优化** API Base URL 统一增加 `/v1` 前缀

@@ -1,6 +1,6 @@
 # Quick Start
 
-This guide helps you quickly create and use an OpenClaw instance on DCE.
+This guide helps you quickly create and use an OpenClaw instance.
 
 ## Prerequisites
 
@@ -40,20 +40,16 @@ After an instance's status shows **Running**:
 
 You can perform quick operations through noVNC in the instance list.
 
-### CLI Operations
-
-Check disk space:
+Run the following command to check disk space:
 
 ```bash
 df -h  # check disk space
 ```
 
-Check memory details:
+Run the following command to check memory details:
 
 ```bash
 free -h
 ```
 
-## OpenClaw FAQ
-
-See the [FAQ](../faq.md) document.
+See the [FAQ](../faq.md).

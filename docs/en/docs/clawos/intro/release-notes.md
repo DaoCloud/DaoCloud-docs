@@ -1,8 +1,10 @@
 # Release Notes
 
-This page lists the release notes for ClawOS, providing an overview of version evolution and feature changes. ClawOS is designed for enterprise-grade AI agent scenarios, offering DCE-based OpenClaw managed runtime capabilities that help users quickly create, access, and manage their own AI digital employees. OpenClaw is no longer just a passive AI assistant that answers questions, but an agent runtime capable of proactively planning tasks, invoking tools, executing code, operating files, and completing end-to-end workflows.
+This page lists the release notes for ClawOS, providing an overview of version evolution and feature changes.
 
-## 2026-08-31
+The ClawOS agent governance platform is designed for enterprise-grade AI agent scenarios, offering managed OpenClaw runtime capabilities that help users quickly create, access, and manage their own AI digital employees. OpenClaw is no longer just a passive AI assistant that answers questions, but an agent runtime capable of proactively planning tasks, invoking tools, executing code, operating files, and completing end-to-end workflows.
+
+## 2026-11-30
 
 ### v0.6.2
 
@@ -64,8 +66,8 @@ This page lists the release notes for ClawOS, providing an overview of version e
 #### AgentClaw Server
 
 - **Added** `ListWorkspaceAgentImage` API to list available Agent container images
-- **Added** full CRUD API for Agent instances (**AgentInstance**): create, query, update, delete
-- **Added** Grafana **Overview** dashboard
+- **Added** full CRUD API for Agent instances (AgentInstance): create, query, update, delete
+- **Added** Grafana Overview dashboard
 - **Fixed** Nil token causing exceptions when listing Agent instances
 - **Fixed** pagination errors in Agent instance list
 - **Optimized** unified `/v1` prefix for all API base URLs
