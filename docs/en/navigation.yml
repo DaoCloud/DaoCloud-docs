@@ -1665,8 +1665,8 @@ nav:
       - Index: game/index.md
       - DaoCloud Tools:
           - Baizectl Commands: game/baizectl.md
-          - DCE Installer Commands: game/dce-installer.md
           - DCE CLI Commands: game/dce-cli.md
+          - DCE Installer Commands: game/dce-installer.md
       - Containers & Cloud Native:
           - Docker Commands: game/docker.md
           - Helm Commands: game/helm.md
@@ -1681,14 +1681,14 @@ nav:
       - Development & Data:
           - Git Commands: game/git.md
           - Go Language: game/go.md
-          - JSONPath and jq Queries: game/jsonpath.md
           - Python Language: game/python.md
+          - JSONPath and jq Queries: game/jsonpath.md
+          - PromQL Queries: game/promql.md
           - SQL Queries: game/sql.md
       - Systems & Operations:
-          - Network Troubleshooting: game/network.md
+          - Linux Commands: game/linux.md
           - CRI Troubleshooting: game/cri.md
           - CSI Troubleshooting: game/csi.md
-          - Linux Commands: game/linux.md
-          - PromQL Queries: game/promql.md
+          - CNI Network Troubleshooting: game/network.md
   - DaoCloud Website: https://daocloud.io/
 

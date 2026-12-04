@@ -12,7 +12,7 @@ hide:
     <div>
       <span class="game-kicker">LINUX QUEST</span>
       <h2>Explore the terminal</h2>
-      <p>Get familiar with Linux commands, from file operations to system troubleshooting.</p>
+      <p>Get familiar with Linux commands, from file operations to system troubleshooting. You can also run them in the Mac terminal.</p>
     </div>
     <div class="game-stats"><div class="game-progress-label" id="game-progress-label"></div><div class="game-score" id="game-score"></div><div class="game-streak" id="game-streak"></div></div>
   </div>
