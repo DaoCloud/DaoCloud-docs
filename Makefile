@@ -106,6 +106,7 @@ build: ## Build docs with uv, defaults to all
 		printf '\n$(BOLD)Building en docs$(RESET)\n'; \
 		uv run mkdocs build -f docs/en/mkdocs.yml -d ../../public/en/; \
 	fi
+	@python3 scripts/ci/slim_search_index.py public
 	@printf '\n$(GREEN)OK docs build complete$(RESET)\n\n'
 
 build-path: ## Build path-based docs with uv, defaults to all
@@ -123,6 +124,7 @@ build-path: ## Build path-based docs with uv, defaults to all
 		printf '\n$(BOLD)Building en path docs$(RESET)\n'; \
 		uv run mkdocs build -f docs/en/mkdocs.path.yaml -d ../../public/en/; \
 	fi
+	@python3 scripts/ci/slim_search_index.py public
 	@printf '\n$(GREEN)OK path docs build complete$(RESET)\n\n'
 
 generate-nav: ## Generate preview navigation
