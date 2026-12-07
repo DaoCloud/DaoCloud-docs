@@ -74,7 +74,7 @@ hide:
 1. 填写高级配置信息，并点击 __确定__ 。
 
     - __kubelet_max_pods__ ：设置每个节点的最大 Pod 数量，默认为 110 个。
-    - __hostname_overide__ ：重置主机名，建议使用默认值，采用系统默认生成的名称作为主机名称。
+    - __override_system_hostname__ ：重置主机名，建议使用默认值，采用系统默认生成的名称作为主机名称。
     - __kubernetes_audit__ ：Kubernetes 的审计日志，默认开启。
     - __auto_renew_certificate__ ：在每月第一个星期一自动更新 Kubernetes 控制平面证书，默认开启。
     - __disable_firewalld&ufw__ ：禁用防火墙，避免节点在安装过程中无法被访问。
