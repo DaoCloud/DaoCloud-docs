@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scGobservability" viewBox="0 0 960 500" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">
+  <style>
+    .scGobservability .bg { fill:#F7F8FA; stroke:#E3E6EA; }
+    .sc-fill { fill:#ffffff; }
+    .sc-fg { fill:#1a1a1a; }
+    .sc-sub { fill:#5f6368; }
+    .sc-dash { stroke:#C7CCD2; }
+    .scGobservability .bar { fill:#A9CEF6; }
+    .scGobservability .acc { fill:#2196F3; }
+    .scGobservability .accS { stroke:#2196F3; }
+    .scGobservability .ico { fill:none; stroke:#2196F3; }
+    @media (prefers-color-scheme: dark) {
+      .sc-fill { fill:#2A2F36; }
+      .sc-fg { fill:#E6E8EB; }
+      .sc-sub { fill:#AEB4BC; }
+      .sc-dash { stroke:#6B727C; }
+      .scGobservability .bg { fill:#1F2227; stroke:#343A44; }
+      .scGobservability .bar { fill:#2A2F36; }
+      .scGobservability .acc { fill:#64B5F6; }
+      .scGobservability .accS { stroke:#64B5F6; }
+      .scGobservability .ico { stroke:#64B5F6; }
+    }
+  </style>
+  <rect x="8" y="8" width="944" height="484" rx="12" class="bg"/>
+  <g transform="translate(40,44)" class="ico" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-12,0 Q-6,-8 0,-8 Q6,-8 12,0 Q6,8 0,8 Q-6,8 -12,0 Z"/><circle cx="0" cy="0" r="3"/>
+  </g>
+  <text x="74" y="46" font-size="21" font-weight="700" class="acc">云原生可观测</text>
+  <text x="74" y="72" font-size="13.5" class="sc-sub">轻量级、无改造接入的全方位观测</text>
+  <line x1="28" y1="90" x2="932" y2="90" class="sc-dash" stroke-width="1"/>
+  <rect x="28" y="104" width="904" height="46" rx="8" class="bar"/>
+  <text x="44" y="133" font-size="13.5" font-weight="700" class="acc">场景诉求</text>
+  <text x="126" y="133" font-size="14" class="sc-fg">应用观测能力较弱，希望轻量级或无改造接入，完成日志、指标、链路全方位观测。</text>
+  <text x="28" y="178" font-size="14.5" font-weight="700" class="acc">DCE 关键能力</text>
+  <rect x="28" y="186" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="28" y="186" width="4" height="78" rx="2" class="acc"/>
+  <text x="48" y="220" font-size="15.5" font-weight="700" class="sc-fg">日志 Logging</text>
+  <text x="48" y="246" font-size="12.5" class="sc-sub">统一采集与查询</text>
+  <rect x="488" y="186" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="488" y="186" width="4" height="78" rx="2" class="acc"/>
+  <text x="508" y="220" font-size="15.5" font-weight="700" class="sc-fg">指标 Metrics</text>
+  <text x="508" y="246" font-size="12.5" class="sc-sub">多集群监控告警</text>
+  <rect x="28" y="280" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="28" y="280" width="4" height="78" rx="2" class="acc"/>
+  <text x="48" y="314" font-size="15.5" font-weight="700" class="sc-fg">链路 Tracing</text>
+  <text x="48" y="340" font-size="12.5" class="sc-sub">分布式调用追踪</text>
+  <rect x="488" y="280" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="488" y="280" width="4" height="78" rx="2" class="acc"/>
+  <text x="508" y="314" font-size="15.5" font-weight="700" class="sc-fg">深度观测</text>
+  <text x="508" y="340" font-size="12.5" class="sc-sub">微服务 · 网格 · eBPF</text>
+  <line x1="480.0" y1="362" x2="480.0" y2="368" class="sc-dash" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M475.0,364 L480.0,372 L485.0,364" fill="none" class="accS" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="388" font-size="13" font-weight="700" class="acc">底座支撑</text>
+  <rect x="28" y="400" width="76" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="66" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">容器管理</text>
+  <rect x="114" y="400" width="137" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="182" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">可观测性 insight</text>
+  <rect x="261" y="400" width="76" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="299" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">容器网络</text>
+  <rect x="347" y="400" width="76" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="385" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">边云协同</text>
+  <rect x="433" y="400" width="63" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="464" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">信创云</text>
+  <text x="28" y="453" font-size="13" font-weight="700" class="acc">方案优势</text>
+  <rect x="108" y="437" width="89" height="25" rx="12" class="bar"/>
+  <text x="152" y="454" font-size="12" text-anchor="middle" class="acc">无改造接入</text>
+  <rect x="207" y="437" width="102" height="25" rx="12" class="bar"/>
+  <text x="258" y="454" font-size="12" text-anchor="middle" class="acc">数据统一汇总</text>
+  <rect x="319" y="437" width="76" height="25" rx="12" class="bar"/>
+  <text x="357" y="454" font-size="12" text-anchor="middle" class="acc">一屏查询</text>
+  <rect x="405" y="437" width="88" height="25" rx="12" class="bar"/>
+  <text x="449" y="454" font-size="12" text-anchor="middle" class="acc">eBPF 观测</text>
+</svg>

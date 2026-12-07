@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="scGprod" viewBox="0 0 960 500" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">
+  <style>
+    .scGprod .bg { fill:#F7F8FA; stroke:#E3E6EA; }
+    .sc-fill { fill:#ffffff; }
+    .sc-fg { fill:#1a1a1a; }
+    .sc-sub { fill:#5f6368; }
+    .sc-dash { stroke:#C7CCD2; }
+    .scGprod .bar { fill:#A9CEF6; }
+    .scGprod .acc { fill:#2196F3; }
+    .scGprod .accS { stroke:#2196F3; }
+    .scGprod .ico { fill:none; stroke:#2196F3; }
+    @media (prefers-color-scheme: dark) {
+      .sc-fill { fill:#2A2F36; }
+      .sc-fg { fill:#E6E8EB; }
+      .sc-sub { fill:#AEB4BC; }
+      .sc-dash { stroke:#6B727C; }
+      .scGprod .bg { fill:#1F2227; stroke:#343A44; }
+      .scGprod .bar { fill:#2A2F36; }
+      .scGprod .acc { fill:#64B5F6; }
+      .scGprod .accS { stroke:#64B5F6; }
+      .scGprod .ico { stroke:#64B5F6; }
+    }
+  </style>
+  <rect x="8" y="8" width="944" height="484" rx="12" class="bg"/>
+  <g transform="translate(40,44)" class="ico" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-11" y="-9" width="9" height="7" rx="1.5"/><rect x="2" y="-9" width="9" height="7" rx="1.5"/><rect x="-11" y="1" width="9" height="7" rx="1.5"/><rect x="2" y="1" width="9" height="7" rx="1.5"/>
+  </g>
+  <text x="74" y="46" font-size="21" font-weight="700" class="acc">生产级容器管理</text>
+  <text x="74" y="72" font-size="13.5" class="sc-sub">数十至上百集群的统一运维与网络合规</text>
+  <line x1="28" y1="90" x2="932" y2="90" class="sc-dash" stroke-width="1"/>
+  <rect x="28" y="104" width="904" height="46" rx="8" class="bar"/>
+  <text x="44" y="133" font-size="13.5" font-weight="700" class="acc">场景诉求</text>
+  <text x="126" y="133" font-size="14" class="sc-fg">运维团队承接数十~上百集群，集群网络规划需满足传统网络监管要求。</text>
+  <text x="28" y="178" font-size="14.5" font-weight="700" class="acc">DCE 关键能力</text>
+  <rect x="28" y="186" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="28" y="186" width="4" height="78" rx="2" class="acc"/>
+  <text x="48" y="220" font-size="15.5" font-weight="700" class="sc-fg">全集群生命周期</text>
+  <text x="48" y="246" font-size="12.5" class="sc-sub">部署/升级/证书/配置/回收</text>
+  <rect x="488" y="186" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="488" y="186" width="4" height="78" rx="2" class="acc"/>
+  <text x="508" y="220" font-size="15.5" font-weight="700" class="sc-fg">多元网络方案</text>
+  <text x="508" y="246" font-size="12.5" class="sc-sub">MacVLAN · SR-IOV · SpiderPool</text>
+  <rect x="28" y="280" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="28" y="280" width="4" height="78" rx="2" class="acc"/>
+  <text x="48" y="314" font-size="15.5" font-weight="700" class="sc-fg">Cilium eBPF</text>
+  <text x="48" y="340" font-size="12.5" class="sc-sub">加速 · Underlay/Overlay 协同</text>
+  <rect x="488" y="280" width="444" height="78" rx="8" class="sc-fill accS" stroke-width="1.4"/>
+  <rect x="488" y="280" width="4" height="78" rx="2" class="acc"/>
+  <text x="508" y="314" font-size="15.5" font-weight="700" class="sc-fg">Clusterpedia</text>
+  <text x="508" y="340" font-size="12.5" class="sc-sub">统一控制面 · 千人并发</text>
+  <line x1="480.0" y1="362" x2="480.0" y2="368" class="sc-dash" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M475.0,364 L480.0,372 L485.0,364" fill="none" class="accS" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="28" y="388" font-size="13" font-weight="700" class="acc">底座支撑</text>
+  <rect x="28" y="400" width="129" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="93" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">容器管理 kpanda</text>
+  <rect x="167" y="400" width="76" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="205" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">容器网络</text>
+  <rect x="253" y="400" width="128" height="27" rx="6" class="sc-fill accS" stroke-width="1.2"/>
+  <text x="317" y="418" font-size="12.5" text-anchor="middle" class="sc-fg">集群生命周期管理</text>
+  <text x="28" y="453" font-size="13" font-weight="700" class="acc">方案优势</text>
+  <rect x="108" y="437" width="76" height="25" rx="12" class="bar"/>
+  <text x="146" y="454" font-size="12" text-anchor="middle" class="acc">统一管理</text>
+  <rect x="194" y="437" width="102" height="25" rx="12" class="bar"/>
+  <text x="245" y="454" font-size="12" text-anchor="middle" class="acc">复用基础设施</text>
+  <rect x="306" y="437" width="106" height="25" rx="12" class="bar"/>
+  <text x="359" y="454" font-size="12" text-anchor="middle" class="acc">兼容标准 K8s</text>
+  <rect x="422" y="437" width="89" height="25" rx="12" class="bar"/>
+  <text x="467" y="454" font-size="12" text-anchor="middle" class="acc">高并发检索</text>
+</svg>
