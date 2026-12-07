@@ -38,9 +38,10 @@ MIRROR_PREFIXES = ("tf/", "drun/")
 INDEX_PATHS = ("search/search_index.json", "en/search/search_index.json")
 
 # Non-core documentation that should not surface in site search. download/
-# and openapi/ are separate repositories/tabs (no entries in this site's
-# index); game/, blogs/, videos/ and community/ are kept as pages but hidden
-# from search results. Source pages, navigation and HTML are never touched.
+# and openapi/ come from separate repos but CI's merge-external-docs copies
+# them into docs/{zh,en}/docs/ before build, so they do land in this site's
+# index in production. All six are kept as pages and only hidden from
+# search results; source Markdown, navigation and HTML are never touched.
 EXCLUDED_PREFIXES = (
     "download/",
     "blogs/",
