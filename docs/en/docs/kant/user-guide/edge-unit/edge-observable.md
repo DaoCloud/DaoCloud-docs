@@ -58,31 +58,29 @@ nodeAffinity:
 
     <!-- ![Install insight-edge-agent](../../images/edge-observable-04.png) -->
 
-4. Fill in the addresses of the proper data storage components in the global management cluster
-   and the edge worker cluster in the form. After confirming that the information is correct, click **OK** .
+4. Fill in the addresses of the data storage components in the global service cluster in the form.
+   After confirming that the information is correct, click **OK** .
 
-    To achieve unified storage and querying of observation data across multiple clusters, the edge cluster needs to report the collected observation data to the global management cluster for unified storage.
+    To achieve unified storage and querying of observation data across multiple clusters, the edge cluster needs to report the collected observation data to the global service cluster for unified storage.
 
-    - Obtain the Prometheus service address and port in the **Edge Worker Cluster** . Currently,
-      only NodePort is supported, so the address corresponds to that of the worker cluster control node.
+    - Obtain the vminsert metrics service address and port in the **Global Service Cluster** and enter them
+      under Metric Settings. Do not use the Prometheus service address in the edge worker cluster.
+      The address must be reachable from the edge cluster.
 
-        Enter the following command in the `insight-system` namespace to find the service port mapped to port 9090:
+        The pictured insight-edge-agent version 0.1.3 and version 0.1.4 default to HTTP, port `8480`,
+        and path `/insert/0/prometheus`. The host and port to enter depend on how the service is exposed
+        in the global service cluster. For example, with NodePort, use a node address reachable from the
+        edge cluster and the vminsert NodePort, not the service port `8480`.
+        See [Get the data storage addresses in the global service cluster](../../../insight/quickstart/install/gethosturl.md).
 
         ```shell
-        kubectl get svc -n insight-system | grep prometheus
+        kubectl get service -n insight-system | grep vminsert
         ```
-
-        !!! note
-
-            If the default access method for the Prometheus service is ClusterIP,
-            please change it to NodePort.
-
-        <!-- ![Get Prometheus service port](../../images/edge-observable-07.png) -->
 
     - Obtain the ElasticSearch service address and port in the **Global Service Cluster**. Currently,
       only NodePort is supported, so the address corresponds to that of the cluster controller node.
 
-        Enter the following command in the `insight-system` or `mcamel-system` namespace to find
+        Enter the following command in the `mcamel-system` namespace to find
         the service port mapped to port 9200:
 
         ```shell
@@ -93,7 +91,7 @@ nodeAffinity:
 
         !!! note
 
-            Other parameters do not need to be modified by default.
+            Configure the other parameters for your deployment; the defaults in the screenshot are examples only.
 
         <!-- ![Install insight-edge-agent](../../images/edge-observable-05.png) -->
 

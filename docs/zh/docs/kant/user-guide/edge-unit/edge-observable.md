@@ -40,35 +40,33 @@ nodeAffinity:
 
     ![集群列表](../../images/edge-observable-02.png)
 
-2. 选择左侧菜单 **Helm 应用** -> **Helm 模板** ，在 addon 仓库下找到 insight-edge-agent 插件，点击进入模版详情页。
+2. 选择左侧菜单 **Helm 应用** -> **Helm 模板** ，在 addon 仓库下找到 insight-edge-agent 插件，点击进入模板详情页。
 
-    ![insight-edge-agent 模版](../../images/edge-observable-03.png)
+    ![insight-edge-agent 模板](../../images/edge-observable-03.png)
 
 3. 在页面右上角选择 insight-edge-agent 版本，点击 **安装** 按钮，进入 insight-edge-agent 安装页面。
 
     ![insight-edge-agent 安装](../../images/edge-observable-04.png)
 
-4. 在表单中分别填写全局服务集群和边缘工作集群中对应数据存储组件的地址，确认填写的信息无误后，点击 **确定** 。
+4. 在表单中填写全局服务集群中对应数据存储组件的地址，确认填写的信息无误后，点击 **确定** 。
 
     为实现对多集群观测数据的统一存储、查询，边缘集群需要将采集的观测数据上报给全局服务集群进行统一存储。
 
-    - 在 **边缘工作集群** 获取 Prometheus 服务地址和端口，目前仅支持 NodePort 访问方式，故地址对应的是工作集群控制节点地址
+    - 在 **全局服务集群** 获取 vminsert 指标服务的地址和端口，填写到 Metric Settings 中。
+      不要填写边缘工作集群的 Prometheus 服务地址。边缘集群必须能够访问所填写的地址。
 
-        在 insight-system 命名空间下，输入如下命令，找到 9090 端口映射的服务端口
+        配图中的 insight-edge-agent 0.1.3 及 0.1.4 版本默认使用 HTTP、端口 `8480` 和路径 `/insert/0/prometheus`。
+        实际填写的主机地址和端口取决于全局服务集群的服务暴露方式：例如使用 NodePort 时，
+        填写边缘集群可访问的节点地址以及 vminsert 的 NodePort，而不是 `8480` 服务端口。
+        获取地址的具体方法参见[获取全局服务集群的数据存储地址](../../../insight/quickstart/install/gethosturl.md)。
 
         ```shell
-        kubectl get svc -n insight-system | grep prometheus
+        kubectl get service -n insight-system | grep vminsert
         ```
-
-        !!! note
-
-            如果 Prometheus 服务默认访问方式为 ClusterIP，请修改为 NodePort 访问方式。
-
-        ![获取 Prometheus 服务端口](../../images/edge-observable-07.png)
 
     - 在 **全局服务集群** 获取 ElasticSearch 服务地址和端口，目前仅支持 NodePort 访问方式，故地址对应的是集群控制节点地址。
 
-        在 insight-system 或 mcamel-system 命名空间下，输入如下命令，找到 9200 端口映射的服务端口：
+        在 mcamel-system 命名空间下，输入如下命令，找到 9200 端口映射的服务端口：
 
         ```shell
         kubectl get service -n mcamel-system | grep es
@@ -78,7 +76,7 @@ nodeAffinity:
 
         !!! note
 
-            其他参数默认不用修改。
+            其他参数请根据实际部署配置；配图中的默认值仅供参考。
 
         ![安装 insight-edge-agent](../../images/edge-observable-05.png)
 
