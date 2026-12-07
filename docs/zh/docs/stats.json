@@ -1,46 +1,46 @@
 {
-  "pv": 33106,
-  "uv": 27794,
-  "updated": "2026-12-06T20:39:38.665Z",
+  "pv": 36007,
+  "uv": 29211,
+  "updated": "2026-12-07T08:28:04.961Z",
   "bots": {
-    "pv": 4259,
-    "uv": 4144
+    "pv": 5699,
+    "uv": 5396
   },
   "ua_top": [
     {
       "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15",
-      "n": 18881,
+      "n": 18902,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile S",
-      "n": 3074,
+      "n": 3254,
       "bot": true
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 1425,
+      "n": 1867,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 1314,
+      "n": 1524,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 1291,
+      "n": 1385,
       "bot": false
+    },
+    {
+      "ua": "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots) AppleWebKit/537",
+      "n": 1298,
+      "bot": true
     },
     {
       "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +htt",
-      "n": 664,
+      "n": 698,
       "bot": true
-    },
-    {
-      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 605,
-      "bot": false
     }
   ],
   "daily": {
@@ -95,9 +95,14 @@
       "bot": 359
     },
     "2026-12-06": {
-      "pv": 8074,
-      "uv": 7213,
-      "bot": 271
+      "pv": 9336,
+      "uv": 8288,
+      "bot": 1516
+    },
+    "2026-12-07": {
+      "pv": 1639,
+      "uv": 313,
+      "bot": 195
     }
   }
 }
