@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Deduplicate mirrored entries in Material's search index after a build.
+"""Slim Material's search index after a build.
 
-The docs are symlinked into ``tf/`` and ``drun/``, so MkDocs Material
-indexes the same content twice (or three times) under different URLs.
-This script drops a ``tf/``/``drun/`` entry only when a main-path entry
-with the *exact same* ``title`` and ``text`` exists, which keeps:
+Two independent rules, both affecting only the generated index:
+
+1. Exclude non-core directories (``download/``, ``blogs/``, ``videos/``,
+   ``openapi/``, ``community/``, ``game/``) from search results entirely.
+2. Deduplicate mirrored entries. The docs are symlinked into ``tf/`` and
+   ``drun/``, so MkDocs Material indexes the same content twice (or three
+   times) under different URLs. A ``tf/``/``drun/`` entry is dropped only
+   when a main-path entry with the *exact same* ``title`` and ``text``
+   exists, which keeps:
 
 - genuinely unique pages under tf/ and drun/ (intro/, quickstart/,
   install/, *-rn/ are real directories, not symlinks);
@@ -16,7 +21,8 @@ with the *exact same* ``title`` and ``text`` exists, which keeps:
 Only the generated search index files are rewritten. Source Markdown,
 navigation configs, HTML pages and sitemaps are never touched, so the
 live site structure is unchanged -- search results merely stop listing
-duplicate mirror URLs (the canonical main-path result remains).
+excluded directories and duplicate mirror URLs (the canonical main-path
+result remains).
 
 Usage:
     python3 scripts/ci/slim_search_index.py public [--dry-run]
@@ -30,6 +36,24 @@ from pathlib import Path
 
 MIRROR_PREFIXES = ("tf/", "drun/")
 INDEX_PATHS = ("search/search_index.json", "en/search/search_index.json")
+
+# Non-core documentation that should not surface in site search. download/
+# and openapi/ are separate repositories/tabs (no entries in this site's
+# index); game/, blogs/, videos/ and community/ are kept as pages but hidden
+# from search results. Source pages, navigation and HTML are never touched.
+EXCLUDED_PREFIXES = (
+    "download/",
+    "blogs/",
+    "videos/",
+    "openapi/",
+    "community/",
+    "game/",
+)
+
+
+def is_excluded(doc: dict) -> bool:
+    """True for docs under a prefix hidden from search results."""
+    return doc["location"].startswith(EXCLUDED_PREFIXES)
 
 
 def is_mirror_duplicate(doc: dict, main: dict[str, dict]) -> bool:
@@ -51,7 +75,8 @@ def slim_one(path: Path, dry_run: bool) -> tuple[int, int]:
 
     docs = data["docs"]
     main = {doc["location"]: doc for doc in docs}
-    keep = [not is_mirror_duplicate(doc, main) for doc in docs]
+    keep = [not is_excluded(doc) and not is_mirror_duplicate(doc, main)
+            for doc in docs]
 
     # Material's document map keys each base URL by the first document
     # seen for it. If an article is dropped while a section of the same
@@ -71,6 +96,7 @@ def slim_one(path: Path, dry_run: bool) -> tuple[int, int]:
 
     kept = [doc for doc, retained in zip(docs, keep) if retained]
     dropped = len(docs) - len(kept)
+    excluded = sum(1 for doc in docs if is_excluded(doc))
 
     unique_mirrors = 0
     for doc in docs:
@@ -87,7 +113,8 @@ def slim_one(path: Path, dry_run: bool) -> tuple[int, int]:
     out = json.dumps(slimmed, ensure_ascii=True, separators=(",", ":")).encode()
 
     print(f"{path}: {len(docs):,} -> {len(kept):,} docs "
-          f"(-{dropped:,}), {len(raw) / 1048576:.1f} -> {len(out) / 1048576:.1f} MB, "
+          f"(-{dropped:,}: excluded {excluded:,} + mirror dupes {dropped - excluded:,}), "
+          f"{len(raw) / 1048576:.1f} -> {len(out) / 1048576:.1f} MB, "
           f"kept unique tf/drun entries: {unique_mirrors:,}"
           + (" [dry-run]" if dry_run else ""))
 
