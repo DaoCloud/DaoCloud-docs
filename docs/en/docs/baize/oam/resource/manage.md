@@ -31,7 +31,7 @@ Steps:
 
     <!-- ![Delete](../../images/deleate-resource-01.png) -->
 
-2. In the confirmation dialog, click **Delete** to confirm.
+2. In the deletion confirmation dialog, click **OK** to confirm.
 
     <!-- ![Confirm Deletion](../../images/deleate-resource-02.png) -->
 
