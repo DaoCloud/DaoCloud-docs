@@ -11,7 +11,7 @@ hide:
 
    ![插件中心](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/ns-1.png)
 
-2. 在左侧导航栏点击 __插件中心__ ，在 __Mesh 治理__ 卡片上点击 __立即开启__ 。
+2. 在左侧导航栏点击 __治理能力__ ，在 __Mesh 治理__ 卡片上点击 __立即开启__ 。
 
     ![开启插件](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/mesh01.png)
 
