@@ -6,7 +6,7 @@ ConfigMap/Secret hot reloading means that when a ConfigMap/Secret is mounted as 
 
 1. Refer to Creating a Workload - [Container Settings](../workloads/create-deployment.md#container-settings) to configure container data storage, and select __ConfigMap__ , __ConfigMap Key__ , __Secret__ , or __Secret Key__ to mount as a data volume in the container.
 
-    ![Use a ConfigMap as a Data Volume](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/user_configmap_to_volume.jpg)
+    ![Data Storage settings with ConfigMaps selected](../../images/configmap-data-storage-en.png)
 
     !!! note
 
@@ -20,9 +20,9 @@ ConfigMap/Secret hot reloading means that when a ConfigMap/Secret is mounted as 
 
         If your application supports automatically reading the updated configuration of the ConfigMap/Secret, you do not need to manually perform the hot reloading operation.
 
-3. In the hot reloading configuration dialog box, enter the __Execution Command__ to be run inside the container and click the __OK__ button to reload the configuration. For example, in an nginx container, run the __nginx -s reload__ command as the root user to reload the configuration.
+3. In the __Configure Hot Reload__ dialog, enter the command to run inside the container in the __Command__ field and click __OK__ to reload the configuration. For example, in an nginx container, run the __nginx -s reload__ command as the root user.
 
-    ![Use a ConfigMap as a Data Volume](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/configmap-hot-loading02.png)
+    ![Configure Hot Reload dialog](../../images/configmap-hot-reload-dialog-en.png)
 
 4. Check the application reload status in the web terminal that pops up in the interface.
 
