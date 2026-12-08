@@ -29,7 +29,7 @@
 
 2. [FAIL] 1.3.7 Ensure that the --bind-address argument is set to 127.0.0.1 (Automated)
 
-    **原因：** CIS 要求 kube-controller-manager 的 --bing-address=127.0.0.1
+    **原因：** CIS 要求 kube-controller-manager 的 --bind-address=127.0.0.1
 
     ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/hardening02.png)
 
