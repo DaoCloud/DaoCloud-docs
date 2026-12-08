@@ -29,7 +29,7 @@ NAME    URL                                              LATESTCREATED   LATESTR
 hello   http://hello.knative-serving.knative.loulan.me   hello-00001     hello-00001   True
 ```
 
-The deployed Pod YAML is as follows, consisting of two Pods: `user-container` and `queue-proxy`.
+The deployed Pod YAML is as follows. The Pod contains two containers: `user-container` and `queue-proxy`.
 
 ```yaml
 apiVersion: v1
