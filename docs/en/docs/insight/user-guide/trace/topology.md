@@ -30,7 +30,7 @@ service-to-service calls during the queried time period.
 4. In the search box, you can filter the topology data based on **service name**, **node error rate range**, and **node latency range**.
 
 
-5. Click the __Legend__ button in the bottom-right corner to modify the rendering thresholds defined in the current topology through a __temporary configuration__. Exiting or closing this page will discard the configuration.
+5. Click the __Legend__ button in the bottom-left corner to modify the rendering thresholds defined in the current topology through a __temporary configuration__. Exiting or closing this page will discard the configuration.
 
     The threshold values must be greater than 0. The value entered first must be smaller than the one entered later. All entered values must fall within the maximum and minimum range.
 
