@@ -29,9 +29,9 @@ The platform supports two ways to upload files to file storage.
 
     <!-- ![Delete file](../images/file-upload03.png) -->
 
-2. On the delete file page, click **OK**. The file is deleted successfully, and you will be returned to the file storage details page.
+2. When deleting a folder, enter the folder name in the dialog and click **Delete**.
 
-    <!-- ![Confirm](../images/file-upload04.png) -->
+    <!-- ![Delete folder](../images/file-upload04.png) -->
 
     !!! note
 

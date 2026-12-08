@@ -30,9 +30,9 @@
 
     ![删除文件](../images/file-upload03.png)
 
-2. 在删除文件页面，点击 **确定**，即删除文件成功，返回到文件存储详情页面。
+2. 删除文件夹时，在弹窗中输入文件夹名称，点击 **删除**。
 
-    ![确定](../images/file-upload04.png)
+    ![删除文件夹](../images/file-upload04.png)
 
     !!! note
 
