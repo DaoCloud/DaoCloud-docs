@@ -22,7 +22,7 @@ The following prerequisites must be met before using the clone feature (the same
 
     <!-- ![Clone a virtual machine](../images/clone01.png) -->
 
-2. A dialog box pops up, where you need to enter the name and description of the new virtual machine. The clone operation may take some time, which depends on the size of the virtual machine and the storage performance.
+2. In the dialog box, enter the name of the new virtual machine and optionally enter an alias. The clone operation may take some time, depending on the size of the virtual machine and the storage performance.
 
     <!-- ![Cloning process](../images/clone02.png) -->
 
