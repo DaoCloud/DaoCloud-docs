@@ -101,11 +101,11 @@ In basic information page to view the registry `Basic Info`, `Governance Info` (
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete01.png)
 
-2. Enter the registry's name and click __Delete__ . Deleting the registry also deletes all of its data. Proceed with caution.
+2. Follow the confirmation prompt in the dialog and click __Delete__ . Deleting the registry also deletes all of its data. Proceed with caution.
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete02.png)
 
-    The screenshot says to type `DELETE`, but the input field shows the registry name. Enter the registry name to confirm.
+    The screenshot instructs you to type `DELETE`, although the input field shows a registry name. The confirmation prompt may vary by version.
 
 !!! note
 
