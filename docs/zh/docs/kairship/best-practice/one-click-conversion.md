@@ -9,7 +9,7 @@
 
 ## 一键转移
 
-1. 进入多云实例，选择 __工作负载管理__ ，点击 __接入集群__ 选择将 DCE4 集群接入多云实例。
+1. 进入多云实例，选择 __工作集群管理__ ，点击 __接入集群__ 选择将 DCE4 集群接入多云实例。
 
     ![接入集群](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/conversion01.png)
 
