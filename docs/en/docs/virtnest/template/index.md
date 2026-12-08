@@ -14,7 +14,7 @@ the ability to convert existing virtual machines into templates, allowing users 
 
 Follow these steps to create a virtual machine using a template.
 
-1. Click __Container Management__ in the left navigation menu, then click __Virtual Machines__ to access 
+1. Click __Virtual Machines__ in the left navigation menu, then click __VM__ to access
    the __Virtual Machine Management__ page. On the virtual machine list page, click __Create Virtual Machine__ 
    and select __Create with Template__ .
 
