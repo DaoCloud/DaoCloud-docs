@@ -1837,12 +1837,12 @@
 
 更多问题请参阅 [微服务引擎](../skoala/intro/index.md)。
 
-??? "skoala-init 的 x-kubernets-validations 报错问题"
+??? "skoala-init 的 x-kubernetes-validations 报错问题"
 
     将 skoala-init 从 v0.11.0 升级到 v0.12.0 时报错导致无法升级：
 
     ```console
-    unknown field "x-kubernets-validations" in io.k8s.apiextensions-apiserver....
+    unknown field "x-kubernetes-validations" in io.k8s.apiextensions-apiserver....
     ```
 
     ![error](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/troubleshoot/images/error.jpg)
@@ -1861,8 +1861,8 @@
 
         A: v1.21 (使用版本) ，v1.26 (测试版本)。
 
-    1.  Q: 至此及根据相应的错误截图，初步推断是客户 k8s 集群版本与相应 CRD 不匹配，
-        同时 skoala-init 为微服务相关的所有的服务提供初始条件配置，即其包含有多个 CRD，
+    1.  Q: 至此，根据相应的错误截图，初步推断是客户 k8s 集群版本与相应 CRD 不匹配，
+        同时 skoala-init 为微服务相关的所有服务提供初始条件配置，即其包含有多个 CRD，
         而根据 skoala-init v0.12.0 的 ChangeLog 可知，在此版本中 Gateway-API 的 CRD 有过升级，所以得出：
 
         A: 由 Gateway-API 相关升级引发。
@@ -1888,7 +1888,7 @@
     ](https://github.com/kubernetes/kubernetes/issues/88252#issuecomment-587250746) 中所示，添加：
 
        ```shell
-        –validate=false
+        --validate=false
        ```
 
 ??? "Nacos 版本降级问题"
