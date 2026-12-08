@@ -1,6 +1,6 @@
 # 实现 DCE4 到 DCE5 应用的一键转换
 
-本节将以无状态负载 nginx 为例介绍如何通过多云编排界面实现 DCE4 到 DCE5 应用的一键转换，
+本节将以无状态负载 nginx 为例介绍如何通过多云编排界面实现 DCE4 到 DCE5 应用的一键转换。
 
 ## 前提条件
 
@@ -13,7 +13,7 @@
 
     ![接入集群](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/conversion01.png)
 
-2. 进入 __多云工作负载__ -> __无状态负载__ ，点击 __立即转换__，选中目标应用，将会自动勾选其关联的 service，同时相关联的配置项、密钥也会被同步转换。
+2. 进入 __多云工作负载__ -> __无状态负载__ ，在下图所示界面中点击 __立即体验__，选中目标应用，将会自动勾选其关联的 service，同时相关联的配置项、密钥也会被同步转换。
 
     ![一键转移](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/conversion02.png)
 
