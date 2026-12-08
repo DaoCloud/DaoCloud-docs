@@ -39,11 +39,11 @@ Under the __Scan Policy__ tab, click the __┇__ action button to the right of a
 
 
 
-## Viewe Scan Reports
+## View Scan Reports
 
-1. Under the __Security Management__ -> __Vulnerability Scanning__ -> __Scan Reports__ tab, click the report name.
+1. Under the __Security Management__ -> __Vulnerability Scan__ -> __Scan Reports__ tab, click the report name.
 
-    > Clicking __Delete__ on the right of a report allows you to manually delete the report.
+    > To manually delete a report, select __Delete__ from the action menu on the right of the report.
 
 
 2. View the scan report content, including:

@@ -43,11 +43,11 @@
 
 ## 查看扫描报告
 
-1. 在 __安全管理__ -> __权限扫描__ -> __扫描报告__ 页签下，点击报告名称
+1. 在 __安全管理__ -> __漏洞扫描__ -> __扫描报告__ 页签下，点击报告名称。
 
-    > 在报告右侧点击 __删除__ 可以手动删除报告。
+    > 在报告右侧的操作菜单中点击 __删除__ 可以手动删除报告。
 
-    ![创建扫描配置](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/user-guide/images/security19.png)
+    ![漏洞扫描报告列表](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/user-guide/images/security19.png)
 
 2. 查看扫描报告内容，包括：
 
