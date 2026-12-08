@@ -12,7 +12,7 @@ configmap/secret 热加载是指将 configmap/secret 作为数据卷挂载在容
 
         使用子路径（SubPath）方式挂载的配置文件不支持热加载。
 
-2. 进入【配置与密钥】页面，进入配置项详情页面，在【关联资源】中找到对应的 __container__ 资源，点击 __立即加载__ 按钮，进入配置热加载页面。
+2. 进入【配置与密钥】页面，进入配置项详情页面，在【关联资源】中找到对应的 __container__ 资源，点击 __配置热加载__ 链接，进入配置热加载页面。
 
     ![使用 config 作为数据卷](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/configmap-hot-loading03.png)
 
