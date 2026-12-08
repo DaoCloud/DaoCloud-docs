@@ -33,7 +33,7 @@ The steps to create a hosted registry are as follows.
 
     - Resource configuration: You can directly set `1Core2G`, `2Core4G`, or customize the resource quota.
 
-        -  `1Core2G` indicates that the request value and limit value of CPU are 2 cores respectively, the request value and limit value of memory are 2 G respectively, and so on.
+        -  `1Core2G` indicates that the CPU request and limit are each 1 core, and the memory request and limit are each 2 G, and so on.
 
         - Click __Recommended Quotas__ to see throughput (TPS) for mainstream specifications such as 2 Core 4 GiB, 4 Core 8 GiB, and 8 Core 16 GiB.
 
