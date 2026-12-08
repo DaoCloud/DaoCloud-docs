@@ -50,9 +50,9 @@ The steps to perform this operation are as follows:
 The steps to perform this operation are as follows:
 
 1. On the device details page, select the __Access Settings__ tab.
-2. Click the __Edit__ button at the top right of the access configuration list.
-3. In the edit dialog box, modify the access configuration content.
-4. Click the __OK__ button to complete the modification of device access configuration.
+2. Click the __Edit__ button at the top right of the Access Settings tab.
+3. In the edit dialog box, modify the access settings.
+4. Click the __OK__ button to save the device access settings.
 
 ![Edit Access Settings](../images/manage-device-04.png)
 
