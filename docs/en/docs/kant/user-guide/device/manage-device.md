@@ -27,12 +27,12 @@ The steps to perform this operation are as follows:
 
 The steps to perform this operation are as follows:
 
-1. On the device details page, select the __Twins Properties__ tab.
+1. On the device details page, select the __Twin Properties__ tab.
 2. Click the __Add Twin__ button at the top right of the property list, or click the __┇__ button
    on the right side of the list and select the __Edit/Delete__ option from the pop-up menu.
 3. In the corresponding operation dialog box, click the __OK__ button to complete the operations of adding, editing, or deleting twin properties.
 
-![Edit Twins](../images/manage-device-02.png)
+![Add Twin Property (Coil Register)](../images/manage-device-02.png)
 
 ## Edit Labels
 
