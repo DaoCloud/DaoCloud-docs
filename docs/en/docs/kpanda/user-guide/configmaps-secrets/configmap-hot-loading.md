@@ -12,11 +12,9 @@ ConfigMap/Secret hot reloading means that when a ConfigMap/Secret is mounted as 
 
         Configuration files mounted using the subpath method do not support hot reloading.
 
-2. Go to the __ConfigMaps and Secrets__ page, open the ConfigMap details page, find the corresponding __container__ resource in __Associated Resources__, and click the __Hot Reload Configuration__ link to open the hot-reloading configuration dialog.
+2. Go to the __ConfigMaps and Secrets__ page, open the ConfigMap details page, find the corresponding __container__ resource in __Related Resources__, and click the __Hot Reload Configuration__ link.
 
-    ![Hot Reload Configuration link in Associated Resources](../../images/configmap-hot-loading-en.png)
-
-    ![Use a ConfigMap as a Data Volume](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/configmap-hot-loading03.png)
+    ![Hot Reload Configuration link in Related Resources](../../images/configmap-hot-loading-en.png)
 
     !!! note
 
