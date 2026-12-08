@@ -1,35 +1,35 @@
 {
-  "pv": 37215,
-  "uv": 29838,
-  "updated": "2026-12-08T00:54:36.739Z",
+  "pv": 37632,
+  "uv": 29905,
+  "updated": "2026-12-08T02:14:22.882Z",
   "bots": {
-    "pv": 5919,
-    "uv": 5615
+    "pv": 5965,
+    "uv": 5660
   },
   "ua_top": [
     {
       "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15",
-      "n": 18925,
+      "n": 18926,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile S",
-      "n": 3425,
+      "n": 3463,
       "bot": true
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 2120,
+      "n": 2412,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 1618,
+      "n": 1648,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 1473,
+      "n": 1485,
       "bot": false
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +htt",
-      "n": 738,
+      "n": 746,
       "bot": true
     }
   ],
@@ -105,9 +105,9 @@
       "bot": 406
     },
     "2026-12-08": {
-      "pv": 25,
-      "uv": 17,
-      "bot": 9
+      "pv": 442,
+      "uv": 92,
+      "bot": 55
     }
   }
 }
