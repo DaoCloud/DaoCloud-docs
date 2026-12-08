@@ -32,8 +32,8 @@ In the **Call Chain** section, you can view trace data from two dimensions: **Al
       By default, it queries Span data reported by all services in the last 15 minutes.  
     - Click the filter button to search based on fields such as cluster, namespace, service, or operation.  
       You can also filter by Span tags and latency in the detailed view.  
-    - The Span list is sorted by **Start Time** by default, and can also be sorted by **Request Latency** .  
-    - Use the selector in the upper-right corner of the list to filter out error Spans within the selected time range.
+    - The Span list is sorted by **Start Time** by default, and can also be sorted by **Request Latency**.
+    - Use the selector in the upper-right corner of the list to filter for error Spans within the selected time range.
 
     !!! note
 
@@ -48,8 +48,8 @@ Click the operation name of the target Span to view a waterfall chart of the tra
 
 ## Viewing Traces (Top-Level Spans)
 
-1. Go to the __Insight__ product module.
-2. Select __Tracing__ -> __Traces__ from the left navigation bar.
+1. Go to the __Observability__ module.
+2. Select __Trace Tracking__ -> __Call Chain__ from the left navigation bar.
 
     ![jaeger](../../images/trace00.png)
 
@@ -57,7 +57,7 @@ Click the operation name of the target Span to view a waterfall chart of the tra
 
         Sorting by Span, Latency, and Start At is supported in the list.
 
-3. Click the __TraceID Query__ in the filter bar to switch to TraceID search.
+3. Click the __TraceID__ tab at the top to switch to TraceID search.
 
     To search using TraceID, please enter the complete TraceID.
 
@@ -67,7 +67,7 @@ Click the operation name of the target Span to view a waterfall chart of the tra
 
 Click the TraceID of a trace in the trace list to view its detailed call information.
 
-    ![jaeger](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/trace03.png)
+![jaeger](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/trace03.png)
 
 ### Associated Logs
 
@@ -76,7 +76,7 @@ Click the TraceID of a trace in the trace list to view its detailed call informa
     - By default, it queries the log data within the duration of the trace and one minute after its completion.
     - The queried logs include those with the trace's TraceID in their log text and container logs related to the trace invocation process.
   
-2. Click __View More__ to jump to the __Associated Log__ page with conditions.
+2. Click __View More__ to jump to the __Log Query__ page with conditions.
 3. By default, all logs are searched, but you can filter by the TraceID or the relevant container logs from the trace call process using the dropdown.
 
     ![tracelog](../../images/tracelog.png)
