@@ -117,13 +117,13 @@ After upgrading to version 1.23, the following components will be affected:
 
 The most critical part of the upgrade is the data plane traffic, specifically the gateway, as the Helm standard installation brings changes to the templates. The gateway's labels change, which can prevent Pluma from properly upgrading the gateway. Thus, it is necessary to handle this in advance.
 
-Since Kubernetes does not allow updating `Deployment` selectorLabels, it is necessary to delete and recreate the labels:
+Since Kubernetes does not allow updating `Deployment` selectorLabels, create a new gateway and migrate traffic to it.
 
 1. Create a new gateway and customize the `app` and `istio` labels:
 
     ```yaml
     app: $gateway_name
-    Istio: $gateway_name
+    istio: $gateway_name
     ```
 
 2. Modify the corresponding Gateway Policy CRD to bind the new gateway and migrate traffic to the new gateway.

@@ -111,13 +111,13 @@
 
 ![image](../images/1.png)
 
-由于 Kubernetes 不允许更新 Deployment 的 selectorLabels，所以需要删除重建 label
+由于 Kubernetes 不允许更新 Deployment 的 selectorLabels，所以需要创建新网关并迁移流量。
 
-1. 先创建新的 Gateway，并且自定义 App、Istio label
+1. 先创建新的 Gateway，并且自定义 `app`、`istio` label：
 
     ```yaml
     app: $gateway_name
-    Istio: $gateway_name
+    istio: $gateway_name
     ```
 
     ![image](../images/2.png)
