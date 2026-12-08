@@ -13,7 +13,7 @@ allowing users to manage and utilize resources more flexibly.
 
 ## VM Templates
 
-1. Click __Container Management__ in the left navigation menu, then click __VM Template__ to access the __VM Template__ page. If the template is converted from a virtual machine configured with a GPU, the template will also include GPU information and will be displayed in the template list.
+1. Click __Virtual Machines__ in the left navigation menu, then click __VM Template__ to access the __VM Template__ page. If the template is converted from a virtual machine configured with a GPU, it will also include GPU information, which is displayed in the template list.
 
     ![VM templates](../images/tem01.png)
 
@@ -37,7 +37,7 @@ allowing users to manage and utilize resources more flexibly.
 Custom templates are created from VM configurations. The following steps explain how to convert a VM configuration
 into a template.
 
-1. Click __Container Management__ in the left navigation menu, then click __Virtual Machines__ to access the list page.
+1. Click __Virtual Machines__ in the left navigation menu, then click __VM__ to access the list page.
    Click the __┇__ on the right side of a VM in the list to convert the configuration into a template. Only running
    or stopped VMs can be converted.
 
@@ -50,8 +50,8 @@ into a template.
 
 ### Template Details
 
-After successfully creating a template, you can click the template name to view the details of the VM,
-including Basic Information, GPU Settings, Storage, Network, and more. If you need to quickly deploy a
+After successfully creating a template, you can click the template name to view the template details,
+including Basic Information, GPU information, Storage, Network, and more. If you need to quickly deploy a
 new VM based on that template, simply click the __Create VM__ button in the upper right corner of the
 page for easy operation.
 
