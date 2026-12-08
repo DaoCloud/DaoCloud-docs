@@ -114,7 +114,7 @@ control plane, thereby achieving an independent high-availability etcd.
     In summary, etcd was not detected, indicating that there is no etcd
     service on the current cluster and control plane nodes. Proceed to the next step.
 
-6. Run the command `pf -ef | grep etcd` to check if the apiserver is connected to the external etcd address.
+6. Run the command `ps -ef | grep etcd` to check if the apiserver is connected to the external etcd address.
 
     ![etcd03](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/install/images/etcd03.png)
 

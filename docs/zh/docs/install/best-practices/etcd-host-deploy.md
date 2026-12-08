@@ -101,7 +101,7 @@
 
     综上 etcd 均未被检测到，说明当前集群及控制面节点无 etcd 服务，执行下一步。
 
-1. 执行命令 `pf -ef | grep etcd` ，查看 apiserver 连接的是外部 etcd 地址，如下图，连接正常。
+1. 执行命令 `ps -ef | grep etcd` ，查看 apiserver 连接的是外部 etcd 地址，如下图，连接正常。
 
     ![etcd03](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/install/images/etcd03.png)
 
