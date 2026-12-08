@@ -30,11 +30,11 @@ Refer to [Create deployment](../workload/deployment.md) to create a multicloud w
 
 ## Cross-Cluster Elastic Downscaling
 
-1. Go to the workload details page. The current workload is running normally with 4 replicas.
+1. Go to the workload details page and check the current replica status.
 
     ![Workload](../images/fhpa02.png)
 
-2. Click __Federated HPA__ and check if the metrics-server plugin is installed in each worker cluster. The plugin runs as a __Deployments__ in the __amamba-system__ namespace. It should be installed and running correctly in all member clusters.
+2. Click __Federated HPA__ and check if the metrics-server plugin is installed in each worker cluster. The plugin runs as a __Deployment__ in the __kube-system__ namespace. It should be installed and running correctly in all member clusters.
 
     ![FederatedHPA List](../images/fhpa03.png)
 
@@ -46,7 +46,7 @@ Refer to [Create deployment](../workload/deployment.md) to create a multicloud w
 
     ![Config FederatedHPA](../images/fhpa04.png)
 
-4. After creating the rule, refresh the page to view the specific values of the current replicas. Since the service has not been called yet, the actual CPU usage is 0, which is less than the target value. In order to reduce resource waste, a downscaling operation will be performed. The replicas will be reduced from 3 to 1, based on the replica range defined by the user.
+4. After creating the rule, refresh the page to view the specific values of the current replicas. Since the service has not been called yet, the actual CPU usage is 0, which is less than the target value. In order to reduce resource waste, a downscaling operation will be performed. The replicas will be reduced to 1, based on the replica range defined by the user.
 
     ![Scale Down](../images/fhpa05.png)
 
