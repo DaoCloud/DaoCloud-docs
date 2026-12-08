@@ -29,7 +29,7 @@ In the DCE platform, the difference between __Delete Cluster__ and __Remove__ is
 
     <!-- ![Click the delete button](../../images/delete001.png) -->
 
-2. Enter the cluster name to confirm, and then click __Delete__ .
+2. Enter the cluster name to confirm, and then click __Uninstall__ .
 
     <!-- ![Confirm deletion](../../images/delete002.png) -->
 
