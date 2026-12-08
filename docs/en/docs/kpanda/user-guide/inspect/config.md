@@ -41,7 +41,7 @@ Here's how to create an inspection configuration.
 After creating the inspection configuration, it will be automatically displayed in the inspection configuration list. Click the more options button on the right of the configuration to immediately perform an inspection, modify the inspection configuration or delete the inspection configuration and reports.
 
 - Click __Inspection__ to perform an inspection once based on the configuration.
-- Click __Inspection Configuration__ to modify the inspection configuration.
+- Click __Update Inspect Settings__ to modify the inspection configuration.
 - Click __Delete__ to delete the inspection configuration and reports.
 
     ![basic](../images/inspection-list-more.png)
