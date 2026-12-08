@@ -26,9 +26,9 @@ DCE 云边协同支持对终端设备的基本信息、孪生属性、标签、�
 2. 点击属性列表右上角 __新增孪生属性__ 或在列表的右侧点击三个点 __┇__ ，在弹出菜单中选择 __编辑__ 、 __删除__ 。
 3. 在对应操作的弹框页，点击 __确定__ 按钮，完成孪生属性的新增、编辑、删除操作。
 
-![编辑孪生属性](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-02.png)
+![新增孪生属性（线圈寄存器）](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-02.png)
 
-![编辑孪生属性](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-03.png)
+![新增孪生属性（保持寄存器）](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-03.png)
 
 ## 修改标签
 
