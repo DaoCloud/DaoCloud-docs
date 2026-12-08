@@ -140,7 +140,7 @@
 
 ### 服务配置
 
-为有状态负载配置[服务（Service）](../network/create-services.md)，使有状态负载能够被外部访问。
+为 CronJob 配置[服务（Service）](../network/create-services.md)。Service 根据标签选择器关联 Pod，不直接作用于 CronJob 对象；只有 CronJob 创建的 Job Pod 匹配选择器且处于就绪状态时，才会成为 Service 的后端。Service 的访问范围取决于所选的访问类型。
 
 1. 点击 __创建服务__ 按钮。
 
