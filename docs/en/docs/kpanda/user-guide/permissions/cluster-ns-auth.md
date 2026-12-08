@@ -44,7 +44,7 @@ Before authorizing users/groups, complete the following preparations:
 
     
 
-3. Return to the namespace permission management page, and a message appears on the screen: __Cluster permission added successfully__ .
+3. Return to the namespace permission management page, and a message appears on the screen: __Namespace permission added successfully__ .
 
     
 
