@@ -10,13 +10,13 @@ Additionally, the DCE Workbench offers several built-in custom steps for users.
 
 ## Creating Custom Steps
 
-1. Go to __Workbench__ -> __Workbench__ -> __Pipelines__ -> __Custom Steps__
+1. Go to __Workbench__ -> __Workbench Management__ -> __Pipeline Settings__ -> __Custom Steps__
 
 2. In the __Custom Steps__, you can see steps from two sources: System Built-in and Platform Defined. The System Built-in steps are provided by the platform.
 
 3. Click the __Create Custom Step__ button to enter the creation page.
 
-4. Fill in the declaration file you have prepared according to the [Custom Step Development Guide](./customize-develop.md) into the editor, and then click __Create__.
+4. Fill in the declaration file you have prepared according to the [Custom Step Development Guide](./customize-develop.md) into the editor, and then click __Confirm__.
 
     <!-- ![cus-step1](./images/custermize1.jpg) -->
 
