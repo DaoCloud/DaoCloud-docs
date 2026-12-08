@@ -87,7 +87,7 @@ This article takes the quick building of a __Chinese-English Translation__ appli
 
     <!-- ![Model Providers](../images/dify-use04.png) -->
 
-3. Configure the basic parameters of the model and click __Confirm__ to add the LLM service. This article takes __Tongyi Qianwen__ as an example.
+3. Configure the basic parameters of the model and click __Save__ to add the LLM service. This article takes __Tongyi Qianwen__ as an example.
 
     <!-- ![Configure Parameters](../images/dify-use05.png) -->
 

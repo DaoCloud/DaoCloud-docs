@@ -557,7 +557,7 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql03.png)
 
-3. After creating the backup plan, the page will automatically return to the backup plan list. Find the newly created backup plan __backup-mysq__ and click the more options button __ ...__ in the plan. Select "Run Now" to execute the newly created backup plan.
+3. After creating the backup plan, the page will automatically return to the backup plan list. Find the newly created backup plan __backup-mysql__ and click the more options button __...__ in the plan. Select "Run Now" to execute the newly created backup plan.
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql05.png)
 
@@ -578,12 +578,12 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
    - Name: __restore-mysql__ (can be customized)
    - Backup Source Cluster: __main-cluster__ 
    - Backup Plan: __backup-mysql__ 
-   - Backup Point: default
+   - Backup Point: __backup-mysql-202305__
    - Recovery Target Cluster: __recovery-cluster__ 
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql08.png)
 
-4. Refresh the backup plan list and wait for the backup plan execution to complete.
+4. Click __Confirm__, refresh the recovery list, and wait for the recovery to complete.
 
 ## Verify Whether the Data Is Restored Successfully
 

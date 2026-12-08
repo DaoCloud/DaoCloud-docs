@@ -124,7 +124,7 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
 ### Service settings
 
-Configure [Service](../network/create-services.md) for the statefulset, so that the statefulset can be accessed externally.
+Configure a [Service](../network/create-services.md) for the CronJob. A Service selects Pods by label selector; it does not target the CronJob object itself. A Pod created by a Job from this CronJob becomes a Service backend only when it matches the selector and is ready. The Service's reachability depends on its access type.
 
 1. Click the __Create Service__ button.
 

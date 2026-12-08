@@ -36,17 +36,17 @@ Please perform the following steps to install the __velero__ plugin for your clu
 3. Configure __basic info__ .
 
      - Name: Enter the plugin name, please note that the name can be up to 63 characters, can only contain lowercase letters, numbers and separators ("-"), and must start and end with lowercase letters or numbers, such as metrics-server-01.
-     - Namespace: Select the namespace for plugin installation, it must be __velero__ namespace.
+     - Namespace: The namespace for plugin installation, which defaults to __velero__.
      - Version: The version of the plugin, here we take __5.2.0__ version as an example.
-     - Wait: When enabled, it will wait for all associated resources under the application to be ready before marking the application installation as successful.
-     - Deletion Failed: After it is enabled, the synchronization will be enabled by default and ready to wait. If the installation fails, the installation-related resources will be removed.
-     - Detailed Logs: Turn on the verbose output of the installation process log.
+     - Wait: An optional setting. When enabled, all associated resources must be ready before the application installation is marked as successful.
+     - Deletion failed: An optional setting. Enabling it also enables Wait. If installation fails, the installation-related resources are removed.
+     - Detailed Logs: An optional setting that enables detailed installation logs.
 
     ![Basic Info](../../images/backup3.png)
 
      !!! note
 
-         After enabling __Ready Wait__ and/or __Failed Delete__ , it takes a long time for the app to be marked as __Running__ .
+         After enabling __Wait__ and/or __Deletion failed__, it can take a long time for the app to be marked as __Running__.
 
 4. Configure Velero chart __Parameter Settings__ according to the following instructions
 
@@ -84,7 +84,7 @@ Please perform the following steps to install the __velero__ plugin for your clu
 
             Make sure that the time difference between the S3 storage service and the cluster that performs backup and restore is within 10 minutes, and ideally keep them synchronized. Otherwise, the backup operation cannot be performed.
 
-    - migration plugin configuration: After it is enabled, the following content is added to the YAML code section in the next step:
+    - migration plugin configuration: After it is enabled, the following content is added in the __YAML__ tab:
 
         ```yaml
         ...
@@ -109,4 +109,4 @@ Please perform the following steps to install the __velero__ plugin for your clu
                 name: plugins
         ```
 
-5. Click the __OK__ button to complete the installation of the __Velero__ plugin. The system will automatically jump to the __Helm Apps__ list page. After waiting for a few minutes, refresh the page, and you can see the application just installed.
+5. Review the configuration in the __YAML__ tab, then click __OK__ to complete the installation of the __Velero__ plugin. The system will automatically jump to the __Helm Apps__ list page. After waiting for a few minutes, refresh the page, and you can see the application just installed.

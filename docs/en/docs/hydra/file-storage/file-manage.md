@@ -25,7 +25,7 @@ The platform supports two ways to upload files to file storage.
 
 ## Deleting Files
 
-1. On the file storage details page, select the **File Info** tab and click the delete icon to the right of the target file or folder.
+1. On the file storage details page, select the **File Info** tab and click the trash icon on the right side of the target file or folder.
 
     <!-- ![Delete file](../images/file-upload03.png) -->
 
