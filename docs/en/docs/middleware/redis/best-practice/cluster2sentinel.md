@@ -223,10 +223,8 @@ In __Container Management__ -> __Source Cluster__ -> __Configuration & Storage__
     address = "172.30.120.202:6379"
     ```
 
-    This configuration can be found in __Cluster Management__ -> __Cluster where redis-a is located__ -> __Workloads__ -> __Access Method__ . As shown in the following figure:
-
-
-    Click the service name to enter the service details and you can see the ClusterIP address:
+    Find this service in __Cluster Management__ -> __Cluster where redis-a is located__ -> __Workloads__ -> __Access Method__ .
+    Open __redis-a-leader__ to view its ClusterIP address and confirm that the service port is 6379.
 
 
 - Access password for the target instance: You can obtain this information from the overview page of **instance redis-a**:
