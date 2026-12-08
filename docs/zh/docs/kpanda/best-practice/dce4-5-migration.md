@@ -308,7 +308,7 @@ data:
 ```yaml
 annotations:
   dce.daocloud.io/parcel.net.type: calico
-  dce.daocloud.io/parcel.net.type: default-ipv4-ippool
+  dce.daocloud.io/parcel.net.value: default-ipv4-ippool
 ```
 
 ![DCE 4.0 服务](../images/4-5-calico-01.png)
