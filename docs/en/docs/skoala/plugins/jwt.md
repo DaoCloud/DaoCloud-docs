@@ -14,12 +14,11 @@ The microservice engine gateway supports JWT validation. Here"s how to use this 
 
     - Plugin name: The unique name of the JWKS used to identify the specific JWT policy (required)
     - Plugin type: Select JWT
-    - JWKS cache time: The caching time of the JWKS in memory. No repeated requests to the JWKS server will be made within the cache validity period.
+    - JWKS cache time: The time in seconds that JWKS is cached in memory. The JWKS server is not queried again during this period.
     - Token passthrough: Whether to send the JWT token information to the backend service
-    - JWKS cache time: The complete FQDN address of the JWT service returning the JWKS content (required)
     - Issuer: Token issuer authentication. If not filled, no verification will be performed.
     - Audiences: Token audiences. If not filled, no verification will be performed.
-    - Access address: The complete FQDN address of the JWT service returning the JWKS content (required)
+    - Access address: The URL of the JWKS service. IP addresses and domain names are supported; include the protocol prefix (required)
     - Timeout: Response timeout for the JWKS server. JWKS retrieval fails if it exceeds the timeout period.
     - Description: Description information of the plugin
 
