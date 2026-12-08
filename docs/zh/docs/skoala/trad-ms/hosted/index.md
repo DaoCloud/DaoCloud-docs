@@ -100,7 +100,7 @@
 
     ![进入删除页面](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete01.png)
 
-2. 输入注册中心的名称，点击 __移除__ 。
+2. 输入注册中心的名称，点击 __删除__ 。删除后，该注册中心及其所有数据将丢失，请谨慎操作。
 
     ![确认名称](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete02.png)
 

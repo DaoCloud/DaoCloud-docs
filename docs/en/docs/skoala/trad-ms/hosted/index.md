@@ -97,16 +97,19 @@ In basic information page to view the registry `Basic Info`, `Governance Info` (
 
 ## Delete
 
-1. In the __Hosted Registries__ page select need to delete the registry, on the right side click __ⵗ__ and select __Delete__ .
+1. On the __Hosted Registries__ page, select the registry to delete, click __ⵗ__ on the right, and select __Delete__ .
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete01.png)
 
-2. Enter a name for the registry and click __Delete__ .
+2. Follow the confirmation prompt in the dialog and click __Delete__ . Deleting the registry also deletes all of its data. Proceed with caution.
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete02.png)
 
+    The screenshot instructs you to type `DELETE`, although the input field shows a registry name. The confirmation prompt may vary by version.
+
 !!! note
 
+    Integrated registries support only removal, while hosted registries support only deletion:
 
     - Remove: The registry is removed from the DCE microservice engine. The original registry and data are not deleted. You can access the registry again later.
     - Delete: Deletes the registry and all the data in it. The registry cannot be used again. You need to create a new registry.
