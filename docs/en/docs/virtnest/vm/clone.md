@@ -18,7 +18,7 @@ The following prerequisites must be met before using the clone feature (the same
 
 ## Clone a Virtual Machine
 
-1. From the left navigation bar, click __Virtual Machines__ -> __Virtual Machines__ in turn to enter the list page, and click __┇__ on the right side of the list to perform the clone operation on a virtual machine that is not in an error state.
+1. From the left navigation bar, click __Virtual Machines__ -> __Virtual Machines__ to enter the list page. Click __┇__ to the right of a virtual machine that is not in an error state, and select __Clone__.
 
     <!-- ![Clone a virtual machine](../images/clone01.png) -->
 
