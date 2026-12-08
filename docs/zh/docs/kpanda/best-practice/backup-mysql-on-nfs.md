@@ -547,7 +547,7 @@ __main-cluster__ 作为备份数据的源集群， __recovery-cluster__ 集群�
 
     ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql03.png)
 
-4. 创建好备份计划之后页面会自动返回备份计划列表，找到新建的备份计划 __backup-mysq__ ，点击更多操作按钮 __...__ ，选择 __立即执行__ 执行新建的备份计划。
+4. 创建好备份计划之后页面会自动返回备份计划列表，找到新建的备份计划 __backup-mysql__ ，点击更多操作按钮 __...__ ，选择 __立即执行__ 执行新建的备份计划。
 
     ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql05.png)
 
@@ -568,16 +568,16 @@ __main-cluster__ 作为备份数据的源集群， __recovery-cluster__ 集群�
     - 名称： __restore-mysql__ （可以自定义）
     - 备份源集群： __main-cluster__ 
     - 备份计划： __backup-mysql__ 
-    - 备份点：default
+    - 备份点： __backup-mysql-202305__
     - 恢复目标集群： __recovery-cluster__ 
 
     ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql08.png)
   
-4. 刷新备份计划列表，等待备份计划执行完成。
+4. 点击 __确定__ ，刷新恢复列表，等待恢复完成。
 
 ## 验证数据是否成功恢复
 
-1. 登录 __recovery-cluster__ 集群的控制节点，查看 __mysql-deploy__ 负载是否已经成功备份到当前集群。
+1. 登录 __recovery-cluster__ 集群的控制节点，查看 __mysql-deploy__ 负载是否已经成功恢复到当前集群。
 
     ```bash
     kubectl get pod
