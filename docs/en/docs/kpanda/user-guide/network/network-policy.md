@@ -62,9 +62,9 @@ There are two ways to update network policies. You can either update them throug
 
 ## Deleting Network Policies
 
-There are two ways to delete network policies. You can delete network policies either through the form or by using a YAML file.
+There are two ways to delete a network policy:
 
-- On the network policy list page, find the policy you want to delete, and choose __Delete__ in the action column on the right to delete it via the form. Choose __Edit YAML__ to delete it using a YAML file.
+- On the network policy list page, find the policy you want to delete, choose __Delete__ in the action column on the right, and confirm the deletion.
 
 
-- Click the name of the network policy, then choose __Delete__ in the top right corner of the policy details page to delete it via the form. Choose __Edit YAML__ to delete it using a YAML file.
+- Click the name of the network policy, then choose __Delete__ in the top right corner of the policy details page and confirm the deletion.
