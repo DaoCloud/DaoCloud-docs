@@ -5,13 +5,13 @@ hide:
 
 # Middleware Data Services
 
-DCE 5.0 offers a comprehensive set of middleware solutions tailored for various application scenarios.
+DCE offers a comprehensive set of middleware solutions tailored for various application scenarios.
 These middleware services address data handling requirements and provide development and maintenance support.
 Install and enable these middleware components as needed to achieve optimal performance.
 
 !!! tip
 
-    Empower your applications with DCE 5.0 containerized middleware,
+    Empower your applications with DCE containerized middleware,
     enhancing database performance, enabling high availability, and providing robust scalability.
 
 <div class="grid cards" markdown>
@@ -39,6 +39,14 @@ Install and enable these middleware components as needed to achieve optimal perf
     - [View MinIO Logs](./minio/user-guide/insight-log-config.md)
     - [MinIO Instance Monitoring](./minio/user-guide/insight-log-config.md)
     - [MinIO Identity Management](./minio/user-guide/user-management.md)
+
+- :seaweedfs:{ .lg .middle } __SeaweedFS Object Storage__
+
+    ---
+
+    An open-source distributed storage system compatible with the S3 API, suitable for massive small files, object storage, and cloud native unstructured data.
+
+    - [What is SeaweedFS](./seaweedfs/intro/index.md)
 
 </div>
 
@@ -73,7 +81,7 @@ Install and enable these middleware components as needed to achieve optimal perf
 
     ---
 
-    DCE 5.0 uses containerization technology to run PostgreSQL instances in an isolated environment.
+    DCE uses containerization technology to run PostgreSQL instances in an isolated environment.
 
     - [What is PostgreSQL](./postgresql/intro/index.md)
     - [Create/Update/Delete PostgreSQL Instances](./postgresql/user-guide/create.md)
@@ -137,10 +145,8 @@ graph TD
     create -.-> monitor[Instance Monitoring]
     create -.-> migrate[Data Management<br/>Migration and Synchronization]
     create -.-> practice[Best Practices<br/>and Troubleshooting]
-
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class update,overview,monitor,migrate,practice plain
 ```
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

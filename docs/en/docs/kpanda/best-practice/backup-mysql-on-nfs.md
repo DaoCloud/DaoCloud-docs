@@ -1,11 +1,11 @@
 # Cross-Cluster Backup and Recovery of MySQL Application and Data
 
-This demonstration will show how to use the application backup feature in DCE 5.0 to
+This demonstration will show how to use the application backup feature in DCE to
 perform cross-cluster backup migration for a stateful application.
 
 !!! note
 
-    The current operator should have admin privileges on the DCE 5.0 platform.
+    The current operator should have admin privileges on the DCE platform.
 
 ## Prepare the Demonstration Environment
 
@@ -543,9 +543,9 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
 1. Add a unique label, __backup=mysql__ , to the MySQL application and PVC data. This will facilitate resource selection during backup.
 
     ```
-    kubectl label deploy mysql-deploy backup=mysql #为 __mysql-deploy__ 负载添加标签
-    kubectl label pod mysql-deploy-5d6f94cb5c-gkrks backup=mysql #为 mysql pod 添加标签
-    kubectl label pvc mydata backup=mysql #为 mysql 的 pvc 添加标签
+    kubectl label deploy mysql-deploy backup=mysql # Add a label to the __mysql-deploy__ workload
+    kubectl label pod mysql-deploy-5d6f94cb5c-gkrks backup=mysql # Add a label to the mysql pod
+    kubectl label pvc mydata backup=mysql # Add a label to the mysql PVC
     ```
 
 2. Refer to the steps described in [Application Backup](../user-guide/backup/deployment.md#application-backup) and the parameters below to create an application backup.
@@ -557,7 +557,7 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql03.png)
 
-3. After creating the backup plan, the page will automatically return to the backup plan list. Find the newly created backup plan __backup-mysq__ and click the more options button __ ...__ in the plan. Select "Run Now" to execute the newly created backup plan.
+3. After creating the backup plan, the page will automatically return to the backup plan list. Find the newly created backup plan __backup-mysql__ and click the more options button __...__ in the plan. Select "Run Now" to execute the newly created backup plan.
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql05.png)
 
@@ -565,7 +565,7 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
 
 ## Cross-Cluster Recovery of MySQL Application and Data
 
-1. Log in to the DCE 5.0 platform and select __Container Management__ -> __Backup & Restore__ -> __Application Backup__ from the left navigation menu.
+1. Log in to the DCE platform and select __Container Management__ -> __Backup & Restore__ -> __Application Backup__ from the left navigation menu.
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql06.png)
 
@@ -578,22 +578,22 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
    - Name: __restore-mysql__ (can be customized)
    - Backup Source Cluster: __main-cluster__ 
    - Backup Plan: __backup-mysql__ 
-   - Backup Point: default
+   - Backup Point: __backup-mysql-202305__
    - Recovery Target Cluster: __recovery-cluster__ 
 
    ![img](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/mysql08.png)
 
-4. Refresh the backup plan list and wait for the backup plan execution to complete.
+4. Click __Confirm__, refresh the recovery list, and wait for the recovery to complete.
 
-## 验证数据是否成功恢复
+## Verify Whether the Data Is Restored Successfully
 
-1. 登录 __recovery-cluster__ 集群的控制节点，查看 __mysql-deploy__ 负载是否已经成功备份到当前集群。
+1. Log in to the control node of the __recovery-cluster__ cluster and check whether the __mysql-deploy__ workload has been successfully restored to the current cluster.
 
     ```bash
     kubectl get pod
     ```
 
-    Expected output如下：
+    The expected output is as follows:
     
     ```
     NAME                               READY   STATUS    RESTARTS   AGE
@@ -606,7 +606,7 @@ Refer to the [Install Velero Plugin](../user-guide/backup/install-velero.md) doc
     kubectl exec deploy/mysql-deploy -- mysql -uroot -pdangerous -e "SELECT * FROM test.users;"
     ```
 
-    Expected output如下：
+    The expected output is as follows:
     ```
     [root@g-master1 ~]# kubectl exec deploy/mysql-deploy -- mysql -uroot -pdangerous -e "SELECT * FROM test.users;"
     mysql: [Warning] Using a password on the command line interface can be insecure.

@@ -1,8 +1,8 @@
 # 终端设备管理
 
-DCE 5.0 云边协同支持对终端设备的基本信息、孪生属性、标签、访问配置进行编辑修改操作。
+DCE 云边协同支持对终端设备的基本信息、孪生属性、标签、访问配置进行编辑修改操作。
 
-!!1 note
+!!! note
 
     仅在终端设备和边缘节点解除绑定状态下，才能对终端设备进行编辑操作。
 
@@ -26,9 +26,9 @@ DCE 5.0 云边协同支持对终端设备的基本信息、孪生属性、标签
 2. 点击属性列表右上角 __新增孪生属性__ 或在列表的右侧点击三个点 __┇__ ，在弹出菜单中选择 __编辑__ 、 __删除__ 。
 3. 在对应操作的弹框页，点击 __确定__ 按钮，完成孪生属性的新增、编辑、删除操作。
 
-![编辑孪生属性](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-02.png)
+![新增孪生属性（线圈寄存器）](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-02.png)
 
-![编辑孪生属性](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-03.png)
+![新增孪生属性（保持寄存器）](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/manage-device-03.png)
 
 ## 修改标签
 
@@ -46,7 +46,7 @@ DCE 5.0 云边协同支持对终端设备的基本信息、孪生属性、标签
 操作步骤如下：
 
 1. 在设备详情页，选择 __访问配置__ 页签。
-2. 点击标签列表右上角 __编辑__ 按钮。
+2. 点击访问配置页签右上角的 __编辑__ 按钮。
 3. 在编辑弹框，修改访问配置内容。
 4. 点击 __确定__ 按钮，完成设备访问配置修改操作。
 

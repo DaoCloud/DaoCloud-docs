@@ -5,7 +5,7 @@ Date: 2024-01-19
 
 # Application Backup
 
-This article explains how to backup applications in DCE 5.0. The demo application used in this tutorial is called __dao-2048__ , which is a deployment.
+This article explains how to backup applications in DCE. The demo application used in this tutorial is called __dao-2048__ , which is a deployment.
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ Follow the steps below to backup the deployment __dao-2048__ .
 
     ![Backup Resource](../../images/backupd20483.png)
 
-4. Refer to the instructions below to set the backup execution frequency, and then click __Next__ .
+4. Refer to the instructions below to set the backup execution frequency.
 
     - Backup Frequency: Set the time period for task execution based on minutes, hours, days, weeks, and months. Support custom Cron expressions with numbers and `*` , **after inputting the expression, the meaning of the current expression will be prompted**. For detailed expression syntax rules, refer to [Cron Schedule Syntax](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#cron-schedule-syntax).
     - Retention Time (days): Set the storage time of backup resources, the default is 30 days, and will be deleted after expiration.
@@ -60,3 +60,7 @@ Follow the steps below to backup the deployment __dao-2048__ .
 6. At this point, the __Last Execution State__ of the cluster will change to __in progress__ . After the backup is complete, you can click the name of the backup plan to view the details of the backup plan.
 
     ![Backup Details](../../images/backupd20486.png)
+
+!!! note
+
+    If the status of a Job-type workload is **Completed**, it cannot be backed up.

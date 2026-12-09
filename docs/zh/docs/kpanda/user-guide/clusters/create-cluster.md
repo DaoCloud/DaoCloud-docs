@@ -6,13 +6,13 @@ hide:
 
 # 创建工作集群
 
-在 DCE 5.0 容器管理模块中，[集群角色](cluster-role.md)分四类：全局服务集群、管理集群、工作集群、接入集群。
+在 DCE 容器管理模块中，[集群角色](cluster-role.md)分四类：全局服务集群、管理集群、工作集群、接入集群。
 其中，接入集群只能从第三方厂商接入，参见[接入集群](./integrate-cluster.md)。
 
 本页介绍如何创建工作集群，默认情况下，新建工作集群的工作节点 OS 类型和 CPU 架构需要与全局服务集群保持一致。
 如需使用区别于全局服务集群 OS 或架构的节点创建集群，参阅[在 CentOS 管理平台上创建 Ubuntu 工作集群](../../best-practice/create-ubuntu-on-centos-platform.md)进行创建。
 
-推荐使用 [DCE 5.0 支持的操作系统](../../../install/commercial/deploy-requirements.md)来创建集群。
+推荐使用 [DCE 支持的操作系统](../../../install/commercial/deploy-requirements.md)来创建集群。
 如您本地节点不在上述支持范围，可参考[在非主流操作系统上创建集群](../../best-practice/use-otherlinux-create-custer.md)进行创建。
 
 ## 前提条件
@@ -20,8 +20,8 @@ hide:
 创建集群之前需要满足一定的前提条件：
 
 - 根据业务需求准备一定数量的节点，且节点 OS 类型和 CPU 架构一致。
-- 推荐 Kubernetes 版本 1.29.5，具体版本范围，参阅 [DCE 5.0 集群版本支持体系](./cluster-version.md)，
-  目前最新版 DCE 5.0 支持自建工作集群版本范围在 `v1.28.0-v1.30.2`。如需创建低版本的集群，请参考[集群版本支持范围](./cluster-version.md)、[部署与升级 Kubean 向下兼容版本](../../best-practice/kubean-low-version.md)。
+- 推荐 Kubernetes 版本 1.29.5，具体版本范围，参阅 [DCE 集群版本支持体系](./cluster-version.md)，
+  目前最新版 DCE 支持自建工作集群版本范围在 `v1.28.0-v1.30.2`。如需创建低版本的集群，请参考[集群版本支持范围](./cluster-version.md)、[部署与升级 Kubean 向下兼容版本](../../best-practice/kubean-low-version.md)。
 - 目标主机需要允许 IPv4 转发。如果 Pod 和 Service 使用的是 IPv6，则目标服务器需要允许 IPv6 转发。
 - DCE 暂不提供对防火墙的管理功能，您需要预先自行定义目标主机防火墙规则。为了避免创建集群的过程中出现问题，建议禁用目标主机的防火墙。
 - 参阅[节点可用性检查](../nodes/node-check.md)。
@@ -43,16 +43,15 @@ hide:
 
 1. 填写节点配置信息，并点击 __节点检查__ 。如果检查通过则继续下一步操作；如果检查未通过，则更新 __节点信息__ 并再次执行检查。
 
-    - 控制节点规格：配置集群控制节点数量，推荐使用3个及以上节点作为控制节点，以保证集群的高可用.
-    - 认证方式：选择通过用户名/密码还是公私钥访问节点。
-
-        > 如果使用公私钥方式访问节点，需要预先配置节点的 SSH 密钥。参阅[使用 SSH 密钥认证节点](../nodes/node-authentication.md)。
-
-    - 使用统一的密码：开启后集群中所有节点的访问密码都相同，需要在下方输入访问所有节点的统一密码。如果关闭，则可以为每个节点设置单独的用户名和密码。
-    - 节点信息：填写节点名称、IP 地址、用户名和密码。
-    - 批量上传：下载提供的 CSV 模板（包含字段：主机名、IP地址、用户名、密码、节点角色），填写需要接入的节点信息.上传后，新控制节点信息将自动覆盖到 IP 地址为空的控制节点信息，新工作节点信息将自动添加到列表末尾。
-    - 自定义参数：设置变量控制 Ansible 与远程主机交互。可设置变量参考[连接到主机：行为清单参数](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html#connecting-to-hosts-behavioral-inventory-parameters)
-    - NTP 时间同步：开启后会自动同步各个节点上的时间，需要提供 NTP 服务器地址。
+    | 配置项 | 说明 |
+    | --- | --- |
+    | 控制节点规格 | 配置集群控制节点数量。推荐使用 3 个及以上节点作为控制节点，以保证集群的高可用。 |
+    | 认证方式 | 选择通过用户名/密码还是公私钥访问节点。使用公私钥方式时，需预先配置节点的 SSH 密钥，参阅[使用 SSH 密钥认证节点](../nodes/node-authentication.md)。 |
+    | 使用统一的密码 | 开启后，集群中所有节点使用相同的访问密码，需在下方输入该密码；关闭后，可为每个节点设置单独的用户名和密码。 |
+    | 节点信息 | 填写节点名称、IP 地址、用户名和密码。 |
+    | 批量上传 | 下载 CSV 模板（包含主机名、IP 地址、用户名、密码和节点角色），填写节点信息后上传。上传后，新控制节点信息会自动覆盖 IP 地址为空的控制节点信息，新工作节点信息会自动添加到列表末尾。 |
+    | 自定义参数 | 设置用于控制 Ansible 与远程主机交互的变量。可设置变量参阅[连接到主机：行为清单参数](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html#connecting-to-hosts-behavioral-inventory-parameters)。 |
+    | NTP 时间同步 | 开启后自动同步各节点的时间，需提供 NTP 服务器地址。 |
 
     ![节点配置](../images/createnew01.png)
 
@@ -73,13 +72,15 @@ hide:
 
 1. 填写高级配置信息，并点击 __确定__ 。
 
-    - __kubelet_max_pods__ ：设置每个节点的最大 Pod 数量，默认为 110 个。
-    - __hostname_overide__ ：重置主机名，建议使用默认值，采用系统默认生成的名称作为主机名称。
-    - __kubernetes_audit__ ：Kubernetes 的审计日志，默认开启。
-    - __auto_renew_certificate__ ：在每月第一个星期一自动更新 Kubernetes 控制平面证书，默认开启。
-    - __disable_firewalld&ufw__ ：禁用防火墙，避免节点在安装过程中无法被访问。
-    - __Insecure_registries__ ：私有镜像仓库配置。使用私有镜像仓库创建集群时，为了避免证书问题导致容器引擎拒绝访问，需要在这里填写私有镜像仓库地址，以绕过容器引擎的证书认证而获取镜像。
-    - __yum_repos__ ：填写 Yum 源仓库地址。离线环境下，默认给出的地址选项仅供参考，请根据实际情况填写。
+    | 参数 | 说明 |
+    | --- | --- |
+    | `kubelet_max_pods` | 设置每个节点的最大 Pod 数量，默认为 110 个。 |
+    | `override_system_hostname` | 重置主机名，建议使用默认值，采用系统默认生成的名称作为主机名称。 |
+    | `kubernetes_audit` | Kubernetes 的审计日志，默认开启。 |
+    | `auto_renew_certificate` | 在每月第一个星期一自动更新 Kubernetes 控制平面证书，默认开启。 |
+    | `disable_firewalld&ufw` | 禁用防火墙，避免节点在安装过程中无法被访问。 |
+    | `Insecure_registries` | 私有镜像仓库配置。使用私有镜像仓库创建集群时，为避免证书问题导致容器引擎拒绝访问，需填写私有镜像仓库地址，以绕过容器引擎的证书认证并获取镜像。 |
+    | `yum_repos` | 填写 Yum 源仓库地址。离线环境下，默认给出的地址选项仅供参考，请根据实际情况填写。 |
 
     ![高级配置](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/creatnew06.png)
 

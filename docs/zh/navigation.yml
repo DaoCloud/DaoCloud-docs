@@ -1,50 +1,60 @@
 # Page tree
 nav:
-  - DaoCloud 官网: https://www.daocloud.io/
-  - 产品文档:
-      - 文档导航: dce/index.md
+  - 首页: https://docs.daocloud.io/
+  - DaoCloud Enterprise:
+      - 概览: dce/index.md
       - 探索和安装:
           - 产品介绍:
               - 申请社区免费体验: dce/license0.md
               - 功能和优势: dce/features.md
               - 适用场景: dce/scenario.md
               - 我们是 K8s 认证服务商: dce/kcsp.md
-              - DCE 5.0 Release Notes:
-                  - v0.38.0-20260131 发布: dce/dce-rn/20260131.md
-                  - v0.37.0-20251231 发布: dce/dce-rn/20251231.md
-                  - v0.36.0-20251130 发布: dce/dce-rn/20251130.md
-                  - v0.35.0-20251031 发布: dce/dce-rn/20251031.md
-                  - v0.34.0-20250930 发布: dce/dce-rn/20250930.md
-                  - v0.33.0-20250831 发布: dce/dce-rn/20250831.md
-                  - v0.32.0-20250731 发布: dce/dce-rn/20250731.md
-                  - v0.31.0-20250630 发布: dce/dce-rn/20250630.md
-                  - v0.30.0-20250530 发布: dce/dce-rn/20250530.md
-                  - v0.29.0-20250430 发布: dce/dce-rn/20250430.md
-                  - v0.28.0-20250331 发布: dce/dce-rn/20250331.md
-                  - v0.27.0-20250228 发布: dce/dce-rn/20250228.md
-                  - v0.26.0-20250131 发布: dce/dce-rn/20250131.md
-                  - v0.25.0-20241231 发布: dce/dce-rn/20241231.md
-                  - v0.24.0-20241130 发布: dce/dce-rn/20241130.md
-                  - v0.23.0-20241030 发布: dce/dce-rn/20241030.md
-                  - v0.22.0-20240930 发布: dce/dce-rn/20240930.md
-                  - v0.21.0-20240830 发布: dce/dce-rn/20240830.md
-                  - v0.20.0-20240730 发布: dce/dce-rn/20240730.md
-                  - v0.19.0-20240630 发布: dce/dce-rn/20240630.md
-                  - v0.18.0-20240530 发布: dce/dce-rn/20240530.md
-                  - v0.17.0-20240430 发布: dce/dce-rn/20240430.md
-                  - v0.16.0-20240330 发布: dce/dce-rn/20240330.md
-                  - v0.15.0-20240130 发布: dce/dce-rn/20240130.md
-                  - v0.14.0-20231231 发布: dce/dce-rn/20231231.md
-                  - v0.13.0-20231130 发布: dce/dce-rn/20231130.md
-                  - v0.12.0-20231031 发布: dce/dce-rn/20231031.md
-                  - v0.11.0-20230831 发布: dce/dce-rn/20230831.md
-                  - v0.10.0-20230731 发布: dce/dce-rn/20230731.md
-                  - v0.9.0-20230630 发布: dce/dce-rn/20230630.md
-                  - v0.8.0-20230531 发布: dce/dce-rn/20230531.md
-              - DCE 5.0 Roadmap: dce/roadmap.md
+              - Release Notes:
+                  - 索引: dce/dce-rn/index.md
+                  - v0.46.0-20261031 发布: dce/dce-rn/20261031.md
+                  - v0.45.0-20260930 发布: dce/dce-rn/20260930.md
+                  - v0.44.0-20260831 发布: dce/dce-rn/20260831.md
+                  - v0.43.0-20260731 发布: dce/dce-rn/20260731.md
+                  - 更多历史发布:
+                      - v0.42.0-20260630 发布: dce/dce-rn/20260630.md
+                      - v0.41.0-20260531 发布: dce/dce-rn/20260531.md
+                      - v0.40.0-20260430 发布: dce/dce-rn/20260430.md
+                      - v0.39.0-20260331 发布: dce/dce-rn/20260331.md
+                      - v0.38.0-20260131 发布: dce/dce-rn/20260131.md
+                      - v0.37.0-20251231 发布: dce/dce-rn/20251231.md
+                      - v0.36.0-20251130 发布: dce/dce-rn/20251130.md
+                      - v0.35.0-20251031 发布: dce/dce-rn/20251031.md
+                      - v0.34.0-20250930 发布: dce/dce-rn/20250930.md
+                      - v0.33.0-20250831 发布: dce/dce-rn/20250831.md
+                      - v0.32.0-20250731 发布: dce/dce-rn/20250731.md
+                      - v0.31.0-20250630 发布: dce/dce-rn/20250630.md
+                      - v0.30.0-20250530 发布: dce/dce-rn/20250530.md
+                      - v0.29.0-20250430 发布: dce/dce-rn/20250430.md
+                      - v0.28.0-20250331 发布: dce/dce-rn/20250331.md
+                      - v0.27.0-20250228 发布: dce/dce-rn/20250228.md
+                      - v0.26.0-20250131 发布: dce/dce-rn/20250131.md
+                      - v0.25.0-20241231 发布: dce/dce-rn/20241231.md
+                      - v0.24.0-20241130 发布: dce/dce-rn/20241130.md
+                      - v0.23.0-20241030 发布: dce/dce-rn/20241030.md
+                      - v0.22.0-20240930 发布: dce/dce-rn/20240930.md
+                      - v0.21.0-20240830 发布: dce/dce-rn/20240830.md
+                      - v0.20.0-20240730 发布: dce/dce-rn/20240730.md
+                      - v0.19.0-20240630 发布: dce/dce-rn/20240630.md
+                      - v0.18.0-20240530 发布: dce/dce-rn/20240530.md
+                      - v0.17.0-20240430 发布: dce/dce-rn/20240430.md
+                      - v0.16.0-20240330 发布: dce/dce-rn/20240330.md
+                      - v0.15.0-20240130 发布: dce/dce-rn/20240130.md
+                      - v0.14.0-20231231 发布: dce/dce-rn/20231231.md
+                      - v0.13.0-20231130 发布: dce/dce-rn/20231130.md
+                      - v0.12.0-20231031 发布: dce/dce-rn/20231031.md
+                      - v0.11.0-20230831 发布: dce/dce-rn/20230831.md
+                      - v0.10.0-20230731 发布: dce/dce-rn/20230731.md
+                      - v0.9.0-20230630 发布: dce/dce-rn/20230630.md
+                      - v0.8.0-20230531 发布: dce/dce-rn/20230531.md
+              - DCE Roadmap: dce/roadmap.md
               - DaoCloud 产品支持政策: dce/support.md
               - 云原生词汇: dce/terms.md
-          - 安装教程:
+          - 安装 DCE:
               - 安装简介: install/index.md
               - 安装依赖项: install/install-tools.md
               - 安装社区版:
@@ -73,6 +83,7 @@ nav:
                   - OpenShift OCP: install/k8s-install/ocp-install-dce5.0.md
                   - 阿里云 ECS: install/k8s-install/ecs-install-dce5.0.md
               - 在不同操作系统上安装:
+                  - 支持的操作系统: install/os-install/index.md
                   - UOS V20 (1020a): install/os-install/uos-v20-install-dce5.0.md
                   - Oracle Linux R9/R8 U1: install/os-install/oracleLinux-install-dce5.0.md
                   - TencentOS Server 3.1: install/os-install/TencentOS-install-dce5.0.md
@@ -82,8 +93,9 @@ nav:
                   - 轻量化部署裁剪方案验证: install/light-install/light-install-solution.md
                   - 安装器实现轻量化部署: install/light-install/install-light.md
               - 升级:
-                  - 升级 DCE 5.0 组件: install/upgrade.md
+                  - 升级 DCE 组件: install/upgrade.md
                   - 标准版升级白金版: install/evolve.md
+                  - 升级注意事项: install/upgrade-notes.md
               - 卸载和导入:
                   - 卸载: install/uninstall.md
                   - 导入离线资源: install/import.md
@@ -92,7 +104,7 @@ nav:
                   - 集群部署模式使用场景: install/commercial/scenarios.md
                   - Global 集群实践:
                       - etcd 采用host模式与控制面分离: install/best-practices/etcd-host-deploy.md
-                      - DCE 5.0 一体机部署: install/best-practices/all-in-one-machine.md
+                      - DCE 一体机部署: install/best-practices/all-in-one-machine.md
                   - 火种节点实践:
                       - 火种节点高可用方案: install/best-practices/thinder-ha.md
                       - 火种节点备份与还原: install/best-practices/thinder-restore.md
@@ -107,7 +119,7 @@ nav:
                   - 不停机迁移集群操作系统: install/best-practices/replace-os.md
               - 安装器 Release Notes: install/release-notes.md
           - 最佳实践: dce/bphome.md
-          - 常见问题: dce/faq.md
+          - DCE 常见问题: dce/faq.md
       - 工作台:
           - 应用工作台:
               - 介绍:
@@ -303,7 +315,7 @@ nav:
                   - 创建路由: kpanda/user-guide/network/create-ingress.md
                   - 网络策略: kpanda/user-guide/network/network-policy.md
                   - 网络配置: network/config/index.md
-              - 自定义资源: kpanda/user-guide/custom-resources/create.md
+              - 自定义资源: kpanda/user-guide/crd/create.md
               - 容器存储:
                   - 数据卷声明: kpanda/user-guide/storage/pvc.md
                   - 数据卷: kpanda/user-guide/storage/pv.md
@@ -349,9 +361,11 @@ nav:
                   - 权限体系介绍: kpanda/user-guide/permissions/permission-brief.md
                   - 集群和命名空间授权: kpanda/user-guide/permissions/cluster-ns-auth.md
                   - 增加容器管理内置权限点: kpanda/user-guide/permissions/custom-kpanda-role.md
+                  - 减少容器管理内置权限点: kpanda/user-guide/permissions/reduce-kpanda-role.md
               - GPU 管理:
                   - GPU 管理概述: kpanda/user-guide/gpu/index.md
                   - GPU 支持矩阵: kpanda/user-guide/gpu/gpu_matrix.md
+                  - 异构 GPU 接入指南: kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU 管理:
                       - NVIDIA GPU模式说明: kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -365,6 +379,7 @@ nav:
                       - NVIDIA GPU整卡模式: kpanda/user-guide/gpu/nvidia/full_gpu_userguide.md
                       - NVIDIA vGPU模式:
                           - 安装 vGPU Addon: kpanda/user-guide/gpu/nvidia/vgpu/vgpu_addon.md
+                          - 安装商业版 vGPU Addon: kpanda/user-guide/gpu/nvidia/vgpu/busi-hami.md
                           - 使用 NVIDIA vGPU: kpanda/user-guide/gpu/nvidia/vgpu/vgpu_user.md
                           - 构建 vGPU 显存超配镜像: kpanda/user-guide/gpu/nvidia/vgpu/hami.md
                           - 如何让集群纳管指定的 GPU 卡: kpanda/user-guide/gpu/nvidia/vgpu/manage_somegpu.md
@@ -427,9 +442,9 @@ nav:
                   - 什么是多云编排: kairship/intro/index.md
                   - 功能特性: kairship/intro/features.md
                   - 产品架构: kairship/intro/architecture.md
-                  - 常见问题: kairship/intro/faq.md
                   - 离线升级: kairship/intro/offline-upgrade.md
                   - Release Notes: kairship/intro/release-notes.md
+                  - 常见问题: kairship/intro/faq.md
               - 工作空间: kairship/workspace.md
               - 多云实例:
                   - 实例详情: kairship/instance/index.md
@@ -507,10 +522,10 @@ nav:
               - 介绍:
                   - 什么是容器网络: network/intro/index.md
                   - 背景和挑战: network/intro/background.md
-                  - 网络组件: network/modules/modules.md
+                  - 网络组件: network/modules/index.md
                   - 离线升级云原生网络: network/intro/offline.md
                   - Release Notes: network/intro/release-notes.md
-                  - 网络组件已知问题: network/intro/issues.md
+                  - 网络组件 FAQ: network/intro/issues.md
               - 网络规划:
                   - 网卡规划: network/plans/ethplan.md
                   - 网络规划: network/plans/netplan.md
@@ -574,7 +589,7 @@ nav:
               - 集成 EgressGateway:
                   - 介绍: network/modules/egressgateway/index.md
                   - Release Notes: network/modules/egressgateway/release-notes.md
-                  - 在 DCE 5.0 上安装运行:
+                  - 在 DCE 上安装运行:
                       - 安装: network/modules/egressgateway/install.md
                       - 创建网关实例: network/modules/egressgateway/create_eg.md
                       - 创建网关策略: network/modules/egressgateway/create-egpolicy.md
@@ -630,6 +645,8 @@ nav:
                   - 上传限制: network/modules/ingress-nginx/upload.md
                   - 镜像流量: network/modules/ingress-nginx/mirror.md
                   - 重定向: network/modules/ingress-nginx/redirect.md
+                  - 迁移到 Higress 或 kgateway: network/modules/ingress-nginx/migrate-to-higress-or-kgateway.md
+                  - 排障指南: network/modules/ingress-nginx/troubleshooting.md
               - 集成 Higress:
                   - 介绍: network/modules/higress/index.md
                   - 安装: network/modules/higress/install.md
@@ -664,10 +681,10 @@ nav:
                   - 阿里云运行 Cilium: network/modules/aliyun-terway/aliyun-cilium.md
                   - 常见问题: network/modules/aliyun-terway/Q_A.md
               - 集成 Unifabric:
-                  - Unifabric 概述: network/modules/unifabric/index.md
-                  - Release Notes: network/modules/unifabric/release-notes.md
-                  - 安装 Unifabric: network/modules/unifabric/install.md
-                  - RDMA 延时监控使用指南: network/modules/unifabric/features/RdmaLatencyDetection.md
+                  - 介绍: network/modules/unifabric/index.md
+                  - 安装:
+                      - 全局集群安装 Spiderfabric: network/modules/unifabric/install-spiderfabric.md
+                      - 工作集群安装 Unifabric: network/modules/unifabric/install-unifabric.md
           - 云原生存储:
               - 介绍:
                   - 什么是云原生存储: storage/index.md
@@ -759,6 +776,7 @@ nav:
                   - 通过 NodePort 多终端访问虚拟机: virtnest/quickstart/nodeport.md
                   - 虚拟机详情: virtnest/quickstart/detail.md
               - 虚拟机管理:
+                  - 虚拟机管理概览: virtnest/vm/index.md
                   - 创建密钥: virtnest/vm/create-secret.md
                   - 克隆虚拟机: virtnest/vm/clone.md
                   - 快照管理: virtnest/vm/snapshot.md
@@ -794,7 +812,8 @@ nav:
                   - 产品优势: insight/intro/benefits.md
                   - 应用场景: insight/intro/scenarios.md
                   - 权限说明: insight/intro/permission.md
-                  - Release Notes: insight/intro/release-notes.md
+                  - 可观测 Release Notes: insight/intro/release-notes.md
+                  - 仪表盘 Release Notes: ipavo/intro/release-notes.md
               - 快速入门:
                   - 部署资源规划:
                       - insight/quickstart/res-plan/index.md
@@ -815,6 +834,7 @@ nav:
                       - OpenShift 4.x: insight/quickstart/other/install-agent-on-ocp.md
               - 开始观测:
                   - OpenTelemetry 观测:
+                      - insight/quickstart/otel/index.md
                       - 使用OTel赋予应用可观测: insight/quickstart/otel/otel.md
                       - Operator无侵入增强应用: insight/quickstart/otel/operator.md
                       - 向Insight发送链路数据: insight/quickstart/otel/send_tracing_to_insight.md
@@ -826,6 +846,7 @@ nav:
                       - 已有JVM指标的Java应用对接可观测性: insight/quickstart/otel/java/jvm-monitor/legacy-jvm.md
                       - 将 TraceId 和 SpanId 写入 Java 应用日志: insight/quickstart/otel/java/mdc.md
                   - Golang 应用观测:
+                      - insight/quickstart/otel/golang/index.md
                       - OTel SDK增强Go应用: insight/quickstart/otel/golang/golang.md
                       - 将 TraceId 和 SpanId 写入 Golang 应用日志: insight/quickstart/otel/golang/traceid_logs.md
                   - 其他观测技术集成:
@@ -833,10 +854,12 @@ nav:
                       - 使用OTel接收 SkyWalking 链路数据: insight/best-practice/sw-to-otel.md
                       - 接入 Nginx Ingress 的链路追踪: insight/best-practice/ingress-otel.md
               - 仪表盘:
+                  - insight/user-guide/dashboard/index.md
                   - 概览: insight/user-guide/dashboard/overview.md
                   - 仪表盘: insight/user-guide/dashboard/dashboard.md
                   - 导入自定义仪表盘: insight/user-guide/dashboard/import-dashboard.md
               - 基础设施:
+                  - insight/user-guide/infra/index.md
                   - 集群监控: insight/user-guide/infra/cluster.md
                   - 节点监控: insight/user-guide/infra/node.md
                   - 命名空间监控: insight/user-guide/infra/namespace.md
@@ -846,6 +869,7 @@ nav:
               - 指标: insight/user-guide/data-query/metric.md
               - 日志: insight/user-guide/data-query/log.md
               - 链路追踪:
+                  - insight/user-guide/trace/index.md
                   - 服务拓扑: insight/user-guide/trace/topology.md
                   - 服务: insight/user-guide/trace/service.md
                   - 调用链: insight/user-guide/trace/trace.md
@@ -860,16 +884,19 @@ nav:
                   - 告警静默: insight/user-guide/alert-center/silent.md
                   - 告警抑制: insight/user-guide/alert-center/inhibition.md
               - 数据采集:
+                  - insight/user-guide/collection-manag/index.md
                   - 采集管理: insight/user-guide/collection-manag/collection-manag.md
                   - 服务监控: insight/user-guide/collection-manag/service-monitor.md
                   - 采集组件insight-agent状态: insight/user-guide/collection-manag/agent-status.md
               - 系统配置:
+                  - insight/user-guide/system-config/index.md
                   - 系统组件: insight/user-guide/system-config/system-component.md
                   - 系统配置: insight/user-guide/system-config/system-config.md
                   - 修改配置: insight/user-guide/system-config/modify-config.md
               - 网络监控:
                   - 集成 DeepFlow: insight/best-practice/integration_deepflow.md
               - 参考文档:
+                  - insight/reference/index.md
                   - 可观性参考指标说明: insight/reference/used-metric-in-insight.md
                   - Insight Grafana 持久化到数据库: insight/best-practice/grafana-use-db.md
                   - 自定义探测方式: insight/user-guide/collection-manag/probe-module.md
@@ -885,15 +912,17 @@ nav:
                   - 利用 Kafka 与 Elasticsearch 流式架构应对超大规模日志方案: insight/best-practice/insight-kafka.md 
                   - 开启链路指标告警规则与自定义链路告警规则: insight/reference/span-metrics-alert.md
               - 兼容性测试:
+                  - insight/compati-test/index.md
                   - Kubernetes 兼容性测试: insight/compati-test/k8s-compatibility.md
                   - Rancher 兼容性测试: insight/compati-test/rancher-compatibility.md
                   - Openshift 兼容性测试: insight/compati-test/ocp-compatibility.md
               - 常见问题:
+                  - insight/faq/index.md
                   - 链路数据的时钟偏移: insight/faq/traceclockskew.md
                   - 日志采集排障指南: insight/best-practice/debug-log.md
                   - 链路采集排障指南: insight/best-practice/debug-trace.md
                   - 使用 Insight 定位异常: insight/best-practice/find_root_cause.md
-                  - Elasticsearch 数据塞满时如何操作: insight/faq/expand-once-es-full.md
+                  - ES 数据塞满时如何操作: insight/faq/expand-once-es-full.md
                   - 容器日志黑名单: insight/faq/ignore-pod-log-collect.md
                   - Prometheus 集群标签配置: insight/faq/alertinfo-trans-clusterid-to-name.md
                   - Insight 告警通知开启 v1alpha2: insight/faq/alertnotify-enable-v2api.md
@@ -934,6 +963,7 @@ nav:
                   - 注册配置中心:
                       - 托管注册中心: skoala/trad-ms/hosted/index.md
                       - 服务对接规范:
+                          - 介绍: skoala/standard/index.md
                           - 接入 Sentinel: skoala/standard/sentinel.md
                           - 接入 Nacos SDK: skoala/standard/nacos.md
                           - 接入 Sentinel 监控能力: skoala/standard/monitor.md
@@ -965,22 +995,23 @@ nav:
                       - 微服务管理: skoala/trad-ms/integrated/manage-service.md
                       - 链路追踪: skoala/trad-ms/integrated/trace.md
               - 插件中心:
-                  - 介绍: skoala/plugins/intro.md
+                  - 介绍: skoala/plugins/index.md
                   - 插件应用:
-                      - 云原生微服务使用JWT插件: skoala/best-practice/plugins/jwt.md
-                      - 云原生网关使用JWT插件: skoala/best-practice/jwt.md
-                      - 云原生网关认证服务器:
-                          - skoala/best-practice/auth-server.md
-                          - 接入 AK/SK 认证 : skoala/best-practice/ak-sk-demo.md
-                          - 接入 OIDC 认证 : skoala/best-practice/OIDC-auth.md
-                      - 云原生网关接入限流服务器: skoala/best-practice/global-ratelimit.md
+                      - 微服务 JWT 插件: skoala/plugins/jwt-ms.md
+                      - 网关 JWT 插件: skoala/plugins/jwt.md
+                      - 认证服务器:
+                          - 接入认证服务器: skoala/plugins/auth-server.md
+                          - 接入 AK/SK 认证 : skoala/plugins/ak-sk-demo.md
+                          - 接入 OIDC 认证 : skoala/plugins/OIDC-auth.md
+                      - 接入限流服务器: skoala/plugins/global-ratelimit.md
                   - 自定义插件示例:
-                      - caching: skoala/best-practice/envoy-extproc-caching-demo-go.md
-                      - anti: skoala/best-practice/envoy-extproc-anti-demo-go.md
-                      - crc32: skoala/best-practice/envoy-extproc-crc32-check-demo-go.md
-                      - conv: skoala/best-practice/envoy-extproc-method-conv-demo-go.md
-                      - payloadlimit: skoala/best-practice/envoy-extproc-payloadlimit-demo-go.md
+                      - caching: skoala/plugins/envoy-extproc-caching-demo-go.md
+                      - anti: skoala/plugins/envoy-extproc-anti-demo-go.md
+                      - crc32: skoala/plugins/envoy-extproc-crc32-check-demo-go.md
+                      - conv: skoala/plugins/envoy-extproc-method-conv-demo-go.md
+                      - payloadlimit: skoala/plugins/envoy-extproc-payloadlimit-demo-go.md
               - 最佳实践:
+                  - 介绍: skoala/best-practice/index.md
                   - 微服务治理应用示例: skoala/best-practice/use-skoala-01.md
                   - API 策略配置示例: skoala/best-practice/gateway02.md
                   - 通过网关访问微服务: skoala/best-practice/gateway01.md
@@ -1006,13 +1037,13 @@ nav:
                   - 服务网格权限说明: ghippo/permissions/mspider.md
                   - 服务网格应用接入规范: mspider/intro/app-spec.md
                   - 系统组件及架构:
-                      - 网格架构: mspider/intro/comp-archi-ui/architect.md
+                      - 网格架构: mspider/intro/comp-archi-ui/index.md
                       - 网格控制面组件: mspider/intro/comp-archi-ui/cp-component.md
                       - 系统命名空间: mspider/intro/comp-archi-ui/namespaces.md
                       - UI 支持的特性: mspider/intro/comp-archi-ui/features-on-ui.md
                   - Istio与K8s版本对应情况: mspider/intro/istio-k8s.md
                   - 网格漏洞修复标准与计划: mspider/intro/sla.md
-                  - 常见问题: mspider/intro/faq.md
+                  - 常见问题 FAQ: mspider/intro/faq.md
                   - Release Notes: mspider/intro/release-notes.md
               - 安装、配置和升级:
                   - 安装部署网格: mspider/install/install.md
@@ -1170,6 +1201,9 @@ nav:
                       - 查看实例详情: middleware/minio/user-guide/view.md
                       - MinIO 的身份管理: middleware/minio/user-guide/user-management.md
                   - MinIO 灾备方案: middleware/minio/best-pratice/minio-replication.md
+              - SeaweedFS 对象存储:
+                  - 介绍:
+                      - 什么是 SeaweedFS: middleware/seaweedfs/intro/index.md
               - MongoDB 数据库:
                   - 介绍:
                       - 什么是 MongoDB: middleware/mongodb/intro/index.md
@@ -1282,107 +1316,6 @@ nav:
                       - 更新 RocketMQ 实例: middleware/rocketmq/quick-start/update-rocketmq.md
                   - 最佳实践:
                       - RocketMQ 跨集群高可用: middleware/rocketmq/best-pratice/singleclustercrosszone.md
-      - 云原生 AI:
-          - ClawOS 智能体:
-              - 介绍: clawos/index.md
-              - 安装: clawos/install.md
-              - 快速入门: clawos/quickstart.md
-              - 飞书集成: clawos/feishu.md
-              - 常见问题: clawos/faq.md
-          - AI Lab:
-              - 介绍:
-                  - 什么是 AI Lab: baize/intro/index.md
-                  - 安装 AI Lab 组件: baize/intro/install.md
-                  - 首次使用: baize/intro/first.md
-                  - Release Notes: baize/intro/release-notes.md
-              - 开发控制台:
-                  - 介绍: baize/developer/index.md
-                  - 快速入门: baize/developer/quick-start.md
-                  - 使用Notebook开发环境:
-                      - 创建 Notebook: baize/developer/notebooks/create.md
-                      - 启动和暂停 Notebook: baize/developer/notebooks/start-pause.md
-                      - Notebook 工作负载: baize/developer/notebooks/view.md
-                      - 删除 Notebook: baize/developer/notebooks/delete.md
-                      - SSH 访问 Notebook: baize/developer/notebooks/notebook-with-ssh.md
-                      - Notebook 中使用环境: baize/developer/notebooks/notebook-with-envs.md
-                      - 定制Notebook环境镜像: baize/developer/notebooks/customize-notebook-image.md
-                      - baizectl 命令行工具: baize/developer/notebooks/baizectl.md
-                      - baizess 换源工具: baize/developer/notebooks/baizess.md
-                      - Notebook闲置超时关机: baize/developer/notebooks/notebook-auto-close.md
-                      - Notebook Docker 功能: baize/developer/notebooks/notebook-with-dind.md
-                  - 任务管理:
-                      - 创建任务: baize/developer/jobs/create.md
-                      - 创建 Pytorch 任务: baize/developer/jobs/pytorch.md
-                      - 创建 Tensorflow 任务: baize/developer/jobs/tensorflow.md
-                      - 创建 MPI 任务: baize/developer/jobs/mpi.md
-                      - 创建 MXNet 任务: baize/developer/jobs/mxnet.md
-                      - 创建 PaddlePaddle 任务: baize/developer/jobs/paddle.md
-                      - 删除任务: baize/developer/jobs/delete.md
-                      - 查看任务负载: baize/developer/jobs/view.md
-                      - 任务分析: baize/developer/jobs/tensorboard.md
-                  - 数据管理:
-                      - 数据集列表: baize/developer/dataset/create-use-delete.md
-                      - 环境依赖: baize/developer/dataset/environments.md
-                      - 数据标注: baize/developer/dataset/labeling.md
-                  - 模型服务:
-                      - 模型列表: baize/developer/inference/model-create.md
-                      - 模型支持情况: baize/developer/inference/models.md
-                      - 推理服务:
-                          - 创建 Triton 推理服务: baize/developer/inference/triton-inference.md
-                          - 创建 vLLM 推理服务: baize/developer/inference/vllm-inference.md
-              - 运维管理:
-                  - 介绍: baize/oam/index.md
-                  - 资源池管理:
-                      - 创建资源池: baize/oam/resource/create.md
-                      - 管理资源池: baize/oam/resource/manage.md
-                  - 队列管理:
-                      - 创建队列: baize/oam/queue/create.md
-                      - 删除队列: baize/oam/queue/delete.md
-                  - GPU 信息: baize/oam/gpu.md
-              - 最佳实践:
-                  - 部署 NFS 做数据集预热: baize/best-practice/deploy-nfs-in-worker.md
-                  - 更新 Notebook 内置镜像: baize/best-practice/change-notebook-image.md
-                  - Checkpoint机制及用法: baize/best-practice/checkpoint.md
-                  - 拓扑感知调度训练任务: baize/best-practice/train-with-tas.md
-                  - 使用AI Lab微调ChatGLM3: baize/best-practice/finetunel-llm.md
-                  - 提交DeepSpeed训练任务: baize/best-practice/train-with-deepspeed.md
-                  - 训练任务增加调度器选项: baize/best-practice/add-scheduler.md
-                  - 部署 Label Studio: baize/best-practice/label-studio.md
-              - 故障排查:
-                  - 故障排查索引: baize/troubleshoot/index.md
-                  - 集群下拉列表中找不到集群: baize/troubleshoot/cluster-not-found.md
-                  - Notebook不受队列配额控制: baize/troubleshoot/notebook-not-controlled-by-quotas.md
-                  - 队列初始化失败: baize/troubleshoot/local-queue-initialization-failed.md
-          - 大模型服务平台:
-              - 介绍:
-                  - 什么是大模型服务平台: hydra/intro/index.md
-                  - Release Notes: hydra/intro/release-notes.md
-                  - 部署大模型服务平台: hydra/intro/deploy-ws.md
-                  - 离线升级大模型服务平台: hydra/intro/offline-upgrade.md
-              - 普通用户视图:
-                  - 模型广场: hydra/index.md
-                  - 模型体验: hydra/exp.md
-                  - 模型部署:
-                      - hydra/deploy/index.md
-                      - 部署新模型: hydra/deploy/deploy.md
-                      - 使用 Dataset 管理模型文件: hydra/dataset.md
-                  - 文件存储:
-                      - 创建文件存储: hydra/file-storage/storage.md
-                      - 管理文件: hydra/file-storage/file-manage.md
-                      - 远端文件预热: hydra/file-storage/file-preheat.md
-                      - 文件存储扩容: hydra/file-storage/file-scale.md
-                  - API Key 管理: hydra/apikey.md
-              - 运维管理:
-                  - 模型广场管理: hydra/oam/index.md
-                  - MaaS模型管理: hydra/oam/maas.md
-                  - 模型部署管理: hydra/oam/mdm.md
-              - 用户实践场景:
-                  - 示例场景介绍: hydra/user-guides/index.md
-                  - 在 VSCode 和 Cline 中使用: hydra/user-guides/cline-in-vscode.md
-                  - 在 Cherry Studio 中使用: hydra/user-guides/cherry-studio.md
-                  - 在 Bob Translate 中使用: hydra/user-guides/bob-translate.md
-                  - 在 LobeChat 中使用: hydra/user-guides/lobe-chat.md
-                  - 自定义大模型推理运行时: hydra/user-guides/custom-runtime.md
       - 边缘计算:
           - 云边协同:
               - 介绍:
@@ -1393,7 +1326,7 @@ nav:
                   - 基本概念: kant/intro/concepts.md
                   - Release Notes: kant/intro/release-notes.md
                   - 离线升级云边协同: kant/intro/offline-upgrade.md
-                  - 常见问题: kant/intro/faq.md
+                  - 常见问题 FAQ: kant/intro/faq.md
               - 边缘单元:
                   - 创建专有边缘单元: kant/user-guide/edge-unit/create-internal-unit.md
                   - 创建外接边缘单元: kant/user-guide/edge-unit/create-external-unit.md
@@ -1432,16 +1365,6 @@ nav:
                   - Modbus 设备接入实践: kant/best-practice/modbus-device-demo.md
                   - 智能设备控制: kant/best-practice/custom-device-control.md
                   - 开发设备驱动应用mapper: kant/best-practice/develop-device-mapper.md
-      - 设备:
-          - 设备管理:
-              - 介绍:
-                  - 什么是设备管理: topohub/intro/index.md
-                  - 安装设备管理组件: topohub/intro/install.md
-                  - 设备管理 Release Notes: topohub/intro/release-notes.md
-              - 设备:
-                  - 接入设备: topohub/device/index.md
-                  - 批量接入设备: topohub/device/batch-access.md
-                  - 管理设备: topohub/device/manage-device.md
       - 管理:
           - 全局管理:
               - 介绍:
@@ -1449,13 +1372,17 @@ nav:
                   - 功能特性: ghippo/intro/features.md
                   - 常见术语: ghippo/intro/glossary.md
                   - Release Notes: ghippo/intro/release-notes.md
+                  - 常见问题 FAQ: ghippo/intro/faq.md
               - 安装、登录和升级:
+                  - ghippo/install/index.md
                   - 离线升级全局管理: ghippo/install/offline-install.md
                   - 自定义反向代理服务器地址: ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: ghippo/install/user-isolation.md
+                  - 安装前使用 OEM 镜像定制全局管理: ghippo/install/oem.md
                   - 国密网关: ghippo/install/gm-gateway.md
                   - 登录: ghippo/install/login.md
               - 用户与访问控制:
+                  - ghippo/user-guide/access-control/index.md
                   - 什么是用户与访问控制: ghippo/user-guide/access-control/iam.md
                   - 用户: ghippo/user-guide/access-control/user.md
                   - 用户组: ghippo/user-guide/access-control/group.md
@@ -1472,7 +1399,8 @@ nav:
                       - ghippo/user-guide/access-control/docking.md
                       - Webhook: ghippo/user-guide/access-control/webhook.md
               - 工作空间与层级:
-                  - ghippo/user-guide/workspace/ws-folder.md
+                  - ghippo/user-guide/workspace/index.md
+                  - 工作空间与层级: ghippo/user-guide/workspace/ws-folder.md
                   - 创建和删除工作空间: ghippo/user-guide/workspace/workspace.md
                   - 工作空间权限: ghippo/user-guide/workspace/ws-permission.md
                   - 创建和删除文件夹: ghippo/user-guide/workspace/folders.md
@@ -1481,11 +1409,13 @@ nav:
                   - 资源组与共享资源的区别: ghippo/user-guide/workspace/res-gp-and-shared-res.md
                   - 资源绑定权限说明: ghippo/user-guide/workspace/wsbind-permission.md
               - 审计日志:
+                  - ghippo/user-guide/audit/index.md
                   - 采集 K8s 审计日志: ghippo/user-guide/audit/open-audit.md
                   - 生成 K8s 审计日志: ghippo/user-guide/audit/open-k8s-audit.md
                   - 下载和导出审计日志: ghippo/user-guide/audit/audit-log.md
                   - 获取审计日志源IP: ghippo/user-guide/audit/source-ip.md
                   - 审计项汇总:
+                      - ghippo/user-guide/audit/gproduct-audit/index.md
                       - 应用工作台审计项: ghippo/user-guide/audit/gproduct-audit/amamba.md
                       - 容器管理审计项: ghippo/user-guide/audit/gproduct-audit/kpanda.md
                       - 多云编排审计项: ghippo/user-guide/audit/gproduct-audit/kairship.md
@@ -1502,29 +1432,35 @@ nav:
                   - ghippo/user-guide/report-billing/index.md
                   - 报表管理: ghippo/user-guide/report-billing/report.md
                   - 离线升级运营管理: ghippo/user-guide/report-billing/gmagpie-offline-install.md
+                  - 配置统计时区: ghippo/user-guide/report-billing/statistic-timezone.md
                   - 计费计量: ghippo/user-guide/report-billing/billing.md
                   - GPU 指标自定义配置: ghippo/user-guide/report-billing/gpu-metrics-config.md
                   - 历史数据重算: ghippo/user-guide/report-billing/report-recalculation.md
               - 平台设置:
+                  - ghippo/user-guide/platform-setting/index.md
                   - 安全策略: ghippo/user-guide/platform-setting/security.md
                   - 邮箱服务器设置: ghippo/user-guide/platform-setting/mail-server.md
                   - 外观定制: ghippo/user-guide/platform-setting/appearance.md
                   - 关于平台: ghippo/user-guide/platform-setting/about.md
                   - 密码重置: ghippo/user-guide/password.md
               - 个人中心:
+                  - ghippo/user-guide/personal-center/index.md
                   - 安全设置: ghippo/user-guide/personal-center/security-setting.md
                   - 双因子认证: ghippo/user-guide/personal-center/2fa.md
                   - 访问密钥: ghippo/user-guide/personal-center/accesstoken.md
                   - SSH 公钥: ghippo/user-guide/personal-center/ssh-key.md
                   - 语言设置: ghippo/user-guide/personal-center/language.md
               - 各模块权限说明:
+                  - ghippo/permissions/index.md
                   - 容器管理权限说明: ghippo/permissions/kpanda.md
                   - 微服务引擎权限说明: ghippo/permissions/skoala.md
                   - 应用工作台权限说明: ghippo/permissions/amamba.md
                   - 服务网格权限说明: ghippo/permissions/mspider.md
                   - 中间件服务权限说明: ghippo/permissions/mcamel.md
                   - AI Lab 权限说明: ghippo/permissions/baize.md
+                  - ClawOS 权限说明: ghippo/permissions/clawos.md
               - 最佳实践:
+                  - ghippo/best-practice/index.md
                   - 工作空间最佳实践: ghippo/best-practice/ws-best-practice.md
                   - 工作空间绑定命名空间: ghippo/best-practice/ws-to-ns.md
                   - 单集群分配给多个工作空间: ghippo/best-practice/cluster-for-multiws.md
@@ -1532,53 +1468,39 @@ nav:
                   - 普通用户授权规划: ghippo/best-practice/authz-plan.md
                   - 超大型企业的架构管理: ghippo/best-practice/super-group.md
                   - GProduct 对接全局管理:
-                      - ghippo/best-practice/gproduct/intro.md
+                      - ghippo/best-practice/gproduct/index.md
                       - 接入导航栏: ghippo/best-practice/gproduct/nav.md
                       - 接入路由和登录认证: ghippo/best-practice/gproduct/route-auth.md
                   - 集成与被集成(OEM IN/OUT):
-                      - OEM IN(客户系统集成到 DCE 5.0): ghippo/best-practice/oem/oem-in.md
-                      - OEM OUT(DCE 5.0 集成到客户系统): ghippo/best-practice/oem/oem-out.md
-                      - 定制 DCE 5.0 对接 IdP: ghippo/best-practice/oem/custom-idp.md
+                      - ghippo/best-practice/oem/index.md
+                      - OEM IN(客户系统集成到 DCE): ghippo/best-practice/oem/oem-in.md
+                      - OEM OUT(DCE 集成到客户系统): ghippo/best-practice/oem/oem-out.md
+                      - 定制 DCE 对接 IdP: ghippo/best-practice/oem/custom-idp.md
                       - Keycloak 自定义 IdP: ghippo/best-practice/oem/keycloak-idp.md
                   - 定制导航栏:
                       - 定制导航栏: ghippo/best-practice/menu/navigator.md
                       - 基于权限显示/隐藏导航栏菜单: ghippo/best-practice/menu/menu-display-or-hiding.md
                   - 系统消息: ghippo/best-practice/system-message.md
-              - 故障排查:
-                  - ingressgateway 无法启动: ghippo/troubleshooting/ghippo01.md
-                  - 登录报错 401 或 403: ghippo/troubleshooting/ghippo02.md
-                  - keycloak 无法启动: ghippo/troubleshooting/ghippo03.md
-                  - 单独升级全局管理时失败: ghippo/troubleshooting/ghippo04.md
-  - 视频教程:
-      - 索引: videos/index.md
-      - 入门:
-          - 安装教程: videos/install.md
-          - 场景化视频: videos/use-cases.md
-      - 工作台:
-          - 应用工作台: videos/amamba.md
-      - 容器:
-          - 容器管理: videos/kpanda.md
-          - 多云编排: videos/kairship.md
-          - 镜像仓库: videos/kangaroo.md
-          - 容器网络: videos/network.md
-          - 虚拟机: videos/virtnest.md
-      - 微服务:
-          - 可观测性: videos/insight.md
-          - 微服务引擎: videos/skoala.md
-          - 服务网格: videos/mspider.md
-      - 数据服务:
-          - 中间件: videos/mcamel.md
-      - 云原生 AI:
-          - AI Lab: videos/baize.md
-      - 边缘计算:
-          - 云边协同: videos/kant.md
-      - 管理:
-          - 全局管理: videos/ghippo.md
+          - 设备管理:
+              - 介绍:
+                  - 什么是设备管理: topohub/intro/index.md
+                  - 安装设备管理组件: topohub/intro/install.md
+                  - 设备管理 Release Notes: topohub/intro/release-notes.md
+              - 设备:
+                  - 接入设备: topohub/device/index.md
+                  - 批量接入设备: topohub/device/batch-access.md
+                  - 管理设备: topohub/device/manage-device.md
+          - DCE 小助手:
+              - copilot/dce-assistant/index.md
+              - 安装: copilot/dce-assistant/install.md
   - 下载中心:
-      - DaoCloud Enterprise 5.0:
-          - 导览页: download/index.md
-          - 下载 DCE 5.0 社区版: download/free/dce5-installer-history.md
-          - 下载 DCE 5.0 商业版: download/business/dce5-installer-history.md
+      - DaoCloud 下载站:
+          - download/index.md
+          - 下载 d.run Token 工厂效能平台: download/tf/index.md
+          - 下载 d.run AI 操作系统: download/drun/index.md
+          - 下载 DaoCloud Enterprise:
+              - 下载 DCE 社区版: download/free/dce5-installer-history.md
+              - 下载 DCE 商业版: download/business/dce5-installer-history.md
           - 下载 Addon 离线包: download/addon/history.md
           - 下载子模块:
               - 应用工作台: download/modules/amamba.md
@@ -1609,20 +1531,78 @@ nav:
                   - RocketMQ: download/modules/middleware/rocketmq.md
               - 云原生 AI:
                   - 大模型服务平台: download/modules/hydra.md
+                  - AI Lab: download/modules/baize.md
+                  - 推理加速: download/modules/inferx.md
+                  - ClawOS: download/modules/agentclaw.md
               - 云边协同: download/modules/kant.md
               - 全局&运营管理:
                   - 全局管理: download/modules/ghippo.md
                   - 运营管理: download/modules/gmagpie.md
+                  - 设备管理: download/modules/topohub.md
+  - 视频教程:
+      - 索引: videos/index.md
+      - DaoCloud Enterprise:
+          - 入门:
+              - 安装教程: videos/install.md
+              - 场景化视频: videos/use-cases.md
+          - 工作台:
+              - 应用工作台: videos/amamba.md
+          - 容器:
+              - 容器管理: videos/kpanda.md
+              - 多云编排: videos/kairship.md
+              - 镜像仓库: videos/kangaroo.md
+              - 容器网络: videos/network.md
+              - 虚拟机: videos/virtnest.md
+          - 微服务:
+              - 可观测性: videos/insight.md
+              - 微服务引擎: videos/skoala.md
+              - 服务网格: videos/mspider.md
+          - 数据服务:
+              - 中间件: videos/mcamel.md
+          - 云原生 AI:
+              - AI Lab: videos/baize.md
+          - 边缘计算:
+              - 云边协同: videos/kant.md
+          - 管理:
+              - 全局管理: videos/ghippo.md
+      - d.run:
+          - 注册与登录: videos/drun/login.md
+          - 算力云: videos/drun/zestu.md
+          - 大模型服务平台: videos/drun/models.md
+          - AI 应用: videos/drun/ai-app.md
+          - 费用中心: videos/drun/bills.md
   - 博客:
       - 博文索引: blogs/index.md
       - 2026:
+          - Kubernetes v1.38 抢先看: blogs/2026/k8s-v138-sneak-peek.md
+          - DaoCloud 八年 KubeCon 历程: blogs/2026/kubecon.md
+          - DaoCloud 助力宁波银行 AI 转型: blogs/2026/ningbo-bank.md
+          - Dynamo v1.5.0 发布: blogs/2026/dynamo-v1.5.0.md
+          - cgroup v1 已死: blogs/2026/kubernetes-node-swap-ai.md
+          - 节点交换内存提升 Pod 密度: blogs/2026/k8s-node-swap.md
+          - KubeCon China 2026指南: blogs/2026/kubecon-cn.md
+          - K8s v1.37 DRA 新变化: blogs/2026/k8s-dra.md
+          - vLLM-SR 七大工作组: blogs/2026/vllm-sr.md
+          - Agent 技能揭秘: blogs/2026/skills.md
+          - llm-d 中的 Token 感知路由: blogs/2026/token-aware.md
+          - 异构 GPU 上的国产算力优化实践: blogs/2026/optimize-gpu.md
+          - K8s v1.37 抢先看: blogs/2026/k8s-v137-seak.md
+          - GB300 NVL72 编排实践: blogs/2026/gb300.md
+          - 评估AI智能体的生产力: blogs/2026/ai-agent.md
+          - 别让 Token 变成新 KPI: blogs/2026/token-kpi.md
+          - AI Infra 的下一场硬仗: blogs/2026/use-gpu.md
+          - K8s 修正几个历史 CVE: blogs/2026/k8s-cve.md
+          - vLLM Elastic EP: blogs/2026/elastic-ep.md
+          - 服务端分片 List 与 Watch: blogs/2026/server-side-sharded-list-and-watch.md
+          - 2026下半年 AI Infra五大趋势: blogs/2026/ai-infra-trends.md
+          - Kubernetes v1.36 抢先一览: blogs/2026/k8s-136.md
           - DaoCloud 在 KubeCon 2026: blogs/2026/kubecon-eu.md
-          - DaoCloud 参与制定大模型推理加速等国家标准: blogs/2026/caict.md
+          - DaoCloud参与制定大模型推理加速等国家标准: blogs/2026/caict.md
           - OCI 正在悄悄「占领一切」: blogs/2026/oci.md
           - 拓扑感知调度让 AI 调度更智能: blogs/2026/topology-aware-scheduling.md
           - Kubernetes x JobSet 加速 AI: blogs/2026/jobset-ai-restart.md
       - 2025:
-          - DCE率先认证 AI Conformance: blogs/2025/ai-conformance.md
+          - DCE率先认证AI Conformance: blogs/2025/ai-conformance.md
           - Paco 连任 K8s 指导委员会: blogs/2025/paco-ksc.md
           - 聚焦 Kubernetes 指导委员会: blogs/2025/k8s-steering-spotlight.md
           - 开源文档的构建/运营/贡献: blogs/2025/open-source-doc.md
@@ -1677,7 +1657,7 @@ nav:
           - KWOK 介绍: blogs/2023/230301-kwok.md
           - 社区版涉及的开源项目: blogs/2023/230214-open-projects.md
           - DaoCloud 与 K8s: blogs/2023/230214-daocloud_k8s.md
-          - DCE 5.0 攻坚语录集: blogs/2023/230201-peter.md
+          - DCE 攻坚语录集: blogs/2023/230201-peter.md
           - 2023 年云原生预测: blogs/2023/230201-forecast.md
           - 让闲置算力跑起来: blogs/2023/230110-res-usage.md
       - 2022:
@@ -1700,50 +1680,47 @@ nav:
       - Ferry: community/ferry.md
       - HAMi: community/hami.md
       - HwameiStor: community/hwameistor.md
-      - KasmCloud: community/kasmcloud.md
       - Kdoctor: community/kdoctor.md
       - KLTS: community/klts.md
       - kube-node-tuning: community/kube-node-tuning.md
       - Kubean: community/kubean.md
       - KWOK: community/kwok.md
+      - MatrixHub: community/matrixhub.md
       - MirageDebug: community/miragedebug.md
       - Merbridge: community/merbridge.md
       - Piraeus: community/piraeus.md
       - Spiderpool: community/spiderpool.md
-      - 公开镜像加速: community/mirror.md
+      - Unifabric: community/unifabric.md
+      - 镜像加速站: community/mirror.md
       - DaoCloud 开源图标库: community/icons/index.md
-  - 云原生研究院:
-      - 社区要闻:
-          - 2025 云原生社区要闻: native/news/news-2025.md
-          - 2024 云原生社区要闻: native/news/news-2024.md
-          - 2023 云原生社区要闻: native/news/news-2023.md
-          - 2022 云原生社区要闻: native/news/news-2022.md
-      - 编写和贡献指南:
-          - Git 文档流程: native/git/index.md
-          - Git开启两步安全验证: native/git/2auth.md
-          - Git 常见问题: native/git/rebase.md
-          - 常用 Git 命令: native/git/cmd.md
-          - VSCode 编辑技巧: native/git/vscode.md
-          - GitLab i18n 翻译预览: native/git/ui-preview.md
-          - GitHub 混迹技巧: native/git/github.md
-          - Git 同步中英文档: native/git/lsync.md
-          - 文档站工作说明: native/git/works.md
-          - 维护 ChatBot: native/git/chatbot.md
-          - mdctl 批量生成 Docx: native/git/md-docx.md
-          - 视频剪辑帮助: native/git/video.md
-          - K8s 相关资源: native/git/k8s.md
-      - 行业洞察:
-          - 商业产品: native/commerce.md
-          - 开源项目: native/open.md
-      - 知识分享:
-          - 索引: native/knowledge/index.md
-          - 排障方案: native/knowledge/troubleshoot.md
-          - 最佳实践: native/knowledge/best-practice.md
-          - 工具推荐: native/knowledge/tools.md
-          - 产品选型: native/knowledge/products.md
-          - 前沿热点: native/knowledge/hot-spots.md
-          - 安全漏洞: native/knowledge/bugs.md
-          - 电子书: native/knowledge/ebooks.md
-          - 其他: native/knowledge/other.md
-  - 免费体验:
-      - 体验社区版: trial/index.md
+      - Kubean 集群集成 Karpenter AWS 弹性节点方案: native/knowledge/karpenter.md
+  - 模拟学院:
+    - game/index.md
+    - DaoCloud 工具:
+      - baizectl 命令: game/baizectl.md
+      - dce-cli 命令: game/dce-cli.md
+      - 安装器命令: game/dce-installer.md
+    - 容器与云原生:
+      - Docker 命令: game/docker.md
+      - Helm 命令: game/helm.md
+      - kubectl 命令: game/kubectl.md
+      - Kustomize 配置: game/kustomize.md
+      - YAML 配置: game/yaml.md
+    - AI 推理:
+      - Dynamo 命令: game/dynamo.md
+      - llm-d 命令: game/llm-d.md
+      - SGLang 命令: game/sglang.md
+      - vLLM 命令: game/vllm.md
+    - 开发与数据:
+      - Git 命令: game/git.md
+      - Go 语言: game/go.md
+      - Python 语言: game/python.md
+      - JSONPath及jq 查询: game/jsonpath.md
+      - PromQL 查询: game/promql.md
+      - SQL 查询: game/sql.md
+    - 系统与运维:
+      - Linux 命令: game/linux.md
+      - CRI 容器排障: game/cri.md
+      - CSI 存储排障: game/csi.md
+      - CNI 网络排障: game/network.md
+  - DaoCloud 官网: https://daocloud.io/

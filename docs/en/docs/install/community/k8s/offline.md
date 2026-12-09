@@ -31,10 +31,9 @@ This page will guide you to install DCE Community package offline in a standard 
 1. Find a machine with internet access and run the command below to download and extract the
    offline package (or download it from the [download center](../../../download/index.md)):
 
-    Take VERSION=v0.33.0 as an example.
-
     ```bash
-    export VERSION=v0.33.0
+    export VERSION=v0.46.0 # Change the version as required
+
     wget https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-community-$VERSION-amd64.tar
     tar -xvf offline-community-$VERSION-amd64.tar
     ```
@@ -44,7 +43,7 @@ This page will guide you to install DCE Community package offline in a standard 
     - For non-public cloud environments (VMs or physical machines), enable load balancing (Metallb) to avoid instability caused by NodePort due to changing node IPs. Carefully plan your network and set up 2 necessary VIPs. Here is a sample configuration:
 
         ```yaml title="clusterConfig.yaml"
-        apiVersion: provision.daocloud.io/v1alpha3
+        apiVersion: provision.daocloud.io/v1alpha4
         kind: ClusterConfig
         spec:
           loadBalancer:
@@ -66,7 +65,7 @@ This page will guide you to install DCE Community package offline in a standard 
     - For public cloud environments that provide Kubernetes load balancing through a pre-configured Cloud Controller Manager, use the following sample configuration:
 
         ```yaml title="clusterConfig.yaml"
-        apiVersion: provision.daocloud.io/v1alpha3
+        apiVersion: provision.daocloud.io/v1alpha4
         kind: ClusterConfig
         spec:
           loadBalancer:
@@ -86,7 +85,7 @@ This page will guide you to install DCE Community package offline in a standard 
     - If using NodePort to expose the console (only recommended for PoC), use the following sample configuration:
 
         ```yaml title="clusterConfig.yaml"
-        apiVersion: provision.daocloud.io/v1alpha3
+        apiVersion: provision.daocloud.io/v1alpha4
         kind: ClusterConfig
         spec:
           loadBalancer:
@@ -103,7 +102,7 @@ This page will guide you to install DCE Community package offline in a standard 
         2. Container registry
         3. Container registry address, must be http or https
 
-1. Install DCE 5.0.
+1. Install DCE.
 
     ```shell
     ./dce5-installer install-app -c clusterConfig.yaml
@@ -119,7 +118,7 @@ This page will guide you to install DCE Community package offline in a standard 
 
 1. After the installation is complete, the command line will prompt that the installation is successful. Congratulations!
     
-    Now you can use the **default account and password (admin/changeme)** to explore the new DCE 5.0 through the URL prompted on the screen!
+    Now you can use the **default account and password (admin/changeme)** to explore the new DCE through the URL prompted on the screen!
 
     ![success](https://docs.daocloud.io/daocloud-docs-images/docs/install/images/success.png)
 
@@ -127,6 +126,6 @@ This page will guide you to install DCE Community package offline in a standard 
 
         It's recommended to write down the prompted URL for your next visit.
 
-1. Before fully explore the features of DCE 5.0, you need to apply for a license.
+1. Before fully explore the features of DCE, you need to apply for a license.
    The Community package is provided for free. All you need to do is to
    [apply for a free license](../../../dce/license0.md).

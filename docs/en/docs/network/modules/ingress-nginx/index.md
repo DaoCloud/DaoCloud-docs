@@ -17,3 +17,8 @@ Ingress Nginx is an Ingress controller hosted by the official Kubernetes communi
 - [Logs](./log.md)
 - [Upload Limit](./upload.md)
 - [Mirror Traffic](./mirror.md)
+- [Troubleshooting](./troubleshooting.md)
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

@@ -1,29 +1,27 @@
 # Creating a Cluster on Non-Supported Operating Systems
 
-This document outlines how to create a worker cluster on an **unsupported OS** in offline mode. For the range of OS supported by DCE 5.0, refer to [DCE 5.0 Supported Operating Systems](../../install/commercial/deploy-requirements.md).
+This document outlines how to create a worker cluster on an **unsupported OS** in offline mode. For the range of OS supported by DCE, refer to [DCE Supported Operating Systems](../../install/commercial/deploy-requirements.md).
 
 The main process for creating a worker cluster on an unsupported OS in offline mode is illustrated in the diagram below:
 
-![Process](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/otherlinux.png)
+![Process for creating a cluster on a non-mainstream operating system](../images/otherlinux-flow.svg)
 
 Next, we will use the openAnolis operating system as an example to demonstrate how to create a cluster on a non-mainstream operating system.
 
 ## Prerequisites
 
-- DCE 5.0 Full Mode has been deployed following the documentation: [Offline Installation of DCE 5.0 Enterprise](../../install/commercial/start-install.md).
+- DCE Full Mode has been deployed following the documentation: [Offline Installation of DCE Enterprise](../../install/commercial/start-install.md).
 - At least one node with the same architecture and version that can connect to the internet.
 
-## Procedure
-
-### Online Node - Building an Offline Package
+## Online Node - Building an Offline Package
 
 Find an online environment with the same architecture and OS as the nodes in the target cluster. In this example, we will use [AnolisOS 8.8 GA](https://openanolis.cn/download). Run the following command to generate an offline __os-pkgs__ package:
 
 ```bash
 # Download relevant scripts and build os packages package
-$ curl -Lo ./pkgs.yml https://raw.githubusercontent.com/kubean-io/kubean/main/build/os-packages/others/pkgs.yml
-$ curl -Lo ./other_os_pkgs.sh https://raw.githubusercontent.com/kubean-io/kubean/main/build/os-packages/others/other_os_pkgs.sh && chmod +x other_os_pkgs.sh
-$ ./other_os_pkgs.sh build # Build the offline package
+curl -Lo ./pkgs.yml https://raw.githubusercontent.com/kubean-io/kubean/main/build/os-packages/others/pkgs.yml
+curl -Lo ./other_os_pkgs.sh https://raw.githubusercontent.com/kubean-io/kubean/main/build/os-packages/others/other_os_pkgs.sh && chmod +x other_os_pkgs.sh
+./other_os_pkgs.sh build # Build the offline package
 ```
 
 After executing the above command, you should have a compressed package named __os-pkgs-anolis-8.8.tar.gz__ in the current directory. The file structure in the current directory should look like this:
@@ -35,7 +33,7 @@ After executing the above command, you should have a compressed package named __
     └── os-pkgs-anolis-8.8.tar.gz
 ```
 
-### Offline Node - Installing the Offline Package
+## Offline Node - Installing the Offline Package
 
 Copy the three files generated on the online node ( __other_os_pkgs.sh__ , __pkgs.yml__ , and __os-pkgs-anolis-8.8.tar.gz__ ) to **all** nodes in the target cluster in the offline environment.
 
@@ -43,16 +41,16 @@ Login to any one of the nodes in the offline environment that is part of the tar
 
 ```bash
 # Configure environment variables
-$ export PKGS_YML_PATH=/root/workspace/os-pkgs/pkgs.yml # Path to the pkgs.yml file on the current offline node
-$ export PKGS_TAR_PATH=/root/workspace/os-pkgs/os-pkgs-anolis-8.8.tar.gz # Path to the os-pkgs-anolis-8.8.tar.gz file on the current offline node
-$ export SSH_USER=root # Username for the current offline node
-$ export SSH_PASS=dangerous # Password for the current offline node
-$ export HOST_IPS='172.30.41.168' # IP address of the current offline node
-$ ./other_os_pkgs.sh install # Install the offline package
+export PKGS_YML_PATH=/root/workspace/os-pkgs/pkgs.yml # Path to the pkgs.yml file on the current offline node
+export PKGS_TAR_PATH=/root/workspace/os-pkgs/os-pkgs-anolis-8.8.tar.gz # Path to the os-pkgs-anolis-8.8.tar.gz file on the current offline node
+export SSH_USER=root # Username for the current offline node
+export SSH_PASS=dangerous # Password for the current offline node
+export HOST_IPS='172.30.41.168' # IP address of the current offline node
+./other_os_pkgs.sh install # Install the offline package
 ```
 
 After executing the above command, wait for the interface to prompt: __All packages for node (X.X.X.X) have been installed__ , which indicates that the installation is complete.
 
-### Go to the User Interface to Create Cluster
+## Next Steps
 
 Refer to the documentation on [Creating a Worker Cluster](../user-guide/clusters/create-cluster.md) to create an openAnolis cluster.

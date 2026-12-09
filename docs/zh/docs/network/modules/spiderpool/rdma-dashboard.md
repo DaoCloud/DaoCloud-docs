@@ -57,7 +57,7 @@
 | RX Atomic Requests | 接收端收到的 原子操作（Atomic）请求的数量。 |
 | RX DCT Connect | 接收端处理的 DCT（Dynamic Connection Transport）连接请求的数量（传输模式 RC、UD、DCT 优缺点，见附表 1）。 |
 | Out of buffer | 由于关联的 QP（Queue Pair）缺少 WQE（Work Queue Element）而发生的数据包丢失数量。 |
-| Duplicate Reques | 接收到的数据包数量。重复请求指的是之前已经执行过的请求。 |
+| Duplicate Request | 接收到的数据包数量。重复请求指的是之前已经执行过的请求。 |
 | RNR NAK Retry Error | 接收到的 RNR NAK（Receiver Not Ready 拒绝确认）数据包数量。此时 QP 的重试次数限制未被超过。 |
 | Packet Seq Error | 接收到的 NAK（序列错误）数据包数量。此时 QP 的重试次数限制未被超过。（在 RDMA/InfiniBand 通信中，每个 Queue Pair (QP) 都有一个 可靠连接（RC）协议，用来保证数据可靠传输。发送方发出的每个包都有一个 序列号，接收方会检查序列号来保证包顺序和完整性。） |
 | Implied NAK SEQ Error | 请求方发送 ACK 的次数，其确认的 PSN（Packet Sequence Number）大于 RDMA Read 或响应所期望的 PSN。 |
@@ -68,8 +68,8 @@
 | Req Remote Invalid Request | 发送端检测到远端无效请求（Remote Invalid Request, RIR）错误的次数 |
 | Req detected Remote Access Errors | 发送端检测到远端访问（Remote Access）错误的次数。 |
 | Resp detected Remote Access Errors | 接收端检测到远端访问（Remote Access）错误的次数。 |
-| Resp CQE Flush Error | 接收端检测到完成队列元素（CQE）以 flushe 错误完成的次数。 |
-| Req CQE Flush Error | 发送端检测到完成队列元素（CQE）以 flushe 错误完成的次数。 |
+| Resp CQE Flush Error | 接收端检测到完成队列元素（CQE）以 flush 错误完成的次数。 |
+| Req CQE Flush Error | 发送端检测到完成队列元素（CQE）以 flush 错误完成的次数。 |
 | | |
 
 附表 1：传输模式 RC、UD、DCT 优缺点。
@@ -95,13 +95,13 @@
 
 ![RDMA Dashboard](../../images/rdma/rdma-docs13.png)
 
-该看板分为 3 个部分：
+该看板分为 4 个部分：
 
 - **Summary**
 
     | 面板名称 | 面板说明 |
     | ------ | ------- |
-    | Node Total (RDMA Capacity) | 具有 RMDA 能力的节点数量。 |
+    | Node Total (RDMA Capacity) | 具有 RDMA 能力的节点数量。 |
     | Workload Total (RDMA Capacity) | RDMA 工作负载数量统计。 |
     | Pod Total (RDMA Capacity) | RDMA Pod 数量看板。 |
 

@@ -66,9 +66,9 @@
 
 ## 集成 Jenkins
 
-说明：目前仅支持集成通过 DCE 5.0 平台安装的 Jenkins。
+说明：目前仅支持集成通过 DCE 平台安装的 Jenkins。
 
-1. 使用具有应用工作台管理员角色的用户登录 DCE 5.0 并进入应用工作台。
+1. 使用具有应用工作台管理员角色的用户登录 DCE 并进入应用工作台。
 
     ![完成创建](../../images/jenkins3.jpg)
 
@@ -128,13 +128,13 @@
 
         - 在 SonarQube 生成管理员令牌（Token），操作路径为：__My Account__ -> __Profile__ -> __Security__ -> __Generate__ -> __Copy__
 
-        - 添加凭据，类型选择 __Secret test__ ，Secret 输入 SonarQube 管理员令牌（Token），ID 不填会默认生成
+        - 添加凭据，类型选择 __Secret text__ ，Secret 输入 SonarQube 管理员令牌（Token），ID 不填会默认生成
 
         ![sonarqube](../../images/sonarqube.png)
 
     !!! note
 
-        如果想要将工作台已经集成的 SornarQube 更新到新的 Jenkins 的配置中，请务必保证名称一致。需要注意的是，Name不是集成的时候输入的名称，
+        如果想要将工作台已经集成的 SonarQube 更新到新的 Jenkins 的配置中，请务必保证名称一致。需要注意的是，Name 不是集成的时候输入的名称，
         需要在流水线的 SonarQube 配置步骤中下拉获取。
 
     ![SonarQube Name](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/amamba/images/install-jenkins07.png)

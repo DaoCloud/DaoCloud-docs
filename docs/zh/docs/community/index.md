@@ -3,11 +3,17 @@ hide:
   - toc
 ---
 
-# 开源社区
+# DaoCloud 开源项目
 
-!!! info
+「DaoCloud 道客」坚持开源共建，从云原生基础设施到 AI 算力与推理，
+项目覆盖 AI 模型与推理、GPU 与作业调度、编排与运行时、生命周期与交付、
+网络与服务网格、存储与数据、可观测与运维、测试与镜像分发等领域。
 
-    「DaoCloud 道客」开源生态启航！这些是 DCE 5.0 相关的开源项目。
+下图展示了 DaoCloud 道客开源项目的整体布局与参与方式（资料统计日期 2026.11.03）：
+
+![道客开源项目全景图](./images/opensource-portfolio.svg)
+
+## DaoCloud 自主开源项目
 
 <div class="grid cards" markdown>
 
@@ -19,7 +25,7 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./cloudtty.md)
 
--   :simple-wikipedia:{ .lg .middle } __Clusterpedia__ :simple-cncf: 已入选 CNCF Landscape 和 Sandbox
+-   :simple-wikipedia:{ .lg .middle } __Clusterpedia__ :simple-cncf: 已入选 CNCF Sandbox
 
     ---
 
@@ -27,7 +33,7 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./clusterpedia.md)
 
--   :simple-amazonapigateway:{ .lg .middle } __egressgateway__
+-   :material-gate:{ .lg .middle } __egressgateway__
 
     ---
 
@@ -35,34 +41,7 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./egress-gw.md)
 
--   :material-run-fast:{ .lg .middle } __Fast__
-
-    ---
-
-    基于 eBPF 实现的 Kubernetes CNI。目前已实现了以下两个功能：
-
-    - 基于 eBPF 的网络基本连通性
-    - 管理集群容器的 IP 地址
-
-    [:octicons-arrow-right-24: 了解更多](./fast.md)
-
--   :fontawesome-brands-trade-federation:{ .lg .middle } __FedState__
-
-    ---
-
-    赋能多云、多集群、多数据中心场景下的自动运维
-
-    [:octicons-arrow-right-24: 了解更多](./fedstate.md)
-
--   :material-ferry:{ .lg .middle } __Ferry__
-
-    ---
-
-    Kubernetes 多集群通信组件，消除多集群复杂度，让您就像管理一个单集群
-
-    [:octicons-arrow-right-24: 了解更多](./ferry.md)
-
--   :material-storage-tank:{ .lg .middle } __HwameiStor__ :simple-cncf: 已入选 CNCF Landscape 和 Sandbox
+-   :material-storage-tank:{ .lg .middle } __HwameiStor__ :simple-cncf: 已入选 CNCF Sandbox
 
     ---
 
@@ -70,13 +49,13 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./hwameistor.md)
 
--   :simple-kasasmart:{ .lg .middle } __KasmCloud__
+-   :melon:{ .lg .middle } __HAMi__ :simple-cncf: **已入选 CNCF Incubating** 👏
 
     ---
 
-    在 Kubernetes 中管理和运行 Actor、Provider 和 Link
+    一站式管控、切分、使用国内外的异构 GPU
 
-    [:octicons-arrow-right-24: Learn more](./kasmcloud.md)
+    [:octicons-arrow-right-24: 了解更多](./hami.md)
 
 -   :material-doctor:{ .lg .middle } __kdoctor__
 
@@ -118,11 +97,19 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./kwok.md)
 
--   :fontawesome-solid-bridge:{ .lg .middle } __Merbridge__ :simple-cncf: 已入选 CNCF Landscape 和 Sandbox
+-   :material-brain:{ .lg .middle } __MatrixHub__ :simple-cncf: 已入选 CNCF Sandbox
 
     ---
 
-    使用 eBPF 加速您的服务网格，就像利用虫洞在网络世界中穿梭，已入选 CNCF Landscape 和 Sandbox
+    企业级自托管 AI 模型仓库，Hugging Face 的私有化平替，为 vLLM、SGLang 和 Dynamo 加速模型分发
+
+    [:octicons-arrow-right-24: 了解更多](./matrixhub.md)
+
+-   :fontawesome-solid-bridge:{ .lg .middle } __Merbridge__ :simple-cncf: 已入选 CNCF Sandbox
+
+    ---
+
+    使用 eBPF 加速您的服务网格，就像利用虫洞在网络世界中穿梭，已入选 CNCF Sandbox
 
     [:octicons-arrow-right-24: 了解更多](./merbridge.md)
 
@@ -134,21 +121,29 @@ hide:
 
     [:octicons-arrow-right-24: 了解更多](./miragedebug.md)
 
--   :material-tape-drive:{ .lg .middle } __Piraeus__ :simple-cncf: 已入选 CNCF Landscape 和 Sandbox
+-   :material-tape-drive:{ .lg .middle } __Piraeus__ :simple-cncf: 已入选 CNCF Sandbox
 
     ---
 
     一个适用于 Kubernetes 的高性能、高可用、简单、安全且与云无关的存储解决方案
 
-    [:octicons-arrow-right-24: Learn more](./piraeus.md)
+    [:octicons-arrow-right-24: 了解更多](./piraeus.md)
 
--   :spider:{ .lg .middle } __Spiderpool__  :simple-cncf: 已入选 CNCF Landscape 和 Sandbox
+-   :spider:{ .lg .middle } __Spiderpool__  :simple-cncf: 已入选 CNCF Sandbox
 
     ---
 
-    云原生网络 Underlay 和 RDMA 网络方案，已入选 CNCF Landscape 和 Sandbox
+    云原生网络 Underlay 和 RDMA 网络方案，已入选 CNCF Sandbox
 
     [:octicons-arrow-right-24: 了解更多](./spiderpool.md)
+
+- :material-lan:{ .lg .middle } __Unifabric__
+
+    ---
+
+    面向 AI 高速网络的云原生可观测性平台：拓扑发现、RDMA/NVLink 流量归因、网络健康检查
+
+    [:octicons-arrow-right-24: 了解更多](./unifabric.md)
 
 -   :speedboat:{ .lg .middle } __公开镜像加速__
 
@@ -174,18 +169,16 @@ hide:
 
 !!! success
 
-    上述开源项目只是「DaoCloud 道客」技术的冰山一角，更多项目请拭目以待！
+    ![lfx-dev dashboard](./images/lfx-data.png)
 
     世界因技术而精彩，技术因分享而进步。
 
     **Think Different, Think Open Source!**
 
-![cncf logo](./images/cncf.png)
-
 <p align="center">
-Clusterpedia、HwameiStor、Merbridge、Spiderpool 和 Kubean 均已入选 <a href="https://www.cncf.io/sandbox-projects/">CNCF Sandbox</a>。
+HAMi 已入选 <a href="https://www.cncf.io/sandbox-projects/">CNCF Incubating</a>；Clusterpedia、HwameiStor、MatrixHub、Merbridge、Spiderpool 和 Kubean 均已入选 <a href="https://www.cncf.io/sandbox-projects/">CNCF Sandbox</a>。
 </p>
 
-[下载 DCE 5.0](../download/index.md){ .md-button .md-button--primary }
-[安装 DCE 5.0](../install/index.md){ .md-button .md-button--primary }
-[申请社区免费体验](../dce/license0.md){ .md-button .md-button--primary }
+[下载中心](https://docs.daocloud.io/download/){ .md-button }
+[了解 Token 工厂效能平台](https://docs.daocloud.io/tf/){ .md-button }
+[了解 d.run AI 操作系统](https://docs.daocloud.io/drun/){ .md-button }

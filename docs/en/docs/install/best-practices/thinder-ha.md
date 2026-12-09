@@ -109,24 +109,24 @@ Set up dnsServer information on the machine `xxx.xx.xx.192`. The following confi
     - If an external DNS service is used to resolve the domain name, make sure that the /etc/hosts file of each node, including the bootstrap node, does not contain the domain name configuration.
     - You can use the nslookup command to check the domain name resolution status. Make sure that each node, including the bootstrap node, can use nslookup to check the resolution status.
 
-### Install DCE 5.0 Based on External Domain Name Mode
+### Install DCE Based on External Domain Name Mode
 
 Overall architecture:
 
 ![dce01](../images/dce01.png)
 
-1. Refer to the installation process in [Offline Installation of DCE 5.0 Enterprise](../commercial/start-install.md)
+1. Refer to the installation process in [Offline Installation of DCE Enterprise](../commercial/start-install.md)
 
 1. Example of a well-defined clusterConfig file:
 
     ```yaml title="clusterConfig.yaml"
-    apiVersion: provision.daocloud.io/v1alpha3
+    apiVersion: provision.daocloud.io/v1alpha4
     kind: ClusterConfig
     metadata:
       creationTimestamp: null
     spec:
       clusterName: my-cluster
-      bootstrapNode: www.tinder-node-server.com # Based on external domain name mode
+      bootstrapNode: www.tinder-node-server.com # (1)!
     
       masterNodes:
         - nodeName: "g-master1"
@@ -142,12 +142,15 @@ Overall architecture:
     
       imagesAndCharts:
         type: builtin
-        additionalSSLSubjectAltName: "xxx.xx.xx.193" # Domain name resolved by the dns service
+        additionalSSLSubjectAltName: "xxx.xx.xx.193" # (2)!
     
       addonPackage:
       binaries:
         type: builtin
     ```
+
+    1. Based on external domain name mode
+    2. The domain name resolved by the DNS service
 
 1. Start the installation
 
@@ -162,7 +165,7 @@ Overall architecture:
 1. Check the hosts file of the global node and the configuration of the coredns pod. There should be no additional domain name configurations
 
     ```bash
-    cat /etc/hostes
+    cat /etc/hosts
     ```
   
     ![hosts](../images/hosts.png)
@@ -182,13 +185,13 @@ Overall architecture:
 1. Example of a well-defined clusterConfig file: Start the installation of the bootstrap node using IP mode (bootstrapNode is set to auto or the specific IP address of the bootstrap node)
 
     ```yaml title="clusterConfig.yaml"
-    apiVersion: provision.daocloud.io/v1alpha3
+    apiVersion: provision.daocloud.io/v1alpha4
     kind: ClusterConfig
     metadata:
       creationTimestamp: null
     spec:
       clusterName: my-cluster
-      bootstrapNode: 172.30.41.194 # IP-based mode
+      bootstrapNode: 172.30.41.194 # (1)!
     
       masterNodes:
         - nodeName: "g-master1"
@@ -204,11 +207,14 @@ Overall architecture:
     
       imagesAndCharts:
         type: builtin
-        additionalSSLSubjectAltName: "www.tinder-node-server.com" # Domain name resolved by the dns service
+        additionalSSLSubjectAltName: "www.tinder-node-server.com" # (2)!
       addonPackage:
       binaries:
         type: builtin
     ```
+
+    1. Based on IP mode
+    2. The domain name resolved by the DNS service
 
 1. Run specific steps `1,2,3,4,5` on the backup bootstrap node
 

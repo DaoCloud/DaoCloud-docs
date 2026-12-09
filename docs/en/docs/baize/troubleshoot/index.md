@@ -13,14 +13,17 @@ solutions for certain errors encountered during use.
 
 !!! warning
 
-    This documentation is only applicable to version DCE 5.0. If you encounter issues with
-    the use of AI Lab, please refer to this troubleshooting guide first.
+    If you encounter issues with AI Lab, please refer to this troubleshooting guide first.
 
-In DCE 5.0, the module name for AI Lab is `baize`,
-which offers one-stop solutions for model training, inference, model management, and more.
+The code name of AI Lab is `baize`. It offers one-stop solutions for model training,
+inference, model management, and more.
 
 ## Common Troubleshooting Cases
 
 - [Cluster Not Found in Drop-Down List](./cluster-not-found.md)
 - [Notebook Not Controlled by Queue Quotas](./notebook-not-controlled-by-quotas.md)
 - [Queue Initialization Failed](./local-queue-initialization-failed.md)
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

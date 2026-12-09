@@ -11,6 +11,20 @@ This page lists the Release Notes of the RabbitMQ message queue, so that you can
 
 *[mcamel-rabbitmq]: "mcamel" is the dev name for DaoCloud's middlewares, and "rabbitmq" is a message agent implemented on the basis of AMQP
 
+## 2026-04-30
+
+### v0.32.0
+
+- **Added** Japanese translation support for the frontend
+- **Upgraded** RabbitMQ to 4.1.8
+
+## 2026-03-31
+
+### v0.31.0
+
+- **Added** support for viewing RabbitMQ instances across all workspaces visible to the current user
+- **Improved** and adapted filtering criteria for the instance list
+
 ## 2025-12-31
 
 ### v0.30.0
@@ -34,6 +48,13 @@ This page lists the Release Notes of the RabbitMQ message queue, so that you can
 - **Fixed** an issue where configuration templates could not be created
 - **Fixed** an issue where the NodePort management service type did not take effect
 - **Upgraded** the RabbitMQ Operator to 4.4.1 to support RabbitMQ 4.0.5
+
+## 2025-08-31
+
+### v0.27.3
+
+- **Fixed** an issue where configuration templates could not be created
+- **Fixed** an issue where the NodePort management service did not take effect
 
 ## 2024-09-30
 

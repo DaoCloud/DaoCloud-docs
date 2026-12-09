@@ -9,9 +9,9 @@ hide:
 
 1. 进入 __微服务引擎__ -> __传统微服务__ -> __注册配置中心__ 模块，点击目标注册中心的名称。
 
-   ![插件中心](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/ns-1.png)
+    ![插件中心](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/ns-1.png)
 
-2. 在左侧导航栏点击 __插件中心__ ，在 __Mesh 治理__ 卡片上点击 __立即开启__ 。
+2. 在左侧导航栏点击 __治理能力__ ，在 __Mesh 治理__ 卡片上点击 __立即开启__ 。
 
     ![开启插件](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/mesh01.png)
 

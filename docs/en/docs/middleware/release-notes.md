@@ -11,6 +11,127 @@ This page summarizes all middleware module release notes.
 *[RabbitMQ]: A message broker supporting multiple protocols, ideal for building reliable asynchronous communication systems.  
 *[Redis]: A high-performance key-value store, widely used for caching, session management, and distributed locks.  
 *[RocketMQ]: A highly reliable and scalable distributed messaging middleware, suitable for transactional and ordered message scenarios.  
+*[SeaweedFS]: An open-source distributed object storage system compatible with the S3 API, suitable for massive small-file and cloud native unstructured data scenarios.
+
+## 2026-06-30
+
+### SeaweedFS v0.1.4
+
+- **Added** SeaweedFS lifecycle management
+- **Added** LevelDB2 support as the Filer Meta Store, with instance types returned in the Pod list
+- **Added** Master, Filer, and Volume ready counts (`pod_ready_num`) to the instance Pod list
+- **Added** database connectivity checks
+- **Added** Japanese translations for the frontend
+- **Fixed** instance status display issues
+- **Fixed** Dashboard display issues
+- **Fixed** API version issues in the OpenAPI documentation
+- **Fixed** UI display and version issues
+- **Improved** parameter validation, and simplified Filer and Master exposure and storage configurations
+- **Improved** sensitive field handling by automatically filling sensitive fields before validation to avoid repeated input
+- **Upgraded** SeaweedFS to 4.35, including intermediate versions 4.19, 4.20, 4.21, 4.22, and 4.25, and added e2e test cases
+
+## 2026-04-30
+
+### Elasticsearch v0.28.0
+
+- **Added** Japanese translation support for the frontend
+
+### Kafka v0.30.0
+
+- **Added** Enable Topic Operator (namespace scope)
+- **Added** Japanese translation support for the frontend
+
+### MinIO v0.25.0
+
+- **Added** Japanese translation support for the frontend
+- **Improved** Remove dependency on MinIO Operator API, switch to generating API types based on CRD YAML
+
+### MongoDB v0.20.0
+
+- **Added** Japanese translation support for the frontend
+
+### MySQL v0.30.1
+
+- **Fixed** an issue where mgr-operator did not retry when the k8s apiserver returned 429
+
+### PostgreSQL v0.22.0
+
+- **Added** support for PostgreSQL 16.2
+- **Added** Japanese translation support for the frontend
+
+### RabbitMQ v0.32.0
+
+- **Added** Japanese translation support for the frontend
+- **Upgraded** RabbitMQ to 4.1.8
+
+### Redis v0.31.0
+
+- **Added** Japanese translation support for the frontend
+
+### RocketMQ v0.19.0
+
+- **Added** Japanese translation support for the frontend
+
+## 2026-03-31
+
+### Elasticsearch v0.27.0
+
+- **Added** support for viewing Elasticsearch instances across all workspaces visible to the current user
+- **Fixed** security vulnerabilities by upgrading the Go version
+- **Improved** and adapted filtering criteria for the instance list
+
+### Kafka v0.29.0
+
+- **Added** support for viewing Kafka instances across all workspaces visible to the current user
+- **Fixed** an issue where Addon imports would fail
+- **Improved** and adapted filtering criteria for the instance list
+
+### MinIO v0.24.0
+
+- **Added** support for viewing MinIO instances across all workspaces visible to the current user
+- **Fixed** security vulnerabilities by upgrading the Go version
+- **Fixed** an issue where the instance status failed to accurately reflect the Pod status
+- **Improved** and adapted filtering criteria for the instance list
+
+### MongoDB v0.19.0
+
+- **Added** support for viewing MongoDB instances across all workspaces visible to the current user
+-  **Added** support for recording audit logs when modifying backup configurations
+- **Fixed** and mitigated **CVE-2025-14847** by disabling `mongod` zlib compression
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
+
+### MySQL v0.29.0
+
+- **Added** support for viewing MySQL instances across all workspaces visible to the current user
+- **Fixed** resource usage display by unifying the metric to `usage/limit` and correcting units
+- **Fixed** image issues for the **MGR operator** on ARM architecture
+- **Fixed** a bug regarding password referencing in the `phpmyadmin` YAML environment variables
+- **Fixed** incorrect CPU and memory usage units on the instance details page
+- **Improved** the update interface by adding parameter validation and refining the post-query verification process
+
+### PostgreSQL v0.21.0
+
+- **Fixed** an error where automatic backup set restoration would fail
+- **Fixed** timezone issues within CronJobs
+- **Fixed** security vulnerability **CVE-2025-68121** by upgrading the Go version
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
+
+### RabbitMQ v0.31.0
+
+- **Added** support for viewing RabbitMQ instances across all workspaces visible to the current user
+- **Improved** and adapted filtering criteria for the instance list
+
+### Redis v0.30.0
+
+- **Added** support for viewing Redis instances across all workspaces visible to the current user
+- **Fixed** topology diagram display issues occurring when shard slots are non-contiguous
+- **Fixed** security vulnerabilities by upgrading `helm-kubectl`
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
+
+### RocketMQ v0.18.0
+
+- **Added** support for viewing RocketMQ instances across all workspaces visible to the current user
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
 
 ## 2026-01-31
 

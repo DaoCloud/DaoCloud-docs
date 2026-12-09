@@ -4,7 +4,7 @@
 
 ## 前提条件
 
-在 DCE 5.0 集群内使用 sriov-network-operator。推荐结合 Spiderpool，安装 `Spiderpool`
+在 DCE 集群内使用 sriov-network-operator。推荐结合 Spiderpool，安装 `Spiderpool`
 请参考 [Install Spiderpool](../spiderpool/install/install.md)。
 
 ## 安装步骤
@@ -50,8 +50,8 @@
     上图中的各项参数说明：
 
     - `pfNames`：SR-IOV 物理功能（PF）名称列表。
-    - `pfNames` -> `numVfs`：每个物理功能 (PF) 的虚拟功能 (VF) 数量。
-    - `pfNames` -> `resourceName`：SR-IOV 网络设备插件端点资源名称。
+    - `SriovNetworkNodePolicy` -> `numVfs`：每个物理功能 (PF) 的虚拟功能 (VF) 数量。
+    - `SriovNetworkNodePolicy` -> `resourceName`：SR-IOV 网络设备插件端点资源名称。
     - `NodeSelector` -> `labelKey`：NodeSelector 标签的键。
     - `NodeSelector` -> `labelValue`：NodeSelector 标签的值。
 

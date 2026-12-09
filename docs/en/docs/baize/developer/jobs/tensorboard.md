@@ -1,6 +1,6 @@
 # Job Analysis
 
-DCE 5.0 AI Lab provides important visualization analysis tools provided for the model development
+AI Lab provides important visualization analysis tools for the model development
 process, used to display the training process and results of machine learning models. This document will
 introduce the basic concepts of Job Analysis (Tensorboard), its usage in the AI Lab system,
 and how to configure the log content of datasets.
@@ -12,7 +12,7 @@ and how to configure the log content of datasets.
     It can help developers more intuitively understand the training dynamics of
     their models, analyze model performance, debug issues, and more.
 
-<!-- add screenshot later -->
+<!-- ![TensorBoard](../../images/tensorboard.png) -->
 
 The role and advantages of Tensorboard in the model development process:
 
@@ -36,7 +36,7 @@ Here are the specific steps:
 2. **Enable Tensorboard** : On the Notebook creation page, enable the **Tensorboard**
    option and specify the dataset and log path.
 
-    <!-- add screenshot later -->
+    <!-- ![TensorBoard](../../images/tensorboard-03.png) -->
 
 ### Enable Tensorboard After Creating and Completing a Distributed Job
 
@@ -47,7 +47,7 @@ Here are the specific steps:
    the Tensorboard link on the job details page. Click the link to see the visualized results
    of the training process.
 
-    <!-- add screenshot later -->
+    <!-- ![TensorBoard](../../images/tensorboard-02.png) -->
 
 ### Directly Reference Tensorboard in a Notebook
 
@@ -134,7 +134,7 @@ with train_summary_writer.as_default():
 In AI Lab, Tensorboards created through various methods are uniformly
 displayed on the job analysis page, making it convenient for users to view and manage.
 
-<!-- add screenshot later -->
+<!-- ![TensorBoard](../../images/tensorboard-01.png) -->
 
 Users can view information such as the link, status, and creation time of Tensorboard
 on the job analysis page and directly access the visualized results of Tensorboard through the link.

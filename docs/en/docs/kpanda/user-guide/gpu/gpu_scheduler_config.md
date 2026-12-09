@@ -2,7 +2,7 @@
 
 This document describes how to configure GPU scheduling using **Binpack** and **Spread** strategies when using NVIDIA vGPU. These configurations help reduce GPU resource fragmentation and prevent single points of failure, enabling advanced vGPU scheduling.
 
-The **DCE 5.0 platform** provides Binpack and Spread scheduling strategies at both **cluster** and **workload** levels to suit various usage scenarios.
+The **DCE platform** provides Binpack and Spread scheduling strategies at both **cluster** and **workload** levels to suit various usage scenarios.
 
 ## Prerequisites
 
@@ -53,9 +53,9 @@ Follow the steps below to create a stateless workload from an image and configur
 
     ![Create Workload](images/gpu-createdeploy.png)
 
-3. Fill in the [Basic Info](../workloads/create-deployment.md#_3) and [Container Config](../workloads/create-deployment.md#_4) sections.
+3. Fill in the [Basic Info](../workloads/create-deployment.md#basic-information) and [Container Config](../workloads/create-deployment.md#container-settings) sections.
    In the **Container Config** section, enable the GPU configuration and select **NVIDIA vGPU** as the GPU type.
    Then click **Advanced Settings**, enable the **Binpack / Spread scheduling policies**, and configure the GPU scheduling strategy based on your use case.
-   Once configured, click **Next** to proceed to [Service Config](../workloads/create-deployment.md#_5) and [Advanced Config](../workloads/create-deployment.md#_6), then click **OK** in the bottom right corner to complete the creation.
+   Once configured, click **Next** to proceed to [Service Config](../workloads/create-deployment.md#service-settings) and [Advanced Config](../workloads/create-deployment.md#advanced-settings), then click **OK** in the bottom right corner to complete the creation.
 
     <!-- ![Configure Binpack](images/gpu-deploybipack.png) -->

@@ -21,7 +21,7 @@ spec:
               value: "World"
 ```
 
-可以使用 kubectl 已部署的应用的状态，这个应用由 knative 自动配置了 ingress 和伸缩器。
+可以使用 kubectl 查看已部署的应用的状态，这个应用由 Knative 自动配置了 ingress 和伸缩器。
 
 ```shell
 ~ kubectl get service.serving.knative.dev/hello
@@ -29,7 +29,7 @@ NAME    URL                                              LATESTCREATED   LATESTR
 hello   http://hello.knative-serving.knative.loulan.me   hello-00001     hello-00001   True
 ```
 
-部署出的 Pod YAML 如下，由 2 个 Pod 组成：user-container 和 queue-proxy。
+部署出的 Pod YAML 如下，该 Pod 由 2 个容器组成：user-container 和 queue-proxy。
 
 ```yaml
 apiVersion: v1
@@ -101,9 +101,9 @@ spec:
       annotations:
         autoscaling.knative.dev/target: "10"
         autoscaling.knative.dev/class: "kpa.autoscaling.knative.dev"
-        autoscaling.knative.dev/target-utilization-percentage: "70" 
-        autoscaling.knative.dev/metric: "concurrency"
-     spec:
+        autoscaling.knative.dev/target-utilization-percentage: "70"
+        autoscaling.knative.dev/metric: "concurrency"
+    spec:
       containers:
         - image: m.daocloud.io/ghcr.io/knative/helloworld-go:latest
           ports:

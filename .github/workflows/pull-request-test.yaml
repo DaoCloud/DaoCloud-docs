@@ -1,44 +1,37 @@
-# This is a basic workflow to help you get started with Actions
-
 name: pull-request-test
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the main branch
   pull_request:
     branches:
       - main
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-env:
-  PIP_CONSTRAINT: /home/runner/work/DaoCloud-docs/DaoCloud-docs/constraints.txt
-  MKDOCS_GIT_COMMITTERS_APIKEY: ${{ secrets.ORG_TOKEN }}
-  
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
   build-test:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    # zh / en 拆成两个并行 job：原来在同一个 job 里顺序构建两种语言，
+    # 墙钟时间 = zh + en；拆开后 ≈ max(zh, en)。公共仓库的 Actions 分钟数不额外计费。
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [zh, en]
+    name: build-test (${{ matrix.lang }})
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      # 站点没有启用依赖 git 历史的插件，默认浅克隆即可
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 0
+          python-version: '3.12'
 
-      - uses: actions/setup-python@v2
-        with:
-          python-version: 3.x
+      - uses: astral-sh/setup-uv@v8.1.0
 
-      # Install mkdocs-material
-      - run: pip install -r requirements.txt -c $PIP_CONSTRAINT
-      - run: pip install mkdocs-material --no-cache # double check it.
+      - run: make sync
 
-      # Build docs
-      - run: pwd
-      - run: mkdocs build -f docs/zh/mkdocs.yml -d ../../public/
-      - run: mkdocs build -f docs/en/mkdocs.yml -d ../../public/en/
+      # redirect_maps 逐份配置校验，跑一次就够
+      - if: matrix.lang == 'zh'
+        run: make check-redirects
+
+      - run: make build ${{ matrix.lang }}
+        env:
+          ENABLED_GIT_REVISION_DATE: "false"

@@ -9,7 +9,7 @@ This page describes how to create deployments through images and YAML files.
 
 [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) is a common resource in Kubernetes, mainly [Pod](https://kubernetes.io/docs/concepts/workloads/pods/) and [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) provide declarative updates, support scaling, rolling upgrades, and version rollbacks features. Declare the desired Pod state in the Deployment, and the Deployment Controller will modify the current state through the ReplicaSet to make it reach the pre-declared desired state. Deployment is stateless and does not support data persistence. It is suitable for deploying stateless applications that do not need to save data and can be restarted and rolled back at any time.
 
-Through the container management module of [DCE 5.0](../../../dce/index.md), workloads on multicloud and multiclusters can be easily managed based on corresponding role permissions, including the creation of deployments, Full lifecycle management such as update, deletion, scaling, restart, and version rollback.
+Through the container management module of [DCE](../../../dce/index.md), workloads on multicloud and multiclusters can be easily managed based on corresponding role permissions, including the creation of deployments, Full lifecycle management such as update, deletion, scaling, restart, and version rollback.
 
 ## Prerequisites
 
@@ -60,18 +60,17 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
     When configuring container-related parameters, it is essential to correctly fill in the container name and image parameters; 
     otherwise, you will not be able to proceed to the next step. 
-    After filling in the configuration according to the following requirements, click __OK__.
+    After filling in the configuration according to the following requirements, click __Next__.
 
     ![Basic Info](../images/deploy05.png)
     
-    - Container Type: The default is `Work Container`. For information on init containers, see the [K8s Official Documentation]
-     (https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).
+    - Container Type: The default is `Worker Container`. For information on init containers, see the [K8s Official Documentation](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).
     - Container Name: No more than 63 characters, supporting lowercase letters, numbers, and separators ("-"). 
       It must start and end with a lowercase letter or number, for example, nginx-01.
     - Image:
         - Image: Select an appropriate image from the list. When entering the image name, the default is to pull the image 
          from the official [DockerHub](https://hub.docker.com/).
-          After integrating the [Image Repository](../../../kangaroo/intro/index.md) module of DCE 5.0, 
+          After integrating the [Image Repository](../../../kangaroo/intro/index.md) module of DCE, 
           you can click the __Choose an image__ button on the right to choose an image.
         - Image Version: Select an appropriate version from the dropdown list.
         - Image Pull Policy: By checking __Always pull the image__, the image will be pulled from the repository each time 
@@ -112,7 +111,7 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
 === "Data storage (optional)"
 
-    Configure the settings for container mounting data volumes and data persistence. For details, refer to [Container Data Storage Setting](pod-config/env-variables.md).
+    Configure the settings for container mounting data volumes and data persistence. For details, refer to [Container Data Storage Setting](../storage/pv.md).
 
     ![Data storage](../images/deploy09.png)
 
@@ -149,7 +148,7 @@ Advanced setting includes four parts: Network Settings, Upgrade Policy, Scheduli
     
     - DNS Policy
     
-        - Default: Make container use kubelet's __-The domain name resolution file pointed to by the -resolv-conf__ parameter. This setting can only resolve external domain names registered on the Internet, but cannot resolve cluster internal domain names, and there is no invalid DNS query.
+        - Default: Make the container use the domain name resolution file pointed to by kubelet's __--resolv-conf__ parameter. This setting can only resolve external domain names registered on the Internet, but cannot resolve cluster internal domain names, and there is no invalid DNS query.
         - ClusterFirstWithHostNet: The domain name file of the host to which the application is connected.
         - ClusterFirst: application docking with Kube-DNS/CoreDNS.
         - None: New option value introduced in Kubernetes v1.9 (Beta in v1.10). After setting to None, dnsConfig must be set. At this time, the domain name resolution file of the container will be completely generated through the setting of dnsConfig.
@@ -224,7 +223,7 @@ In addition to image, you can also create deployments more quickly through YAML 
              app: nginx
          spec:
            containers:
-           -name: nginx
+           - name: nginx
              image: nginx:1.14.2
              ports:
              - containerPort: 80

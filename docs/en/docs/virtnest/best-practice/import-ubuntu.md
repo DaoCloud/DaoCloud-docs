@@ -6,7 +6,7 @@ DATE: 2024-07-12
 # Import a Linux Virtual Machine with Ubuntu from an External Platform
 
 This page provides a detailed introduction on how to import Linux virtual machines from the external platform VMware 
-into the virtual machines of DCE 5.0 through the command line.
+into the virtual machines of DCE through the command line.
 
 !!! info
 
@@ -104,9 +104,9 @@ you should select the Bridge network mode.
       ovs:
         bridge: br-1
         ippools:
-        ipv4:
-        - test1
-        - test2
+          ipv4:
+          - test2
+          - test3
     ```
 
 ## Fetch vSphere Account Password Secret
@@ -139,10 +139,8 @@ metadata:
     kubevirt.io/storage-observed-api-version: v1
     virtnest.io/alias-name: ""
     virtnest.io/image-secret: ""
-  creationTimestamp: "2024-05-23T06:46:28Z"
   finalizers:
   - kubevirt.io/virtualMachineControllerFinalize
-  generation: 1
   labels:
     virtnest.io/os-family: Ubuntu
     virtnest.io/os-version: "22.04"
@@ -174,7 +172,7 @@ spec:
   template:
     metadata:
       annotations:
-        ipam.spidernet.io/ippools: '[{"cleangateway":false,"ipv4":["test2"]}]'  // Add spiderpool network here
+        ipam.spidernet.io/ippools: '[{"cleangateway":false,"ipv4":["test2"]}]'  # Add spiderpool network here
       creationTimestamp: null
     spec:
       architecture: amd64
@@ -185,7 +183,7 @@ spec:
             disk:
               bus: virtio
             name: rootdisk
-          interfaces:                                                          // Modify the network configuration
+          interfaces:                                                          # Modify the network configuration
           - bridge: {}
             name: ovs-bridge0
         machine:
@@ -193,7 +191,7 @@ spec:
         resources:
           requests:
             memory: 4Gi
-      networks:                                                                // Modify the network configuration
+      networks:                                                                # Modify the network configuration
       - multus:
           default: true
           networkName: kube-system/test1
@@ -206,22 +204,23 @@ spec:
 
 ## Access VNC to verify successful operation
 
-1. Modify the network configuration of the virtual machine
-
 1. Check the current network
 
-    When the actual import is completed, the configuration shown in the image below has been completed. However, it should 
-    be noted that the enp1s0 interface does not contain the inet field, so it cannot connect to the external network.
+    After the import, use `ip a` to check the network interface and its IP address. In the image below,
+    `enp1s0` has the IPv4 address `10.0.2.2/24`. If the interface has no IPv4 address or its name differs
+    from the existing configuration, check and adjust the network configuration as needed.
        
     ![check network configuration](../images/import-ubuntu04.png)
 
 1. Configure netplan
 
-    In the configuration shown in the image above, change the objects in ethernets to enp1s0 and obtain an IP address using DHCP.
+    If changes are needed, check the `ethernets` configuration in `/etc/netplan/00-installer-config.yaml`
+    and make sure the interface name matches the output of `ip a`. The image below shows an example
+    configuration that obtains an IPv4 address via DHCP; choose a configuration appropriate for your network.
         
     ![configure netplan](../images/import-ubuntu05.png)
 
-1. Apply the netplan configuration to the system network configuration
+1. If you changed the netplan configuration, apply it to the system network configuration
 
     ```sh
     sudo netplan apply

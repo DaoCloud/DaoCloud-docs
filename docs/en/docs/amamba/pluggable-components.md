@@ -22,15 +22,15 @@ The corresponding functionalities for each component are as follows:
 !!! note
 
     If you want to enable or disable the related components of the Workbench during the deployment
-    of DCE 5.0, you can set the __enable__ keyword in the __manifest.yaml__ file to true or false to
+    of DCE, you can set the __enable__ keyword in the __manifest.yaml__ file to true or false to
     choose whether to enable them.
 
 ## Deploying the argo-cd component
 
-If you chose not to enable it during the deployment of DCE 5.0, follow the instructions below
+If you chose not to enable it during the deployment of DCE, follow the instructions below
 to deploy it and use the continuous deployment capability provided by the Workbench.
 
-1. In the DCE 5.0 product module, go to __Container Management__ -> __Clusters__ and enter the details page of the __kpanda-global-cluster__ .
+1. In the DCE product module, go to __Container Management__ -> __Clusters__ and enter the details page of the __kpanda-global-cluster__ .
 
 2. In the cluster details page, navigate to the menu on the left side and go to __Helm Apps__ -> __Helm Charts__
    -> select the __All__ repository. Search for __argo-cd__ , click it to enter the details page, and install it.
@@ -78,7 +78,7 @@ to deploy it and use the continuous deployment capability provided by the Workbe
 
 For the argo-cd component in the addon, we made some configuration changes based on the open-source version. The main changes are as follows:
 
-- Modified the helm template to use the three-part structure of __registry:repository:tag__ for the image,
+- Modified the helm template to use the three-part structure of __registry/repository:tag__ for the image,
   which can be set using __global.imageRegistry__ for the global registry address.
 - Modified two configmaps of argo-cd for authentication. These can be installed directly through
   the argo-cd component in the addon, and no manual operation is required.
@@ -94,8 +94,13 @@ data:
 kind: ConfigMap
 metadata:
   name: argocd-cm
+```
 
+```shell
 [root@demo-dev-master1 ~]# kubectl get cm -n argocd argocd-rbac-cm -o yaml
+```
+
+```yaml
 apiVersion: v1
 data:
   policy.csv: |
@@ -109,10 +114,10 @@ metadata:
 
 ## Deploying the vela-core component
 
-If you chose not to enable it during the deployment of DCE 5.0, follow the instructions below
+If you chose not to enable it during the deployment of DCE, follow the instructions below
 to deploy and utilize the OAM application capabilities provided by the Workbench.
 
-1. In the DCE 5.0 product module, go to __Container Management__ -> __Clusters__ and enter
+1. In the DCE product module, go to __Container Management__ -> __Clusters__ and enter
    the details page of the __kpanda-global-cluster__ cluster.
 
 2. In the cluster details page, navigate to the left sidebar menu and select __Helm Apps__ -> __Helm Charts__ -> choose the addon repository. Search for __vela-core__ , click it to enter the details page, and proceed with the installation.
@@ -154,9 +159,9 @@ to deploy and utilize the OAM application capabilities provided by the Workbench
 
 ## Deploying the argo-rollouts component
 
-If you chose not to enable it during the deployment of DCE 5.0, follow the instructions below to deploy and utilize the gray release capabilities provided by the Workbench.
+If you chose not to enable it during the deployment of DCE, follow the instructions below to deploy and utilize the gray release capabilities provided by the Workbench.
 
-1. In the DCE 5.0 product module, go to __Container Management__ -> __Clusters__ and enter the details page of the __kpanda-global-cluster__ cluster (the cluster where you want to perform gray releases on applications).
+1. In the DCE product module, go to __Container Management__ -> __Clusters__ and enter the details page of the __kpanda-global-cluster__ cluster (the cluster where you want to perform gray releases on applications).
 
 2. In the cluster details page, navigate to the left sidebar menu and select __Helm Apps__ -> __Helm Charts__ -> choose
    the addon repository. Search for __argo-rollouts__ , click it to enter the details page, and proceed with the installation.
@@ -168,14 +173,15 @@ If you chose not to enable it during the deployment of DCE 5.0, follow the instr
     **Parameter Description:**
 
     - Name: Please fill in __argo-rollouts__, recommended.
-    - Version: Default selection is __2.32.0__, the addon repository currently only has this version.
+    - Version: Select a version from the addon repository that is compatible with your Workbench version.
+      The screenshot uses __2.32.2__ as an example. See the [technical overview](intro/tech-overview.md) for component version information.
     - Namespace: Please select __argo-rollouts__, recommended.
 
     **Enable contour**
 
     Workbench supports traffic control based on contour for gray release policy in the new v0.24.0. If you need to use this capability, you need to do the following:
 
-    - Define the parameters under the `initContainers` field in `value.yaml`:
+    - Define the parameters under the `initContainers` field in `values.yaml`:
 
         ```yaml
         argo-rollouts:
@@ -216,7 +222,7 @@ If you chose not to enable it during the deployment of DCE 5.0, follow the instr
 
 5. After successful deployment, you can go to the __Workbench__ module to use the gray release capability based on `cloud-native gateway` in the current cluster.
 
-    ![contour](images/contour01.png)
+    <!-- ![contour](images/contour01.png) -->
 
 !!! note
 

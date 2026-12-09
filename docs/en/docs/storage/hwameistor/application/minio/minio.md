@@ -3,7 +3,7 @@ sidebar_position: 3
 sidebar_label: "Minio"
 ---
 
-#MinIO
+# MinIO
 
 ## Introduction to MinIO
 
@@ -119,17 +119,23 @@ This section explains how to deploy minio operator, how to create tenants, and h
 
 Follow the steps below to deploy minio operator.
 
-1. Copy the minio operator repository to the local.
+1. Clone the MinIO Operator repository locally.
 
      ```sh
-     git clone <https://github.com/minio/operator.git>
+     git clone https://github.com/minio/operator.git
      ```
 
-     ![helm-repo-list](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/helm-repo-list.png)
+     After cloning, the `operator` directory appears in the current directory.
 
      ![ls-operator](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/ls-opeartor.png)
 
-2. Enter the helm operator directory: `/root/operator/helm/operator`.
+2. Enter the Helm operator directory.
+
+     ```sh
+     cd operator/helm/operator
+     ```
+
+     In the example below, the repository was cloned under `/root`.
 
      ![ls-pwd](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/ls-pwd.png)
 
@@ -230,7 +236,7 @@ kubectl get lv
 ![kubectl-get-lv](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/kubectl-get-lv.png)
 
 ```sh
-kubect get lvr
+kubectl get lvr
 ```
 
 ![kubectl-get-lvr](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/kubectl-get-lvr.png)

@@ -8,6 +8,108 @@ date: 2025-06-23
 This page lists the Release Notes of Insight, so that you can understand
 the evolution path and feature changes of each version. [Upgrade Notes](../quickstart/install/upgrade-note.md).
 
+## 2026-11-30
+
+### v1.46.0
+
+!!! note
+
+    Starting from this release, the Insight major version moves from 0 to 1, and the minor version continues the previous numbering.
+
+!!! warning "Upgrade Notes"
+
+    - `kpanda_gpu_*` metrics now use a separate `vendor` label for the GPU vendor, and the `mode` label only indicates
+      the compute mode (GPU, VGPU, MIG). Custom queries, dashboards, and alert rules that distinguish vendors by the
+      `mode` label need to switch to the `vendor` label.
+    - Log streams on Elasticsearch 8.14 and later now use Data Stream Lifecycle by default. To keep the rollover
+      thresholds of your existing ILM policy, set `--prefer-data-stream-lifecycle=false` before migration.
+
+#### Insight Server
+
+- **Added** Helm Charts for insight and insight-agent are also published in OCI format and can be pulled from `oci://release.daocloud.io/insight/charts/insight`
+- **Added** Ascend 950DT node and Pod overview dashboards, with navigation from the Pod dashboard to the corresponding node
+- **Improved** the alert list and firing rule list support filtering by multiple severities at once (`severities` parameter)
+- **Improved** the `GetNodeGPUDashboards` API supports heterogeneous GPUs
+- **Improved** log streams on Elasticsearch 8.14 and later use Data Stream Lifecycle to manage retention by default, keeping the existing retention period during migration; Jaeger and older Elasticsearch versions continue to use ILM
+- **Improved** hide the Grafana navigation bar and dashboard sidebar in embedded pages
+- **Upgraded** Grafana to 13.3.1 and the JSON API data source plugin to 1.4.4
+- **Upgraded** Jaeger Query and Collector to versions based on Jaeger v2.23.0
+- **Fixed** false `PrometheusRemoteWriteLost` alerts when Prometheus restarts or a custom remote write is configured
+- **Fixed** VictoriaMetrics CRDs not being updated during Helm upgrade, causing VMAlert to stay in CrashLoopBackOff
+- **Fixed** vmselect OOM caused by the built-in `ClusterLabelConflict` and `ClusterNameConflict` alerts scanning all metrics; these two alerts have been removed
+- **Fixed** missing data source variable in the Ascend NPU Dashboard v2
+- **Fixed** CVE-2026-111497 and CVE-2026-4738 in the Runbook image, and replaced NGINX with static-web-server
+
+#### Insight Agent
+
+- **Added** recording rules for Ascend GPU metrics
+- **Added** device-level `kpanda_gpu_device_*` recording rules for NVIDIA MIG nodes
+- **Improved** GPU recording rules for NVIDIA, Biren, and Enflame add a separate `vendor` label, and the `mode` label only indicates the compute mode
+- **Fixed** empty node GPU metrics caused by incomplete MetaX GPU recording rules; they now align with the 13 standard `kpanda_gpu_*` metrics of NVIDIA full GPUs
+- **Fixed** certifi vulnerability (GHSA-6q48-6c7w-9gw2) by upgrading the OTel Python auto-instrumentation image to 0.66b2
+
+## 2026-05-31
+
+### v0.42.0
+
+#### Insight Server
+
+- **Added** annotations to AlertSummary
+- **Added** text templates for webhook, DingTalk, WeCom, and Lark notifications
+- **Added** expr annotation injection to VMRule alert rules so notifications include the triggering PromQL expression
+- **Added** firing rule alert list API
+- **Added** support for the universal query interface for spans
+- **Fixed** kube-rbac-proxy CVE-2026-33186
+- **Fixed** insight-server CVE-2026-33186
+- **Fixed** otelcol and insight-server CVE-2026-33186
+- **Fixed** vector CVE
+- **Improved** span list API with root spans parameters
+- **Improved** Metax dashboard and added Metax alert rules
+
+#### Insight Agent
+
+- **Added** agentclaw metrics pipeline for receiving OpenClaw OTLP metrics
+- **Added** support for collecting Knoway gateway logs
+- **Improved** span naming with OTel semantic conventions to address high-cardinality issues in span metrics
+
+## 2026-04-30
+
+### v0.41.2
+
+#### Insight Server
+
+- **Added** preference config api for security
+- **Added** support for gpu_summary in overview and cluster overview
+- **Fixed** export log with timezone error
+- **Improved** the export of CSV file with UTF-8 BOM
+
+## 2026-03-31
+
+### v0.41.0
+
+#### Insight Server
+- **Added** "Agent Network Overview" dashboard to monitor agent network metrics
+- **Added** node exporter full dashboard
+- **Added** OTel spanmetrics dashboard
+- **Fixed** record insight_notify_manager_send_fail_total metrics bug
+- **Fixed** grafana require admin user to access insight-components folder and multi-cluster dashbaord bug
+- **Fixed** When watch VMRule CR been deleted, related Alerts and HistoryAlerts will also be deleted
+- **Fixed** verify wecom webhook response bug 
+- **Removed** jaeger chart in insight chart
+- **Improved** create/update inhibition and silence API validation logic
+- **Improved** create/update rule's API validation logic
+- **Improved** replace deprecated vGPUPodsDeviceAllocated with vGPUMemoryAllocated in GPU pod dashboard
+- **Improved** move node relative alert form kubernetes group to node group
+- **Improved** support dce5_installer kafka status in system component status API
+- **Improved** set CoreDNSRequestRateHigh alert threshold to 1000
+- **Improved** use more readable json struct to represent alert NotifyResponse
+- **Upgraded** hwameistor dashboard and alert
+
+#### Insight Agent
+- **Added** OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT environment variable to auto-instrumentation containers for length limitation
+- **Upgraded** fluent-bit image to 4.2.2 for CVE
+- **Upgraded** runbook nginx image to 1.29.5 for CVE
+
 ## 2026-01-31
 
 ### v0.40.1
@@ -743,13 +845,13 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - **Added** built-in message template
 - **Added** chart metric Calculation Instructions
 
-### Improvements
+#### Improvements
 
 - **Improved** log list field display
 - **Improved** the judgment logic of insight-agent
 - **Upgraded** Jaeger Chart version upgraded from v0.62.1 to 0.65.1
 
-### Fixes
+#### Fixes
 
 - **Fixed** Some built-in alert rules do not take effect
 - **Fixed** an error that the name can be duplicated when creating a rule
@@ -761,7 +863,7 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 
 ## 2022-11-28
 
-### v0.12
+### v0.12.0
 
 #### Features
 
@@ -789,7 +891,7 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 
 ## 2022-11-21
 
-### v0.11
+### v0.11.0
 
 #### Improvements
 
@@ -814,7 +916,7 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 
 ## 2022-10-20
 
-### v0.10
+### v0.10.0
 
 #### Features
 
@@ -843,9 +945,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Added OTel collector grafana dashboard
 - Add Insight overview Chinese page
 
-## 2022-09-25
+## 2022-9-25
 
-### v0.9
+### v0.9.0
 
 #### Features
 
@@ -874,9 +976,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Add OTel collector grafana dashboard.
 - Add Insight Overview Chinese version.
 
-## 2022-08-21
+## 2022-8-21
 
-### v0.8
+### v0.8.0
 
 #### Features
 
@@ -901,9 +1003,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Add audit log enable/disable feature.
 - Move Fluentbit config to a ConfigMap.
 
-## 2022-07-20
+## 2022-7-20
 
-### v0.7
+### v0.7.0
 
 #### Break changes
 
@@ -932,9 +1034,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Replace insight-overview dashboard.
 - Add GrafanaDashboard, GrafanaDatasource CRDs.
 
-## 2022-06-23
+## 2022-6-23
 
-### v0.6
+### v0.6.0
 
 #### Break changes
 
@@ -971,9 +1073,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Add servicemonitor for components in victoria-metrics-k8s-stack.
 - Modify insight components resource.
 
-## 2022-05-18
+## 2022-5-18
 
-### v0.5
+### v0.5.0
 
 #### Features
 
@@ -1005,9 +1107,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Added user guides - documents such as scene monitoring, data query, and alert center
 - New additions to the document site: [Product Benefits](benefits.md), [Metric Query](../user-guide/data-query/metric.md), [trace query](../user-guide/trace/trace.md), dashboard, [overview](../user-guide/dashboard/overview.md)
 
-## 2022-04-22
+## 2022-4-22
 
-### v0.4
+### v0.4.0
 
 #### Features
 
@@ -1035,9 +1137,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Merge document ROADMAP content into total ROADMAP file
 - Update document structure
 
-## 2022-03-18
+## 2022-3-18
 
-### v0.3
+### v0.3.0
 
 #### Features
 
@@ -1055,11 +1157,9 @@ the evolution path and feature changes of each version. [Upgrade Notes](../quick
 - Support for metrics queries with extraLabels
 - Add metrics documentation.
 - Realize basic scenario cases in monitor
-
-#### Helm Charts
-
-- Add Jaeger helm chart
-- Add OpenTelemetry collector helm chart
-- Add tailing-sidecar-operator as an accessory/solution/plugin for log collection
-- Add /variables/log/message collection in fluentbit
-- Add kube exporter to collecot kube cluster event log
+- Helm Charts
+    - Add Jaeger helm chart
+    - Add OpenTelemetry collector helm chart
+    - Add tailing-sidecar-operator as an accessory/solution/plugin for log collection
+    - Add /variables/log/message collection in fluentbit
+    - Add kube exporter to collecot kube cluster event log

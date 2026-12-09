@@ -128,7 +128,7 @@ To disable automatic renewal, set the following advanced configuration when crea
 auto_renew_certificates: false
 ```
 
-![Certificate](../images/zhengshu.png)
+<!-- ![Certificate](../images/zhengshu.png) -->
 
 ### For Existing Clusters
 
@@ -140,6 +140,10 @@ k8s-certs-renew.timer
 ```
 
 ## Configure Certificate Validity Period
+
+!!! note
+
+    Configuring the certificate validity period is supported in container management (kpanda) v0.41 and later.
 
 By default, certificates are valid for one year. To change this duration, set the following parameters in the advanced cluster configuration:
 

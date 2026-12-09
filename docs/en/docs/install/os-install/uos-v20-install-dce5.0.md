@@ -1,6 +1,6 @@
-# Deploy DCE 5.0 Enterprise on UOS V20 (1020a)
+# Deploy DCE Enterprise on UOS V20 (1020a)
 
-This page introduces how to deploy DCE 5.0 on UOS V20(1020a).
+This page introduces how to deploy DCE on UOS V20(1020a).
 Installer v0.6.0 and higher versions support this deployment method.
 
 ## Prerequisites
@@ -19,20 +19,20 @@ Installer v0.6.0 and higher versions support this deployment method.
     dnf install -y --downloadonly --downloaddir=rpm/python36
 
     # start the installation
-    rpm -ivh python3-pip-9.0.3-18.uelc20.01.noarch.rpm python3-setuptools-39.2.0-7.uelc20.2.noarch.rpm python36-3.6.8-2.module+uelc20+36 +6174170c.x86_64.rpm
+    rpm -ivh python3-pip-9.0.3-18.uelc20.01.noarch.rpm python3-setuptools-39.2.0-7.uelc20.2.noarch.rpm python36-3.6.8-2.module+uelc20+36+6174170c.x86_64.rpm
     ```
 
 2. Download the full mode offline package, you can download the latest version in [Download Center](../../download/index.md).
 
     | CPU Architecture | Version | Download URL |
     | -------- | ------ | --------------------- |
-    | AMD64 | v0.17.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.17.0-amd64.tar> |
+    | AMD64 | v0.26.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.26.0-amd64.tar> |
 
     Unzip the offline package after downloading:
 
     ```bash
-    curl -LO https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.17.0-amd64.tar
-    tar -xvf offline-v0.17.0-amd64.tar
+    curl -LO https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.26.0-amd64.tar
+    tar -xvf offline-v0.26.0-amd64.tar
     ```
 
 3. Download the UnionTech Server V20 1020a ISO image.
@@ -67,11 +67,15 @@ Installer v0.6.0 and higher versions support this deployment method.
     metadata:
     spec:
       clusterName: my-cluster
+      loadBalancer:
+        type: metallb
+        istioGatewayVip: 172.30.41.XXX/32
+        insightVip: 172.30.41.XXX/32
       masterNodes:
         - nodeName: "g-master1"
-          ip: 10.5.14.XX
+          ip: 10.5.14.XXX
           ansibleUser: "root"
-          ansiblePass: "XXXX"
+          ansiblePass: "******"
       fullPackagePath: "/home/offline"
       osRepos:
         type: builtin
@@ -85,7 +89,7 @@ Installer v0.6.0 and higher versions support this deployment method.
         type: builtin
     ```
 
-7. Start the installation of DCE 5.0.
+7. Start the installation of DCE.
 
     ```bash
     ./dce5-installer cluster-create -m ./sample/manifest.yaml -c ./sample/clusterConfig.yaml
@@ -102,7 +106,7 @@ Installer v0.6.0 and higher versions support this deployment method.
 
 8. After the installation is complete, the command line will prompt that the installation is successful.
    Congratulations! :smile: Now you can use the default account and password (admin/changeme) to explore
-   the new DCE 5.0 through the URL prompted on the screen!
+   the new DCE through the URL prompted on the screen!
 
     ![success](https://docs.daocloud.io/daocloud-docs-images/docs/install/images/success.png)
 
@@ -110,4 +114,4 @@ Installer v0.6.0 and higher versions support this deployment method.
 
         Please record the prompted URL for your next visit.
 
-9. After successfully installing DCE 5.0 Enterprise, please contact us for authorization: email [info@daocloud.io](mailto:info@daocloud.io) or call 400 002 6898.
+9. After successfully installing DCE Enterprise, please contact us for authorization: email [info@daocloud.io](mailto:info@daocloud.io) or call 400 002 6898.

@@ -5,7 +5,7 @@ Date: 2024-06-06
 
 # Access Clusters
 
-Clusters integrated or created using the DCE 5.0 [Container Management](../../intro/index.md) platform can be accessed not only through the UI interface but also in two other ways for access control:
+Clusters integrated or created using the DCE [Container Management](../../intro/index.md) platform can be accessed not only through the UI interface but also in two other ways for access control:
 
 - Access online via CloudShell
 - Access via kubectl after downloading the cluster certificate
@@ -23,6 +23,28 @@ Clusters integrated or created using the DCE 5.0 [Container Management](../../in
 2. Run __kubectl get node__ command in the Console to verify the connectivity between CloudShell and the cluster. If the console returns node information of the cluster, you can access and manage the cluster through CloudShell.
 
     <!--![screen](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kpanda/images/cluster-access01.png)-->
+
+!!! note
+
+    To access an AWS cluster through CloudShell, you need to upgrade kpanda to v0.29.x or later and manually adjust the configuration of the kpanda-apiserver service. The detailed procedure is as follows:
+
+    1. Go to the __Global Service Cluster__ . In the __Workloads__ -> __Deployments__ list, find the kpanda-apiserver service.
+
+        <!-- ![kpanda-apiserver service](../../images/access-cluster-100.png) -->
+
+    1. Enter the details page of the deployment, click __┇__ in the upper right corner of the page, and click __Update__ in the drop-down list.
+
+        <!-- ![Update kpanda-apiserver service](../../images/access-cluster-101.png) -->
+
+    1. In step 2 __Container Settings__ of the wizard, find the parameter __--feature-gates=__ under __Lifecycle__ -> __Startup Command__ and change it to __--feature-gates=UseTokenInCloudShell=true__ .
+
+        <!-- ![Modify startup command parameters](../../images/access-cluster-102.png) -->
+
+    1. After the modification, enter the details page of the kpanda-apiserver deployment, click __┇__ in the upper right corner of the page, and click __Restart__ in the drop-down list.
+
+        <!-- ![Restart kpanda-apiserver service](../../images/access-cluster-103.png) -->
+
+    After completing the steps above, you can access AWS clusters through CloudShell.
 
 ## Access via kubectl
 

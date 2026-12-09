@@ -6,7 +6,7 @@ Date: 2024-08-16
 # Using RDMA in Deployments
 
 This chapter mainly introduces how to configure and use RDMA resources in deployments.
-DCE 5.0 provides three methods for RDMA passthrough. See [RDMA Usage Comparison](rdmatype.md) for details.
+DCE provides three methods for RDMA passthrough. See [RDMA Usage Comparison](rdmatype.md) for details.
 
 !!! note
 
@@ -36,14 +36,14 @@ DCE 5.0 provides three methods for RDMA passthrough. See [RDMA Usage Comparison]
 
     - Network Resource Parameters:
       
-        - When using RDMA based on Macvlan/VLAN CNI, the resource name is the custom name created in
+        - When using RDMA based on Macvlan/IPvlan CNI, the resource name is the custom name created in
           [RDMA Installation and Preparation](../modules/spiderpool/install/rdmapara.md) when creating Spiderpool. For more information,
-          please refer to [Exposing RoCE NIC based on Macvlan/IPVLAN](../modules/spiderpool/install/rdmapara.md#exposing-roce-network-card-based-on-macvlan-ipvlan).
+          please refer to [Exposing RoCE NIC based on Macvlan/IPVLAN](../modules/spiderpool/install/rdmapara.md#macvlan-ipvlan-roce).
 
-        - When using RDMA based on SRIOV CNI, the resource name is the `resourceName` defined in
-          `SriovNetworkNodePolicy`. For more information, please refer to [Using RoCE NIC based on SR-IOV](../modules/spiderpool/install/rdmapara.md#using-roce-network-card-based-on-sr-iov).
+        - When using RDMA based on SR-IOV CNI, the resource name is the `resourceName` defined in
+          `SriovNetworkNodePolicy`. For more information, please refer to [Using RoCE NIC based on SR-IOV](../modules/spiderpool/install/rdmapara.md#using-roce-nic-based-on-sr-iov).
 
-        The `spidernet.io/mellnoxrdma` in the example is an example of __using RoCE NICs based on SR-IOV__ .
+        The `spidernet.io/mellanoxrdma` resource is an example of __using RoCE NICs based on SR-IOV__ .
         The request and limit values are currently consistent, and the input value should not exceed the maximum available value.
         
     - Run Command: To prevent the pod from starting and exiting abnormally, add the following run command:

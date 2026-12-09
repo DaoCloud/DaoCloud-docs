@@ -1,12 +1,116 @@
-# Insight Release Notes
+# 可观测性 Release Notes
 
 本页列出 Insight 可观测性的 Release Notes，便于您了解各版本的演进路径和特性变化，[升级注意事项](../quickstart/install/upgrade-note.md)。
+
+## 2026-11-30
+
+### v1.46.0
+
+!!! note
+
+    自本版本起，Insight 主版本号由 0 升为 1，次版本号延续此前的编号。
+
+!!! warning "升级注意"
+
+    - `kpanda_gpu_*` 指标改用独立的 `vendor` 标签表示 GPU 厂商，`mode` 标签只表示计算模式（GPU、VGPU、MIG）。
+      通过 `mode` 标签区分厂商的自定义查询、仪表盘和告警规则，需要改用 `vendor` 标签。
+    - Elasticsearch 8.14 及以上版本的日志流默认改用 Data Stream Lifecycle。如需保留现有 ILM 的滚动阈值，需在迁移前设置
+      `--prefer-data-stream-lifecycle=false`。
+
+#### Insight Server
+
+- **新增** insight 和 insight-agent 的 Helm Chart 同时以 OCI 格式发布，可通过 `oci://release.daocloud.io/insight/charts/insight` 拉取
+- **新增** 昇腾 Ascend 950DT 节点和 Pod 概览仪表盘，可从 Pod 仪表盘跳转到对应节点
+- **优化** 告警列表和触发中的规则列表支持同时按多个告警级别过滤（`severities` 参数）
+- **优化** `GetNodeGPUDashboards` 接口支持异构 GPU
+- **优化** Elasticsearch 8.14 及以上版本的日志流默认使用 Data Stream Lifecycle 管理保留期，迁移时保留原有保留期；Jaeger 和低版本 Elasticsearch 继续使用 ILM
+- **优化** 嵌入页面中隐藏 Grafana 导航栏和仪表盘侧边栏
+- **升级** Grafana 至 13.3.1，JSON API 数据源插件至 1.4.4
+- **升级** Jaeger Query 和 Collector 至基于 Jaeger v2.23.0 的版本
+- **修复** Prometheus 重启或配置了自定义 remote write 时，误报 `PrometheusRemoteWriteLost` 告警的问题
+- **修复** Helm 升级时 VictoriaMetrics CRD 不会自动更新，导致 VMAlert 持续 CrashLoopBackOff 的问题
+- **修复** 内置的 `ClusterLabelConflict` 和 `ClusterNameConflict` 告警扫描全量指标导致 vmselect OOM 的问题，现已移除这两条告警
+- **修复** Ascend NPU Dashboard v2 仪表盘缺少数据源变量的问题
+- **修复** Runbook 镜像中的 CVE-2026-111497、CVE-2026-4738 漏洞，并改用 static-web-server 替代 NGINX
+
+#### Insight Agent
+
+- **新增** 昇腾 GPU 的指标记录规则（recording rules）
+- **新增** NVIDIA MIG 节点的设备级 `kpanda_gpu_device_*` 记录规则
+- **优化** NVIDIA、壁仞、燧原的 GPU 记录规则增加独立的 `vendor` 标签，`mode` 标签只表示计算模式
+- **修复** 沐曦 GPU 记录规则不完整导致节点 GPU 指标为空的问题，现与 NVIDIA 整卡的 13 个标准 `kpanda_gpu_*` 指标保持一致
+- **修复** OTel Python 自动注入镜像升级至 0.66b2，修复 certifi 漏洞（GHSA-6q48-6c7w-9gw2）
+
+## 2026-05-31
+
+### v0.42.0
+
+#### Insight Server
+
+- **新增** 为 AlertSummary 增加 annotations
+- **新增** Webhook、钉钉、企业微信和飞书通知支持文本模板
+- **新增** 为 VMRule 告警规则注入 expr annotation，使通知中包含触发告警的 PromQL 表达式
+- **新增** firing rule 的告警列表 API
+- **新增** 支持 span 通用查询接口
+- **修复** kube-rbac-proxy CVE-2026-33186 漏洞
+- **修复** insight-server CVE-2026-33186 漏洞
+- **修复** otelcol 和 insight-server CVE-2026-33186 漏洞
+- **修复** vector CVE 漏洞
+- **优化** span 列表 API 支持 root spans 参数
+- **优化** 更新 Metax 仪表盘并新增 Metax 告警规则
+
+#### Insight Agent
+
+- **新增** agentclaw metrics pipeline，用于接收 OpenClaw OTLP 指标
+- **新增** 支持采集 Knoway 网关日志
+- **优化** 基于 OTel 语义约定覆盖 span 名称，以解决 span metrics 中的高基数问题
+
+## 2026-04-30
+
+### v0.41.2
+
+#### Insight Server
+
+- **新增** 新增安全偏好设置配置 API
+- **新增** 概览和集群概览支持 gpu_summary
+- **修复** 修复导出日志时时区错误的问题
+- **优化** 导出 CSV 文件时采用 UTF-8 BOM 编码
+
+## 2026-03-31
+
+### v0.41.0
+
+#### Insight Server
+
+- **新增** “代理网络概览 (**Agent Network Overview**)” 仪表盘，用于监控代理网络指标
+- **新增** Node Exporter 完整版仪表盘
+- **新增** OTel Spanmetrics 仪表盘
+- **修复** `insight_notify_manager_send_fail_total` 指标记录错误的 Bug
+- **修复** Grafana 需要管理员权限才能访问 `insight-components` 文件夹及多集群仪表盘的问题
+- **修复** 当监听到 **VMRule CR** 被删除时，相关的告警（Alerts）和历史告警（HistoryAlerts）也将同步删除
+- **修复** 企业微信（WeCom）Webhook 响应校验的 Bug
+- **移除** Insight Chart 中原有的 Jaeger Chart
+- **优化** 创建/更新**抑制（Inhibition）**和**静默（Silence）** API 的校验逻辑
+- **优化** 创建/更新**规则（Rule）** API 的校验逻辑
+- **优化** GPU Pod 仪表盘：使用 `vGPUMemoryAllocated` 替换已弃用的 `vGPUPodsDeviceAllocated`
+- **优化** 将节点相关告警从 **Kubernetes** 分组移至 **Node** 分组
+- **优化** 系统组件状态 API 支持 `dce5_installer` 的 Kafka 状态
+- **优化** 将 `CoreDNSRequestRateHigh` 告警阈值设置为 **1000**
+- **优化** 使用更具可读性的 JSON 结构来表示告警 `NotifyResponse`
+- **升级** Hwameistor 仪表盘及告警
+
+#### Insight Agent
+
+- **新增** 在自动注入（Auto-instrumentation）容器中添加 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT` 环境变量，用于限制属性值长度
+- **升级** Fluent-bit 镜像至 **4.2.2**，修复已知 CVE 漏洞
+- **升级** Runbook Nginx 镜像至 **1.29.5**，修复已知 CVE 漏洞
 
 ## 2026-01-31
 
 ### v0.40.1
 
 #### Insight Server
+
 - **修复** cleanJob 中 `GetGlobalClusterInfo` 被 `RunRuleController` 函数阻塞的问题
 
 ## 2025-12-31
@@ -14,6 +118,7 @@
 ### v0.40.0
 
 #### Insight Server
+
 - **新增** 为告警 `KubeSchedulerHighPodSchedulingAttempts` 和 `KubeControllerManagerHighRequestLatency` 增加 `cluster_name` 字段
 - **新增** 支持通过 spanID 查询调用链
 - **新增** 支持慢 SQL 分析（如 DMP 慢 SQL）
@@ -34,6 +139,7 @@
 - **升级** Grafana 版本从 9.3.14 至 12.1.3
 
 #### Insight Agent
+
 - **新增** 为 OTel Instrumentation 设置默认镜像
 - **优化** 在 OTel 事件日志中忽略 scope 数据
 - **升级** helm-kubectl 至 3.19.1（修复 CVE-2024-56171）
@@ -50,6 +156,7 @@
 ### v0.39.2
 
 #### Insight Agent
+
 - **修复** `apiserver` ServiceMonitor 丢失 `apiserver_request_terminations_total` 指标的问题
 - **修复** Kubernetes 1.18.x 下 DCE4 对 `kube-state-metrics` 的适配问题
 - **修复** 内置 recording rules 不再依赖 `kube_(.*)_labels` 指标
@@ -490,7 +597,7 @@
 
 #### 新功能
 
-- **新增** Kubenetes 事件分析及查询功能
+- **新增** Kubernetes 事件分析及查询功能
 - **新增** 内置告警策略提供告警修复建议
 - **新增** 支持自定义日志导出字段及格式
 

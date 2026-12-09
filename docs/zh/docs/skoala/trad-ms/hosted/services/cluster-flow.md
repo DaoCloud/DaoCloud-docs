@@ -5,7 +5,7 @@ hide:
 
 # 创建集群流控规则
 
-[流控规则](flow-control.md)、[熔断规则](circuit-breaker.md)、[授权规则](auth.md)、[热点规则](hotspot.md)和[系统规则](system.md)只能统计本地的资源调用信息，使用于单机应用。但是在如今的云原生时代下，很多应用都是部署在集群中，可能分布在不同的机器上。在分布式场景下，上述规则存在一些缺点。例如，路由到集群中每台机器的流量不均衡，可能尚未达到整个集群的阈值总和时，某一台机器就因此超出阈值而停止服务。
+[流控规则](flow-control.md)、[熔断规则](circuit-breaker.md)、[授权规则](auth.md)、[热点规则](hotspot.md)和[系统规则](system.md)只能统计本地的资源调用信息，适用于单机应用。但是在如今的云原生时代下，很多应用都是部署在集群中，可能分布在不同的机器上。在分布式场景下，上述规则存在一些缺点。例如，路由到集群中每台机器的流量不均衡，可能尚未达到整个集群的阈值总和时，某一台机器就因此超出阈值而停止服务。
 
 集群流控模式正是为了解决这种问题而设计的。在集群流控模式下，需要理解两个概念：
 
@@ -14,8 +14,8 @@ hide:
 
 !!! note
 
-    - TokenSever 需要配置在 Nacos 的 `public` 命名空间，分组（Group）应为 `SENTINEL_GROUP`。
-    - TokenSever 是单点的，一旦 TokenSever 宕机，集群流控模式就会退化成单机限流模式。
+    - TokenServer 需要配置在 Nacos 的 `public` 命名空间，分组（Group）应为 `SENTINEL_GROUP`。
+    - TokenServer 是单点的，一旦 TokenServer 宕机，集群流控模式就会退化成单机限流模式。
 
 创建集群流控规则的方式如下：
 
@@ -38,6 +38,6 @@ hide:
 
         ![微服务列表](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/gov18.png)
 
-4. 创建完成后可以在系统规则列表中查看新建的规则。在右侧点击更多按钮可以更新规则或者删除该规则。
+4. 创建完成后可以在集群流控列表中查看新建的规则。在右侧点击更多按钮可以更新规则或者删除该规则。
 
-    ![流控规则列表](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/gov19.png)
+    ![集群流控列表](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/gov19.png)

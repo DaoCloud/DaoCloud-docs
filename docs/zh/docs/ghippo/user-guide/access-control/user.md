@@ -102,7 +102,7 @@
 
     ![删除用户菜单](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deleteuser01.png)
 
-2. 点击 __移除__ 完成删除用户的操作。
+2. 点击 __删除__ 完成删除用户的操作。
 
     ![删除用户确认](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deleteuser02.png)
 

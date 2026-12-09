@@ -2,7 +2,7 @@
 
 IAM（Identity and Access Management，用户与访问控制）是全局管理的一个重要模块，您可以通过用户与访问控制模块创建、管理和销毁用户（用户组），并使用系统角色和自定义角色控制其他用户使用 DCE 平台的权限。
 
-![IAM 定义](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/iam.png)
+![IAM 定义](../../images/iam-flow.svg)
 
 ## 优势
 
@@ -29,12 +29,6 @@ graph TD
     auth --> group[创建用户组]
     group --> role[创建自定义角色]
     role --> id[创建身份提供商]
-
- classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;
- classDef k8s fill:#326ce5,stroke:#fff,stroke-width:4px,color:#fff;
- classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
- 
- class login,user,auth,group,role,id cluster;
 
 click login "https://docs.daocloud.io/ghippo/install/login.html"
 click user "https://docs.daocloud.io/ghippo/user-guide/access-control/user.html"

@@ -6,19 +6,19 @@ Different organizations have various scenarios when defining pipelines, so the r
 
 The development of custom steps is defined through a pure YAML declaration model. You can learn more by referring to the [Custom Step Development Guide](./customize-develop.md).
 
-Additionally, the DCE 5.0 Workbench offers several built-in custom steps for users.
+Additionally, the DCE Workbench offers several built-in custom steps for users.
 
 ## Creating Custom Steps
 
-1. Go to __Workbench__ -> __Workbench__ -> __Pipelines__ -> __Custom Steps__
+1. Go to __Workbench__ -> __Workbench Management__ -> __Pipeline Settings__ -> __Custom Steps__
 
 2. In the __Custom Steps__, you can see steps from two sources: System Built-in and Platform Defined. The System Built-in steps are provided by the platform.
 
 3. Click the __Create Custom Step__ button to enter the creation page.
 
-4. Fill in the declaration file you have prepared according to the [Custom Step Development Guide](./customize-develop.md) into the editor, and then click __Create__.
+4. Fill in the declaration file you have prepared according to the [Custom Step Development Guide](./customize-develop.md) into the editor, and then click __Confirm__.
 
-   <!-- ![cus-step1](./images/custermize1.jpg) -->
+    <!-- ![cus-step1](./images/custermize1.jpg) -->
 
 ## Enabling and Disabling Custom Steps
 
@@ -66,7 +66,7 @@ Modify Jenkins' Casc configuration to enable it:
 
 2. Click __Add Step__, and you will see the list of custom steps. Select one and fill in the required parameters.
 
-    ![cus-step2](./images/custermize2.jpg)
+    <!-- ![cus-step2](./images/custermize2.jpg) -->
 
 Note the following limitations for custom steps:
 

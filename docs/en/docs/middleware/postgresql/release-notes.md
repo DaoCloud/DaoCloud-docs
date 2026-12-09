@@ -11,6 +11,22 @@ This page lists the Release Notes of the PostgreSQL database, so that you can un
 
 *[Mcamel-PostgreSQL]: "Mcamel" is the dev name for DaoCloud's middlewares, and "PostgreSQL" is a relational database.
 
+## 2026-04-30
+
+### v0.22.0
+
+- **Added** support for PostgreSQL 16.2
+- **Added** Japanese translation support for the frontend
+
+## 2026-03-31
+
+### v0.21.0
+
+- **Fixed** an error where automatic backup set restoration would fail
+- **Fixed** timezone issues within CronJobs
+- **Fixed** security vulnerability **CVE-2025-68121** by upgrading the Go version
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
+
 ## 2025-11-30
 
 ### v0.20.0
@@ -25,6 +41,13 @@ This page lists the Release Notes of the PostgreSQL database, so that you can un
 - **Upgraded** pgAdmin to 9.6.0
 - **Upgraded** the exporter to v0.17.1
 - **Upgraded** the operator to 0.14.0
+
+## 2025-08-31
+
+### v0.19.0
+
+- **Added** support for toleration configuration when creating PostgreSQL instances
+- **Improved** upgraded pgAdmin to 9.6.0
 
 ## 2024-09-30
 

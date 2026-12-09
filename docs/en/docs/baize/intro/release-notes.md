@@ -13,6 +13,83 @@ so that you can learn its evolution path and feature changes.
     Features labeled as Beta may undergo changes; please use them with caution
     and provide prompt feedback if you encounter any issues.
 
+## 2026-10-31
+
+### v0.31.1
+
+- **Enhanced** upgraded kube-snapshot to v0.2.15
+- **Fixed** an issue where the overview dashboard failed to load
+
+## 2026-09-30
+
+### v0.30.0
+
+- **Added** data spaces can be shared with multiple workspaces, with configurable read/write permissions for shared data
+
+## 2026-08-31
+
+### v0.29.2
+
+- **Added** the data space now supports uploading local data via SCP and SFTP
+- **Added** support for binding one queue to multiple workspaces, making it convenient for users to share queue resources across workspaces
+- **Enhanced** the product interaction experience of shared data spaces
+- **Enhanced** migrated the kcover component into the addon
+- **Fixed** security vulnerabilities: CVE-2026-33186, CVE-2026-31789, CVE-2024-45337
+- **Fixed** an issue where the vLLM dashboard was displayed inaccurately
+- **Fixed** an issue where the status generated when insight-agent was integrated was inaccurate
+- **Fixed** an issue where incorrect data space labels caused abnormal data space visibility
+
+## 2026-06-30
+
+### v0.28.0
+
+- **Enhanced** the product interaction of workloads and queues for vGPU
+- **Fixed** an issue where the pre-check threshold for training jobs did not take effect
+- **Fixed** image synchronization issues
+
+## 2026-05-31
+
+### v0.27.0
+
+* **Enhanced** Kcover upgraded to v0.0.8, supporting MetaX Day2 inspection tasks and automatic taint handling
+* **Enhanced** inference service fault-tolerance checks to support the latest MetaX supernodes
+* **Fixed** vulnerability CVE-2026-35469
+* **Fixed** vulnerability CVE-2026-29181
+* **Fixed** vulnerability CVE-2026-4117
+* **Fixed** vulnerability CVE-2026-41179
+* **Fixed** an issue where secrets in the inference service did not work properly
+
+## 2026-04-30
+
+### v0.26.0
+
+* **Added** support for downloading offline installation packages in the Download Center for offline installation or upgrade of the AI Lab module
+* **Enhanced** automatic image tag parsing when manually entering images in Notebook, training jobs, and inference services (requires the image repository to exist)
+* **Fixed** vulnerability CVE-2026-33186
+
+## 2026-03-31
+
+### v0.25.1
+
+- **Refactored** the dataset component that depends on the data space. Manual upgrade is required. See [Upgrade dataset](upgrade-notes.md#upgrade-dataset)
+- **Refactored** the scheduling-aware component (kueue). Manual upgrade is required. See [Upgrade kueue](upgrade-notes.md#upgrade-kueue)
+- **Fixed** an issue where SSH in Notebook could not work properly
+- **Fixed** an issue where images in the root directory of the integrated image registry could not be selected due to UI errors
+- **Fixed** vulnerability CVE-2026-26958
+- **Fixed** missing offline images in the offline package
+- **Fixed** an issue where the baizectl CLI could not work properly in Notebook
+
+## 2026-01-31
+
+### v0.24.1
+
+- **Added** Inference services now support custom inference frameworks
+- **Added** Notebook now supports custom startup commands
+- **Upgraded** vLLM to v0.12.0
+- **Added** support for Kubeflow Trainer v2 while remaining compatible with v1; training jobs run properly
+- **Fixed** an issue where Notebook required root privileges to run
+- **Fixed** an issue where the `secretRef` field was lost after updating the data space
+
 ## 2025-12-31
 
 ### v0.23.1

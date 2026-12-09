@@ -9,7 +9,7 @@ If you want to view the workload of a specific Notebook, you can follow these st
 
 1. Click the **┇** on the right side of the Notebook in the Notebook list, then choose **Workload Details** from the dropdown menu.
 
-    <!-- add image later -->
+    <!-- ![Delete](../../images/nb-workload01.png) -->
 
 2. You will be directed to the StatefulSet list, where you can view:
 
@@ -21,8 +21,9 @@ If you want to view the workload of a specific Notebook, you can follow these st
     - Autoscaling: support for HPA, CronHPA, and VPA
     - Event list: warnings, notifications, and other messages
 
-    <!-- add image later -->
+    <!-- ![Confirm deletion](../../images/nb-workload02.png) -->
 
 3. In the StatefulSet list, click the **┇** on the right side to perform more actions specific to the Pods.
 
-    <!-- add image later -->
+    <!-- ![Deleted](../../images/nb-workload03.png) -->
+

@@ -5,12 +5,13 @@ hide:
 
 # 中间件数据服务
 
-DCE 5.0 针对实际应用场景，精选了一些经典的中间件来处理数据，能够满足各类应用场景的开发和维护。
+DCE 针对实际应用场景，精选了一些经典的中间件来处理数据，能够满足各类应用场景的开发和维护。
 您可以按需安装/启用这些中间件，即插即用。
+[查阅《数据服务用户手册》PDF](https://harbor-test2.cn-sh2.ufileos.com/docs/download/docs/mcamel.pdf){ .md-button }
 
 !!! tip
 
-    提升数据库性能，实现高可用和强大的扩展性，尽在 DCE 5.0 容器化赋能的中间件！
+    提升数据库性能，实现高可用和强大的扩展性，尽在 DCE 容器化赋能的中间件！
 
 <div class="grid cards" markdown>
 
@@ -50,6 +51,14 @@ DCE 5.0 针对实际应用场景，精选了一些经典的中间件来处理数
     - [MinIO 实例监控](./minio/user-guide/insight-log-config.md)
     - [MinIO 身份管理](./minio/user-guide/user-management.md)
 
+- :seaweedfs:{ .lg .middle } __SeaweedFS 对象存储__
+
+    ---
+
+    一款开源分布式存储系统，兼容 S3 协议，适合海量小文件、对象存储和云原生非结构化数据场景。
+
+    - [什么是 SeaweedFS](./seaweedfs/intro/index.md)
+
 - :simple-mongodb:{ .lg .middle } __MongoDB 数据库__
 
     ---
@@ -75,7 +84,7 @@ DCE 5.0 针对实际应用场景，精选了一些经典的中间件来处理数
 
     ---
 
-    DCE 5.0 采用容器化技术将 PostgreSQL 实例打包在一个独立的环境中运行。
+    DCE 采用容器化技术将 PostgreSQL 实例打包在一个独立的环境中运行。
 
     - [什么是 PostgreSQL](./postgresql/intro/index.md)
     - [创建/更新/删除 PostgreSQL 实例](./postgresql/user-guide/create.md)
@@ -131,10 +140,8 @@ graph TD
     create -.-> monitor[实例监控]
     create -.-> migrate[数据管理<br/>迁移和同步]
     create -.-> practice[最佳实践<br/>和故障排查]
-
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class update,overview,monitor,migrate,practice plain
 ```
+
+[下载中心](https://docs.daocloud.io/download/){ .md-button }
+[了解 Token 工厂效能平台](https://docs.daocloud.io/tf/){ .md-button }
+[了解 d.run AI 操作系统](https://docs.daocloud.io/drun/){ .md-button }

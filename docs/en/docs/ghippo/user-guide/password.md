@@ -44,21 +44,8 @@ The flow of the password reset process is as follows.
 ```mermaid
 graph TB
 
-pass[Forgot password] --> usern[Enter username]
---> button[Click button to send a mail] --> judge1[Check your username is correct or not]
-
-    judge1 -.Correct.-> judge2[Check if you have bounded a mail]
-    judge1 -.Wrong.-> tip1[Error of incorrect username]
-    
-        judge2 -.A mail has been bounded.-> send[Send a reset mail]
-        judge2 -.No any mail bounded.-> tip2[No any mail bounded<br>Contact admin to reset password]
-        
-send --> click[Click the mail link] --> config[Config dynamic password] --> reset[Reset password]
---> success[Successfully reset]
-
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class pass,usern,button,tip1,send,tip2,send,click,config,reset,success plain;
+pass[Forgot password] --> email[Enter login email]
+--> button[Click Submit] --> send[Receive reset email]
+--> click[Click the link in the email] --> config[Configure dynamic password] --> reset[Reset password]
+--> success[Password reset successfully]
 ```

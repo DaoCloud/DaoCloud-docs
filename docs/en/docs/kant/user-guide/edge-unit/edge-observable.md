@@ -19,7 +19,7 @@ Check the Insight and edge component information in the edge unit entries:
 - If **Install Now** is displayed, the monitoring component is not installed.
   Click the **Install Now** button to navigate to the proper Helm app details page.
 
-<!-- add screenshot later -->
+<!-- ![Monitoring component status](../../images/edge-observable-01.png) -->
 
 ## Install `insight-agent`
 
@@ -39,63 +39,61 @@ nodeAffinity:
           operator: DoesNotExist
 ```
 
-<!-- add screenshot later -->
+<!-- ![Insight DaemonSet component](../../images/edge-observable-09.png) -->
 
 ## Install Edge Monitoring Component
 
 1. Select **Container Management** -> **Clusters** from the left navigation bar to enter
    the clusters page. Click the cluster name to enter the cluster details page.
 
-    <!-- add screenshot later -->
+    <!-- ![Cluster list](../../images/edge-observable-02.png) -->
 
 2. Select **Helm Apps** -> **Helm Charts** from the left menu.
    Find the `insight-edge-agent` plugin under the addon repository and click to enter the chart details page.
 
-    <!-- add screenshot later -->
+    <!-- ![insight-edge-agent template](../../images/edge-observable-03.png) -->
 
 3. In the top right corner of the page, select the `insight-edge-agent` version and click
    the **Install** button to enter the `insight-edge-agent` installation page.
 
-    <!-- add screenshot later -->
+    <!-- ![Install insight-edge-agent](../../images/edge-observable-04.png) -->
 
-4. Fill in the addresses of the proper data storage components in the global management cluster
-   and the edge worker cluster in the form. After confirming that the information is correct, click **OK** .
+4. Fill in the addresses of the data storage components in the global service cluster in the form.
+   After confirming that the information is correct, click **OK** .
 
-    To achieve unified storage and querying of observation data across multiple clusters, the edge cluster needs to report the collected observation data to the global management cluster for unified storage.
+    To achieve unified storage and querying of observation data across multiple clusters, the edge cluster needs to report the collected observation data to the global service cluster for unified storage.
 
-    - Obtain the Prometheus service address and port in the **Edge Worker Cluster** . Currently,
-      only NodePort is supported, so the address corresponds to that of the worker cluster control node.
+    - Obtain the vminsert metrics service address and port in the **Global Service Cluster** and enter them
+      under Metric Settings. Do not use the Prometheus service address in the edge worker cluster.
+      The address must be reachable from the edge cluster.
 
-        Enter the following command in the `insight-system` namespace to find the service port mapped to port 9090:
+        The pictured insight-edge-agent version 0.1.3 and version 0.1.4 default to HTTP, port `8480`,
+        and path `/insert/0/prometheus`. The host and port to enter depend on how the service is exposed
+        in the global service cluster. For example, with NodePort, use a node address reachable from the
+        edge cluster and the vminsert NodePort, not the service port `8480`.
+        See [Get the data storage addresses in the global service cluster](../../../insight/quickstart/install/gethosturl.md).
 
         ```shell
-        kubectl get svc -n insight-system | grep prometheus
+        kubectl get service -n insight-system | grep vminsert
         ```
-
-        !!! note
-
-            If the default access method for the Prometheus service is ClusterIP,
-            please change it to NodePort.
-
-        <!-- add screenshot later -->
 
     - Obtain the ElasticSearch service address and port in the **Global Service Cluster**. Currently,
       only NodePort is supported, so the address corresponds to that of the cluster controller node.
 
-        Enter the following command in the `insight-system` or `mcamel-system` namespace to find
+        Enter the following command in the `mcamel-system` namespace to find
         the service port mapped to port 9200:
 
         ```shell
         kubectl get service -n mcamel-system | grep es
         ```
 
-        <!-- add screenshot later -->
+        <!-- ![Get ElasticSearch service port](../../images/edge-observable-06.png) -->
 
         !!! note
 
-            Other parameters do not need to be modified by default.
+            Configure the other parameters for your deployment; the defaults in the screenshot are examples only.
 
-        <!-- add screenshot later -->
+        <!-- ![Install insight-edge-agent](../../images/edge-observable-05.png) -->
 
 5. The system will automatically return to the Helm app list. When the status of **insight-edge-agent**
    changes from **Pending** to **Deployed** , and all component statuses are **Running** ,
@@ -106,4 +104,4 @@ nodeAffinity:
 After the edge components are successfully installed and deployed, wait for a while, and then
 you can enter the **Insight** module from the left navigation bar to view the data of edge resources.
 
-<!-- add screenshot later -->
+<!-- ![View edge resource monitoring data](../../images/edge-observable-08.png) -->

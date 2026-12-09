@@ -166,8 +166,8 @@ At the same time, the corresponding NPU information will also appear on the node
 
 Once everything is ready, you can select the corresponding NPU device when creating a workload through the page, as shown below:
 
-<!-- add screenshot later -->
+<!-- ![Use Ascend NPU](../images/use-ascend-mindxdl.png) -->
 
 !!! note
 
-    For detailed information of how to use, refer to [Using Ascend (Ascend) NPU](https://docs.daocloud.io/kpanda/user-guide/gpu/Ascend_usage/).
+    For detailed usage steps, refer to [Using Ascend NPU](./ascend_usage.md).

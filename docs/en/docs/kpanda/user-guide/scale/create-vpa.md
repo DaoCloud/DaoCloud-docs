@@ -7,7 +7,7 @@ Date: 2024-02-23
 
 The container Vertical Pod Autoscaler (VPA) calculates the most suitable CPU and memory request values ​​for the Pod by monitoring the Pod's resource application and usage over a period of time. Using VPA can allocate resources to each Pod in the cluster more reasonably, improve the overall resource utilization of the cluster, and avoid waste of cluster resources.
 
-DCE 5.0 supports VPA through containers. Based on this feature, the Pod request value can be dynamically adjusted according to the usage of container resources. DCE 5.0 supports manual and automatic modification of resource request values, and you can configure them according to actual needs.
+DCE supports VPA through containers. Based on this feature, the Pod request value can be dynamically adjusted according to the usage of container resources. DCE supports manual and automatic modification of resource request values, and you can configure them according to actual needs.
 
 This page describes how to configure VPA for deployment.
 
@@ -56,3 +56,15 @@ Refer to the following steps to configure the built-in index auto scaling policy
 5. After completing the parameter configuration, click the __OK__ button to automatically return to the scaling details page. Click __┇__ on the right side of the list to perform edit and delete operations.
 
     ![Successfully Configurate](../images/createVpaScale02.png)
+
+!!! note
+
+    By default, `--min-replicas` is set to 2, which means VPA takes effect only when the number of replicas is greater than 1. You can change this default behavior by modifying the `--min-replicas` parameter of the updater.
+
+    ```yaml
+    spec: 
+      containers: 
+      - name: updater 
+      args: 
+      - "--min-replicas=2"
+    ```

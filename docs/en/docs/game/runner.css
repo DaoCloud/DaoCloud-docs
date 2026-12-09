@@ -1,0 +1,19 @@
+.academy-runner {
+  position: relative;
+  margin: 1.2rem 0;
+  padding: 16px;
+  border: 1px solid #d5def4;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f1f5ff 0%, #fff8ee 100%);
+  color: #17243b;
+  box-shadow: 0 12px 30px rgba(49, 74, 133, .12), inset 0 1px rgba(255, 255, 255, .9);
+}
+.academy-runner * { box-sizing: border-box; }
+.academy-runner canvas { display: block; width: 100%; aspect-ratio: 48 / 13; border: 1px solid rgba(255, 255, 255, .8); border-radius: 15px; background: #dcecff; box-shadow: 0 4px 14px rgba(55, 83, 145, .1); }
+.academy-runner .runner-score { position: absolute; top: 24px; left: 28px; padding: 4px 9px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; background: rgba(255, 255, 255, .75); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; backdrop-filter: blur(8px); }
+.academy-runner .runner-logo { position: absolute; top: 24px; right: 28px; padding: 4px 9px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 999px; background: rgba(255, 255, 255, .75); color: #355fe5; font-size: clamp(.65rem, 1.5vw, .9rem); font-weight: 700; pointer-events: none; backdrop-filter: blur(8px); }
+.academy-runner .runner-sound { position: absolute; right: 28px; bottom: 24px; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px; background: rgba(255, 255, 255, .82); color: #28479f; font: inherit; font-size: .7rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(45, 70, 125, .12); backdrop-filter: blur(8px); }
+.academy-runner .runner-sound:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }
+.academy-runner .runner-sound-status { display: block; color: #a4262c; font-size: .7rem; }
+.academy-runner .runner-sound-status:empty { display: none; }
+.academy-runner canvas:focus-visible { outline: 3px solid #355fe5; outline-offset: 3px; }

@@ -5,12 +5,13 @@ date: 2024-03-07
 
 # Download All Offline Packages with One-Click
 
-This page provides a script to easily download all the offline packages required for installing DCE 5.0.
+This page provides a script to easily download all the offline packages required for installation.
 
 ## Download Script
 
 ```bash
-export VERSION=v0.28.0
+export VERSION=v0.46.0 # Change the version as required
+
 curl -LO https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/download_packages_${VERSION}.sh
 chmod +x download_packages_${VERSION}.sh
 ```

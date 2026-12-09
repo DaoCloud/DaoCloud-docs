@@ -5,7 +5,7 @@ hide:
 
 # GPU Support Matrix
 
-This page describes the GPU and OS compatibility matrix for DCE 5.0.
+This page describes the GPU and OS compatibility matrix for DCE.
 
 ## NVIDIA GPU
 
@@ -35,7 +35,7 @@ This page describes the GPU and OS compatibility matrix for DCE 5.0.
 | | | Kylin V10 SP2 OS | | | |
 | | | Kylin V10 SP3 OS | | | |
 | | | openEuler OS | | | |
-| Ascend 910 | Ascend 910B | Ubuntu 20.04 | See kernel version requirements | OS: CentOS 7.9; Kernel: 3.10.0-1160 | [910 Driver Documentation](./ascend/ascend_driver_install.md#npu_1) |
+| Ascend 910 | Ascend 910B | Ubuntu 20.04 | See kernel version requirements | OS: CentOS 7.9; Kernel: 3.10.0-1160 | [910 Driver Documentation](./ascend/ascend_driver_install.md#install-npu-driver) |
 | | | CentOS 7.6 | | | |
 | | | CentOS 8.2 | | | |
 | | | Kylin V10 SP1 OS | | | |
@@ -58,7 +58,7 @@ This page describes the GPU and OS compatibility matrix for DCE 5.0.
 
 | Vendor & Type | Supported GPU Models | Compatible OS (Online) | Recommended Kernel | Recommended OS & Kernel | Installation Guide |
 | ------------- | ------------------ | ------- | ----- | ------- | -------- |
-| Metax (Full Card / vGPU) | Xiyun C500 | | | | [Metax GPU Installation Guide](./metax/usemetax.md) |
+| Metax (Full Card / vGPU) | Xiyun C500 | | | | [Metax GPU Installation Guide](./metax/online-metax.md) |
 
 ## Enflame GPU
 
@@ -75,3 +75,11 @@ This page describes the GPU and OS compatibility matrix for DCE 5.0.
 | Birentech (Full Card) | Biren 110E | Ubuntu 22.04 | | | |
 | | Biren 106M | | | | |
 | | Biren 106B, 106C | | | | |
+
+## Cambricon (MLU)
+
+| Vendor & Type | Supported GPU Models | Compatible OS (Online) | Recommended Kernel | Recommended OS & Kernel | Installation Guide |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| Cambricon MLU (Full Card) | To be added | | | | |
+| MLU Share | | | | | |
+| MLU VGPU | | | | | |

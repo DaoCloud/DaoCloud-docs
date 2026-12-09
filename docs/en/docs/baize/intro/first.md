@@ -1,66 +1,71 @@
 ---
+hide:
+  - toc
 MTPE: windsonsea
-date: 2024-05-21
+date: 2026-12-04
 ---
 
 # First Time Usage
 
-When entering DCE 5.0 AI Lab for the first time, you need to:
+When entering AI Lab for the first time, you need to:
 
-- [Choose a Workspace](#select-a-workspace)
-- [Select a Cluster](#select-cluster)
-- [Confirm your Role](#roles)
+=== "1. Select a Workspace"
 
-## Select a Workspace
+    When first entering AI Lab, you should select a [workspace](../../ghippo/user-guide/workspace/workspace.md).
 
-When first entering DCE 5.0 AI Lab, you should select a [workspace](../../ghippo/user-guide/workspace/workspace.md).
+    ![Choose a Workspace](../images/workspace.png)
 
-![Choose a Workspac](../images/workspace.png)
+    If you need to change the current workspace, you can click the change icon in the left sidebar to select a different workspace.
 
-If you need to change the current workspace, you can click the change icon in the left sidebar to select a different workspace.
+    ![Change a Workspace](../images/change-ws.png)
 
-![Change a Workspac](../images/change-ws.png)
+    !!! note
 
-!!! note
+        If no available workspaces to choose from, you need to contact an administrator to create a workspace.
 
-    If no available workspaces to choose from, you need to contact an administrator to create a workspace.
+=== "2. Select a Cluster"
 
-## Select Cluster
+    You can choose which cluster to deploy and execute AI Lab operations.
 
-You can choose which cluster to deploy and execute AI Lab operations.
+    ![Select Cluster](../images/cluster.png)
 
-![Select Cluster](../images/cluster.png)
+    If the cluster you want is not in the cluster list, you need to bind the cluster and namespace first.
 
-If the cluster you want is not in the cluster list, you need to bind the cluster and namespace first.
+    1. Click the icon in the upper left corner to open the navigation bar, then click **Global Management** -> **Workspace and Folder**.
 
-1. Click the icon in the upper left corner to open the navigation bar, then click **Global Management** -> **Workspace and Folder**.
+        ![Navigation Bar](../images/bind01.png)
 
-    ![Navigation Bar](../images/bind01.png)
+    1. Find your workspace (e.g., `baize`) from the list, click the **Resource Group** tab, and then click the **Bind Resources** button on the right.
 
-1. Find your workspace (e.g., `baize`) from the list, click the **Resource Group** tab, and then click the **Bind Resources** button on the right.
+        ![Click Bind Button](../images/bind02.png)
 
-    ![Click Bind Button](../images/bind02.png)
+    1. Check the namespaces and clusters you want to bind, then click **OK** .
 
-1. Check the namespaces and clusters you want to bind, then click **OK** .
+        ![Bind Resources](../images/bind03.png)
 
-    ![Bind Resources](../images/bind03.png)
+    1. A screen prompt will indicate a successful binding, and the bound clusters and namespaces will be displayed in the list.
+       You can also authorize a user, add more resource groups, and create shared resources on this page.
 
-1. A screen prompt will indicate a successful binding, and the bound clusters and namespaces will be displayed in the list.
-   You can also authorize a user, add more resource groups, and create shared resources on this page.
+        ![Resource Group List](../images/bind04.png)
 
-    ![Resource Group List](../images/bind04.png)
+=== "3. Confirm Your Role"
 
-## Roles
+    AI Lab provides two roles. You can switch between the two administrator roles by clicking the menu item at the bottom left:
 
-DCE 5.0 AI Lab provides two roles. You can switch between the two administrator roles by clicking the menu item at the bottom left:
+    - Administrator - Developer: With capabilities of Notebooks, training tasks, and datasets. See [Developer Console Quick Start](../developer/quick-start.md).
+    - Platform Administrator - [Operator](../oam/index.md): With capabilities of managing GPU resources and queues.
 
-- Administrator - Developer: With capabilities of Notebooks, training tasks, and datasets.
-- Platform Administrator - Operator: With capabilities of managing GPU resources and queues.
+    Each role has an overview page that displays the current data that can be processed through graphical dashboards.
 
-Each role has an overview page that displays the current data that can be processed through graphical dashboards.
+    ![Operations Overview](../images/oam-overview.png)
 
-![Operations Overview](../images/oam-overview.png)
+See also:
 
-[Download DCE 5.0](../../download/index.md){ .md-button .md-button--primary }
-[Install DCE 5.0](../../install/index.md){ .md-button .md-button--primary }
-[Free Trial](../../dce/license0.md){ .md-button .md-button--primary }
+- [Developer Console Quick Start](../developer/quick-start.md)
+- [Platform Administrator Operator Guide](../oam/index.md)
+- [AI Lab Best Practices](../best-practice/index.md)
+- [AI Lab Troubleshooting](../troubleshoot/index.md)
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

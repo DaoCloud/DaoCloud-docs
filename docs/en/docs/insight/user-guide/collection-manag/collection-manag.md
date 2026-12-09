@@ -5,12 +5,9 @@ hide:
 
 # Data Collection
 
-__Data Collection__ is mainly to centrally manage and display the entrance of the
-cluster installation collection plug-in __insight-agent__ , which helps users quickly
-view the health status of the cluster collection plug-in, and provides a quick entry
-to configure collection rules.
+ __Data Collection__ centralizes management of the __insight-agent__ collection plug-in installed on clusters, displays its health status, and provides quick access to collection-rule configuration.
 
-Insight supports creating a CRD ServiceMonitor through __Container Management__ to meet your custom service discovery collection needs. Users can define the Namespace scope for Pod discovery and use __matchLabel__ to select the Services to be monitored.
+ Insight supports creating a ServiceMonitor CRD through __Container Management__ to meet custom service discovery collection needs. With ServiceMonitor, users can define the Namespace scope for Service discovery and use __matchLabel__ to select the Services to monitor.
 
 ## Prerequisites
 
@@ -18,21 +15,23 @@ The cluster has installed the Helm application __insight-agent__ and it is runni
 
 ## Steps
 
-1. Click in the upper left corner and select __Insight__ -> __Data Collection__ .
+1. Click **≡** in the upper left corner and select __Insight__.
 
     ![Data Collection](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/collectmanage01.png)
 
-2. You can view the status of all cluster collection plug-ins.
+2. Select __Data Collection__ in the left navigation bar to view the status of all cluster collection plug-ins.
 
     ![Data Collection](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/collectmanage02.png)
 
-3. When the cluster is connected to __insight-agent__ and is running, click a cluster name
-   to enter the details。
+3. When the cluster is connected to __insight-agent__ and is running, click a cluster name to enter the details.
 
     ![Data Collection](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/collectmanage03.png)
 
-4. In the __Service Monitor__ tab, click the shortcut link to jump to __Container Management__ -> __CRD__ 
-   to add service discovery rules.
+4. On the collection details page of the cluster, select the __Metrics Collection Status__ tab to view the detailed status of the Targets collected by Prometheus in the current cluster and the labels of each Target.
+
+    ![Data Collection](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/target-status.png)
+
+5. In the __Service Monitor__ tab, click the shortcut link to jump to __Container Management__ -> __Custom Resources__ to add a service discovery rule.
 
     ![Data Collection](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/collectmanage04.png)
 
@@ -40,9 +39,9 @@ The cluster has installed the Helm application __insight-agent__ and it is runni
 
 ### Choosing Between ServiceMonitor and PodMonitor
 
-In DCE’s Insight monitoring system, each workload cluster is deployed with a Prometheus stack. __ServiceMonitor__ and __PodMonitor__ are CRDs provided by Prometheus Operator for __automatic discovery__ and __metrics scraping__ . Both are implemented based on the Kubernetes Operator pattern, enabling us to manage Prometheus configurations declaratively.
+In DCE’s Insight monitoring system, each workload cluster is deployed with a Prometheus stack. __ServiceMonitor__ and __PodMonitor__ are CRDs provided by Prometheus Operator for __automatic discovery__ and __metrics scraping__. Both are implemented based on the Kubernetes Operator pattern, enabling us to manage Prometheus configurations declaratively.
 
-__ServiceMonitor__ focuses on __Services__ .
+__ServiceMonitor__ focuses on __Services__.
 
 - __Features:__ It discovers monitoring targets by matching Services. ServiceMonitor looks for all Services with matching labels, then automatically generates Prometheus scrape configurations based on their exposed ports and paths.
   
@@ -50,7 +49,7 @@ __ServiceMonitor__ focuses on __Services__ .
   
 - __Use case:__ Applications that expose metrics endpoints via Services.
   
-__PodMonitor__ focuses on __Pods__ .
+__PodMonitor__ focuses on __Pods__.
 
 - __Features:__ It directly discovers monitoring targets by matching Pod labels. PodMonitor looks for all Pods with matching labels, then uses their IPs and the specified ports/paths to generate scrape configurations.
   
@@ -58,7 +57,7 @@ __PodMonitor__ focuses on __Pods__ .
   
 - __Use case:__ When your application does not expose metrics via a Service, or when you need fine-grained monitoring at the Pod level (e.g., monitoring Sidecar containers).
 
-Recommended strategy: __Try ServiceMonitor first__ . Use __PodMonitor__ only when ServiceMonitor cannot meet your monitoring needs.
+Recommended strategy: __Try ServiceMonitor first__. Use __PodMonitor__ only when ServiceMonitor cannot meet your monitoring needs.
 
 #### ServiceMonitor
 
@@ -153,18 +152,18 @@ containers:
 
 > 🔥 Note: ScrapeConfig is supported starting from Insight Agent v0.38.0.
 
-In Kubernetes monitoring, ServiceMonitor and PodMonitor cover most service discovery needs. However, they don’t address all Prometheus configuration scenarios. To handle more complex and flexible scrape configurations, Prometheus Operator introduces **ScrapeConfig** .
+In Kubernetes monitoring, ServiceMonitor and PodMonitor cover most service discovery needs. However, they don’t address all Prometheus configuration scenarios. To handle more complex and flexible scrape configurations, Prometheus Operator introduces **ScrapeConfig**.
 
 `ScrapeConfig` is designed to provide a nearly one-to-one mapping with Prometheus’ native `scrape_configs` block as a Kubernetes resource. It complements `ServiceMonitor` and `PodMonitor` and addresses key challenges:
 
 * **Complete Kubernetes service discovery:** Beyond Pods and Services, Kubernetes can expose metrics through Nodes, Ingress, and EndpointSlices.
-* **Monitoring non-Kubernetes resources:** Core capability is allowing users to bypass Kubernetes service discovery, using the `static_configs` field to monitor external targets (e.g., VMs, physical servers, external PaaS services).
+* **Monitoring non-Kubernetes resources:** A core capability is allowing users to bypass Kubernetes service discovery and use the `staticConfigs` field to monitor external targets (e.g., VMs, physical servers, and external PaaS services).
 * **Unlocking more service discovery mechanisms:** Integrates Prometheus’ built-in SD mechanisms into the Operator framework.
 * **Unified declarative management:** Previously, external targets were managed using `additionalScrapeConfigs` Secrets. `ScrapeConfig` brings all collection configs into the Kubernetes API for consistent, declarative management.
 
 #### ScrapeConfig
 
-**Example: Using `static_config` to monitor external VMs**
+**Example: Using `staticConfigs` to monitor external VMs**
 
 This example monitors two external VMs running Node Exporter (IP: `10.0.1.10`, `10.0.1.11`):
 

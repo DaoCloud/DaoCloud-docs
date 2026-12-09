@@ -76,9 +76,9 @@
           variables:
     ```
 
-2. 集群配置文件 ClusterConfig.yaml 示例
+2. 集群配置文件 clusterConfig.yaml 示例
 
-    ```yaml title="ClusterConfig.yaml"
+    ```yaml title="clusterConfig.yaml"
     apiVersion: provision.daocloud.io/v1alpha4
     kind: ClusterConfig
     metadata:
@@ -154,7 +154,8 @@
 开始安装前，需先安装好前置依赖项。
 
 ```shell
-export VERSION=v0.28.0
+export VERSION=v0.46.0 # 按需修改版本号
+
 curl -LO https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/install_prerequisite_${VERSION}.sh
 curl -LO https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/prerequisite_${VERSION}_amd64.tar.gz
 

@@ -5,7 +5,7 @@ Date: 2024-07-30
 
 # Add Job Scheduler
 
-DCE 5.0 AI Lab provides a job scheduler to help you better manage jobs.
+AI Lab provides a job scheduler to help you better manage jobs.
 In addition to the basic scheduler, it also supports custom schedulers.
 
 ## Introduction to Job Scheduler
@@ -34,7 +34,7 @@ considering factors such as:
 
 These parameters can be set through advanced configurations when creating a job.
 
-<!-- add screenshot later -->
+<!-- ![scheduler01](./images/scheduler01.png) -->
 
 #### Scoring Phase
 
@@ -67,18 +67,18 @@ Note that if you wish to use more scheduler plugins in training jobs, you need t
 them successfully in the worker cluster first. Then, when deploying the `baize-agent` in the cluster,
 add the proper scheduler plugin configuration.
 
-Through the container management UI provided by **Helm Apps** ,
+Through the container management UI provided by **Helm Apps**,
 you can easily deploy scheduler plugins in the cluster.
 
-<!-- add screenshot later -->
+<!-- ![scheduler03](./images/scheduler03.png) -->
 
 Then, click **Install** in the top right corner.
 (If the `baize-agent` has already been deployed, you can update it in the Helm Application list.)
 Add the scheduler.
 
-<!-- add screenshot later -->
+<!-- ![scheduler02](./images/scheduler02.png) -->
 
-Note the parameter hierarchy of the scheduler. After adding, click **OK** .
+Note the parameter hierarchy of the scheduler. After adding, click **OK**.
 
 > Note: Do not omit this configuration when updating the `baize-agent` in the future.
 
@@ -90,6 +90,6 @@ you can specify the scheduler when creating a job.
 
 If everything is set up correctly, you will see the scheduler plugin you deployed in the scheduler dropdown menu.
 
-<!-- add screenshot later -->
+<!-- ![scheduler04](./images/scheduler04.png) -->
 
 This concludes the instructions for configuring and using the scheduler options in AI Lab.

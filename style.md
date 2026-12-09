@@ -13,7 +13,7 @@ All images in a book or on a website shall have a consistent style and:
 - Show all text clearly
 - Fill in with all parameters rather than keep those fields blank
 - Do not give a big blank space on your screenshot
-- A mermaid image is prefered, which can provide much convenience for translation and localization
+- A mermaid image is preferred, which can provide much convenience for translation and localization
 
 ### Example
 
@@ -33,7 +33,7 @@ For a user guide about software products, it is very popular to show your code a
 
 **Talk is cheap, show me the code.**
 
-For a code snippet, remember the followings to provide your readers:
+For a code snippet, remember the following to provide your readers:
 
 - Show clearly
 - Easy to read
@@ -75,7 +75,7 @@ piraeus-csi-node-q6nn7                    3/3     Running   1 (17d ago)   20d
 
 ### Good example 2
 
-For some YAML files, you need to ensure all intendations are correct and provide a code symbol at the start.
+For some YAML files, you need to ensure all indentations are correct and provide a code symbol at the start.
 Refer to [yaml.org](https://yaml.org/).
 
 ```yaml

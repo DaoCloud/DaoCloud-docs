@@ -1,11 +1,11 @@
 # 事件查询
 
-DCE 5.0 Insight 支持按集群、命名空间查询事件，并提供了事件状态分布图，对重要事件进行统计。
+DCE Insight 支持按集群、命名空间查询事件，并提供了事件状态分布图，对重要事件进行统计。
 
 ## 操作步骤
 
 1. 点击一级导航栏进入 __可观测性__ 。
-2. 左侧导航栏中，选择 __基础设置 > 事件__ 。
+2. 左侧导航栏中，选择 __基础设施 > 事件__ 。
 
     ![事件](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/event00.png)
 
@@ -36,7 +36,7 @@ Pod 调度失败次数、容器 OOM 内存耗尽次数、存储卷挂载失败�
 
 ## 其他操作
 
-1. 在事件列表中操作列的图标，可查看某一事件的元数据信息。
+1. 在事件列表中点击操作列的图标，可查看某一事件的元数据信息。
 
     ![history](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/event01.png){ width="1000"}
 
@@ -46,4 +46,4 @@ Pod 调度失败次数、容器 OOM 内存耗尽次数、存储卷挂载失败�
 
 ## 参考
 
-有关系统自带的 Event 事件的详细含义，请参阅 [Kubenetest API 事件列表](https://kubernetes.io/zh-cn/docs/reference/kubernetes-api/cluster-resources/event-v1/)。
+有关系统自带的 Event 事件的详细含义，请参阅 [Kubernetes API 事件列表](https://kubernetes.io/zh-cn/docs/reference/kubernetes-api/cluster-resources/event-v1/)。

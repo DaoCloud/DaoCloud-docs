@@ -1,6 +1,6 @@
 # 升级 Spiderpool
 
-本页说明如何将 DCE 5.0 的旧版本 Spiderpool，升级到新版本。本文中以 Spiderpool 到 v0.9.6 为例。
+本页说明如何将 DCE 的旧版本 Spiderpool，升级到新版本。本文中以 Spiderpool 到 v0.9.6 为例。
 
 ## 前提条件
 
@@ -18,7 +18,7 @@ Spiderpool 的离线包存放在 Addon 中，您可以参考[下载 Addon 离线
 
 1. Addon 升级后，即可通过如下方式，获取 Chart 包
 
-    参考如下方式，通过 DCE 5.0 界面下载 v0.9.6 的 Chart 包：
+    参考如下方式，通过 DCE 界面下载 v0.9.6 的 Chart 包：
 
     ![spiderpool chart](../../images/spiderpool-upgrade-chart.png)
 
@@ -125,17 +125,32 @@ customresourcedefinition.apiextensions.k8s.io/spiderreservedips.spiderpool.spide
 customresourcedefinition.apiextensions.k8s.io/spidersubnets.spiderpool.spidernet.io configured
 ```
 
-## 通过 DCE 5.0 界面升级
+## 通过 DCE 界面升级
 
 在前面的步骤中，已经正确上传离线 Chart 与镜像包到离线环境中，现在可通过 5.0 界面执行升级。
 在低于 0.7.0 的版本中，Spiderpool 会搭配 Multus-underlay 插件使用，而更高的 Spiderpool 中已经集成了 Multus 插件。
-因此在低于 0.7.0 的版本升级到更高版本在界面进行更新操作时，请关闭 **安装 Multus CNI** 按钮，避免重复安装。如下图所示，点击 **更新** ，等待更新完成。
+因此，从低于 0.7.0 的版本升级到集成了 Multus 的更高版本时，需要关闭 Multus CNI 安装，避免重复安装。
 
-![disable multus](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/spiderpool-disable-multus.png)
+1. 进入目标集群的 **Helm 应用** 列表，找到已有的 spiderpool 应用，点击右侧 **┇**，选择 **更新**。
+   只有通过界面安装的 Helm 应用才支持通过界面更新，详见[管理 Helm 应用](../../../kpanda/user-guide/helm/helm-app.md)。
 
-!!! note
+    下图以 dao-2048 应用为例展示更新入口：
 
-- __Multus Setting__ -> __MultusCNI__ -> __Default CNI Name__ ：集群默认 CNI 名称。 在更新时，该值应该与安装所填的保持一致，如果安装时该值为空，那 Spiderpool 是根据/etc/cni/net.d/ 中已有的 CNI conf 文件自动获取默认 CNI，此时更新 Spiderpool 该值填入 /etc/cni/net.d/00-multus.config 文件中字段：`clusterNetwork` 对应的值，如 calico。
+    ![Helm 应用更新入口示例](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/helm08.png)
+
+2. 在更新界面选择目标版本并检查配置。从低于 0.7.0 的版本升级时，将
+   **Multus Setting** -> **MultusCNI** -> **Install Multus CNI** 设为关闭；
+   使用 YAML 配置时，将 `multus.multusCNI.install` 设为 `false`。
+
+    下图为安装界面，仅用于标示该设置的位置，并非更新界面：
+
+    ![安装界面中的 Multus CNI 设置位置](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/spiderpool-disable-multus.png)
+
+    更新时，**Multus Setting** -> **MultusCNI** -> **Default CNI Name** 应与安装时填写的值一致。
+    如果安装时该值为空，Spiderpool 会根据 `/etc/cni/net.d/` 中已有的 CNI conf 文件自动获取默认 CNI；
+    此时更新时应填入 `/etc/cni/net.d/00-multus.config` 文件中 `clusterNetwork` 对应的值，例如 `calico`。
+
+3. 确认配置无误后，点击底部 **确定**，等待更新完成。
 
 ## 验证
 

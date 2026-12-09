@@ -21,7 +21,7 @@ machine learning and artificial intelligence jobs. Here is a brief introduction 
 Label Studio offers a powerful data labeling solution for data scientists and
 machine learning engineers due to its flexibility and rich features.
 
-## Deploy to DCE 5.0
+## Deploy
 
 To use Label Studio in AI Lab, it needs to be deployed to the
 [Global Service Cluster](../../kpanda/user-guide/clusters/cluster-role.md#global-service-cluster).
@@ -44,9 +44,9 @@ You can quickly deploy it using Helm.
 
     ![Sync Repository](./images/lbs02.png)
 
-1. Then navigate to the __Helm Charts__ page, search for `label-studio`, and click the card.
+    <!-- ![Install from the card](./images/lbs03.png) -->
 
-    <!-- add image later -->
+1. Then navigate to the __Helm Charts__ page, search for `label-studio`, and click the card.
 
 1. Choose the latest version and configure the installation parameters as shown below,
    naming it `label-studio`. It is recommended to create a new namespace. Switch the
@@ -57,7 +57,7 @@ You can quickly deploy it using Helm.
       image:
         repository: heartexlabs/label-studio   # Configure proxy address here if docker.io is inaccessible
       extraEnvironmentVars:
-        LABEL_STUDIO_HOST: https://{DCE_Access_Address}/label-studio    # Use the DCE 5.0 login address, refer to the current webpage URL
+        LABEL_STUDIO_HOST: https://{Access_Address}/label-studio    # Use the login address, refer to the current webpage URL
         LABEL_STUDIO_USERNAME: {User_Email}    # Must be an email, replace with your own
         LABEL_STUDIO_PASSWORD: {User_Password}
     app:
@@ -68,7 +68,7 @@ You can quickly deploy it using Helm.
           path: /label-studio/version
     ```
 
-    <!-- add image later -->
+    <!-- ![YAML configuration example](./images/lbs04.png) -->
 
 At this point, the installation of Label Studio is complete.
 
@@ -84,7 +84,7 @@ global:
   image:
     repository: heartexlabs/label-studio   # Configure proxy address here if docker.io is inaccessible
   extraEnvironmentVars:
-    LABEL_STUDIO_HOST: https://{DCE_Access_Address}/label-studio    # Use the DCE 5.0 login address, refer to the current webpage URL
+    LABEL_STUDIO_HOST: https://{Access_Address}/label-studio    # Use the login address, refer to the current webpage URL
     LABEL_STUDIO_USERNAME: {User_Email}    # Must be an email, replace with your own
     LABEL_STUDIO_PASSWORD: {User_Password}
 app:
@@ -105,7 +105,7 @@ externalPostgresql:
 
 ## Add GProduct to Navigation Bar
 
-To add Label Studio to the DCE 5.0 navigation bar, you can refer to the method in
+To add Label Studio to the navigation bar, you can refer to the method in
 [Global Management OEM IN](../../ghippo/best-practice/oem/oem-in.md).
 The following example shows how to add it to the secondary navigation of AI Lab.
 
@@ -178,7 +178,7 @@ spec:
       name: label-studio
       order: 1
       target: blank    # Control new blank page
-      url: https://{DCE_Access_Address}/label-studio    # url to access
+      url: https://{Access_Address}/label-studio    # URL to access
       visible: true
     # End adding
   name: AI Lab

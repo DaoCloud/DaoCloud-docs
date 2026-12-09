@@ -4,7 +4,7 @@ The goal of the Binpack scheduling algorithm is to fill up already occupied node
 
 ## Prerequisites
 
-Volcano must be pre-installed on DCE 5.0. See [Volcano Installation Guide](./volcano_user_guide.md).
+Volcano must be pre-installed on DCE. See [Volcano Installation Guide](./volcano_user_guide.md).
 
 ## Binpack Algorithm Principle
 
@@ -50,15 +50,15 @@ A cluster has two nodes, Node1 and Node2. When scheduling Pods, Binpack scores t
 
 1. Node1 resource scores:
 
-    - CPU Score：
+    - CPU Score:
     
         CPU.weight * (request + used) / allocatable = 1 * (2 + 4) / 8 = 0.75
 
-    - Memory Score：
+    - Memory Score:
     
         Memory.weight * (request + used) / allocatable = 1 * (4 + 8) / 16 = 0.75
 
-    - GPU Score：
+    - GPU Score:
     
         GPU.weight * (request + used) / allocatable = 2 * (4 + 4) / 8 = 2
 
@@ -76,15 +76,15 @@ A cluster has two nodes, Node1 and Node2. When scheduling Pods, Binpack scores t
 
 3. Node2 resource scores:
 
-    - CPU Score：
+    - CPU Score:
    
         CPU.weight * (request + used) / allocatable = 1 * (2 + 6) / 8 = 1
 
-    - Memory Score：
+    - Memory Score:
    
         Memory.weight * (request + used) / allocatable = 1 * (4 + 8) / 16 = 0.75
 
-    - GPU Score：
+    - GPU Score:
    
         GPU.weight * (request + used) / allocatable = 2 * (4 + 4) / 8 = 2
 

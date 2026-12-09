@@ -33,14 +33,16 @@ The steps to create a hosted registry are as follows.
 
     - Resource configuration: You can directly set `1Core2G`, `2Core4G`, or customize the resource quota.
 
-        -  `1Core2G` indicates that the request value and limit value of CPU are 2 cores respectively, the request value and limit value of memory are 2 G respectively, and so on.
+        -  `1Core2G` indicates that the CPU request and limit are each 1 core, and the memory request and limit are each 2 G, and so on.
 
         - Click __Recommended Quotas__ to see throughput (TPS) for mainstream specifications such as 2 Core 4 GiB, 4 Core 8 GiB, and 8 Core 16 GiB.
 
         ![recommended quotas](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/create02.png)
 
     - Access mode: If `NodePort` is selected, the registry can be accessed externally through **Service port + destination port**. If `Internal Access` is selected, the registry can be accessed through service ports only in the cluster where the registry resides. The default service port is 8848.
+    - Service authentication: When service authentication is enabled, services registered with the registry need authentication information. The default username/password is nacos/nacos. When data is persisted in the built-in database mode, enabling service authentication is not supported.
     - Deployment mode: If high availability mode is selected, the number of nodes must be at least three. In the production environment, the `High Availability` mode is recommended.
+    - Image version: Currently, the v2.0.4-slim, v2.1.1-slim, and v2.2.3-slim versions are supported.
 
         ![ha](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/create03.png)
 
@@ -95,16 +97,23 @@ In basic information page to view the registry `Basic Info`, `Governance Info` (
 
 ## Delete
 
-1. In the __Hosted Registries__ page select need to delete the registry, on the right side click __ⵗ__ and select __Delete__ .
+1. On the __Hosted Registries__ page, select the registry to delete, click __ⵗ__ on the right, and select __Delete__ .
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete01.png)
 
-2. Enter a name for the registry and click __Delete__ .
+2. Follow the confirmation prompt in the dialog and click __Delete__ . Deleting the registry also deletes all of its data. Proceed with caution.
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/delete02.png)
 
+    The screenshot instructs you to type `DELETE`, although the input field shows a registry name. The confirmation prompt may vary by version.
+
 !!! note
 
+    Integrated registries support only removal, while hosted registries support only deletion:
 
-    - Remove: The registry is removed from the DCE 5.0 microservice engine. The original registry and data are not deleted. You can access the registry again later.
+    - Remove: The registry is removed from the DCE microservice engine. The original registry and data are not deleted. You can access the registry again later.
     - Delete: Deletes the registry and all the data in it. The registry cannot be used again. You need to create a new registry.
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

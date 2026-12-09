@@ -125,7 +125,7 @@ spec:
 
 If the insight-agent is installed, Prometheus can be configured by creating a ServiceMonitor CRD object.
 
-Operation steps: In **Cluster Details** -> **Custom Resources**, search for “servicemonitors.monitoring.coreos.com",
+Operation steps: In **Cluster Details** -> **Custom Resources**, search for "servicemonitors.monitoring.coreos.com",
 click the name to enter the details. Create the following example CRD in the **httpserver** namespace via YAML:
 
 ```yaml
@@ -157,7 +157,7 @@ spec:
 
 ### Configure Metric Rules in Prometheus-adapter
 
-steps: In **Clusters** -> **Helm Apps**, search for “prometheus-adapter",enter the update page through the action bar, 
+steps: In **Clusters** -> **Helm Apps**, search for "prometheus-adapter", enter the update page through the action bar,
 and configure custom metrics in YAML as follows:
 
 ```yaml

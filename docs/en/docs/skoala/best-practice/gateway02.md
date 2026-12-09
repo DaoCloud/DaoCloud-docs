@@ -1,6 +1,6 @@
 # Gateway API Policies
 
-DCE 5.0 cloud native gateway supports several API policies, including load balancing, timeout, retries, and blacklisting/whitelisting. This article demonstrates how to configure these policies and their specific effects using a real microservice application.
+DCE cloud native gateway supports several API policies, including load balancing, timeout, retries, and blacklisting/whitelisting. This article demonstrates how to configure these policies and their specific effects using a real microservice application.
 
 !!! note
 
@@ -74,13 +74,13 @@ DCE 5.0 cloud native gateway supports several API policies, including load balan
 1. Enable the timeout configuration and set it to consider the request as failed if the response exceeds 3 seconds.
 
 
-2. Use the dedicated test endpoint `/timeout` to make the request respond within 1 second. The expectation is that the request will succeed.
+2. Use the dedicated test endpoint `/timeout` to make the request respond after 1 second. The expectation is that the request will succeed.
 
     The image below shows a successful access, and the interface returns the set request time.
 
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw16.png)
 
-3. Use the dedicated test endpoint `/timeout` to make the request respond within 4 seconds. The expectation is that the request will fail.
+3. Use the dedicated test endpoint `/timeout` to make the request respond after 4 seconds. The expectation is that the request will fail.
 
     The image below shows a failed access, and the interface returns an upstream request timeout message.
     
@@ -107,7 +107,7 @@ DCE 5.0 cloud native gateway supports several API policies, including load balan
 
     Access the `retry` endpoint.
 
-    With 6 retries, it is expected to succeed as well. Because the initial successful request plus the 6 retries after failure adds up to the required 7 requests.
+    With 6 retries, it is expected to succeed as well. The initial request plus the 6 retries after failure adds up to the required 7 requests.
     
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw22.png)
 
@@ -117,7 +117,7 @@ DCE 5.0 cloud native gateway supports several API policies, including load balan
 
     Access the `retry` endpoint.
 
-    With 6 retries, the first attempt is expected to fail. Because the initial successful request plus the 6 retries after failure can only reach a maximum of 7 requests, which is not enough for the required 8 requests.
+    With 6 retries, the first attempt is expected to fail. The initial request plus the 6 retries after failure can only reach a maximum of 7 requests, which is not enough for the required 8 requests.
     
     However, manually accessing the endpoint again will show a successful access. At this point, the accumulated number of accesses has reached 8.
 
@@ -138,7 +138,7 @@ DCE 5.0 cloud native gateway supports several API policies, including load balan
 
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw26.png)
 
-4. Use the dedicated test endpoint `/request-header` to check if the request includes the `user-agent` header.
+4. Use the dedicated test endpoint `/request-header` to check if the request includes the `demo-req` header.
 
     The expected value is returned, indicating that the header has been added and the rewriting policy is effective.
 

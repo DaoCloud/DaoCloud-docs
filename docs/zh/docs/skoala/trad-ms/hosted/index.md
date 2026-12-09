@@ -31,7 +31,7 @@
 
     - 资源配置：可直接选择 __1核2G__ 、`2核4G` 等配置，也可以自定义配置资源限额。
 
-        - `1核2G` 指 CPU 的请求值和限制值分别为 2 核，内存的请求值和限制值分别为 2 G，以此类推。
+        - `1核2G` 指 CPU 的请求值和限制值分别为 1 核，内存的请求值和限制值分别为 2 G，以此类推。
 
         - 点击 __《实例能力评估》__ 可以查看在 2 Core 4 GiB、4 Core 8 GiB 和 8 Core 16 GiB 等主流规格下的吞吐量 (TPS)。
 
@@ -100,7 +100,7 @@
 
     ![进入删除页面](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete01.png)
 
-2. 输入注册中心的名称，点击 __移除__ 。
+2. 输入注册中心的名称，点击 __删除__ 。删除后，该注册中心及其所有数据将丢失，请谨慎操作。
 
     ![确认名称](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete02.png)
 
@@ -108,5 +108,9 @@
 
     接入型的注册中心仅支持`移除`操作，而托管型的注册中心仅支持`删除`操作。二者的区别在于：
 
-    - 移除：只是将注册中心从 DCE 5.0 的微服务引擎中移除，不会删除原有的注册中心和数据，后续还可以再次接入该注册中心。
+    - 移除：只是将注册中心从 DCE 的微服务引擎中移除，不会删除原有的注册中心和数据，后续还可以再次接入该注册中心。
     - 删除：删除注册中心及其中的所有数据，后续无法再次使用该注册中心，需要重新创建新的注册中心。
+
+[下载中心](https://docs.daocloud.io/download/){ .md-button }
+[了解 Token 工厂效能平台](https://docs.daocloud.io/tf/){ .md-button }
+[了解 d.run AI 操作系统](https://docs.daocloud.io/drun/){ .md-button }

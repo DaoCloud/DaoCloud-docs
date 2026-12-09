@@ -29,7 +29,7 @@ NAME    URL                                              LATESTCREATED   LATESTR
 hello   http://hello.knative-serving.knative.loulan.me   hello-00001     hello-00001   True
 ```
 
-The deployed Pod YAML is as follows, consisting of two Pods: `user-container` and `queue-proxy`.
+The deployed Pod YAML is as follows. The Pod contains two containers: `user-container` and `queue-proxy`.
 
 ```yaml
 apiVersion: v1
@@ -101,9 +101,9 @@ spec:
       annotations:
         autoscaling.knative.dev/target: "10"
         autoscaling.knative.dev/class: "kpa.autoscaling.knative.dev"
-        autoscaling.knative.dev/target-utilization-percentage: "70" 
-        autoscaling.knative.dev/metric: "concurrency"
-     spec:
+        autoscaling.knative.dev/target-utilization-percentage: "70" 
+        autoscaling.knative.dev/metric: "concurrency"
+    spec:
       containers:
         - image: m.daocloud.io/ghcr.io/knative/helloworld-go:latest
           ports:

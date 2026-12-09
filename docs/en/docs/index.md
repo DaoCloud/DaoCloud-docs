@@ -1,240 +1,620 @@
 ---
-MTPE: windsonsea
-date: 2024-01-09
 hide:
   - navigation
   - toc
 ---
 
-# DaoCloud Enterprise 5.0
+# DaoCloud Docs Hub
 
-DaoCloud Enterprise 5.0 (DCE 5.0) is a high-performance, scalable cloud native operating system.
-It is a [CNCF-certified Kubernetes – AI Platform](./dce/kcsp.md).
-Designed for modern enterprises, DCE 5.0 delivers a consistent, reliable experience across any infrastructure, enabling seamless orchestration across hybrid, edge, and multicloud environments.
+<div class="tf-hero" markdown>
 
-By seamlessly integrating state-of-the-art service mesh and microservice technologies, DCE 5.0 enables comprehensive tracking of the entire traffic lifecycle. Users can gain valuable insights into detailed metrics related to clusters, nodes, applications, and services. Visualizing the health status of applications through dynamic dashboards and topology maps empowers users with actionable information to optimize performance.
+DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI transformation with cloud native technology. Explore the AI full stack here — from compute scheduling, model training, and inference to building AI apps and governing multi-agent systems.
 
-A major advantage of DCE 5.0 is its native support for the DevOps development and operation mode, facilitating standardization and automation throughout the application delivery process. Additionally, DCE 5.0 effortlessly integrates a range of carefully selected databases and middleware, enhancing operational efficiency and governance. Each product module operates independently, ensuring flexible upgrades without disrupting critical business operations. Furthermore, DCE 5.0 seamlessly integrates with various cloud native ecosystem products, forming a comprehensive and robust solution system.
-
-DCE 5.0 comes with a built-in cloud-native, integrated training and inference platform, **AI Lab** , together with a **LLM Studio** , forming a complete AI capability foundation from compute to models:
-
-- **AI Lab** delivers a tightly integrated software-and-hardware AI computing experience by unifying heterogeneous compute resources and optimizing GPU performance. It enables centralized scheduling and refined operations of compute resources, maximizing utilization while reducing costs. In addition, it provides optimized AI development frameworks that simplify development and deployment, accelerating the adoption of AI applications across industries.
-- **LLM Studio** is designed for enterprise users and offers full lifecycle services covering model deployment, runtime, and operations management. It effectively addresses key challenges such as deployment complexity, model selection difficulty, runtime stability, and security risks, helping enterprises and developers efficiently access and leverage a wide range of large model capabilities, and continuously driving digital transformation and intelligent upgrades.
-
-With extensive testing from thousands of industry customers in real production cases, DCE 5.0 has established itself as a solid and trustworthy digital foundation. It assists enterprises in defining their digital boundaries and unleashing the full potential of cloud native productivity. Embrace DCE 5.0 to elevate your organization's capabilities in the cloud native landscape.
-
-*[DCE]: An abbreviation for DaoCloud Enterprise, a next-generation AI computing platform
-*[AI]: DCE 5.0 has an integrated AI Lab for efficient management of LLM jobs, datasets, GPU, CPU, and memory resources
-
-<div class="grid cards" markdown>
-
-- :fontawesome-solid-jet-fighter-up: **Install** [Installation instructions](install/index.md)
-- :material-microsoft-azure-devops: **Workbench** [CI/CD pipeline](amamba/intro/index.md)
-- :octicons-container-16: **Container Management** [Cluster/node/workloads](kpanda/intro/index.md)
-- :material-cloud-check: **Multicloud Management** [Multicloud instance/workload/policy](kairship/intro/index.md)
-- :material-warehouse: **Container Registry** [Integrate and host registries](kangaroo/intro/index.md)
-- :material-dot-net: **Network** [Multi-CNI fusion solution](network/intro/index.md)
-- :simple-googlecloudstorage: **Storage** [Containerized storage](storage/index.md)
-- :material-train-car-container: **Virtual Machine** [Containerized virtual machine](virtnest/intro/index.md)
-- :material-monitor-dashboard: **Insight** [One-stop graphical dashboard](insight/intro/index.md)
-- :material-engine: **Microservice Engine** [Microservice governance and gateway](skoala/intro/index.md)
-- :material-table-refresh: **Service Mesh** [Non-intrusive service governance](mspider/intro/index.md)
-- :material-middleware: **Middleware** [ES, Kafka, MinIO, MySQL, etc.](middleware/index.md)
-- :simple-themodelsresource: **LLM Studio** [Use and maintain large models](./hydra/intro/index.md)
-- :material-slot-machine: **AI Lab** [Cloud Native AI - Integrated Training and Inference Platform](baize/intro/index.md)
-- :fontawesome-brands-edge: **Cloud Edge Collaboration** [Containers extend to edge](kant/intro/index.md)
-- :fontawesome-solid-user-group: **Global Management** [Login/permissions/appearance](ghippo/intro/index.md)
-- :material-download: **Download Hub** [Download offline packages](download/index.md)
-- :simple-youtubestudio: **Best Practices** [Practice enables your business](dce/bphome.md)
-- :material-frequently-asked-questions: **FAQs** [troubleshooting](dce/faq.md)
-- [Free Trial :free:](./trial/index.md){ .md-button }
+<div class="tf-hero-badges">
+<a class="tf-hero-badge tf-hero-badge--tf" href="tf/">d.run Token Factory</a>
+<a class="tf-hero-badge tf-hero-badge--drun" href="drun/">d.run AI OS</a>
+<a class="tf-hero-badge tf-hero-badge--dce" href="dce/">DaoCloud Enterprise</a>
+</div>
 
 </div>
 
-![modules](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/dce-modules04.jpg)
+<style>
+.tf-arch-card{min-width:calc(25% - 6px) !important}
+.tf-arch{overflow:visible !important}
+.tf-arch-card{overflow:visible !important}
+.tf-arch-layer:first-child{border-radius:14px 14px 0 0 !important}
+.tf-arch-layer:last-child{border-radius:0 0 14px 14px !important}
+.tf-arch-card-tip{
+  opacity:0;
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.85);
+  color:#fff;
+  padding:0.35rem 0.65rem;
+  border-radius:6px;
+  font-size:0.72rem;
+  font-weight:500;
+  white-space:nowrap;
+  z-index:100;
+  pointer-events:none;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  transition:opacity 0.2s ease
+}
+.tf-arch-card-tip::after{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  border:5px solid transparent;
+  border-top-color:rgba(0,0,0,0.85)
+}
+.tf-arch-card:hover .tf-arch-card-tip{
+  opacity:1
+}
+/* Homepage: three-product relationship diagram */
+.tf-relation{box-sizing:border-box;margin:1.5rem 0 2rem;background:#F4F7FB;color:#0F1D33;font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;padding:20px 18px;line-height:1.65;text-align:center;border-radius:12px}
+.tf-relation-kicker{font-size:13px;letter-spacing:2px;color:#5A6A85;font-weight:600;margin-bottom:12px}
+.tf-relation-box{border-radius:12px;padding:14px 16px;border:1.5px solid transparent}
+.tf-relation-box--tf{background:#FDF0E1;border-color:#E8720C}
+.tf-relation-box--drun{background:#E3F6F5;border-color:#0E9F9F}
+.tf-relation-box--dce{background:#EAF1FE;border-color:#1B66F5}
+.tf-relation-box-title{font-size:17px;font-weight:800}
+.tf-relation-box-sub{font-size:13.5px;color:#5A6A85;margin-top:4px}
+.tf-relation-box-detail{font-size:12.5px;color:#0F1D33;margin-top:6px}
+.tf-relation-arrow{text-align:center;color:#8A98B0;font-size:17px;line-height:1.1;padding:3px 0}
+.tf-relation-foot{font-size:13px;color:#8A98B0;margin-top:12px}
+.tf-relation-box-title a.tf-relation-box-link{color:inherit;text-decoration:none;cursor:pointer}
+.tf-relation-box-title a.tf-relation-box-link:hover{text-decoration:underline;text-underline-offset:3px}
+/* Dark mode: dark surfaces + saturated brand borders + light text */
+[data-md-color-scheme="slate"] .tf-relation{background:rgba(255,255,255,0.05);color:#e6eaf2}
+[data-md-color-scheme="slate"] .tf-relation-kicker{color:#94a3b8}
+[data-md-color-scheme="slate"] .tf-relation-box--tf{background:#3a2a17;border-color:#ff9800}
+[data-md-color-scheme="slate"] .tf-relation-box--drun{background:#14351f;border-color:#00c853}
+[data-md-color-scheme="slate"] .tf-relation-box--dce{background:#182742;border-color:#42a5f5}
+[data-md-color-scheme="slate"] .tf-relation-box-title{color:#ffffff}
+[data-md-color-scheme="slate"] .tf-relation-box-sub{color:#c3cede}
+[data-md-color-scheme="slate"] .tf-relation-box-detail{color:#dae3f0}
+[data-md-color-scheme="slate"] .tf-relation-arrow{color:#7d8ba3}
+[data-md-color-scheme="slate"] .tf-relation-foot{color:#94a3b8}
+/* 首页产品跑马灯 */
+.md-typeset .doc-marquee{display:grid;gap:.7rem;margin:2rem 0 1.2rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.md-typeset .doc-marquee__track{display:flex;width:max-content;animation:doc-marquee-move 60s linear infinite}
+.md-typeset .doc-marquee__track--rev{animation-direction:reverse}
+.md-typeset .doc-marquee:hover .doc-marquee__track{animation-play-state:paused}
+.md-typeset .doc-marquee__group{--m-accent:#1B66F5;--m-glow:rgba(27,102,245,.16);--m-bg:#EAF1FE;--m-border:#B9CEF7;--m-hover:#D8E5FC;display:flex;gap:.7rem;padding-right:.7rem}
+.md-typeset .doc-marquee__group--ai{--m-accent:#0E9F9F;--m-glow:rgba(14,159,159,.16);--m-bg:#E3F6F5;--m-border:#A8DBD9;--m-hover:#D3EFEE}
+.md-typeset .doc-marquee__chip{display:inline-flex;align-items:center;gap:.5rem;padding:.36rem .9rem;border-radius:999px;font-size:.78rem;font-weight:500;line-height:1.4;white-space:nowrap;background:var(--m-bg);border:1px solid var(--m-border);color:#0F1D33 !important;text-decoration:none !important;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.md-typeset .doc-marquee__chip:hover{transform:translateY(-2px);border-color:var(--m-accent);background:var(--m-hover);color:#0F1D33 !important}
+.md-typeset .doc-marquee__dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--m-accent);box-shadow:0 0 0 3px var(--m-glow)}
+@keyframes doc-marquee-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[data-md-color-scheme="slate"] .md-typeset .doc-marquee__group{--m-glow:rgba(27,102,245,.2);--m-bg:rgba(27,102,245,.1);--m-border:rgba(27,102,245,.35);--m-hover:rgba(27,102,245,.22)}
+[data-md-color-scheme="slate"] .md-typeset .doc-marquee__group--ai{--m-glow:rgba(14,159,159,.2);--m-bg:rgba(14,159,159,.1);--m-border:rgba(14,159,159,.35);--m-hover:rgba(14,159,159,.24)}
+[data-md-color-scheme="slate"] .md-typeset .doc-marquee__chip{color:#d5dce8 !important}
+@media (prefers-reduced-motion: reduce){.md-typeset .doc-marquee{-webkit-mask-image:none;mask-image:none}.md-typeset .doc-marquee__track{animation:none;width:auto;flex-wrap:wrap}.md-typeset .doc-marquee__group[aria-hidden="true"]{display:none}}
 
-Over the past ten years, DaoCloud has made significant investments to explore
-and develop a cloud native operating system with customizable and scalable modules
-that facilitate business digitalization. Each module can be used as a LEGO brick,
-allowing for zero downtime while upgrading any module. DCE 5.0 is also easy to
-integrate with hundreds of cloud native ecological plugins, making it simple to
-customize solutions for various use cases. This modular style allows for continuous growth, improving over time.
+/* tf-hero shimmer border */
+@property --tf-hero-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.md-typeset .tf-hero{position:relative}
+.md-typeset .tf-hero::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--tf-hero-angle),rgba(33,150,243,0) 0deg,#2196f3 30deg,#0e9f9f 55deg,rgba(33,150,243,0) 95deg,rgba(33,150,243,0) 175deg,#7c5cff 205deg,rgba(33,150,243,0) 250deg,rgba(33,150,243,0) 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none;animation:tf-hero-spin 6s linear infinite}
+@keyframes tf-hero-spin{to{--tf-hero-angle:360deg}}
+@media (prefers-reduced-motion: reduce){.md-typeset .tf-hero::before{animation:none}}
 
-=== "Cloud Native Base"
+/* 客户成功故事卡片 */
+.md-typeset .story-marquee{display:grid;margin:1.2rem 0 2rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.md-typeset .story-track{display:flex;width:max-content;animation:story-move 70s linear infinite}
+.md-typeset .story-marquee:hover .story-track{animation-play-state:paused}
+.md-typeset .story-group{display:flex;gap:1rem;padding-right:1rem;align-items:stretch}
+.md-typeset .story-card{width:330px;flex:none;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--md-default-fg-color--lightest);background:var(--md-default-bg-color);transition:transform .2s ease,border-color .2s ease}
+.md-typeset .story-card:hover{transform:translateY(-3px);border-color:var(--s1)}
+.md-typeset .story-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;height:62px;padding:0 .9rem;background:linear-gradient(120deg,var(--s1),var(--s2))}
+.md-typeset .story-card-prod{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.md-typeset .story-card-prod:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.md-typeset .story-card-ind{font-size:.62rem;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:.14rem .55rem;border-radius:999px;white-space:nowrap;flex:none}
+.md-typeset .story-card-body{display:flex;flex-direction:column;flex:1;padding:.7rem .9rem .85rem}
+.md-typeset .story-card-name{font-weight:700;font-size:.95rem;margin:0}
+.md-typeset .story-card-desc{font-size:.75rem;line-height:1.55;color:var(--md-default-fg-color--light);margin:.3rem 0 .7rem}
+.md-typeset .story-card-metrics{display:flex;gap:1rem;margin-top:auto;flex-wrap:wrap}
+.md-typeset .story-card-metrics span{font-size:.62rem;color:var(--md-default-fg-color--light)}
+.md-typeset .story-card-metrics b{display:block;font-size:1rem;font-weight:700;color:var(--s1)}
+@keyframes story-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[data-md-color-scheme="slate"] .md-typeset .story-card{border-color:rgba(148,163,184,.18);background:rgba(148,163,184,.06)}
+[data-md-color-scheme="slate"] .md-typeset .story-card-metrics b{color:var(--s2)}
+@media (prefers-reduced-motion: reduce){.md-typeset .story-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.md-typeset .story-track{animation:none;width:auto}.md-typeset .story-group[aria-hidden="true"]{display:none}}
+</style>
 
-    DCE 5.0 provides cloud native computing, networking, storage, and other capabilities,
-    compatible with various cluster access. It supports the entire lifecycle of the cluster
-    from deployment, version upgrades, certificate changes, configuration changes, and recycling,
-    enabling lifecycle management. 
+=== ":material-factory: d.run Token Factory"
 
-    This capability breaks through K8s API performance bottlenecks, allowing large-scale
-    enterprise users to use multiple clusters concurrently. Additionally, for the enterprise
-    environment, it provides scenario-based network solutions to maximize the reuse of
-    current enterprise network infrastructure and lower the threshold for enterprises
-    to adopt cloud native applications.
+    This is a high-efficiency AI Token production and management system designed for AI centers, dedicated to upgrading traditional computing centers into efficient, profitable Token factories.
+    The platform unifiedly manages NVIDIA and domestic heterogeneous computing power, transforming distributed GPU compute into low-cost, highly stable, and tradable standardized Token services through intelligent scheduling and inference optimization.
+    Built on the Token Factory manager and unified operations system, the platform enables global management of resources, production, costs, and supply-demand, serving end users, administrators, operators, and O&M teams,
+    driving AI centers to evolve from "providing compute" to "producing and operating Tokens".
 
-    - **About Cloud Native Computing**: Abstracts underlying infrastructure to support upper-layer 
-    applications and other modules, including computing and storage.
-    - **About Cloud Native Networking**: Adapts to various overlay and underlay network environments, 
-    supporting multiple network modes like Spiderpool, Cillium, Macvlan, and Multus.
-    - **About Cloud Native Security**: Integrates RBAC permission authentication systems to safeguard 
-    operational security.
+    <div class="tf-arch tf-arch--compact">
+      <div class="tf-arch-layer tf-arch-layer--model">
+        <div class="tf-arch-layer-label">CNAI</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--model" href="tf/hydra/intro/">
+            <span class="tf-arch-card-title">LLM Studio</span>
+            <span class="tf-arch-card-tip">Model serving and O&M management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="tf/dak/">
+            <span class="tf-arch-card-title">AI Apps</span>
+            <span class="tf-arch-card-tip">Intelligent Q&A and application capabilities</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="tf/inferx/">
+            <span class="tf-arch-card-title">Turbo Inference</span>
+            <span class="tf-arch-card-tip">Inference acceleration and engine management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="tf/zestu/">
+            <span class="tf-arch-card-title">Compute Cloud</span>
+            <span class="tf-arch-card-tip">Heterogeneous compute management and scheduling</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--compute">
+        <div class="tf-arch-layer-label">CN Infra</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--compute" href="tf/kpanda/intro/">
+            <span class="tf-arch-card-title">Container Management</span>
+            <span class="tf-arch-card-tip">Cluster and workload management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="tf/kangaroo/intro/">
+            <span class="tf-arch-card-title">Container Registry</span>
+            <span class="tf-arch-card-tip">Image hosting and integration</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="tf/topohub/intro/">
+            <span class="tf-arch-card-title">Device Management</span>
+            <span class="tf-arch-card-tip">Unified hardware device management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="tf/network/intro/">
+            <span class="tf-arch-card-title">Cloud Native Network</span>
+            <span class="tf-arch-card-tip">Multi-CNI fused network</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="tf/storage/">
+            <span class="tf-arch-card-title">Cloud Native Storage</span>
+            <span class="tf-arch-card-tip">Containerized storage and CSI</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--ops">
+        <div class="tf-arch-layer-label">Ops</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--ops" href="tf/copilot/">
+            <span class="tf-arch-card-title">Copilot</span>
+            <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="tf/crane/intro/">
+            <span class="tf-arch-card-title">Business Cockpit</span>
+            <span class="tf-arch-card-tip">Operations data visualization</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="tf/leopard/">
+            <span class="tf-arch-card-title">Billing Center</span>
+            <span class="tf-arch-card-tip">Billing and invoice analysis</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--ops">
+        <div class="tf-arch-layer-label">OAM</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--ops" href="tf/insight/intro/">
+            <span class="tf-arch-card-title">Insight</span>
+            <span class="tf-arch-card-tip">Metrics, logs, and tracing</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="tf/ghippo/intro/">
+            <span class="tf-arch-card-title">Global Management</span>
+            <span class="tf-arch-card-tip">User permissions and platform settings</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
-    **Related modules**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md),
-    [Cluster Lifecycle Management](community/kubean.md), [cloud native network](network/intro/index.md),
-    [cloud native storage](storage/index.md)
+=== ":material-robot-happy: d.run AI OS"
 
-=== "Multicloud"
+    Leveraging top-three globally ranked Kubernetes scheduling technology and core contributions to mainstream open-source inference engines like vLLM, d.run unifiedly manages diverse heterogeneous computing power,
+    achieving granular scheduling, full-stack inference optimization, and end-to-end Token governance. With compute utilization exceeding 80%, it efficiently transforms compute into manageable, controllable Token-based AI productivity.
+    The platform aggregates global mainstream large model ecosystems, equipped with a visual cockpit and d.run Copilot intelligent assistant, delivering stable and efficient AI services across all enterprise departments,
+    comprehensively supporting long-term business intelligent transformation.
 
-    DCE 5.0 supports unified and centralized management of multicloud and hybrid clouds,
-    providing cross-cloud resource retrieval and application deployment, release, and
-    operation and maintenance capabilities. This enables efficient management and control
-    of multicloud applications, scaling of applications based on cluster resources,
-    and global load balancing.
-    
-    Furthermore, DCE 5.0 offers fault recovery capabilities that
-    effectively solve the problem of multicloud application disaster recovery, helping
-    enterprises build robust multicloud and hybrid cloud digital infrastructure.
+    <div class="tf-arch tf-arch--compact">
+      <div class="tf-arch-layer tf-arch-layer--model">
+        <div class="tf-arch-layer-label">CNAI</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--model" href="drun/hydra/intro/">
+            <span class="tf-arch-card-title">LLM Studio</span>
+            <span class="tf-arch-card-tip">Model serving and O&M management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="drun/baize/intro/">
+            <span class="tf-arch-card-title">AI Lab</span>
+            <span class="tf-arch-card-tip">Cloud-native integrated training and inference</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="drun/inferx/">
+            <span class="tf-arch-card-title">Turbo Inference</span>
+            <span class="tf-arch-card-tip">Inference acceleration and engine management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--model" href="drun/clawos/intro/">
+            <span class="tf-arch-card-title">ClawOS</span>
+            <span class="tf-arch-card-tip">Multi-agent runtime and governance</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--compute">
+        <div class="tf-arch-layer-label">CN Infra</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--compute" href="drun/kpanda/intro/">
+            <span class="tf-arch-card-title">Container Management</span>
+            <span class="tf-arch-card-tip">Cluster and workload management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="drun/kangaroo/intro/">
+            <span class="tf-arch-card-title">Container Registry</span>
+            <span class="tf-arch-card-tip">Image hosting and integration</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="drun/topohub/intro/">
+            <span class="tf-arch-card-title">Device Management</span>
+            <span class="tf-arch-card-tip">Unified hardware device management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="drun/network/intro/">
+            <span class="tf-arch-card-title">Cloud Native Network</span>
+            <span class="tf-arch-card-tip">Multi-CNI fused network</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="drun/storage/">
+            <span class="tf-arch-card-title">Cloud Native Storage</span>
+            <span class="tf-arch-card-tip">Containerized storage and CSI</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--ops">
+        <div class="tf-arch-layer-label">Ops</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--ops" href="drun/copilot/">
+            <span class="tf-arch-card-title">Copilot</span>
+            <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="drun/crane/intro/">
+            <span class="tf-arch-card-title">Business Cockpit</span>
+            <span class="tf-arch-card-tip">Operations data visualization</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--ops">
+        <div class="tf-arch-layer-label">OAM</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--ops" href="drun/insight/intro/">
+            <span class="tf-arch-card-title">Insight</span>
+            <span class="tf-arch-card-tip">Metrics, logs, and tracing</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="drun/ghippo/intro/">
+            <span class="tf-arch-card-title">Global Management</span>
+            <span class="tf-arch-card-tip">User permissions and platform settings</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
-    **Modules involved**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md), [Multicloud Management](kairship/intro/index.md), [cloud native network](network/intro/index.md), [cloud native storage](storage/index.md), Heterogeneous architecture
+=== ":octicons-stack-16: DaoCloud Enterprise"
 
-    ![multicloud](./images/01multi-cloud.png)
+    DaoCloud Enterprise (DCE) is a high-performance, scalable cloud native operating system,
+    and a [CNCF-certified Kubernetes – AI Platform](./dce/kcsp.md).
+    It delivers a consistent, stable experience across any infrastructure and environment, supporting heterogeneous clouds, edge clouds, and multicloud orchestration.
 
-=== "Middleware"
+    <div class="tf-arch tf-arch--compact">
+      <div class="tf-arch-layer tf-arch-layer--compute">
+        <div class="tf-arch-layer-label">Out-of-box Function Modules</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--compute" href="amamba/intro/">
+            <span class="tf-arch-card-title">Workbench</span>
+            <span class="tf-arch-card-tip">CI/CD and application delivery</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="kpanda/intro/">
+            <span class="tf-arch-card-title">Container Management</span>
+            <span class="tf-arch-card-tip">Cluster and workload management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="kairship/intro/">
+            <span class="tf-arch-card-title">Multicloud Manageent</span>
+            <span class="tf-arch-card-tip">Multicloud and hybrid cloud orchestration</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="kangaroo/intro/">
+            <span class="tf-arch-card-title">Container Registry</span>
+            <span class="tf-arch-card-tip">Image hosting and integration</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="network/intro/">
+            <span class="tf-arch-card-title">Cloud Native Network</span>
+            <span class="tf-arch-card-tip">Multi-CNI fused network</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="storage/">
+            <span class="tf-arch-card-title">Cloud Native Storage</span>
+            <span class="tf-arch-card-tip">Containerized storage and CSI</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="virtnest/intro/">
+            <span class="tf-arch-card-title">Virtual Machine</span>
+            <span class="tf-arch-card-tip">KubeVirt virtual machine management</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="skoala/intro/">
+            <span class="tf-arch-card-title">Microservice Engine</span>
+            <span class="tf-arch-card-tip">Microservice governance and gateway</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="mspider/intro/">
+            <span class="tf-arch-card-title">Service Mesh</span>
+            <span class="tf-arch-card-tip">Non-intrusive service governance</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="middleware/">
+            <span class="tf-arch-card-title">Middleware</span>
+            <span class="tf-arch-card-tip">Databases and message queues</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="kant/intro/">
+            <span class="tf-arch-card-title">Cloud Edge Collaboration</span>
+            <span class="tf-arch-card-tip">Edge node management and collaboration</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--compute" href="topohub/intro/">
+            <span class="tf-arch-card-title">Device Management</span>
+            <span class="tf-arch-card-tip">Unified hardware device management</span>
+          </a>
+        </div>
+      </div>
+      <div class="tf-arch-arrow">▲</div>
+      <div class="tf-arch-layer tf-arch-layer--ops">
+        <div class="tf-arch-layer-label">OAM</div>
+        <div class="tf-arch-cards">
+          <a class="tf-arch-card tf-arch-card--ops" href="insight/intro/">
+            <span class="tf-arch-card-title">Insight</span>
+            <span class="tf-arch-card-tip">Metrics, logs, and tracing</span>
+          </a>
+          <a class="tf-arch-card tf-arch-card--ops" href="ghippo/intro/">
+            <span class="tf-arch-card-title">Global Management</span>
+            <span class="tf-arch-card-tip">User permissions and platform settings</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
-    The cloud native local storage capability, specially designed for stateful applications, meets
-    the high I/O storage requirements of middleware and improves the efficiency of operation and
-    maintenance management. It offers middleware management capabilities for the entire lifecycle
-    of multi-tenancy, deployment, observation, backup, operation, and maintenance operations, among others.
+## Customer Success Stories
 
-    This capability supports various middleware such as databases, distributed messages, log retrieval,
-    enabling self-service application, elastic expansion, high concurrent processing, and high
-    stability and availability of data services.
+<div class="story-marquee" aria-label="Customer success stories">
+  <div class="story-track">
+    <div class="story-group">
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">Rundao Xingsuan</p><p class="story-card-desc">Guangxi's first Token-metered AI computing platform and the cornerstone for ASEAN cross-border compute expansion</p><div class="story-card-metrics"><span><b>1000P</b>initial compute scale</span><span><b>3000-5000P</b>planned compute scale</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">Xiamen Computing Alliance</p><p class="story-card-desc">City-level compute scheduling across entities, architectures, and data centers, with 60+ AI scenarios in 12 industries</p><div class="story-card-metrics"><span><b>~2000P</b>compute under unified scheduling</span><span><b>7x</b>Token output efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">PIXEL</p><p class="story-card-desc">Japanese listed company focused on data center and system innovation, taking a smart computing center from build to operations and launching Token services fast</p><div class="story-card-metrics"><span><b>End-to-end</b>build to operations</span><span><b>Fast go-live</b>Token services</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">OMRON</p><p class="story-card-desc">Global automation and electronics leader with an enterprise AI knowledge base for manufacturing and administration</p><div class="story-card-metrics"><span><b>65%</b>curation time saved</span><span><b>60%</b>support efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Panel maker</p><p class="story-card-desc">Leading LCD panel manufacturer running high-performance GPU clusters on AI appliances for scenario-based model applications</p><div class="story-card-metrics"><span><b>30%</b>R&D efficiency</span><span><b>10,000+</b>AI agents</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Global</span></div>
+        <div class="story-card-body"><p class="story-card-name">HKGAI</p><p class="story-card-desc">High-efficiency compute cluster powering Hong Kong's first LLM and the HKGAI Studio platform</p><div class="story-card-metrics"><span><b>90%</b>GPU utilization</span><span><b>60%</b>faster fine-tuning</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Dongfang Electric</p><p class="story-card-desc">One of the world's largest energy equipment makers, running an AI platform for power-equipment quality analysis</p><div class="story-card-metrics"><span><b>10x</b>production efficiency</span><span><b>30%</b>detection accuracy</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Finance</span></div>
+        <div class="story-card-body"><p class="story-card-name">SPD Bank</p><p class="story-card-desc">Global top-20 bank; China's first cloud-native platform for large-scale payment services</p><div class="story-card-metrics"><span><b>10,000</b>peak TPS</span><span><b>99.99%</b>SLA</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Retail</span></div>
+        <div class="story-card-body"><p class="story-card-name">Watsons Group</p><p class="story-card-desc">World's largest health and beauty retailer, powering its O+O business end to end</p><div class="story-card-metrics"><span><b>99.99%</b>core business SLA</span><span><b>70%+</b>faster releases</span></div></div>
+      </div>
+    </div>
+    <div class="story-group" aria-hidden="true">
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">Rundao Xingsuan</p><p class="story-card-desc">Guangxi's first Token-metered AI computing platform and the cornerstone for ASEAN cross-border compute expansion</p><div class="story-card-metrics"><span><b>1000P</b>initial compute scale</span><span><b>3000-5000P</b>planned compute scale</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">Xiamen Computing Alliance</p><p class="story-card-desc">City-level compute scheduling across entities, architectures, and data centers, with 60+ AI scenarios in 12 industries</p><div class="story-card-metrics"><span><b>~2000P</b>compute under unified scheduling</span><span><b>7x</b>Token output efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#16A34A;--s2:#4ADE80">
+        <div class="story-card-top"><a class="story-card-prod" href="tf/">d.run Token Factory</a><span class="story-card-ind">AI Center</span></div>
+        <div class="story-card-body"><p class="story-card-name">PIXEL</p><p class="story-card-desc">Japanese listed company focused on data center and system innovation, taking a smart computing center from build to operations and launching Token services fast</p><div class="story-card-metrics"><span><b>End-to-end</b>build to operations</span><span><b>Fast go-live</b>Token services</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">OMRON</p><p class="story-card-desc">Global automation and electronics leader with an enterprise AI knowledge base for manufacturing and administration</p><div class="story-card-metrics"><span><b>65%</b>curation time saved</span><span><b>60%</b>support efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Panel maker</p><p class="story-card-desc">Leading LCD panel manufacturer running high-performance GPU clusters on AI appliances for scenario-based model applications</p><div class="story-card-metrics"><span><b>30%</b>R&D efficiency</span><span><b>10,000+</b>AI agents</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#7C5CFF;--s2:#A78BFF">
+        <div class="story-card-top"><a class="story-card-prod" href="drun/">d.run AI OS</a><span class="story-card-ind">Global</span></div>
+        <div class="story-card-body"><p class="story-card-name">HKGAI</p><p class="story-card-desc">High-efficiency compute cluster powering Hong Kong's first LLM and the HKGAI Studio platform</p><div class="story-card-metrics"><span><b>90%</b>GPU utilization</span><span><b>60%</b>faster fine-tuning</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Dongfang Electric</p><p class="story-card-desc">One of the world's largest energy equipment makers, running an AI platform for power-equipment quality analysis</p><div class="story-card-metrics"><span><b>10x</b>production efficiency</span><span><b>30%</b>detection accuracy</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Finance</span></div>
+        <div class="story-card-body"><p class="story-card-name">SPD Bank</p><p class="story-card-desc">Global top-20 bank; China's first cloud-native platform for large-scale payment services</p><div class="story-card-metrics"><span><b>10,000</b>peak TPS</span><span><b>99.99%</b>SLA</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><a class="story-card-prod" href="dce/">DaoCloud Enterprise</a><span class="story-card-ind">Retail</span></div>
+        <div class="story-card-body"><p class="story-card-name">Watsons Group</p><p class="story-card-desc">World's largest health and beauty retailer, powering its O+O business end to end</p><div class="story-card-metrics"><span><b>99.99%</b>core business SLA</span><span><b>70%+</b>faster releases</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    **Related modules**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md), [Cloud Native Network](network/intro/index.md), [cloud native storage](storage/index.md), [selected middleware](middleware/index.md)
+## Explore Product Modules
 
-    ![data](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/02data.jpg)
+<div class="grid cards home-cards" markdown>
 
-=== "Microservice"
+- :material-robot:{ .lg .middle } __Cloud Native AI__
 
-    DCE 5.0 provides non-intrusive traffic management features, supporting non-sensing access to
-    traditional microservices, cloud native microservices, and open-source microservice frameworks.
-    It achieves integrated management of existing microservice systems and new and legacy microservice systems of enterprises.
+    ---
 
-    This capability supports the lifecycle management of microservices from development, deployment,
-    access, observation, operation, and maintenance. It also provides high-performance cloud native
-    microservice gateways, ensuring continuous availability of microservice applications. Additionally,
-    DCE 5.0 introduces independent open-source eBPF mesh acceleration technology to comprehensively improve traffic forwarding efficiency.
+    - [ClawOS](drun/clawos/intro/)
+    - [AI Lab](drun/baize/intro/)
+    - [AI Apps](tf/dak/)
+    - [LLM Studio](tf/hydra/intro/)
+    - [Turbo Inference](tf/inferx/)
+    - [Compute Cloud](tf/zestu/)
 
-    **Related modules**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md), [Microservice Engine](skoala/intro/index.md), [Service Mesh](mspider/intro/index.md), [Observability](insight/intro/index.md), [Workbench](amamba/intro/index.md), [Cloud Native Network](network/intro/index.md), [Cloud Native Storage](storage/index.md)
+- :material-server:{ .lg .middle } __Containers__
 
-    ![microservie engine](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/03msgov.jpg)
+    ---
 
-=== "Observability"
+    - [Container Management](kpanda/intro/)
+    - [Multicloud Management](kairship/intro/)
+    - [Container Registry](kangaroo/intro/)
+    - [Cloud Native Network](network/intro/)
+    - [Cloud Native Storage](storage/)
+    - [Virtual Machine](virtnest/intro/)
 
-    DCE 5.0 comprehensively collects service data based on logs, traces, metrics,
-    eBPF, and other technical means. It acquires detailed request link information 
-    and dynamically observes and multi-dimensionally controls real-time changes
-    in clusters, nodes, applications, and services.
-    
-    This capability enables the querying of all clusters and observation of load data
-    through a unified control plane. Additionally, it introduces topology analysis
-    technology to visualize the application health status and achieves second-level fault location.
+- :material-file-document-multiple-outline:{ .lg .middle } __Microservices__
 
-    *[eBPF]: Extended Berkeley Packet Filter, which is a component of the Linux kernel that can run sandboxed programs in the kernel
+    ---
 
-    **Modules involved**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md),
-    [Observability](insight/intro/index.md), [cloud native network](network/intro/index.md), [cloud native storage](storage/index.md)
+    - [Observability](insight/intro/)
+    - [Microservice Engine](skoala/intro/)
+    - [Service Mesh](mspider/intro/)
 
-    ![Observability](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/04insight.jpg)
+</div>
 
-=== "App Store"
+<div class="grid cards home-cards" markdown>
 
-    DCE 5.0 includes software products from ecological partners in ten major fields,
-    such as big data and AI, middleware, etc. This enables the integration of ecological
-    technology, products, operation services, and other capabilities. Additionally, it
-    provides out-of-the-box ecological application software, creating a complete solution system.
+- :material-human-greeting:{ .lg .middle } __Workbench__
 
-    **Related modules**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md),
-    [Cloud Native Network](network/intro/index.md), [cloud native storage](storage/index.md), app store, product ecology
+    ---
 
-=== "App Delivery"
+    - [Workbench](amamba/intro/)
 
-    DCE 5.0 realizes self-service migration to the cloud through a consistent and
-    scalable app delivery process. It supports flexible tenant systems, dynamically
-    adapting to user organizational structure planning and real-time resource allocation.
+- :material-cloud-outline:{ .lg .middle } __Edge Computing__
 
-    This capability is based on cloud native CI/CD pipelines, integrating rich toolchains,
-    and supporting efficient concurrent execution flow. Additionally, it automates the
-    construction and deployment of applications, innovatively introducing GitOps and
-    progressive delivery capability systems, achieving more refined management and operation of applications.
+    ---
 
-    **Modules involved**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md),
-    [Workbench](amamba/intro/index.md), [container registry](kangaroo/intro/index.md), [cloud native network](network/intro/index.md),
-    [cloud native storage](storage/index.md)
+    - [Cloud Edge Collaboration](kant/intro/)
 
-    ![app delivery](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/06appdeliv.jpg)
+- :material-database:{ .lg .middle } __Data Services and Management__
 
-=== "Heterogeneous Architecture"
+    ---
 
-    DCE 5.0 adopts a heterogeneous cloud native technology architecture, compatible
-    with domestic chips and servers. It supports a heterogeneous operating system and
-    application ecosystem, shielding the complexity of underlying
-    heterogeneous infrastructure, and liberating traditional operating systems
-    from the need for long-term software ecological compatibility.
+    - [Middleware](middleware/)
+    - [Global Management](ghippo/intro/)
+    - [Device Management](topohub/intro/)
+    - [DCE Assistant](copilot/dce-assistant/)
 
-    This capability realizes the flexible scheduling of mixed heterogeneous clusters,
-    ensuring the stability and reliability of the heterogeneous application operating
-    environment. Furthermore, it helps speed up the heterogeneous process.
+</div>
 
-    **Related modules**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md),
-    [Cluster Lifecycle Management](community/kubean.md), [Middleware](middleware/index.md),
-    [Cloud Native Network](network/intro/index.md), [Cloud Native Storage](storage/index.md)
+<div class="doc-marquee" aria-label="Product module quick view">
+  <div class="doc-marquee__track doc-marquee__track--rev">
+    <div class="doc-marquee__group doc-marquee__group--ai">
+      <a class="doc-marquee__chip" href="drun/clawos/intro/"><span class="doc-marquee__dot"></span>ClawOS</a>
+      <a class="doc-marquee__chip" href="drun/baize/intro/"><span class="doc-marquee__dot"></span>AI Lab</a>
+      <a class="doc-marquee__chip" href="tf/dak/"><span class="doc-marquee__dot"></span>AI Apps</a>
+      <a class="doc-marquee__chip" href="tf/hydra/intro/"><span class="doc-marquee__dot"></span>LLM Studio</a>
+      <a class="doc-marquee__chip" href="tf/inferx/"><span class="doc-marquee__dot"></span>Turbo Inference</a>
+      <a class="doc-marquee__chip" href="tf/zestu/"><span class="doc-marquee__dot"></span>Compute Cloud</a>
+      <a class="doc-marquee__chip" href="kpanda/intro/"><span class="doc-marquee__dot"></span>Container Management</a>
+      <a class="doc-marquee__chip" href="kairship/intro/"><span class="doc-marquee__dot"></span>Multicloud Management</a>
+      <a class="doc-marquee__chip" href="kangaroo/intro/"><span class="doc-marquee__dot"></span>Container Registry</a>
+      <a class="doc-marquee__chip" href="network/intro/"><span class="doc-marquee__dot"></span>Cloud Native Network</a>
+      <a class="doc-marquee__chip" href="storage/"><span class="doc-marquee__dot"></span>Cloud Native Storage</a>
+      <a class="doc-marquee__chip" href="virtnest/intro/"><span class="doc-marquee__dot"></span>Virtual Machine</a>
+    </div>
+    <div class="doc-marquee__group doc-marquee__group--ai" aria-hidden="true">
+      <a class="doc-marquee__chip" href="drun/clawos/intro/"><span class="doc-marquee__dot"></span>ClawOS</a>
+      <a class="doc-marquee__chip" href="drun/baize/intro/"><span class="doc-marquee__dot"></span>AI Lab</a>
+      <a class="doc-marquee__chip" href="tf/dak/"><span class="doc-marquee__dot"></span>AI Apps</a>
+      <a class="doc-marquee__chip" href="tf/hydra/intro/"><span class="doc-marquee__dot"></span>LLM Studio</a>
+      <a class="doc-marquee__chip" href="tf/inferx/"><span class="doc-marquee__dot"></span>Turbo Inference</a>
+      <a class="doc-marquee__chip" href="tf/zestu/"><span class="doc-marquee__dot"></span>Compute Cloud</a>
+      <a class="doc-marquee__chip" href="kpanda/intro/"><span class="doc-marquee__dot"></span>Container Management</a>
+      <a class="doc-marquee__chip" href="kairship/intro/"><span class="doc-marquee__dot"></span>Multicloud Management</a>
+      <a class="doc-marquee__chip" href="kangaroo/intro/"><span class="doc-marquee__dot"></span>Container Registry</a>
+      <a class="doc-marquee__chip" href="network/intro/"><span class="doc-marquee__dot"></span>Cloud Native Network</a>
+      <a class="doc-marquee__chip" href="storage/"><span class="doc-marquee__dot"></span>Cloud Native Storage</a>
+      <a class="doc-marquee__chip" href="virtnest/intro/"><span class="doc-marquee__dot"></span>Virtual Machine</a>
+    </div>
+  </div>
+  <div class="doc-marquee__track">
+    <div class="doc-marquee__group">
+      <a class="doc-marquee__chip" href="insight/intro/"><span class="doc-marquee__dot"></span>Observability</a>
+      <a class="doc-marquee__chip" href="skoala/intro/"><span class="doc-marquee__dot"></span>Microservice Engine</a>
+      <a class="doc-marquee__chip" href="mspider/intro/"><span class="doc-marquee__dot"></span>Service Mesh</a>
+      <a class="doc-marquee__chip" href="amamba/intro/"><span class="doc-marquee__dot"></span>Workbench</a>
+      <a class="doc-marquee__chip" href="kant/intro/"><span class="doc-marquee__dot"></span>Cloud Edge Collaboration</a>
+      <a class="doc-marquee__chip" href="middleware/"><span class="doc-marquee__dot"></span>Middleware</a>
+      <a class="doc-marquee__chip" href="ghippo/intro/"><span class="doc-marquee__dot"></span>Global Management</a>
+      <a class="doc-marquee__chip" href="topohub/intro/"><span class="doc-marquee__dot"></span>Device Management</a>
+      <a class="doc-marquee__chip" href="copilot/"><span class="doc-marquee__dot"></span>Copilot</a>
+      <a class="doc-marquee__chip" href="copilot/dce-assistant/"><span class="doc-marquee__dot"></span>DCE Assistant</a>
+      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Business Cockpit</a>
+      <a class="doc-marquee__chip" href="leopard/"><span class="doc-marquee__dot"></span>Billing Center</a>
+    </div>
+    <div class="doc-marquee__group" aria-hidden="true">
+      <a class="doc-marquee__chip" href="insight/intro/"><span class="doc-marquee__dot"></span>Observability</a>
+      <a class="doc-marquee__chip" href="skoala/intro/"><span class="doc-marquee__dot"></span>Microservice Engine</a>
+      <a class="doc-marquee__chip" href="mspider/intro/"><span class="doc-marquee__dot"></span>Service Mesh</a>
+      <a class="doc-marquee__chip" href="amamba/intro/"><span class="doc-marquee__dot"></span>Workbench</a>
+      <a class="doc-marquee__chip" href="kant/intro/"><span class="doc-marquee__dot"></span>Cloud Edge Collaboration</a>
+      <a class="doc-marquee__chip" href="middleware/"><span class="doc-marquee__dot"></span>Middleware</a>
+      <a class="doc-marquee__chip" href="ghippo/intro/"><span class="doc-marquee__dot"></span>Global Management</a>
+      <a class="doc-marquee__chip" href="topohub/intro/"><span class="doc-marquee__dot"></span>Device Management</a>
+      <a class="doc-marquee__chip" href="copilot/"><span class="doc-marquee__dot"></span>Copilot</a>
+      <a class="doc-marquee__chip" href="copilot/dce-assistant/"><span class="doc-marquee__dot"></span>DCE Assistant</a>
+      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Business Cockpit</a>
+      <a class="doc-marquee__chip" href="leopard/"><span class="doc-marquee__dot"></span>Billing Center</a>
+    </div>
+  </div>
+</div>
 
-    ![Heterogeneous](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/08xinchuan.jpg)
+<div class="tf-relation">
 
-=== "Cloud Edge Collaboration"
+  <div class="tf-relation-kicker">DaoCloud Product Family · How the Three Fit Together</div>
 
-    DCE 5.0 extends cloud native capabilities to the edge by adopting the edge cluster
-    and edge node mode. It moves the computing power of the data center down, while
-    elevate the computing power of the end device. This unifies control and scheduling
-    of discrete and heterogeneous computing resources, solving the problem of massive edge and end devices.
+  <div class="tf-relation-box tf-relation-box--tf">
+    <div class="tf-relation-box-title"><a class="tf-relation-box-link" href="tf/">d.run Token Factory · Token production &amp; operations for AI compute centers</a></div>
+    <div class="tf-relation-box-sub">Dual user/admin views · Turns compute into measurable, tradable, revenue-ready Token capacity</div>
+    <div class="tf-relation-box-detail">LLM Studio · AI Apps (RAG) · Inference (InferX) · Compute Cloud · Copilot / Business Cockpit / Billing Center</div>
+  </div>
 
-    This capability unifies the requirements of large-scale app delivery, operation
-    and maintenance, management, and control on the Internet. Additionally, it realizes
-    true integration of cloud and edge by bringing cloud native capabilities to the edge.
+  <div class="tf-relation-arrow">▲</div>
 
-    ![Cloud edge collaboration](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/images/09cloud-edge.png)
+  <div class="tf-relation-box tf-relation-box--drun">
+    <div class="tf-relation-box-title"><a class="tf-relation-box-link" href="drun/">d.run AI OS · Enterprise AI operating system</a></div>
+    <div class="tf-relation-box-sub">Unified scheduling of heterogeneous compute, inference &amp; governance · AI for every team</div>
+    <div class="tf-relation-box-detail">Cloud-native AI (LLM Studio, AI Lab, ClawOS, InferX) · Cloud native base · Ops &amp; management</div>
+  </div>
 
-=== "Virtual Machine"
+  <div class="tf-relation-arrow">▲</div>
 
-    Based on KubeVirt technology, virtual machines are managed as cloud native applications, seamlessly integrated with containers,
-    allowing users to easily manage the entire lifecycle of virtual machines, including capabilities such as snapshots, recovery,
-    cloning, and live migration. Users can enjoy a smooth experience similar to container applications.
+  <div class="tf-relation-box tf-relation-box--dce">
+    <div class="tf-relation-box-title"><a class="tf-relation-box-link" href="dce/">DCE · Enterprise cloud native operating system (foundation)</a></div>
+    <div class="tf-relation-box-sub">Lego-style modular assembly · Core capabilities in containers, networking, storage, middleware, observability &amp; more</div>
+  </div>
 
-    **Modules involved**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md), [Cloud Native Networking](network/intro/index.md), [Cloud Native Storage](storage/index.md)
+  <div class="tf-relation-foot">All three are DaoCloud products sharing one cloud native foundation and AI stack — differing in who they serve and why.</div>
 
-    ![virtual machine](./images/virtnest.png)
+</div>
 
-=== "AI Lab"
+<div class="tf-cta" markdown>
 
-    Integrate MLOps and large language models (LLMs) seamlessly into a cloud-native platform to create a comprehensive
-    AI AI Lab solution with an end-to-end R&D lifecycle. This platform supports a variety of deep learning
-    frameworks, including PyTorch and TensorFlow, and offers capabilities for dataset management, model development, training,
-    inference, monitoring, and operations. Users can concentrate solely on developing and deploying models, without the need
-    to manage underlying resource scheduling, administration, or monitoring tasks.
+[Apply for DCE Community Free Trial](./dce/license0.md){ .md-button }
+[Learn about d.run](drun/index.md){ .md-button }
+[Token Factory Overview](tf/index.md){ .md-button }
 
-    **Modules involved**: [Global Management](ghippo/intro/index.md), [Container Management](kpanda/intro/index.md), [Cloud Native Networking](network/intro/index.md), [AI Lab](./baize/intro/index.md)
-
-    ![AI Lab](./images/baize.png)
-
-Once you have obtained the [license authorization](./dce/license0.md) and successfully logged into DCE 5.0
-for the first time, you will be greeted by a user-friendly dashboard. This dashboard provides an intuitive display
-of various information, including the status of running containers and pods, CPU and memory usage, health status
-of clusters/nodes/pods, alerts, resource utilization, and an overview of available functionalities.
-
-![dashboard](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/dce/images/ipavo.png)
-
-[Download DCE 5.0](download/index.md){ .md-button .md-button--primary }
-[Install DCE 5.0](install/index.md){ .md-button .md-button--primary }
-[Free Trial](dce/license0.md){ .md-button .md-button--primary }
+</div>

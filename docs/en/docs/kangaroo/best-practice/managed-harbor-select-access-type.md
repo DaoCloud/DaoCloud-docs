@@ -2,7 +2,6 @@
 
 When creating a managed Harbor, you need to choose an access type.
 Currently, there are two supported types: Ingress and NodePort.
-
 The table below explains the advantages and disadvantages of these two access types:
 
 <table>
@@ -82,12 +81,6 @@ subgraph cluster[Cluster]
 end
 
 client([Client]) -.->|Expose Services via LB or NodePort| ingress
-
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class client plain;
 ```
 
 For **private cloud**, after deploying managed Harbor with Ingress, you need to add domain name
@@ -149,10 +142,4 @@ subgraph cluster[Cluster]
 end
 
 client([Client]) -.->|Expose Services via NodePort| harbor
-
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class client plain;
 ```

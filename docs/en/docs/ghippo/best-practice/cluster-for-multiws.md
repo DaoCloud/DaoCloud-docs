@@ -33,13 +33,6 @@ preparews[Prepare Workspace] --> preparecs[Prepare Cluster]
 judge -.Greater than remaining quota.->modifyns[Modify Namespace Quota]
 judge -.Less than remaining quota.->createns[Create Namespace]
 
-classDef plain fill:#ddd,stroke:#fff,stroke-width:1px,color:#000;
-classDef k8s fill:#326ce5,stroke:#fff,stroke-width:1px,color:#fff;
-classDef cluster fill:#fff,stroke:#bbb,stroke-width:1px,color:#326ce5;
-
-class preparews,preparecs,share, cluster;
-class judge plain
-
 click preparews "https://docs.daocloud.io/en/ghippo/user-guide/workspace/cluster-for-multiws/#prepare-a-workspace"
 click preparecs "https://docs.daocloud.io/en/ghippo/user-guide/workspace/cluster-for-multiws/#prepare-a-cluster"
 click share "https://docs.daocloud.io/en/ghippo/user-guide/workspace/cluster-for-multiws/#add-a-cluster-to-the-workspace"
@@ -53,7 +46,7 @@ Workspaces are designed to meet multi-tenant usage scenarios, forming isolated r
 cluster namespaces, meshes, mesh namespaces, multicloud, multicloud namespaces, and other resources. Workspaces
 can be mapped to various concepts such as projects, tenants, enterprises, and suppliers.
 
-1. Log in to DCE 5.0 with a user having the admin/folder admin role and click __Global Management__ at the bottom of the left navigation bar.
+1. Log in to DCE with a user having the admin/folder admin role and click __Global Management__ at the bottom of the left navigation bar.
 
     ![Global Management](../images/ws01.png)
 

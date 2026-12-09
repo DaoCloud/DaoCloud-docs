@@ -35,4 +35,8 @@ The Device Management module is a Kubernetes-native infrastructure management co
 
 **Product Logical Architecture**
 
-<!-- ![Logical Architecture Diagram](../images/index-01.png) -->
+![Logical Architecture Diagram](../images/index-01.svg)
+
+[Download Center](https://docs.daocloud.io/en/download/){ .md-button }
+[Learn about d.run Token Factory](https://docs.daocloud.io/en/tf/){ .md-button }
+[Learn about d.run AI OS](https://docs.daocloud.io/en/drun/){ .md-button }

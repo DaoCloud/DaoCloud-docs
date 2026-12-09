@@ -5,13 +5,13 @@
 ## 前提条件
 
 - 当前工作空间已经拥有集群资源，参考[绑定资源](../../../ghippo/user-guide/workspace/quota.md)。
-- 当前用户授权为 __Workspace Admin__ 角色，详情参考[工作空间最佳实践](../../../ghippo/best-practice/ws-best-practice.md)。
+- 当前用户授权为 [__Workspace Admin__](../../intro/permission.md) 角色，详情参考[工作空间最佳实践](../../../ghippo/best-practice/ws-best-practice.md)。
 
 ## 创建命名空间
 
 !!! note
 
-    仅支持 __Workspace Admin__ 创建命名空间，并设置命名空间配额，其他角色均不支持此操作。
+    仅支持 [__Workspace Admin__](../../intro/permission.md) 创建命名空间，并设置命名空间配额，其他角色均不支持此操作。
 
 1. 在应用工作台的左侧导航栏中点击 __命名空间__ ，进入命名空间列表，点击右上角的 __创建__ 。
 

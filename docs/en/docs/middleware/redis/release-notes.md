@@ -11,6 +11,21 @@ This page lists the release notes for the Redis Cache service, providing you wit
 
 *[mcamel-redis]: "mcamel" is the dev name for DaoCloud's middlewares, and "redis" is the middleware that provides memory cache services.
 
+## 2026-04-30
+
+### v0.31.0
+
+- **Added** Japanese translation support for the frontend
+
+## 2026-03-31
+
+### v0.30.0
+
+- **Added** support for viewing Redis instances across all workspaces visible to the current user
+- **Fixed** topology diagram display issues occurring when shard slots are non-contiguous
+- **Fixed** security vulnerabilities by upgrading `helm-kubectl`
+- **Improved** instance list filtering and unified the handling of workspace filtering criteria
+
 ## 2026-01-31
 
 ### v0.29.2
@@ -39,6 +54,13 @@ This page lists the release notes for the Redis Cache service, providing you wit
 - **Fixed** audit log issues during ghippo upgrades
 - **Upgraded** Redis to 7.2.9 and removed versions 7.2.6 and 7.2.7
 - **Upgraded** RedisInsight to 2.70.0
+
+## 2025-08-31
+
+### v0.28.0
+
+- **Added** support for toleration configuration when creating Redis instances
+- **Improved** support for deploying Redis instances of versions 7.2.10 and 6.2.19
 
 ## 2025-02-28
 
@@ -134,9 +156,9 @@ This page lists the release notes for the Redis Cache service, providing you wit
 - **Improved** prompt when instance list information is not obtained
 - **Improved** display of Mcamel-Redis monitoring dashboard in both Chinese and English
 
-### 2023-10-31
+## 2023-10-31
 
-#### v0.12.0
+### v0.12.0
 
 - **Added** offline upgrade functionality
 - **Added** restart functionality for instances

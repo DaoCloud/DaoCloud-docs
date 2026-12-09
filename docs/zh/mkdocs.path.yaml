@@ -3,14 +3,14 @@
 INHERIT: navigation.yml
 
 # Project information
-site_name: DaoCloud Enterprise
+site_name: DaoCloud 文档中心
 site_url: https://docs.daocloud.io/
 site_author: DaoCloud
 site_description: >-
-  DaoCloud Enterprise 5.0 下一代容器化平台集大成者，引领云原生浪潮，推动数字化转型。
+  DaoCloud 是全球 AI 领域的开源先锋，引领 AI 技术浪潮，助力推动数字化转型。
 
 # copyright
-copyright: Copyright &copy; 2016 - 2025 DaoCloud
+copyright: Copyright &copy; 2016 - 2026 DaoCloud &nbsp;&nbsp; | &nbsp;&nbsp; <a href="mailto:info@daocloud.io">info@daocloud.io</a> &nbsp;&nbsp; | &nbsp;&nbsp; 400 002 6898 &nbsp;&nbsp; | &nbsp;&nbsp; 上海市杨浦区江湾城路 99 号 6 号楼 7F
 
 # Repository
 repo_name: DaoCloud/DaoCloud-docs
@@ -44,7 +44,7 @@ theme:
     - content.tooltips
     # - navigation.indexes
     - navigation.tabs
-    # - navigation.instant
+    - navigation.instant
     - navigation.prune
     - navigation.sections
     - navigation.tabs.sticky
@@ -121,8 +121,30 @@ plugins:
         "insight/quickstart/jvm-monitor/jmx-exporter.md": "insight/quickstart/otel/java/jvm-monitor/jmx-exporter.md"
         "insight/user-guide/scenario-insight/topology-helper.md": "insight/user-guide/trace/topology.md"
         "network/modules/spiderpool/rdmapara.md": "network/modules/spiderpool/install/rdmapara.md"
+        "network/modules/spiderpool/userdma.md": "network/config/userdma.md"
+        "network/modules/spiderpool/createpool.md": "network/config/ippool/createpool.md"
+        "network/modules/spiderpool/ippoolusage.md": "network/config/ippool/ippoolusage.md"
+        "network/modules/spiderpool/cutomizedusage.md": "network/config/use-ippool/cutomizedusage.md"
+        "network/modules/spiderpool/usage.md": "network/config/use-ippool/usage.md"
+        "network/modules/spiderpool/install.md": "network/modules/spiderpool/install/install.md"
+        "network/modules/spiderpool/alibabacloud.md": "network/modules/spiderpool/public-cloud/alibabacloud.md"
+        "network/modules/spiderpool/awscloud.md": "network/modules/spiderpool/public-cloud/awscloud.md"
+        # network components index: modules.md renamed to index.md
+        "network/modules/modules.md": "network/modules/index.md"
         "kangaroo/integrate/bind-to-ws.md": "kangaroo/integrate/integrate-admin/bind-to-ws.md"
         "skoala/intro/what.md": "skoala/intro/index.md"
+        "skoala/plugins/intro.md": "skoala/plugins/index.md"
+        "skoala/best-practice/jwt.md": "skoala/plugins/jwt.md"
+        "skoala/best-practice/plugins/jwt.md": "skoala/plugins/jwt-ms.md"
+        "skoala/best-practice/auth-server.md": "skoala/plugins/auth-server.md"
+        "skoala/best-practice/ak-sk-demo.md": "skoala/plugins/ak-sk-demo.md"
+        "skoala/best-practice/OIDC-auth.md": "skoala/plugins/OIDC-auth.md"
+        "skoala/best-practice/global-ratelimit.md": "skoala/plugins/global-ratelimit.md"
+        "skoala/best-practice/envoy-extproc-caching-demo-go.md": "skoala/plugins/envoy-extproc-caching-demo-go.md"
+        "skoala/best-practice/envoy-extproc-anti-demo-go.md": "skoala/plugins/envoy-extproc-anti-demo-go.md"
+        "skoala/best-practice/envoy-extproc-crc32-check-demo-go.md": "skoala/plugins/envoy-extproc-crc32-check-demo-go.md"
+        "skoala/best-practice/envoy-extproc-method-conv-demo-go.md": "skoala/plugins/envoy-extproc-method-conv-demo-go.md"
+        "skoala/best-practice/envoy-extproc-payloadlimit-demo-go.md": "skoala/plugins/envoy-extproc-payloadlimit-demo-go.md"
         "skoala/quickstart/install.md": "skoala/quickstart/skoala.md"
         "virtnest/quick-start/create-secret.md": "virtnest/vm/create-secret.md"
         "virtnest/vm/vm-gpu.md": "virtnest/gpu/vm-gpu.md"
@@ -138,15 +160,19 @@ plugins:
         "blog.md": "blogs/index.md"
         "ghippo.md": "ghippo/intro/index.md"
         "video.md": "videos/index.md"
+        "baize.md": "baize/intro/index.md"
 
+        # gmagpie: no standalone module dir, docs live under ghippo report-billing
+        "tf/gmagpie/index.md": "ghippo/user-guide/report-billing/index.md"
+        "dce/gmagpie/index.md": "ghippo/user-guide/report-billing/index.md"
 
   # - git-revision-date: #每页底部显示文档最后更新日期，安装 pip install mkdocs-git-revision-date-plugin
   #     enabled_if_env: "CI"
-  # - git-revision-date-localized: #每个页面底部添加本地化更新和创建日期，安装 pip install mkdocs-git-revision-date-localized-plugin
+  # - git-revision-date-localized: #每个页面底部添加本地化更新和创建日期（已禁用：拖慢 build）
   #     timezone: Asia/Shanghai
-  #     type: timeago #日期格式，有效值为 date、datetime、iso_date、iso_datetimetimeago
-  #     fallback_to_build_date: true #默认 false，启用则回退到 mkdocs build 执行的时间
-  #     enable_creation_date: true #最后更新日期旁边显示与页面关联的文件的创建日期
+  #     type: date
+  #     fallback_to_build_date: true
+  #     enable_creation_date: false
   #     exclude:
   #       - index.md
   #     enabled: !ENV [ENABLED_GIT_REVISION_DATE, true]
@@ -191,6 +217,7 @@ extra:
 # Customization Javascript
 extra_javascript:
   - stylesheets/zoom_image.js
+  - stylesheets/language-redirect.v2.js
   # - https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js # disable fix mermaid not working
 
 # Customization css
@@ -246,3 +273,6 @@ markdown_extensions:
   - pymdownx.snippets
   #     auto_append:
   #       - includes/glossary.md
+
+hooks:
+  - ../../scripts/og_meta_hook.py

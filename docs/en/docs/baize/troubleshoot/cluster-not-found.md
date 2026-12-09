@@ -36,20 +36,20 @@ clusters where the `baize-agent` has been successfully installed.
 If the issue is due to the `baize-agent` not being installed or installation failure,
 use the following steps:
 
-**Container Management** -> **Clusters** -> **Helm Apps** -> **Helm Charts** ,
+**Container Management** -> **Clusters** -> **Helm Apps** -> **Helm Charts**,
 find `baize-agent` and install it.
 
 !!! note
 
     Quickly jump to this address: `https://<dce_host>/kpanda/clusters/<cluster_name>/helm/charts/addon/baize-agent`.
-    Note to replace `<dce_host>` with the actual DCE console address, and `<cluster_name>` with the actual cluster name.
+    Make sure to replace `<dce_host>` with the actual console address, and `<cluster_name>` with the actual cluster name.
 
 ### Cluster name not configured in the process of installing `baize-agent`
 
 When installing `baize-agent`, ensure to configure the cluster name. This name will be used
-for Insight metrics collection and **is empty by default, requiring manual configuration** .
+for Insight metrics collection and **is empty by default, requiring manual configuration**.
 
-<!-- add screenshot later -->
+<!-- ![baize-agent-install](./images/baize-agent01.png) -->
 
 ### Insight components in the worker cluster are abnormal
 

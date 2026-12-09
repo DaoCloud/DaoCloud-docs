@@ -5,7 +5,7 @@ hide:
 
 # DaoCloud 产品支持政策
 
-[阅读和下载 PDF](./support.pdf){ .md-button }
+[阅读和下载 PDF](https://harbor-test2.cn-sh2.ufileos.com/docs/download/support.pdf){ .md-button }
 
 除非另有说明，本文所述的这些政策适用于 DaoCloud Enterprise（简称 DCE）软件及其所含模块的维护与支持。
 
@@ -161,8 +161,8 @@ DaoCloud 将为受支持的操作系统、DaoCloud 软件和工具提供诊断�
     | **英文缩写** | **中文含义**     | **英文全称**          | **描述**  |
     | ------------ | -------------- | -------------------- | ----- |
     | GA           | 全面上市        | General Availability     | 产品发布于 2023 年 6 月 1 日 |
-    | EOSS         | 停止标准支持服务 | End of Standard Support | 产品发布后将在 2026 年 6 月 1 日后停止补丁版本开发并停止全面支持 |
-    | EOSL         | 停止所有支持服务 | End of Support Life     | 产品发布后将在 2028 年 10 月 30 日后停止服务 |
+    | EOSS         | 停止标准支持服务 | End of Standard Support | 产品发布后将在 2029 年 1 月 31 日后停止补丁版本开发并停止全面支持 |
+    | EOSL         | 停止所有支持服务 | End of Support Life     | 产品发布后将在 2031 年 1 月 31 日后停止服务 |
 
 - DCE 4.y 系列
 
