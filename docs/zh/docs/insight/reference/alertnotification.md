@@ -22,7 +22,7 @@ receivers:
 
 - __group_wait__ ：用于设置首次发送一组告警通知前的等待时间。在等待期间，同一组中的新告警会合并到首次通知中；如果告警在等待时间结束前恢复，则不会发送通知。
 
-- __group_interval__ ：用于设置同一组告警后续通知之间的间隔。每次间隔结束时，Alertmanager 都会检查自上次检查以来是否有新告警触发或告警恢复；如果有，则发送通知。
+- __group_interval__ ：用于设置同一组告警后续通知之间的间隔。周期计时器在 __group_wait__ 结束后开始运行。每次间隔结束时，Alertmanager 都会检查自上次检查以来是否有新告警触发或告警恢复；如果有，则发送通知。
 
 - __repeat_interval__ ：用于设置重复发送上一次通知前的等待时间。如果此期间没有新告警触发或告警恢复，Alertmanager 会在重复间隔到期后再次发送通知。Alertmanager 只会在每次 __group_interval__ 检查时判断重复间隔是否到期，因此实际重复通知时间可能晚于 __repeat_interval__ 。建议将 __repeat_interval__ 设置为 __group_interval__ 的整数倍；否则，Alertmanager 会将其向上取整到下一个 __group_interval__ 。
 

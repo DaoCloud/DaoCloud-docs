@@ -28,7 +28,8 @@ receivers:
   no notification is sent for it.
 
 - __group_interval__ : Sets the interval between subsequent notifications for the same alert group. At the end of each interval,
-  Alertmanager checks whether any new alerts have fired or any alerts have resolved since the previous check. If so, it sends a notification.
+  Alertmanager checks whether any new alerts have fired or any alerts have resolved since the previous check. The recurring
+  timer starts as soon as __group_wait__ has elapsed. If there are changes, Alertmanager sends a notification.
 
 - __repeat_interval__ : Sets how long to wait before repeating the last notification. If no new alerts have fired or alerts have
   resolved during this time, Alertmanager sends another notification once the repeat interval has elapsed. Alertmanager checks
