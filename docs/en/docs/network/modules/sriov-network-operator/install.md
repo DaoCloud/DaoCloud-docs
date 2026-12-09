@@ -19,7 +19,7 @@ Ensure that your cluster is successfully connected to the `Container Management`
 4. On the installation page, fill in the required installation parameters.
 
 
-    Parameter explanations for the above screenshots:
+    Parameter descriptions:
 
     - `Namespace`: The namespace in which to deploy the sriov-network-operator components. The default value is `kube-system`.
     - `Images` -> `Registry`: Set the repository address for all images. The default online registry is already provided. If you are using a private environment, you can modify it with your own registry.
@@ -28,7 +28,7 @@ Ensure that your cluster is successfully connected to the `Container Management`
     - `Images` -> `SriovCni` -> `Repository`: Set the image name for SriovCni. The default value can be kept.
     - `Images` -> `SriovCni` -> `Tag`: Set the image version for SriovCni. The default value can be kept.
 
-    Parameter explanations for the above screenshot:
+    Additional parameter descriptions:
 
     - `Images` -> `SriovConfigDaemon` -> `Repository`: Set the image name for SriovConfigDaemon. The default value can be kept.
     - `Images` -> `SriovConfigDaemon` -> `Tag`: Set the image version for SriovConfigDaemon. The default value can be kept.
@@ -37,7 +37,7 @@ Ensure that your cluster is successfully connected to the `Container Management`
     - `Operator` -> `Resource Prefix`: SRIOV network device plugin endpoint resource prefix.
     - `SriovNetworkNodePolicy` -> `Name`: Name of the SRIOV network node policy.
 
-    Parameter explanations for the above screenshot:
+    Policy parameter descriptions:
 
     - `pfNames`: List of Physical Function (PF) names for SR-IOV.
     - `SriovNetworkNodePolicy` -> `numVfs`: Number of Virtual Functions (VFs) per Physical Function (PF).
