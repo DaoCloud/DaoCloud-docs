@@ -5,7 +5,7 @@ hide:
 
 # 仪表盘
 
-Grafana 是一种开源的数据可视化和监控平台，它提供了丰富的图表和面板，用于实时监控、分析和可视化各种数据源的指标和日志。可观测性 Insight 使用开源 Grafana 提供监控服务，支持从集群、节点、命名空间等多维度查看资源消耗情况，
+Grafana 是一种开源的数据可视化和监控平台，它提供了丰富的图表和面板，用于实时监控、分析和可视化各种数据源的指标和日志。可观测性 Insight 使用开源 Grafana 提供监控服务，支持从集群、节点、命名空间等多个维度查看资源消耗情况。
 
 关于开源 Grafana 的详细信息，请参见 [Grafana 官方文档](https://grafana.com/docs/grafana/latest/getting-started/?spm=a2c4g.11186623.0.0.1f34de53ksAH9a)。
 
@@ -13,7 +13,7 @@ Grafana 是一种开源的数据可视化和监控平台，它提供了丰富的
 
 1. 在左侧导航栏选择 __仪表盘__。
 
-    - 在 __Insight /概览__ 仪表盘中，可查看多选集群的资源使用情况，并以命名空间、容器组等多个维度分析了资源使用、网络、存储等情况。
+    - 在 __Insight /概览__ 仪表盘中，可查看多个集群的资源使用情况，并从命名空间、容器组等多个维度分析资源使用、网络、存储等情况。
 
     - 点击仪表盘左上侧的下拉框可切换集群。
 
@@ -34,14 +34,14 @@ Grafana 是一种开源的数据可视化和监控平台，它提供了丰富的
 
 ### 访问 Grafana UI
 
-1. 系统 Grafana 的登陆密码由 Grafana Operator 自动生成，通过解密 `insight-system` 命名空间中的 `grafana-admin-credentials` 的 `secret` 即可查找登陆密码。
-2. 通过浏览器访问“`http://ip:port/ui/insight-grafana/login` 使用用户名 `admin` 和解密 `secret` 的密码进行登录。
+1. 系统 Grafana 的登录密码由 Grafana Operator 自动生成，通过解密 `insight-system` 命名空间中的 `grafana-admin-credentials` 的 `secret` 即可查找登录密码。
+2. 通过浏览器访问 `http://ip:port/ui/insight-grafana/login`，使用用户名 `admin` 和解密 `secret` 后获得的密码登录。
 
 ### 自定义配置 Grafana 访问密码
 
 #### 方案一：手动配置
 
-将 Grafana CR `grafana` 的 `spec.config.security.admin_password` 设置输入指定密码。
+将 Grafana CR `grafana` 的 `spec.config.security.admin_password` 设置为指定密码。
 
 ```diff
 apiVersion: grafana.integreatly.org/v1beta1
@@ -57,8 +57,7 @@ spec:
 
 #### 方案二：自动生成密码
 
-删除掉 Grafana CR `grafana` 的 `security.admin_password` 的字段，
-`GrafanaOperator` 将自动给 grafana 实例生成新的 admin 的密码。
+删除 Grafana CR `grafana` 中的 `security.admin_password` 字段后，`GrafanaOperator` 将自动为 Grafana 实例生成新的 admin 密码。
 
 ```diff
 apiVersion: grafana.integreatly.org/v1beta1
@@ -74,5 +73,5 @@ spec:
 
 #### 方案三：通过 Secret 手动配置
 
-将 CR 的 `spec.config.security.admin_password` 字段删除。并将 `insight-system` 命名空间下的
+删除 CR 中的 `spec.config.security.admin_password` 字段，并将 `insight-system` 命名空间下
 `grafana-admin-credentials` secret 的 `GF_SECURITY_ADMIN_PASSWORD` 字段设置为新密码。
