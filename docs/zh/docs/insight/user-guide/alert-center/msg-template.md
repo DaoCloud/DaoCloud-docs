@@ -36,7 +36,7 @@
 | 资源名称 | {{ .Labels.target }} | 触发告警的对象名称 |
 | 触发值 | {{ .Annotations.value }} | 触发告警通知时的指标值 |
 | 发生时间 |  {{ .StartsAt }} | 告警开始发生的时间 |
-| 结束时间 |  {{ .EndsAT }} | 告警结束的时间 |
+| 结束时间 |  {{ .EndsAt }} | 告警结束的时间 |
 | 描述 |  {{ .Annotations.description  }} | 告警的详细描述 |
 | 标签 |  {{ for .labels}} {{end}} | 告警的所有标签，使用 for 函数遍历 labels 列表，获取告警的所有标签内容。 |
 
