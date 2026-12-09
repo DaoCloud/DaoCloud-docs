@@ -28,16 +28,20 @@
 1. 根据节点环境配置，选择对应的接入配置。
 
 1. 点击 **下载文件** 按钮，跳转到[下载中心](https://docs.daocloud.io/download/modules/kant)，
-   在下载列表中选择对应版本和架构的边端安装包：`kantadm_{版本}_{架构}.tar.gz`。建议选择最新版本。
+   在下载列表中选择对应版本和架构的边端安装包。包名和归档格式会随版本变化，请以下载中心显示的文件名为准。例如，截图中的 v0.8.1 边端包为 `kantadm_installation_0.8.1_amd64.tar`，下载中心当前的 v0.19.1 AMD64 包为 `kantadm_v0.19.1_amd64.tar.gz`。建议选择最新版本。
 
     ![下载边端安装包](../../images/access-guide-04.png)
 
 1. 将边端安装包拷贝到要接入的边缘节点，并解压。
 
-    解压命令：
+    根据下载包的格式执行对应的解压命令，并将示例文件名替换为实际下载的文件名：
 
     ```shell
-    tar -zxf kantadm_{version}_{tarch}.tar.gz
+    # .tar，例如 v0.8.1 AMD64 边端包
+    tar -xf kantadm_installation_0.8.1_amd64.tar
+
+    # .tar.gz，例如 v0.19.1 AMD64 边端包
+    tar -zxf kantadm_v0.19.1_amd64.tar.gz
     ```
 
     !!! note

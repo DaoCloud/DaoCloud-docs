@@ -27,16 +27,20 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
 
 1. Based on the node environment configuration, select the corresponding access configuration.
 
-1. Click the **Download File** button, which will redirect you to the [Download Center](https://docs.daocloud.io/en/download/modules/kant). In the download list, select the edge installation package corresponding to the version and architecture: `kantadm_{version}_{architecture}.tar.gz`. It is recommended to choose the latest version.
+1. Click the **Download File** button, which will redirect you to the [Download Center](https://docs.daocloud.io/en/download/modules/kant). Select the edge installation package for the required version and architecture. Package names and archive formats vary by release, so use the exact filename shown in the Download Center. For example, the v0.8.1 edge package shown in the screenshot is `kantadm_installation_0.8.1_amd64.tar`, while the current v0.19.1 AMD64 package is `kantadm_v0.19.1_amd64.tar.gz`. It is recommended to choose the latest version.
 
     <!-- ![Download Edge Installation Package](../../images/access-guide-04.png) -->
 
 1. Copy the edge installation package to the edge node to be onboarded and unzip it.
 
-    Unzip command:
+    Use the extraction command for the downloaded archive format, replacing the example filename with the name of the file you downloaded:
 
     ```shell
-    tar -zxf kantadm_{version}_{arch}.tar.gz
+    # .tar, for example the v0.8.1 AMD64 edge package
+    tar -xf kantadm_installation_0.8.1_amd64.tar
+
+    # .tar.gz, for example the v0.19.1 AMD64 edge package
+    tar -zxf kantadm_v0.19.1_amd64.tar.gz
     ```
 
     !!! note
