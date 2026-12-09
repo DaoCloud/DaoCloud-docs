@@ -68,7 +68,7 @@ Insight 基于 [Prometheus Blackbox Exporter](https://github.com/prometheus/blac
 
 | 指标名称 | 描述 |
 | -- | -- |
-| Current Status Response | 表示探测目标的当前状态（如 UP），并非 HTTP 响应状态码；HTTP 状态码请查看对应的 HTTP 状态码面板。 |
+| Current Status Response | 表示探测目标的当前状态（如 UP）。 |
 | Ping Status | 表示探测请求是否成功。1 表示探测请求成功，0 表示探测请求失败。 |
 | IP Protocol | 表示探测请求使用的 IP 协议版本。 |
 | SSL Expiry | 表示 SSL/TLS 证书的最早到期时间。 |
