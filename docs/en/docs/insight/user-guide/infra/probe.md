@@ -85,7 +85,7 @@ listed as follows:
 | Metric | Description |
 | ------ | ------ |
 | probe_success | Ping status |
-| probe_http_ssl | SSL verification result |
+| probe_http_ssl | SSL |
 | probe_ssl_earliest_cert_expiry | Earliest SSL certificate expiration date|
 | probe_ip_protocol | IP protocol being used |
 | probe_http_status_code | HTTP status code returned |

@@ -83,7 +83,7 @@ Insight 基于 [Prometheus Blackbox Exporter](https://github.com/prometheus/blac
 | ------ | ------ |
 | probe_success | Ping 状态 |
 | probe_http_ssl | SSL |
-| probe_ssl_earliest_cert_expiry | SSL 有效期|
+| probe_ssl_earliest_cert_expiry | SSL 证书最早到期时间 |
 | probe_ip_protocol | IP 协议 |
 | probe_http_status_code | HTTP 状态码 |
 | probe_http_duration_seconds | HTTP 时延 |
