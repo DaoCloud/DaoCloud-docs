@@ -25,7 +25,7 @@ In Global Management, the operation steps are as follows:
 
     ![id provider](../../images/ldap00.png)
 
-1. In the __LDAP__ tab, fill in the following fields and click __Save__ to establish a trust relationship
+1. In the __LDAP__ tab, fill in the following fields and click __OK__ to establish a trust relationship
    with the identity provider and a user mapping relationship.
 
     ![ldap](../../images/ldap01.png)
