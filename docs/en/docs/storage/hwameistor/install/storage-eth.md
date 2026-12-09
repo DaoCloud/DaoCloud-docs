@@ -1,16 +1,16 @@
 # Storage NIC Configuration
 
-HwameiStor supports the use of a separate network card for data volume synchronization, which can avoid traffic congestion caused by using a communication network card.
+HwameiStor supports using a separate network card for data volume synchronization to avoid congestion on the communication network card.
 
 !!! note
 
-    - 【🔥Advance configuration】: The configuration of the storage network card belongs to the pre-configuration of the storage system. It is recommended to **configure in advance** before installing the HwameiStor system.
-    - [Configuration during operation]: If HwameiStor has been deployed, and the above configuration modification is performed later, then **will not take effect on the previously created data volume**, that is, the previous network card will be used for data volume synchronization.
-    - If you need to modify the storage network cards of multiple nodes, please configure them one by one. Currently, batch configuration is not possible
+    - 【🔥Advance configuration】: Configure the storage network card **before installing** HwameiStor.
+    - 【Configuration during operation】: Changes made after deploying HwameiStor **do not affect previously created data volumes**, which continue to use the previous network card for synchronization.
+    - To modify storage network cards on multiple nodes, configure them one by one. Batch configuration is not currently supported.
 
 ## Prerequisites
 
-The storage NIC planning has been completed in advance, please refer to [Network Card Planning](../../../network/plans/ethplan.md).
+Plan the storage NICs in advance. See [Network Card Planning](../../../network/plans/ethplan.md).
 
 ## Steps
 
@@ -21,34 +21,38 @@ You can use two methods to configure it:
 
 ### Modify LocalStorage CR configuration
 
-1. On the left navigation bar, click `Container Management` —> `Cluster List`, find the `Cluster whose NIC configuration needs to be modified`, and enter the cluster details.
+1. In the left navigation bar, select `Container Management` —> `Cluster List`, find the cluster whose NIC configuration needs to be modified, and open its details.
 
-2. Select `Custom Resources` in the left navigation bar, find `localstoragenodes.hwameistor.io`, and click to enter the details.
+2. Select `Custom Resources` in the left navigation bar, find `localstoragenodes.hwameistor.io`, and open its details.
 
-
-3. Find the `node to be modified` and click `Edit YAML` to modify `storage-ipv4=172.30.40.12` parameter in `spec`,
-    Specify the IP address as the planned network card IP [network card plan](../../../network/plans/ethplan.md).
-    
+3. Find the node to be modified and click `Edit YAML`. Set `spec.storageIP` to the planned network card IP,
+   for example `172.30.40.12`. See [Network Card Planning](../../../network/plans/ethplan.md).
 
 4. Click `Save` when finished, and select the next node to modify.
 
 ### Mark by Node Annotation
 
-1. View the value of ENV: **NODE_ANNOTATION_KEY_STORAGE_IPV4** of local-storage, the default is
-    **[localstorage.hwameistor.io/storage-ipv4](http://localstorage.hwameistor.io/storage-ipv4)**
+!!! note
 
-2. Mark the **storage network card address on the node by comment**
+    The current upstream HwameiStor implementation reads the node annotation only when creating a LocalStorageNode
+    or when its `spec.storageIP` is empty. If the field already has a value, adding the annotation and restarting
+    will not update it; use the CR configuration method above instead.
+
+1. Check the value of the local-storage environment variable **NODE_ANNOTATION_KEY_STORAGE_IPV4**.
+   The default is `localstorage.hwameistor.io/storage-ipv4`.
+
+2. Annotate the node with its **storage network card address**:
 
     ```sh
-    kubectl annotate node <your_storage_node> localstorage.hwameistor.io``/storage-ipv4``=172.30.46.12
+    kubectl annotate node <your_storage_node> localstorage.hwameistor.io/storage-ipv4=172.30.46.12
     ```
 
-3. **Restart** the local-storage service on the node
+3. **Restart** the local-storage service on the node.
 
-4. **Verify** whether the configuration is effective
+4. **Verify** whether the configuration took effect:
 
     ```sh
-    kubectl get lsn <your_storage_node> -o yaml |``grep`` -i storageIP
+    kubectl get lsn <your_storage_node> -o yaml | grep -i storageIP
     ```
 
 5. After the modification is successful, proceed to the next node modification.
