@@ -105,7 +105,7 @@ click createns "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_
 
     ![绑定资源](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/bind01.png)
 
-1. 选中要绑定的工作空间（可多选），点击 __确定__ 完成绑定。
+1. 选中要绑定的命名空间（可多选），点击 __确定__ 完成绑定。
 
     ![确定](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/bind02.png)
 
