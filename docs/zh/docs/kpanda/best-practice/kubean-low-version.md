@@ -7,9 +7,9 @@ keyword: 兼容版本,向下兼容,部署和升级 Kubernetes,部署和升级 K8
 
 为了满足客户对低版本的 K8s 集群的搭建，Kubean 提供了向下兼容并创建低版本的 K8s 集群能力，简称向下兼容版本的能力。
 
-目前支持自建工作集群版本范围在 `v1.26-v1.28`，可以参阅 [DCE 集群版本支持体系](../user-guide/clusters/cluster-version.md)。
+自建工作集群的版本支持范围可以参阅 [DCE 集群版本支持体系](../user-guide/clusters/cluster-version.md)。
 
-本文将演示如何部署低版本的 K8s 集群。
+本文将演示如何部署和升级低版本的 K8s 集群。
 
 !!! note
 
@@ -52,7 +52,7 @@ keyword: 兼容版本,向下兼容,部署和升级 Kubernetes,部署和升级 K8
 REGISTRY_ADDR="172.30.41.200"
 
 # 镜像 spray-job 这里可以采用加速器地址，镜像地址根据选择制品版本来决定
-SPRAY_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/spray-job:2.21-d6f688f"
+SPRAY_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/spray-job:2.21-e86c0cf"
 
 # skopeo 参数
 SKOPEO_PARAMS=" --insecure-policy -a --dest-tls-verify=false --retry-times=3 "
@@ -84,7 +84,7 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
     # 创建 data 目录
     mkdir data
     # 制作离线包，
-    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-d6f688f" # (1)!
+    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-e86c0cf" # (1)!
     podman run --rm -v $(pwd)/manifest.yml:/manifest.yml -v $(pwd)/data:/data -e ZONE=CN -e MODE=FULL ${AIRGAP_IMG_ADDR}
     ```
 
@@ -120,10 +120,10 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
     )
 
     # 下载 release-2.21 版本的 manifest 资源
-    wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-d6f688f.yaml
+    wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-e86c0cf.yml
 
     # 部署 release-2.21 对应的 manifest 资源
-    kubectl apply -f manifest-2.21-d6f688f.yaml
+    kubectl apply -f manifest-2.21-e86c0cf.yml
     ```
 
 ### 部署和升级 K8s 集群兼容版本
@@ -144,7 +144,7 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
 
 #### 升级
 
-1. 选择新创建的集群，进去详情界面。
+1. 选择新创建的集群，进入详情界面。
 
 2. 然后在左侧导航栏点击 __集群运维__ -> __集群升级__ ，在页面右上角点击 __版本升级__ 。
 

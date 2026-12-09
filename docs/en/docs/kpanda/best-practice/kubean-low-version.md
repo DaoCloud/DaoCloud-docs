@@ -8,10 +8,10 @@ date: 2024-01-09
 In order to meet the customer's demand for building Kubernetes (K8s) clusters with lower versions,
 Kubean provides the capability to be compatible with lower versions and create K8s clusters with those versions.
 
-Currently, the supported versions for self-built worker clusters range from `v1.26-v1.28`.
-Refer to the [DCE Cluster Version Support System](../user-guide/clusters/cluster-version.md) for more information.
+Refer to the [DCE Cluster Version Support System](../user-guide/clusters/cluster-version.md)
+for the supported versions of self-built worker clusters.
 
-This article will demonstrate how to deploy a K8s cluster with a lower version.
+This article demonstrates how to deploy and upgrade a K8s cluster with a lower version.
 
 !!! note
 
@@ -57,7 +57,7 @@ Import the spray-job image into the registry of the offline environment.
 REGISTRY_ADDR="172.30.41.200"
 
 # The image spray-job can use the accelerator address here, and the image address is determined based on the selected artifact version
-SPRAY_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/spray-job:2.21-d6f688f"
+SPRAY_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/spray-job:2.21-e86c0cf"
 
 # skopeo parameters
 SKOPEO_PARAMS=" --insecure-policy -a --dest-tls-verify=false --retry-times=3 "
@@ -89,7 +89,7 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
     # Create the data directory
     mkdir data
     # Create the offline package
-    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-d6f688f" # (1)!
+    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-e86c0cf" # (1)!
     podman run --rm -v $(pwd)/manifest.yml:/manifest.yml -v $(pwd)/data:/data -e ZONE=CN -e MODE=FULL ${AIRGAP_IMG_ADDR}
     ```
 
@@ -122,19 +122,20 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
     )
 
     # Download the manifest resources corresponding to release-2.21
-    wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-d6f688f.yaml
+    wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-e86c0cf.yml
     
     # Deploy the manifest resources corresponding to release-2.21
-    kubectl apply -f manifest-2.21-d6f688f.yaml
+    kubectl apply -f manifest-2.21-e86c0cf.yml
     ```
 
-### Deployment and Upgrade Legacy K8s Cluster
+### Deploy and Upgrade a Compatible K8s Cluster
 
 #### Deploy
 
 1. Go to __Container Management__ and click the __Create Cluster__ button on the __Cluster List__ page.
 
-2. Choose the `manifest` and `localartifactset.cr.yaml` custom resources deployed cluster as the `Managed` parameter. In this example, we use the Global cluster.
+2. For the `Managed` parameter, select the cluster where the `manifest` and `localartifactset.cr.yaml`
+   custom resources are deployed. In this example, use the Global cluster.
 
 
 3. Select Kubernetes version `v1.23.0` for this example. Refer to
