@@ -104,9 +104,9 @@ you should select the Bridge network mode.
       ovs:
         bridge: br-1
         ippools:
-        ipv4:
-        - test1
-        - test2
+          ipv4:
+          - test2
+          - test3
     ```
 
 ## Fetch vSphere Account Password Secret
@@ -139,10 +139,8 @@ metadata:
     kubevirt.io/storage-observed-api-version: v1
     virtnest.io/alias-name: ""
     virtnest.io/image-secret: ""
-  creationTimestamp: "2024-05-23T06:46:28Z"
   finalizers:
   - kubevirt.io/virtualMachineControllerFinalize
-  generation: 1
   labels:
     virtnest.io/os-family: Ubuntu
     virtnest.io/os-version: "22.04"

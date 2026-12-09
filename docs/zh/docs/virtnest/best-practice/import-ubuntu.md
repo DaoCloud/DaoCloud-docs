@@ -1,4 +1,4 @@
-# 如何从 VMWare 导入传统 Linux 虚拟机到云原生虚拟机平台
+# 如何从 VMware 导入传统 Linux 虚拟机到云原生虚拟机平台
 
 本文将详细介绍如何通过命令行将外部平台 VMware 上的 Linux 虚拟机导入到 DCE 的虚拟机中。
 
@@ -98,9 +98,9 @@
       ovs:
         bridge: br-1
         ippools:
-        ipv4:
-        - test1
-        - test2
+          ipv4:
+          - test2
+          - test3
     ```
 
 ## 获取 vSphere 的账号密码 secret
