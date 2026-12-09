@@ -18,10 +18,10 @@ graph TD
     D --> E(Deploying the Mapper device)
     E --> F(End)
 
-click B "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#connecting-end-devices-to-edge-nodes"
-click C "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#creating-device-models"
-click D "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#creating-end-devices"
-click E "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#deploying-the-mapper-device"
+click B "#connecting-end-devices-to-edge-nodes"
+click C "#creating-device-models"
+click D "#creating-end-devices"
+click E "#deploying-the-mapper-device"
 ```
 
 ## Preparation work

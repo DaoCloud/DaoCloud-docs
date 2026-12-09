@@ -12,10 +12,10 @@ graph TD
     D --> E(部署设备 Mapper)
     E --> F(结束)
 
-click B "https://docs.daocloud.io/kant/best-practice/modbus-device-demo.html#_2"
-click C "https://docs.daocloud.io/kant/best-practice/modbus-device-demo.html#_3"
-click D "https://docs.daocloud.io/kant/best-practice/modbus-device-demo.html#_4"
-click E "https://docs.daocloud.io/kant/best-practice/modbus-device-demo.html#_5"
+click B "#_2"
+click C "#_3"
+click D "#_4"
+click E "#mapper"
 ```
 
 ## 准备工作
