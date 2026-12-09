@@ -8,57 +8,53 @@
 
 ```yaml
 route:  
-  group_by: ["rulename"]
+  receiver: default
+  group_by: ["alertname"]
   group_wait: 30s
   group_interval: 5m
   repeat_interval: 1h
+
+receivers:
+- name: default
 ```
 
 **参数说明：**
 
-- __group_wait__ ：用于设置告警通知的等待时间。当 Alertmanager 接收到一组告警时，如果在 __group_wait__ 指定的时间内没有更多的告警，则 Alertmanager 将等待一段时间以便收集到更多相同标签和内容的告警，并将所有符合条件的告警添加到同一通知中。
+- __group_wait__ ：用于设置首次发送一组告警通知前的等待时间。在等待期间，同一组中的新告警会合并到首次通知中；如果告警在等待时间结束前恢复，则不会发送通知。
 
-- __group_interval__ ：用于设置一组告警在被合并成单一通知前等待的时间。如果在这个时间内没有收到更多的来自同一组的告警，则 Alertmanager 将发送一个包含所有已接收告警的通知。
+- __group_interval__ ：用于设置同一组告警后续通知之间的间隔。每次间隔结束时，Alertmanager 都会检查自上次检查以来是否有新告警触发或告警恢复；如果有，则发送通知。
 
-- __repeat_interval__ ：用于设置告警通知的重复发送间隔。当 Alertmanager 发送告警通知到接收器后，如果在 __repeat_interval__ 参数指定的时间内持续收到相同标签和内容的告警，则 Alertmanager 将重复发送告警通知。
+- __repeat_interval__ ：用于设置重复发送上一次通知前的等待时间。如果此期间没有新告警触发或告警恢复，Alertmanager 会在重复间隔到期后再次发送通知。Alertmanager 只会在每次 __group_interval__ 检查时判断重复间隔是否到期，因此实际重复通知时间可能晚于 __repeat_interval__ 。建议将 __repeat_interval__ 设置为 __group_interval__ 的整数倍；否则，Alertmanager 会将其向上取整到下一个 __group_interval__ 。
 
-当同时设置了 __group_wait__ 、 __group_interval__ 和 __repeat_interval__ 参数时，Alertmanager 将按照以下方式处理同一 group 下的告警通知：
+当同时设置了 __group_wait__ 、 __group_interval__ 和 __repeat_interval__ 参数时，Alertmanager 按以下方式处理同一告警组：
 
-1. 当 Alertmanager 接收到符合条件的告警时，它将等待至少 __group_wait__ 参数中指定的时间以便收集更多相同标签和内容的告警，并将所有符合条件的告警添加到同一通知中。
+1. 收到告警后，Alertmanager 等待 __group_wait__ 指定的时间，再发送首次通知。等待期间到达的同组告警会包含在首次通知中；如果告警在等待结束前恢复，则不会发送通知。
 
-2. 如果在 __group_wait__ 时间内没有接收到更多的告警，则在该时间之后，Alertmanager 会将所收到的所有此类警报发送到接收器。如果有其他符合条件的告警在此期间内到达，则 Alertmanager 将继续等待，直到收集到所有告警或超时。
+2. 首次通知之后，Alertmanager 按 __group_interval__ 定期检查告警组。若自上次检查以来有新告警触发或告警恢复，则发送更新后的通知。
 
-3. 如果在 __group_interval__ 参数中指定的时间内接收到了更多的相同标签和内容的告警，则这些新告警也将被添加到先前的通知中并一起发送。如果在 __group_interval__ 时间结束后仍然有未发送的告警，Alertmanager 将会重新开始一个新的计时周期，并等待更多的告警，直到再次达到 __group_interval__ 时间或收到新的告警。
-
-4. 如果在 __repeat_interval__ 参数中指定的时间内持续收到相同标签和内容的告警，则 Alertmanager 将重复发送之前已经发送过的警报通知。在重复发送警报通知时，Alertmanager 不再等待 __group_wait__ 或 __group_interval__ ，而是根据 __repeat_interval__ 指定的时间间隔进行重复通知。
-
-5. 如果在 __repeat_interval__ 时间结束后仍有未发送的告警，则 Alertmanager 将重新开始一个新的计时周期，并继续等待相同标签和内容的新告警。这个过程将一直持续下去，直到没有新告警为止或 Alertmanager 被停止。
+3. 如果没有告警变化，Alertmanager 会在每次 __group_interval__ 检查时判断 __repeat_interval__ 是否已到期；到期后发送重复通知。由于检查按 __group_interval__ 进行，实际发送时间可能晚于配置的重复间隔。
 
 ## 举例说明
 
-在下述示例中，Alertmanager 将所有 CPU 使用率高于阈值的告警分配到一个名为“critical_alerts”的策略中。
+以下示例使用内存告警规则 __memHigh__ ，与下方时间线中的告警一致：
 
 ```yaml
 groups:
-- name: critical_alerts
-  rules:
-  - alert: HighCPUUsage
-    expr: node_cpu_seconds_total{mode="idle"} < 50
-    for: 5m
-    labels:
-      severity: critical
-    annotations:
-      summary: "High CPU usage detected on instance {{ $labels.instance }}"
-  group_by: [rulename]
-  group_wait: 30s
-  group_interval: 5m
-  repeat_interval: 1h
+  - name: critical_alerts
+    rules:
+      - alert: memHigh
+        expr: xx_mem > 70
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High memory usage detected on instance {{ $labels.instance }}"
 ```
 
-在这种情况下：
+结合前述 Alertmanager 配置（__group_wait__ 为 30 秒、__group_interval__ 为 5 分钟、__repeat_interval__ 为 1 小时），通知流程如下：
 
-- 当 Alertmanager 收到告警时，它将等待至少 30 秒以便收集更多相同标签和内容的告警，并将它们添加到同一通知中。
-- 如果在 5 分钟内接收到了更多相同标签和内容的告警，则这些新告警也将被添加到先前的通知中并一起发送。如果在 15分钟后仍有未发送的告警，则 Alertmanager 将重新开始一个新的计时周期，并等待更多的告警，直到再次达到 5 分钟或收到新告警。
-- 如果在 1 小时内持续收到相同标签和内容的告警，则 Alertmanager 将重复发送之前已经发送过的警报通知。
+- 首个告警触发后，Alertmanager 等待 30 秒发送首次通知。
+- 时间线中的另一个同组告警在首次通知后、下一次分组检查前到达；Alertmanager 在 5 分 30 秒时发送更新通知。若发送耗时 30 秒，日志记录时间为 6 分钟。
+- 重复间隔从上次通知成功并记录日志时开始计算，因此到 1 小时 5 分 30 秒时，1 小时的重复间隔尚未到期，不会发送通知。到下一次分组检查（1 小时 10 分 30 秒）时，重复间隔已到期，Alertmanager 才会发送重复通知。
 
-     ![安装](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/alertnotifacation.png)
+     ![memHigh 告警通知时间线](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/alertnotifacation.png)
