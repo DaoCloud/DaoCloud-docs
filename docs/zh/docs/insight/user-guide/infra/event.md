@@ -5,7 +5,7 @@ DCE Insight 支持按集群、命名空间查询事件，并提供了事件状�
 ## 操作步骤
 
 1. 点击一级导航栏进入 __可观测性__ 。
-2. 左侧导航栏中，选择 __基础设置 > 事件__ 。
+2. 左侧导航栏中，选择 __基础设施 > 事件__ 。
 
     ![事件](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/event00.png)
 

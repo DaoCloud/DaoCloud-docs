@@ -5,7 +5,7 @@ DCE Insight supports event querying by cluster and namespace.
 ## Steps
 
 1. Click the first-level navigation bar to enter __Insight__.
-2. In the left navigation bar, select __Basic Settings > Events__.
+2. In the left navigation bar, select __Data Query > Event Query__.
 
     ![event](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/event01.png)
 
@@ -28,7 +28,7 @@ Through important event statistics, you can easily understand the number of imag
 
 ### Event List
 
-The event list is presented chronologically based on time. You can sort the events by __Last Occurrend At__ and __Type__ .
+The event list is presented chronologically based on time. You can sort the events by __Last Occurred At__ and __Type__ .
 
 By clicking on the ⚙️ icon on the right side, you can customize the displayed columns according to your preferences and needs.
 
