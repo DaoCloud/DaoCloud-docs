@@ -20,7 +20,7 @@ This test report covers the performance testing of CNIs including Cilium, Calico
 
 ### Tested CNI types
 
-This test covers three CNIs including Cilium, Calico and Macvlan, and is based on the following models:
+This test covers three CNIs including Cilium, Calico and Macvlan, and uses the following modes:
 
 - Cilium
     - Cilium (VXLAN mode)
@@ -32,7 +32,7 @@ This test covers three CNIs including Cilium, Calico and Macvlan, and is based o
 
 ### Test cases
 
-This test includes the following nine Test cases:
+This test includes the following nine test cases:
 
 - Node to node
 - Pod to node where the pod resides
@@ -42,7 +42,7 @@ This test includes the following nine Test cases:
 - Node to Service, and the Endpoint corresponding to the Service is on this node
 - Node to Service, and the Endpoint corresponding to the Service is on other nodes
 - Pod to Service, the Endpoint corresponding to the Service is on the same node as this Pod
-- Pod to Service, and Service corresponding Endpoint and this Pod are on different nodes
+- Pod to Service, where the Service's Endpoint and the Pod are on different nodes
 
 ### Test metrics
 
@@ -62,13 +62,13 @@ This test uses the netperf tool for performance testing, and the test commands f
     iperf3 -c <serverIP> -i 1 -t 60
     ```
 
-- Time delay - long connection
+- Latency - long connection
 
     ```shell
     netperf -t TCP_RR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY,STDDEV_LATENCY"
     ```
 
-- Time delay - short link
+- Latency - short connection
 
     ```shell
     netperf -t TCP_CRR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY,STDDEV_LATENCY"
@@ -76,18 +76,18 @@ This test uses the netperf tool for performance testing, and the test commands f
 
 ## Test results
 
-For the four test metrics, the test results for different CNI patterns in different test cases are shown below:
+For the four test metrics, the test results for different CNI modes in different test cases are shown below:
 
 ### Chart conclusion
 
-- pod throughput
+- Pod throughput
 
     ![pod](../images/network-pod-bandwidth.png)
 
     | Test Cases | Conclusions |
     | --- | --- |
     | Pod to node (on the same node) | Macvlan-Standalone has the highest throughput, while Cilium VXLAN has the lowest |
-    | Pod to node (across nodes) | Calico-IPIP, Calico-underlay and Macvlan-Standalone outperform than Calico-VXLAN and Cilium-VXLAN |
+    | Pod to node (across nodes) | Calico-IPIP, Calico-underlay and Macvlan-Standalone outperform Calico-VXLAN and Cilium-VXLAN |
     | Pod to pod (on the same node) | Macvlan is the best and followed by Cilium, and Calico has similarly worse performance in three modes |
     | Pod to pod (across nodes) | Macvlan is the best, followed by Cilium-vxlan and then Calico |
 
@@ -102,7 +102,7 @@ For the four test metrics, the test results for different CNI patterns in differ
     | Service to pod (on the same node) | Macvlan has the best performance and is followed by Cilium.  Calico has similarly worse performance in all three modes |
     | Service to pod (across nodes) | Both Macvlan and Cilium perform better than Calico |
 
-- pod latency
+- Pod latency (long connection)
 
     ![long](../images/network-long-connection.png)
 
@@ -113,26 +113,27 @@ For the four test metrics, the test results for different CNI patterns in differ
     | Pod to pod (on the same node) | Macvlan has the best performance and is followed by Cilium.  Calico has similarly worse performance in all three modes |
     | Pod to pod (across nodes) | Macvlan has the best performance, followed by Calico-underlay and then Calico-VXLAN |
 
-- pod short traces
+- Pod latency (short connection)
 
     ![short](../images/network-short-connection.png)
 
     | Test Cases | Conclusions |
     | --- | --- |
-    | Pod to node (on the same node) | The five cni modes has similar latencies,  with macvlan and Calico-underlay having the lowest latency |
-    | Pod to node (across nodes) | Macvlan has the best performance, and is followed by  Cilium-VXLAN, and Calico-VXLAN has the highest latency |
-    | Pod to pod (on the same node) | Macvlan has the best performance and is followed by Cilium.  Calico has similarly worse performance in all three modes |
-    | Pod to pod (across nodes) | Macvlan has the best performance, followed by Calico-underlay and then Calico-vxlan |
+    | Node to node | Latency is 439.04 microseconds for all modes |
+    | Pod to node (on the same node) | Macvlan has the lowest latency (187.41 microseconds), followed by Calico-underlay (203.63 microseconds); latencies range from 187.41 to 259.92 microseconds |
+    | Pod to node (across nodes) | Macvlan has the lowest latency (358.48 microseconds), followed by SR-IOV (413.77 microseconds). Calico-underlay (587.53 microseconds) is lower than Cilium-VXLAN (613.59 microseconds), while Calico-VXLAN has the highest latency (803.80 microseconds) |
+    | Pod to pod (on the same node) | Macvlan has the lowest latency (127.48 microseconds), followed by Cilium (198.99 microseconds). Calico-IPIP and Calico-underlay have latencies of 265.07 and 277.75 microseconds, respectively, while Calico-VXLAN is much higher (982.92 microseconds) |
+    | Pod to pod (across nodes) | SR-IOV has the lowest latency (284.16 microseconds), followed by Macvlan (290.59 microseconds). Calico-underlay has a latency of 628.21 microseconds, while Calico-VXLAN has the highest latency (940.65 microseconds) |
 
 ### Detailed data
 
-- pod-related throughput (Gbits/sec)
+- Pod-related throughput (Gbits/sec)
 
     | Test Cases| Cilium(VXLAN) | Calico(VXLAN) | Calico(IPIP) | Calico(underlay) | Macvlan-Standalone |SR-IOV-Standalone |
     | --- | --- | --- | --- | --- | --- | --- |
     | Node to node | 9.16 | 9.16 | 9.16 | 9.16 | 9.16 | 9.16 |
     | Pod to node (on the same node) | 12.6 | 13.8 | 14.23 | 14.2 | 16.4 | 15.8 |
-    | Pod to node (across nodes) | 3.02 | 1.5 7 | 8.24 | 9.2 | 9.15 | 9.09 |
+    | Pod to node (across nodes) | 3.02 | 1.57 | 8.24 | 9.2 | 9.15 | 9.09 |
     | Pod to pod (on the same node) | 15.3 | 10.2 | 10.33 | 10.27 | 22.2 | 14.1 |
     | Pod to pod (across nodes) | 8.30 | 1.37 | 4.51 | 3.89 | 9.18 | 9.21 |
 
@@ -145,7 +146,7 @@ For the four test metrics, the test results for different CNI patterns in differ
     | Service to pod (on the same node) | 15.8 | 10.2 | 10 | 10.17 | 20.2 | 15.6 |
     | Service to pod (across nodes) | 8.27 | 1.3 | 4.81 | 3.49 | 9.15 | 16.3 |
 
-- netpref latency (long connection) (Microseconds)
+- netperf latency (long connection) (Microseconds)
 
     | Test Cases | Cilium(VXLAN) | Calico(VXLAN) | Calico(IPIP) | Calico(underlay) | Macvlan-Standalone | SR-IOV-Standalone |
     | --- | --- | --- | --- | --- | --- | --- |
@@ -155,7 +156,7 @@ For the four test metrics, the test results for different CNI patterns in differ
     | Pod to Pod (on the same node) | 65.62 | 104.82 | 91.44 | 103.71 | 45.47 | 66.74 |
     | Pod to Pod (across nodes) | 201.27 | 275.22 | 248.72 | 195.61 | 81.74 | 78.83 |
 
-- netpref latency (short connection) (Microseconds)
+- netperf latency (short connection) (Microseconds)
 
     | Test Cases | Cilium(VXLAN) | Calico(VXLAN) | Calico(IPIP) | Calico(underlay) | Macvlan-Standalone | SR-IOV-Standalone |
     | --- | --- | --- | --- | --- | --- | --- |
