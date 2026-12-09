@@ -50,7 +50,7 @@ flowchart TB
 
 ## Next Steps
 
-Once installed and logged in with `admin/changeme`, initialize the platform in this order; business data can be reviewed in [Cockpit](../crane/user-guide/singlepage.md) and [Billing Center](../leopard/index.md):
+Once installed and logged in with `admin/changeme`, initialize the platform in this order; business data can be reviewed in [Business Cockpit](../crane/user-guide/singlepage.md) and [Billing Center](../leopard/index.md):
 
 <style>
 .tf-path{display:flex;gap:0.75rem;margin:1.25rem 0 1.75rem;align-items:stretch;flex-wrap:wrap}
@@ -87,7 +87,7 @@ Once installed and logged in with `admin/changeme`, initialize the platform in t
   <a class="tf-path-step" style="--path-c:#fb8c00" href="../insight/intro/">
     <span class="tf-path-num">4</span>
     <span class="tf-path-title">Observe &amp; Operate</span>
-    <span class="tf-path-desc">Verify metrics and log collection in Insight, and review business data in Cockpit as well as metering and billing in Billing Center</span>
+    <span class="tf-path-desc">Verify metrics and log collection in Insight, and review business data in Business Cockpit as well as metering and billing in Billing Center</span>
     <span class="tf-path-go">Go →</span>
   </a>
 </div>

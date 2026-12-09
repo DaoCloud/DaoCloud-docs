@@ -675,8 +675,8 @@ nav:
                   - LVM: drun/storage/terms/lvm.md
                   - PV and PVC: drun/storage/terms/pv_pvc.md
       - Operations:
-          - Cockpit:
-              - What Is Cockpit: drun/crane/intro/index.md
+          - Business Cockpit:
+              - What Is Business Cockpit: drun/crane/intro/index.md
               - Offline Installation: drun/crane/intro/offline-install.md
               - Business Overview Panel: drun/crane/user-guide/singlepage.md
               - Business Value: drun/crane/user-guide/business-value.md

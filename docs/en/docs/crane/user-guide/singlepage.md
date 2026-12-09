@@ -1,6 +1,6 @@
 # Business Overview Panel
 
-The Business Overview Panel is the default entry point of Cockpit. It presents the full picture of token production and business operations in a fixed **3x3 grid**.
+The Business Overview Panel is the default entry point of Business Cockpit. It presents the full picture of token production and business operations in a fixed **3x3 grid**.
 
 The top-right corner of the header shows the local time and the "Running" status. Business data refreshes approximately once per minute by default.
 
@@ -9,7 +9,7 @@ The top-right corner of the header shows the local time and the "Running" status
 ## How to Open
 
 1. Go to the Token Factory console.
-2. In the product navigation, click **Cockpit**.
+2. In the product navigation, click **Business Cockpit**.
 3. Select **Business Overview** (the default entry point).
 
 ## Page Description
@@ -61,9 +61,9 @@ A failure in a single module does not block the other modules from rendering.
 
 **Why do some modules show no data?**
 
-Cockpit is a read-side aggregated view that depends on upstream data such as usage, bills, and GPU metrics. If no data is available for the corresponding cluster or billing period, a module displays "No data" or stays in a failed-loading state. You can first check whether model services are generating invocations, and whether the billing and observability pipelines are working properly.
+Business Cockpit is a read-side aggregated view that depends on upstream data such as usage, bills, and GPU metrics. If no data is available for the corresponding cluster or billing period, a module displays "No data" or stays in a failed-loading state. You can first check whether model services are generating invocations, and whether the billing and observability pipelines are working properly.
 
 ## Related Documents
 
-- [What Is Cockpit](../intro/index.md)
+- [What Is Business Cockpit](../intro/index.md)
 - [Billing Center](../../leopard/index.md)

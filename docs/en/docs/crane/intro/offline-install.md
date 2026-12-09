@@ -1,6 +1,6 @@
-# Install Cockpit Offline
+# Install Business Cockpit Offline
 
-This page describes how to install or upgrade the Cockpit (Crane) Helm Chart from an offline package. Use an offline package, Chart, and images matching the target architecture and version.
+This page describes how to install or upgrade the Business Cockpit (`crane`) Helm Chart from an offline package. Use an offline package, Chart, and images matching the target architecture and version.
 
 !!! note
 
@@ -183,4 +183,4 @@ helm status "$RELEASE" -n "$NAMESPACE"
 kubectl get deployments,pods,jobs,services -n "$NAMESPACE"
 ```
 
-Confirm that the relevant workloads are ready and failed hook Jobs or Pods have no image pull or database connection errors. Check the collector logs and checkpoint progress, then access Cockpit through the platform. For failures, inspect the relevant Pod or Job with `kubectl describe` and `kubectl logs`.
+Confirm that the relevant workloads are ready and failed hook Jobs or Pods have no image pull or database connection errors. Check the collector logs and checkpoint progress, then access Business Cockpit through the platform. For failures, inspect the relevant Pod or Job with `kubectl describe` and `kubectl logs`.

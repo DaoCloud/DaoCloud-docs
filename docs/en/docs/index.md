@@ -189,7 +189,7 @@ DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI trans
             <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
           </a>
           <a class="tf-arch-card tf-arch-card--ops" href="tf/crane/intro/">
-            <span class="tf-arch-card-title">Cockpit</span>
+            <span class="tf-arch-card-title">Business Cockpit</span>
             <span class="tf-arch-card-tip">Operations data visualization</span>
           </a>
           <a class="tf-arch-card tf-arch-card--ops" href="tf/leopard/">
@@ -278,7 +278,7 @@ DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI trans
             <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
           </a>
           <a class="tf-arch-card tf-arch-card--ops" href="drun/crane/intro/">
-            <span class="tf-arch-card-title">Cockpit</span>
+            <span class="tf-arch-card-title">Business Cockpit</span>
             <span class="tf-arch-card-tip">Operations data visualization</span>
           </a>
         </div>
@@ -562,7 +562,7 @@ DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI trans
       <a class="doc-marquee__chip" href="topohub/intro/"><span class="doc-marquee__dot"></span>Device Management</a>
       <a class="doc-marquee__chip" href="copilot/"><span class="doc-marquee__dot"></span>Copilot</a>
       <a class="doc-marquee__chip" href="copilot/dce-assistant/"><span class="doc-marquee__dot"></span>DCE Assistant</a>
-      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Cockpit</a>
+      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Business Cockpit</a>
       <a class="doc-marquee__chip" href="leopard/"><span class="doc-marquee__dot"></span>Billing Center</a>
     </div>
     <div class="doc-marquee__group" aria-hidden="true">
@@ -576,7 +576,7 @@ DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI trans
       <a class="doc-marquee__chip" href="topohub/intro/"><span class="doc-marquee__dot"></span>Device Management</a>
       <a class="doc-marquee__chip" href="copilot/"><span class="doc-marquee__dot"></span>Copilot</a>
       <a class="doc-marquee__chip" href="copilot/dce-assistant/"><span class="doc-marquee__dot"></span>DCE Assistant</a>
-      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Cockpit</a>
+      <a class="doc-marquee__chip" href="crane/intro/"><span class="doc-marquee__dot"></span>Business Cockpit</a>
       <a class="doc-marquee__chip" href="leopard/"><span class="doc-marquee__dot"></span>Billing Center</a>
     </div>
   </div>
@@ -589,7 +589,7 @@ DaoCloud is a global open-source pioneer in AI, accelerating enterprise AI trans
   <div class="tf-relation-box tf-relation-box--tf">
     <div class="tf-relation-box-title"><a class="tf-relation-box-link" href="tf/">d.run Token Factory · Token production &amp; operations for AI compute centers</a></div>
     <div class="tf-relation-box-sub">Dual user/admin views · Turns compute into measurable, tradable, revenue-ready Token capacity</div>
-    <div class="tf-relation-box-detail">LLM Studio · AI Apps (RAG) · Inference (InferX) · Compute Cloud · Copilot / Cockpit / Billing Center</div>
+    <div class="tf-relation-box-detail">LLM Studio · AI Apps (RAG) · Inference (InferX) · Compute Cloud · Copilot / Business Cockpit / Billing Center</div>
   </div>
 
   <div class="tf-relation-arrow">▲</div>
