@@ -38,7 +38,7 @@ baize/baize-notebook
 
 在构建自定义镜像时，建议先了解 baize-notebook 镜像的 Dockerfile，以便更好地理解如何构建自定义镜像。
 
-### baize-noteboook 的 Dockerfile
+### baize-notebook 的 Dockerfile
 
 ```dockerfile
 ARG BASE_IMG=docker.m.daocloud.io/kubeflownotebookswg/jupyter:v1.8.0
@@ -181,17 +181,15 @@ USER ${NB_UID}
 
 ![Update Baize](../images/update-baize.png)
 
-注意参数修改的路径如下 `global.config.notebook_images`：
+注意参数修改的路径如下 `global.config.notebook_images`。该参数是一个列表，每个镜像条目使用 `name` 字段指定镜像地址：
 
 ```yaml
-...
 global:
-  ...
   config:
     notebook_images:
-      ...
-      names: release.daocloud.io/baize/baize-notebook:v0.5.0
-      # 在这里增加你的镜像信息
+      - name: release.daocloud.io/baize/baize-notebook:v0.5.0
+      # 在这里增加你的镜像信息，例如：
+      - name: <your-image-address>
 ```
 
 更新完成之后，待 Helm 应用重启成功之后，可以在 Notebook 创建界面中的选择镜像看到新的镜像。
