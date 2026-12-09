@@ -22,7 +22,7 @@ graph LR
 
 !!! info
 
-    在开始体验之前，请检查 [AI Lab 部署](../intro/install.md)正确，GPU 队列资源初始化成功，且算力资源充足。
+    在开始体验之前，请确认已正确部署 [AI Lab](../intro/install.md)，GPU 队列资源已成功初始化，且算力资源充足。
 
 ## 数据准备
 
@@ -72,7 +72,7 @@ AI Lab 提供了环境管理的能力，将 Python 环境依赖包管理和开�
 
 ![创建环境](./images/fine-tunel-chatglm3-05.png)
 
-在环境管理列表，您可以快速创建一个 Python 环境，并通过简单的表单配置来完成环境的创建；这里需要一个 Python 3.11.x 环境，
+在环境管理列表，您可以快速创建一个 Python 环境，并通过简单的表单配置来完成环境的创建；这里需要一个 Python 3.11.x 环境。
 
 ![环境配置](./images/fine-tunel-chatglm3-06.png)
 
@@ -133,7 +133,7 @@ AI Lab 提供了 Notebook 作为 IDE 的功能，可以让用户在浏览器中�
 
 ### 数据预处理
 
-首先，您需要将 `AdvertiseGen` 数据集进行预处理，对数据进行标准化处理，使其符合 `Lora` 预训练的标准格式要求；
+首先，您需要将 `AdvertiseGen` 数据集进行预处理，对数据进行标准化处理，使其符合 `LoRA` 微调所需的标准格式；
 这里将处理后的数据保存到 `AdvertiseGen_fix` 文件夹中。
 
 ```python
@@ -188,10 +188,10 @@ convert_adgen('data/AdvertiseGen', 'data/AdvertiseGen_fix')
 
 ![要关注的参数](./images/fine-tunel-chatglm3-15.png)
 
-新开一个终端窗口，使用如下命令即可进行本地微调测试，请确保参数配置和路径正确：
+在 Notebook 中新建一个代码单元格，使用如下命令进行本地微调测试，请确保参数配置和路径正确：
 
 ```bash
-!CUDA_VISIBLE_DEVICES=0 NCCL_P2P_DISABLE="1" NCCL_IB_DISABLE="1" python finetune_hf.py  data/AdvertiseGen_fix  ./chatglm3-6b  configs/lora.yaml
+!CUDA_VISIBLE_DEVICES=0 NCCL_P2P_DISABLE="1" NCCL_IB_DISABLE="1" python finetune_hf.py data/AdvertiseGen_fix ./chatglm3-6b configs/lora.yaml
 ```
 
 在这条命令中，
@@ -220,7 +220,7 @@ convert_adgen('data/AdvertiseGen', 'data/AdvertiseGen_fix')
 
 ![任务列表](./images/fine-tunel-chatglm3-18.png)
 
-这里使用 `Pytorch` 来创建微调任务，根据您的实际情况，选择需要使用哪个集群的资源，注意需要满足前面资源准备中提及的资源要求。
+这里使用 `PyTorch` 来创建微调任务，根据您的实际情况，选择需要使用哪个集群的资源，注意需要满足前面资源准备中提及的资源要求。
 
 ![任务资源配置](./images/fine-tunel-chatglm3-19.png)
 
@@ -299,7 +299,7 @@ baizectl job submit --name finetunel-chatglm3 -t PYTORCH \
 
 ```bash
 curl -X POST http://10.20.100.210:31118/v2/models/chatglm3-6b/generate \
-  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \'max_tokens\": 1024｝"｝'
+  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \"max_tokens\": 1024}"}'
 ```
 
 ![curl 命令结果](./images/fine-tunel-chatglm3-25.png)
