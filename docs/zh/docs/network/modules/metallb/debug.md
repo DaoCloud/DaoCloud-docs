@@ -55,7 +55,7 @@ spec:
   - 192.168.10.0/24
 ```
 
-以上 YAML 表示创建一个名为 `default` 的 IP 池，IP 地址为 `192.168.10.0/24`。
+以上 YAML 表示创建一个名为 `default` 的 IP 池，地址范围为 `192.168.10.0/24`。
 
 ## Metallb 调试
 
@@ -69,9 +69,9 @@ spec:
 
 - 请确认该 LoadBalancer 是否存在正常运行的 Endpoint。
 
-- 检查 LoadBalaner Service 的注解是否正确
+- 检查 LoadBalancer Service 的注解是否正确
 
-- 检查 LoadBalaner Service 所用的 IP 池是否有充足的 IP
+- 检查 LoadBalancer Service 所用的 IP 池是否有充足的 IP
 
 - 获取您的 LoadBalancer Service 的事件，获取关键错误信息:
 
@@ -87,7 +87,7 @@ spec:
     kubectl label nodes <Your_Controller_Plane_Node> node.kubernetes.io/exclude-from-external-load-balancers-
     ```
 
-- 通过服务名称过滤 Metallb 组件日志，查看是否有相关错误信息。如果未有明显日志请编辑 metallb-speaker DaemonSet 的日志登记为 Debug。
+- 通过服务名称过滤 Metallb 组件日志，查看是否有相关错误信息。如果日志中未发现明显错误，可编辑 metallb-speaker DaemonSet，将日志级别设置为 Debug。
 
     ```bash
     kubectl logs -n metallb-system controller-xxxx | grep <lb_service_name>

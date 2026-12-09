@@ -59,7 +59,7 @@ spec:
   - 192.168.10.0/24
 ```
 
-The YAML above creates an IP pool named `default` with the IP address `192.168.10.0/24`.
+The YAML above creates an IP pool named `default` with the address range `192.168.10.0/24`.
 
 ## Metallb Debug
 
@@ -93,8 +93,8 @@ If you encounter network connectivity issues when using Metallb, follow these st
     kubectl label nodes <Your_Control_Plane_Node> node.kubernetes.io/exclude-from-external-load-balancers-
     ```
 
-- Filter the Metallb component logs by service name to check whether there is related error information.
-  If there is no obvious log, edit the metallb-speaker DaemonSet and set its log level to Debug.
+- Filter the Metallb component logs by service name to check for related errors. If the logs do not
+  reveal an obvious error, edit the metallb-speaker DaemonSet and set its log level to Debug.
 
     ```bash
     kubectl logs -n metallb-system controller-xxxx | grep <lb_service_name>
