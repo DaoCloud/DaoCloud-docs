@@ -8,7 +8,7 @@ date: 2024-01-09
 In order to meet the customer's demand for building Kubernetes (K8s) clusters with lower versions,
 Kubean provides the capability to be compatible with lower versions and create K8s clusters with those versions.
 
-Currently, the supported versions for self-built worker clusters range from `1.26.0-v1.28`.
+Currently, the supported versions for self-built worker clusters range from `v1.26-v1.28`.
 Refer to the [DCE Cluster Version Support System](../user-guide/clusters/cluster-version.md) for more information.
 
 This article will demonstrate how to deploy a K8s cluster with a lower version.
@@ -66,15 +66,15 @@ SKOPEO_PARAMS=" --insecure-policy -a --dest-tls-verify=false --retry-times=3 "
 skopeo copy docker://${SPRAY_IMG_ADDR} docker-archive:spray-job-2.21.tar
 
 # Offline environment: Import the spray-job image of version release-2.21 into the bootstrap registry
-skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGISTRY_ADDR}/${SPRAY_IMG_ADDR}
+skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGISTRY_ADDR}/${SPRAY_IMG_ADDR/.m.daocloud/}
 ```
 
 ### Create Offline Resources for the Earlier Versions of K8s
 
-1. Prepare the manifest.yaml file.
+1. Prepare the manifest.yml file.
 
     ```bash
-    cat > "manifest.yaml" <<EOF
+    cat > "manifest.yml" <<EOF
     image_arch:
       - "amd64" ## "arm64"
     kube_version: ## Fill in the cluster version according to the actual scenario
@@ -89,31 +89,37 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
     # Create the data directory
     mkdir data
     # Create the offline package
-    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-d6f688f" # (1)
-    podman run --rm -v $(pwd)/manifest.yaml:/manifest.yaml -v $(pwd)/data:/data -e ZONE=CN -e MODE=FULL ${AIRGAP_IMG_ADDR}
+    AIRGAP_IMG_ADDR="ghcr.m.daocloud.io/kubean-io/airgap-patch:2.21-d6f688f" # (1)!
+    podman run --rm -v $(pwd)/manifest.yml:/manifest.yml -v $(pwd)/data:/data -e ZONE=CN -e MODE=FULL ${AIRGAP_IMG_ADDR}
     ```
 
-    1. The image spray-job can use the accelerator address here, and the image address is determined based on the selected artifact version
+    1. The airgap-patch image can use an accelerator address. Choose the image address based on the selected artifact version.
 
 3. Import the offline images and binary packages for the corresponding K8s version.
 
     ```bash
     # Import the binaries from the data directory to the minio in the bootstrap node
-    cd ./data/amd64/files/
-    MINIO_ADDR="http://172.30.41.200:9000" # Replace IP with the actual repository url
-    MINIO_USER=rootuser MINIO_PASS=rootpass123 ./import_files.sh ${MINIO_ADDR}
+    (
+      cd ./data/amd64/files/ || exit 1
+      MINIO_ADDR="http://172.30.41.200:9000" # Replace IP with the actual repository url
+      MINIO_USER=rootuser MINIO_PASS=rootpass123 ./import_files.sh ${MINIO_ADDR}
+    )
     
     # Import the images from the data directory to the image repository in the bootstrap node
-    cd ./data/amd64/images/
-    REGISTRY_ADDR="172.30.41.200"  ./import_images.sh # Replace IP with the actual repository url
+    (
+      cd ./data/amd64/images/ || exit 1
+      REGISTRY_ADDR="172.30.41.200"  ./import_images.sh # Replace IP with the actual repository url
+    )
     ```
 
 4. Deploy the `manifest` and `localartifactset.cr.yaml` custom resources to the **management cluster where kubean resides or the Global cluster**. In this example, we use the Global cluster.
 
     ```bash
     # Deploy the localArtifactSet resources in the data directory
-    cd ./data
-    kubectl apply -f data/localartifactset.cr.yaml
+    (
+      cd ./data || exit 1
+      kubectl apply -f localartifactset.cr.yaml
+    )
 
     # Download the manifest resources corresponding to release-2.21
     wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-d6f688f.yaml
@@ -131,15 +137,17 @@ skopeo copy ${SKOPEO_PARAMS} docker-archive:spray-job-2.21.tar docker://${REGIST
 2. Choose the `manifest` and `localartifactset.cr.yaml` custom resources deployed cluster as the `Managed` parameter. In this example, we use the Global cluster.
 
 
-3. Refer to [Creating a Cluster](../user-guide/clusters/create-cluster.md) for the remaining parameters.
+3. Select Kubernetes version `v1.23.0` for this example. Refer to
+   [Creating a Cluster](../user-guide/clusters/create-cluster.md) for the remaining parameters.
 
 
 #### Upgrade
 
 1. Select the newly created cluster and go to the details page.
 
-2. Click __Cluster Operations__ in the left navigation bar, then click __Cluster Upgrade__ on the top right of the page.
+2. Click __Cluster Operations__ and then __Cluster Upgrade__ in the left navigation bar.
+   Click __Version Upgrade__ at the top right of the page.
 
 
-3. Select the available cluster for upgrade.
+3. Select an available target version. For this example, select `v1.24.0` and proceed with the upgrade.
 
