@@ -39,8 +39,8 @@ hide:
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN name__ ：设置 VXLAN 名称，可使用默认值。
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN port__：设置 VXLAN 端口，可使用默认值。
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN ID__ ：设置 VXLAN ID，可使用默认值。
-    - __Feature__ -> __Iptables Setting__ -> __Backend mode__ ：设置 iptable 的模式，默认选择 auto 模式。
-      若更改，您可以通过在集群主机上运行 “iptables –version” 来查看 iptables 的当前模式。
+    - __Feature__ -> __Iptables Setting__ -> __Backend mode__ ：设置 iptables 的模式，默认选择 auto 模式。
+      若更改，您可以通过在集群主机上运行 `iptables --version` 来查看 iptables 的当前模式。
 
     ![填写参数](../../images/egress-install-4.png)
 

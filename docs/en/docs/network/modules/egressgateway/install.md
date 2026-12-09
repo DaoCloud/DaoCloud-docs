@@ -11,8 +11,8 @@ This chapter mainly introduces how to install the EgressGateway component.
 
 - To use EgressGateway within a DCE cluster, it is necessary to combine it with [Calico/Flannel/Weave/Spiderpool](use-egpolicy.md).
 
-- It is recommended to install EgressGateway v0.4.0 or higher. After installation, instances of the egress gateway
-  can be created and use them in conjunction with egress gateway policies.
+- It is recommended to install EgressGateway v0.4.0 or higher. After installation, you can create egress gateway
+  instances and use them in conjunction with egress gateway policies.
 
 ## Steps
 
@@ -45,7 +45,7 @@ and then follow the steps below to install EgressGateway.
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN ID__ : Sets the VXLAN ID, which can use the default value.
     - __Feature__ -> __Iptables Setting__ -> __Backend mode__ : Sets the mode for iptables,
       with the default selection being auto mode. If changed, you can check the current mode of
-      iptables by running “iptables –version” on the cluster host.
+      iptables by running `iptables --version` on the cluster host.
 
     ![fill in parameters](../../images/egress-install-4.png)
 
