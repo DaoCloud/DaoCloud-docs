@@ -11,7 +11,7 @@ graph LR
   A[Prepare Data] --> B[Fine-tune models<br> in notebook]
   C[Prepare Env] --> B
   B --> D[Training Task<br>with UI or baizectl]
-  D --> E[Interference]
+  D --> E[Inference]
 ```
 
 ## Environment Requirements
@@ -355,7 +355,7 @@ you can see the returned results, enabling you to use the model service for infe
 
 ```bash
 curl -X POST http://10.20.100.210:31118/v2/models/chatglm3-6b/generate \
-  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \'max_tokens\": 1024｝"｝'
+  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \"max_tokens\": 1024}"}'
 ```
 
 <!-- ![curl command result](./images/fine-tunel-chatglm3-25.png) -->

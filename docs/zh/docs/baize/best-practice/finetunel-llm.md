@@ -299,7 +299,7 @@ baizectl job submit --name finetunel-chatglm3 -t PYTORCH \
 
 ```bash
 curl -X POST http://10.20.100.210:31118/v2/models/chatglm3-6b/generate \
-  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \'max_tokens\": 1024｝"｝'
+  -d '{"text_input": "hello", "stream": false, "sampling_parameters": "{\"temperature\": 0.7, \"top_p\": 0.95, \"max_tokens\": 1024}"}'
 ```
 
 ![curl 命令结果](./images/fine-tunel-chatglm3-25.png)
