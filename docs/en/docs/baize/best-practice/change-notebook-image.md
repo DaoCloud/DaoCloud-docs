@@ -184,17 +184,15 @@ find baize, enter the update page, and modify the Notebook image in the `YAML` p
 
 ![Update Baize](../images/update-baize.png)
 
-Note the parameter modification path `global.config.notebook_images`:
+Note the parameter modification path `global.config.notebook_images`. This value is a list, and each image entry uses the `name` field to specify the image address:
 
 ```yaml
-...
 global:
-  ...
   config:
     notebook_images:
-      ...
-      names: release.daocloud.io/baize/baize-notebook:v0.5.0
-      # Add your image information here
+      - name: release.daocloud.io/baize/baize-notebook:v0.5.0
+      # Add your image information here, for example:
+      - name: <your-image-address>
 ```
 
 After the update is completed and the Helm application restarts successfully,
