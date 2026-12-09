@@ -8,7 +8,7 @@ When the edge node is first onboarded, the latest version of the EdgeCore edge c
 
     The relationship between the access configuration and the actual edge node machine is one-to-many. The installation files and access commands from one access configuration can be used on multiple actual edge nodes.
 
-The following onboarding procedure applies to Cloud Edge Collaboration module versions earlier than v0.20 (v0.20 not included). If your version is later than v0.20, refer to the latest [Edge Node Onboarding Guide](./access-guide.md).
+The following onboarding procedure applies to Cloud Edge Collaboration module versions earlier than v0.20 (v0.20 not included). If your version is v0.20 or later, refer to the latest [Edge Node Onboarding Guide](./access-guide.md).
 
 ## Prerequisites
 
@@ -27,16 +27,20 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
 
 1. Based on the node environment configuration, select the corresponding access configuration.
 
-1. Click the **Download File** button, which will redirect you to the [Download Center](https://docs.daocloud.io/en/download/modules/kant). In the download list, select the edge installation package corresponding to the version and architecture: `kantadm_{version}_{architecture}.tar.gz`. It is recommended to choose the latest version.
+1. Click the **Download File** button, which will redirect you to the [Download Center](https://docs.daocloud.io/en/download/modules/kant). Select the edge installation package for the required version and architecture. Package names and archive formats vary by release, so use the exact filename shown in the Download Center. For example, the v0.8.1 edge package shown in the screenshot is `kantadm_installation_0.8.1_amd64.tar`, while the current v0.19.1 AMD64 package is `kantadm_v0.19.1_amd64.tar.gz`. It is recommended to choose the latest version.
 
     <!-- ![Download Edge Installation Package](../../images/access-guide-04.png) -->
 
-1. Copy the edge installation package to the edge node to be onboarded and unzip it.
+1. Copy the edge installation package to the edge node to be onboarded and extract it.
 
-    Unzip command:
+    Use the extraction command for the downloaded archive format, replacing the example filename with the name of the file you downloaded:
 
     ```shell
-    tar -zxf kantadm_{version}_{arch}.tar.gz
+    # .tar, for example the v0.8.1 AMD64 edge package
+    tar -xf kantadm_installation_0.8.1_amd64.tar
+
+    # .tar.gz, for example the v0.19.1 AMD64 edge package
+    tar -zxf kantadm_v0.19.1_amd64.tar.gz
     ```
 
     !!! note
@@ -51,7 +55,7 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
 
             !!! note
 
-                The token in the installation command is valid for 24 hours. For a long-term valid installation method, please use certificate installation.
+                The token is generated in the access guide and is valid for 24 hours. Use the token currently displayed there. For a long-term valid installation method, please use certificate installation.
 
         1. Onboard the node by executing the following command.
 
@@ -64,7 +68,7 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
               --stream-port=30003 \
               --tunnel-port=30004 \
               --node-prefix=edge \
-              --token=b2d6bb5d9312c39ffac08ecfd5030bed006b8b67d0799d632d381f19fca9e765.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTQ2NTk3NDV9.0sdaWbYSTURmAYmQwDn_zF7P9TwcRTSMhwPw6l87U7E \
+              --token=YOUR_TOKEN_FROM_ACCESS_GUIDE \
               --cgroup-driver=cgroupfs \
               --remote-runtime-endpoint= \
               --version=v1.12.2 \
