@@ -8,7 +8,7 @@
 
     接入配置与实际的边缘节点机器是一对多的关系，一个接入配置的安装文件和接入命令可以在多台实际的边缘节点上使用。
 
-以下接入流程适用于云边协同模块 v0.20 以下版本（不包含 v0.20），如果高于 v0.20 版本，请参考最新版本[边缘节点接入指南](./access-guide.md)。
+以下接入流程适用于云边协同模块 v0.20 以下版本（不包含 v0.20）；如果版本为 v0.20 及以上，请参考最新版本[边缘节点接入指南](./access-guide.md)。
 
 ## 前提条件
 
@@ -56,7 +56,7 @@
 
             !!! note
 
-                安装命令的 token 24小时内有效，如需长期有效的安装方式，请使用证书安装。
+                安装命令中的 token 由接入指南页面生成，有效期为 24 小时。请使用页面当前显示的 token；如需长期有效的安装方式，请使用证书安装。
 
         1. 接入节点，执行如下命令。
 
@@ -69,7 +69,7 @@
               --stream-port=30003 \
               --tunnel-port=30004 \
               --node-prefix=edge \
-              --token=b2d6bb5d9312c39ffac08ecfd5030bed006b8b67d0799d632d381f19fca9e765.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTQ2NTk3NDV9.0sdaWbYSTURmAYmQwDn_zF7P9TwcRTSMhwPw6l87U7E \
+              --token=YOUR_TOKEN_FROM_ACCESS_GUIDE \
               --cgroup-driver=cgroupfs \
               --remote-runtime-endpoint= \
               --version=v1.12.2 \

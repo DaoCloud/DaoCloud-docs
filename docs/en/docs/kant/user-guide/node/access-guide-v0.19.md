@@ -8,7 +8,7 @@ When the edge node is first onboarded, the latest version of the EdgeCore edge c
 
     The relationship between the access configuration and the actual edge node machine is one-to-many. The installation files and access commands from one access configuration can be used on multiple actual edge nodes.
 
-The following onboarding procedure applies to Cloud Edge Collaboration module versions earlier than v0.20 (v0.20 not included). If your version is later than v0.20, refer to the latest [Edge Node Onboarding Guide](./access-guide.md).
+The following onboarding procedure applies to Cloud Edge Collaboration module versions earlier than v0.20 (v0.20 not included). If your version is v0.20 or later, refer to the latest [Edge Node Onboarding Guide](./access-guide.md).
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
 
     <!-- ![Download Edge Installation Package](../../images/access-guide-04.png) -->
 
-1. Copy the edge installation package to the edge node to be onboarded and unzip it.
+1. Copy the edge installation package to the edge node to be onboarded and extract it.
 
     Use the extraction command for the downloaded archive format, replacing the example filename with the name of the file you downloaded:
 
@@ -55,7 +55,7 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
 
             !!! note
 
-                The token in the installation command is valid for 24 hours. For a long-term valid installation method, please use certificate installation.
+                The token is generated in the access guide and is valid for 24 hours. Use the token currently displayed there. For a long-term valid installation method, please use certificate installation.
 
         1. Onboard the node by executing the following command.
 
@@ -68,7 +68,7 @@ The following onboarding procedure applies to Cloud Edge Collaboration module ve
               --stream-port=30003 \
               --tunnel-port=30004 \
               --node-prefix=edge \
-              --token=b2d6bb5d9312c39ffac08ecfd5030bed006b8b67d0799d632d381f19fca9e765.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2OTQ2NTk3NDV9.0sdaWbYSTURmAYmQwDn_zF7P9TwcRTSMhwPw6l87U7E \
+              --token=YOUR_TOKEN_FROM_ACCESS_GUIDE \
               --cgroup-driver=cgroupfs \
               --remote-runtime-endpoint= \
               --version=v1.12.2 \
