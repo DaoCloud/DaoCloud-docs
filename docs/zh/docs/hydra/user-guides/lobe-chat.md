@@ -14,6 +14,7 @@
 Lobe Chat 提供了多种部署安装方式。
 
 本文以 Docker 为例，主要介绍如何使用 Hydra 的模型服务。
+以下 OpenAI 配置地址已按 Lobe Chat v1.51.0 的行为核对；其他版本请参考对应版本的文档。
 
 ```bash
 # 将 API Key 替换为您的 API Key，API Host 根据服务类型设置
@@ -33,8 +34,6 @@ Lobe Chat 也支持在部署后，用户自行去添加模型服务商配置。
 ![Lobe Chat](../images/lobe-chat-2.png)
 
 添加您从 Hydra 获取的 API Key 和 API Host。
-
-以下 OpenAI 配置地址已按 Lobe Chat v1.51.0 的行为核对；其他版本请参考对应版本的文档。
 
 - API Key：输入您的 API Key
 - API Host：
