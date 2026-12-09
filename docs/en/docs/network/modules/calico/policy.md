@@ -266,7 +266,7 @@ The following tests show the performance changes (including CPU overhead, throug
 
 Performance test results (just an FYI):
 
-- The throughput in `IPtables` mode increases dramatically when the number of rules is increased to 1000 or more.
+- The throughput in `IPtables` mode decreases significantly when the number of rules is increased to 1000 or more.
 
 ![Throughput](https://docs.daocloud.io/daocloud-docs-images/docs/network/images/throughput.svg)
 

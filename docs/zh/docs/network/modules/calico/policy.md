@@ -261,7 +261,7 @@ Calico 的 Policy 实现依赖于 `IPtables`。
 
 性能测试结果（仅供参考）:
 
-- 当规则数增加到 1000 条以上时，`IPtables` 模式下的吞吐量大幅度增加。
+- 当规则数增加到 1000 条以上时，`IPtables` 模式下的吞吐量明显下降。
 
 ![Throughput](https://docs.daocloud.io/daocloud-docs-images/docs/network/images/throughput.svg)
 
