@@ -30,14 +30,24 @@ The steps to configure the notification server are as follows:
 
         !!! note
 
-            When the parameter template content is as shown in the figure above, the template content defined in Alibaba Cloud should be:
+            For example, enter the following parameter template:
+
+            ```json
+            {
+              "severity": "{{ (index . 0).Labels.severity }}",
+              "alertname": "{{ (index . 0).Labels.alertname }}",
+              "startat": "{{ (index . 0).StartsAt }}"
+            }
+            ```
+
+            The corresponding template content defined in Alibaba Cloud can be:
             `${severity}: ${alertname} triggered at ${startat}`
 
-            In addition, the correspondence in the figure above is:
+            The variables correspond as follows:
 
-            1.  `{{(index.0).Labels.severity}}` corresponds to `${severity}`, indicating the severity of the alert event;
-            2.  `{{(index.0).Labels.alertname}}` corresponds to `${alertname}`, indicating the rule name of the alert;
-            3.  `{{(index.0).StartsAt}}` corresponds to `${startat}`, indicating the start time of the alert event.
+            1.  `{{ (index . 0).Labels.severity }}` corresponds to `${severity}`, indicating the severity of the alert event;
+            2.  `{{ (index . 0).Labels.alertname }}` corresponds to `${alertname}`, indicating the rule name of the alert;
+            3.  `{{ (index . 0).StartsAt }}` corresponds to `${startat}`, indicating the start time of the alert event.
 
     === "Configure Tencent Cloud Server"
 
@@ -57,4 +67,11 @@ The steps to configure the notification server are as follows:
 
         !!! note
 
-            When the parameter template configuration refers to the figure above, the template content defined in Tencent Cloud should be: {1}: {2} triggered at {3}.
+            For example, enter the following parameter template:
+
+            ```json
+            ["{{ (index . 0).Labels.alertname }}", "{{ (index . 0).Annotations.value }}"]
+            ```
+
+            The corresponding template content defined in Tencent Cloud can be: `{1}: trigger value is {2}`.
+            Here, `{1}` corresponds to the alert name and `{2}` to the trigger value.

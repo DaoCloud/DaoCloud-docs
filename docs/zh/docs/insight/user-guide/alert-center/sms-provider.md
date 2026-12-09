@@ -41,9 +41,9 @@ hide:
             
             另外，上图中的对应关系为：
        
-            1.  `{{(index.0).Labels.severity}}` 对应 `${severity}`，表示告警事件的级别；
-            2.  `{{(index.0).Labels.alertname}}` 对应 `${alertname}`，表示告警的规则名称；
-            3.  `{{(index.0).StartsAt}}` 对应 `${startat}`，表示告警事件的开始时间。
+            1.  `{{ (index . 0).Labels.severity }}` 对应 `${severity}`，表示告警事件的级别；
+            2.  `{{ (index . 0).Labels.alertname }}` 对应 `${alertname}`，表示告警的规则名称；
+            3.  `{{ (index . 0).StartsAt }}` 对应 `${startat}`，表示告警事件的开始时间。
 
     === "配置腾讯云服务器"
 
@@ -63,4 +63,6 @@ hide:
 
         !!! note
 
-            参数模板中的配置参考上图时，在腾讯云定义的模板内容应为为：{1}：{2} 在 {3} 被触发。
+            参数模板中的配置参考上图时，在腾讯云定义的模板内容可以为：`{1}：触发值为 {2}`。
+            其中 `{1}` 对应告警名称 `{{ (index . 0).Labels.alertname }}`，
+            `{2}` 对应触发值 `{{ (index . 0).Annotations.value }}`。
