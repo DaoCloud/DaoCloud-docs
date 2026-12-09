@@ -21,7 +21,7 @@ This page describes the features of Global Management.
         user --> user2[User B]
         user --> user3[User C]
         
-    click user "https://docs.daocloud.io/en/ghippo/user-guide/access-control/user/"
+    click user "../../user-guide/access-control/user/"
     ```
 
 2. Groups
@@ -37,9 +37,9 @@ This page describes the features of Global Management.
         admin --> group[Create group]
         admin --> add[Add user to group]
         
-    click user "https://docs.daocloud.io/en/ghippo/user-guide/access-control/user/"
-    click group "https://docs.daocloud.io/en/ghippo/user-guide/access-control/group/"
-    click add "https://docs.daocloud.io/en/ghippo/user-guide/access-control/group/#add-users-to-a-group"
+    click user "../../user-guide/access-control/user/"
+    click group "../../user-guide/access-control/group/"
+    click add "../../user-guide/access-control/group/#add-users-to-a-group"
     ```
 
 3. Roles
@@ -47,7 +47,7 @@ This page describes the features of Global Management.
     A [role](../user-guide/access-control/role.md) corresponds to a set of permissions.
     Permissions determine the actions that can be performed on a resource. Granting a role to a user grants all the permissions included in that role.
     You can divide the management rights of different modules to different users,
-    For example, user A manages the container management module, user B manages Workbench module, and jointly manages the observability module.
+    For example, user A manages the container management module, user B manages audit logs, and both jointly manage the observability module.
 
 4. Workspaces
 
@@ -76,11 +76,11 @@ This page describes the features of Global Management.
         about --> mail[Mail server]
         about --> license[Genuine authorization]
         
-    click about "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/about/"
-    click password "https://docs.daocloud.io/en/ghippo/user-guide/password/"
-    click appear "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/appearance/"
-    click mail "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/mail-server/"
-    click license "https://docs.daocloud.io/en/dce/license0/"
+    click about "../../user-guide/platform-setting/about/"
+    click password "../../user-guide/password/"
+    click appear "../../user-guide/platform-setting/appearance/"
+    click mail "../../user-guide/platform-setting/mail-server/"
+    click license "../../../dce/license0/"
     ```
 
 ## List of Features

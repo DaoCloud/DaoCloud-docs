@@ -21,7 +21,7 @@ hide:
         user --> user2[用户 B]
         user --> user3[用户 C]
         
-    click user "https://docs.daocloud.io/ghippo/user-guide/access-control/user/"
+    click user "../../user-guide/access-control/user/"
     ```
 
 2. 用户组管理
@@ -37,9 +37,9 @@ hide:
         admin --> group[创建用户组]
         admin --> add[将用户加入用户组]
         
-    click user "https://docs.daocloud.io/ghippo/user-guide/access-control/user/"
-    click group "https://docs.daocloud.io/ghippo/user-guide/access-control/group/"
-    click add "https://docs.daocloud.io/ghippo/user-guide/access-control/group/#_5"
+    click user "../../user-guide/access-control/user/"
+    click group "../../user-guide/access-control/group/"
+    click add "../../user-guide/access-control/group/#_5"
     ```
 
 3. 角色管理
@@ -47,7 +47,7 @@ hide:
     一个[角色](../user-guide/access-control/role.md)对应一组权限。
     权限决定了可以对资源执行的操作。向用户授予某个角色，即授予该角色所包含的所有权限。
     您可以将不同模块的管理权限划分给不同的用户，
-    比如用户 A 管理[容器管理模块](../../kpanda/intro/index.md)，用户 B 管理[应用工作台模块](../../amamba/intro/index.md)，共同管理[可观测性模块](../../insight/intro/index.md)。
+    比如用户 A 管理[容器管理模块](../../kpanda/intro/index.md)，用户 B 管理[审计日志](../user-guide/audit/audit-log.md)，共同管理[可观测性模块](../../insight/intro/index.md)。
 
     ![角色](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/role.png)
 
@@ -87,11 +87,11 @@ hide:
         about --> mail[邮件服务器]
         about --> license[正版授权]
         
-    click about "https://docs.daocloud.io/ghippo/user-guide/platform-setting/about/"
-    click password "https://docs.daocloud.io/ghippo/user-guide/password/"
-    click appear "https://docs.daocloud.io/ghippo/user-guide/platform-setting/appearance/"
-    click mail "https://docs.daocloud.io/ghippo/user-guide/platform-setting/mail-server/"
-    click license "https://docs.daocloud.io/dce/license0/"
+    click about "../../user-guide/platform-setting/about/"
+    click password "../../user-guide/password/"
+    click appear "../../user-guide/platform-setting/appearance/"
+    click mail "../../user-guide/platform-setting/mail-server/"
+    click license "../../../dce/license0/"
     ```
 
 ## 功能清单
