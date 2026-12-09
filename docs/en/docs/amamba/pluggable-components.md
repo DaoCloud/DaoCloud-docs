@@ -78,7 +78,7 @@ to deploy it and use the continuous deployment capability provided by the Workbe
 
 For the argo-cd component in the addon, we made some configuration changes based on the open-source version. The main changes are as follows:
 
-- Modified the helm template to use the three-part structure of __registry:repository:tag__ for the image,
+- Modified the helm template to use the three-part structure of __registry/repository:tag__ for the image,
   which can be set using __global.imageRegistry__ for the global registry address.
 - Modified two configmaps of argo-cd for authentication. These can be installed directly through
   the argo-cd component in the addon, and no manual operation is required.
@@ -94,8 +94,13 @@ data:
 kind: ConfigMap
 metadata:
   name: argocd-cm
+```
 
+```shell
 [root@demo-dev-master1 ~]# kubectl get cm -n argocd argocd-rbac-cm -o yaml
+```
+
+```yaml
 apiVersion: v1
 data:
   policy.csv: |
@@ -176,7 +181,7 @@ If you chose not to enable it during the deployment of DCE, follow the instructi
 
     Workbench supports traffic control based on contour for gray release policy in the new v0.24.0. If you need to use this capability, you need to do the following:
 
-    - Define the parameters under the `initContainers` field in `value.yaml`:
+    - Define the parameters under the `initContainers` field in `values.yaml`:
 
         ```yaml
         argo-rollouts:
