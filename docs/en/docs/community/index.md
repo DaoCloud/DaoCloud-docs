@@ -171,7 +171,7 @@ The diagram below shows the overall layout of the DaoCloud open source portfolio
 
 !!! success
 
-    The above projects are just a part of DaoCloud Ecosystem. More projects will come soon to share with you all.
+    ![lfx-dev dashboard](./images/lfx-data.png)
 
     Watch out, there is a share technology about.
 
