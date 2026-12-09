@@ -21,7 +21,7 @@ This best practice describes how to use llm-d and an optimized template to deplo
 
     | Parameter | Description | Recommended Value or Example |
     | --- | --- | --- |
-    | Target Cluster | Select a cluster whose GPU resources meet the template requirements. | When using the H20 template above, select an H20 cluster that meets the GPU count requirements. |
+    | Target Cluster | Select a cluster whose GPU resources meet the template requirements. | Choose a cluster based on the selected template's GPU model, memory, and GPU count requirements. |
     | Namespace | Select the namespace where the model weight PVC resides. | The same namespace as the required PVC. |
     | Service Name | Enter a name used to identify the deployment instance in the platform. | `glm-53-pd` |
     | Alias | Enter an easily recognizable service name as needed. | GLM 5.3 PD-disaggregated service |
