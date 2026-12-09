@@ -1,6 +1,6 @@
 # Message Templates
 
-The message template feature supports customizing the content of message templates and can notify specified objects in the form of email, WeCom, DingTalk, Webhook, and SMS.
+The message template feature lets you customize notification content for channels such as email, WeCom, DingTalk, Webhook, Lark, Message, and SMS.
 
 ## Creating a Message Template
 
@@ -10,7 +10,7 @@ The message template feature supports customizing the content of message templat
 
     ![Click button](../images/template00.png)
 
-2. Fill in the template content.
+2. Click __Create Message Template__ and enter the template content.
 
     ![message template](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/template02.png)
 
@@ -20,7 +20,7 @@ The message template feature supports customizing the content of message templat
 
 ## Message Template Details
 
-Click the name of a message template to view the details of the message template in the right slider.
+Click a message template name to view its details in the right-side panel.
 
 ![Message Template](../images/msg-detail.png)
 
