@@ -677,6 +677,7 @@ nav:
       - Operations:
           - Cockpit:
               - What Is Cockpit: drun/crane/intro/index.md
+              - Offline Installation: drun/crane/intro/offline-install.md
               - Business Overview Panel: drun/crane/user-guide/singlepage.md
               - Business Value: drun/crane/user-guide/business-value.md
               - Financial Operations: drun/crane/user-guide/finops.md

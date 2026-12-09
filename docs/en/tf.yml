@@ -626,6 +626,7 @@ nav:
       - Operations:
           - Cockpit:
               - What Is Cockpit: tf/crane/intro/index.md
+              - Offline Installation: tf/crane/intro/offline-install.md
               - Business Overview Panel: tf/crane/user-guide/singlepage.md
               - Business Value: tf/crane/user-guide/business-value.md
               - Financial Operations: tf/crane/user-guide/finops.md

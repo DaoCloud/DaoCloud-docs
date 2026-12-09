@@ -629,6 +629,7 @@ nav:
       - 运营管理:
           - 驾驶舱:
               - 什么是驾驶舱: tf/crane/intro/index.md
+              - 离线部署: tf/crane/intro/offline-install.md
               - 经营概览面板: tf/crane/user-guide/singlepage.md
               - 经营价值: tf/crane/user-guide/business-value.md
               - 财务运营: tf/crane/user-guide/finops.md

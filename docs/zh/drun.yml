@@ -679,6 +679,7 @@ nav:
       - 运营管理:
           - 驾驶舱:
               - 什么是驾驶舱: drun/crane/intro/index.md
+              - 离线部署: drun/crane/intro/offline-install.md
               - 经营概览面板: drun/crane/user-guide/singlepage.md
               - 经营价值: drun/crane/user-guide/business-value.md
               - 财务运营: drun/crane/user-guide/finops.md
