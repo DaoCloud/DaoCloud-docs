@@ -7,7 +7,7 @@ hide:
 
  __采集管理__ 用于集中管理和展示集群中安装的采集插件 __insight-agent__，帮助用户快速查看插件健康状态，并提供配置采集规则的快捷入口。
 
- 可观测 Insight 支持通过 __容器管理__ 创建 CRD ServiceMonitor 的方式来满足您自定义服务发现的采集需求。用户可以通过 ServiceMonitor 自行定义发现 Service 的 Namespace 范围，并通过 __matchLabel__ 选择需要监控的 Service。
+ 可观测 Insight 支持通过 __容器管理__ 创建 CRD ServiceMonitor 的方式来满足您自定义服务发现的采集需求。用户可以通过 ServiceMonitor 自行定义发现 Service 的 Namespace 范围，并通过 __spec.selector.matchLabels__ 选择需要监控的 Service。
 
 ## 前提条件
 
