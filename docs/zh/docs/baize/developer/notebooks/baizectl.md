@@ -182,7 +182,7 @@ baizectl job submit --image <image> -- <command>
 | `--queue string` | 任务队列，需要提前创建。 |
 | `--priority string` | 任务优先级，支持 `baize-high-priority`、`baize-medium-priority`、`baize-low-priority`。 |
 | `--requests-resources stringArray` | 资源申请量，例如 `cpu=1,memory=1Gi,nvidia.com/gpu=1`。 |
-| `--resources stringArray` | 资源上限，格式与 `--requests-resources` 相同。 |
+| `--resources stringArray` | 同时设置容器的资源上限（limits）和申请量（requests），格式与 `--requests-resources` 相同。 |
 | `-d, --datasets stringArray` | 绑定数据集，格式为 `datasetName:mountPath`。 |
 | `-e, --envs stringArray` | 设置环境变量，格式为 `key=value`。 |
 | `--pvcs stringArray` | 绑定 PVC，格式为 `pvcName:mountPath`。 |
