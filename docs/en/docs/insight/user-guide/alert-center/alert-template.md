@@ -6,9 +6,9 @@ date: 2024-07-01
 # Alert Template
 
 The Alert template allows platform administrators to create Alert templates and rules, and
-business units can directly use Alert templates to create Alert policies. This feature can
-reduce the management of Alert rules by business personnel and allow for modification of
-Alert thresholds based on actual environment conditions.
+business units can directly use Alert templates to create Alert policies. This feature
+reduces the amount of alert rule management required of business personnel and lets them
+adjust alert thresholds to suit their actual environments.
 
 ## Create Alert Template
 
@@ -34,7 +34,7 @@ Alert thresholds based on actual environment conditions.
 
 ## Edit Alert Template
 
-Click **┇** next to the target rule, then click **Edit** to enter the editing page for the suppression rule.
+Click **┇** next to the target rule, then click **Edit** to enter the Alert Template editing page.
 
     ![Edit](../../user-guide/images/template04.png){ width=1000px}
 
