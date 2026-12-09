@@ -5,9 +5,9 @@ hide:
 
 # 采集管理
 
- __采集管理__ 主要是集中管理、展示集群安装采集插件 __insight-agent__ 的入口，帮助用户快速的查看集群采集插件的健康状态，并提供了快捷入口配置采集规则。
+ __采集管理__ 用于集中管理和展示集群中安装的采集插件 __insight-agent__，帮助用户快速查看插件健康状态，并提供配置采集规则的快捷入口。
 
- 可观测 Insight 支持通过 __容器管理__ 创建 CRD ServiceMonitor 的方式来满足您自定义服务发现的采集需求。 用户可以通过使用 ServiceMonitor 自行定义 Pod 发现的 Namespace 范围以及通过 __matchLabel__ 来选择监听的 Service。
+ 可观测 Insight 支持通过 __容器管理__ 创建 CRD ServiceMonitor 的方式来满足您自定义服务发现的采集需求。用户可以通过 ServiceMonitor 自行定义发现 Service 的 Namespace 范围，并通过 __matchLabel__ 选择需要监控的 Service。
 
 ## 前提条件
 
@@ -60,7 +60,7 @@ __PodMonitor__ 关注的是 __Pod__。
 我们推荐的策略是 __首先尝试使用 ServiceMonitor__，只有当你的监控需求无法被 ServiceMonitor 满足时，才考虑使用 __PodMonitor__。
 
 #### ServiceMonitor
-ServiceMonitor 的设计理念是 “面向服务”，它关注的是 Kubernetes 的 __Service__ 资源，而不是底层的 Pods。是一般应用监控的方案的首选。
+ServiceMonitor 的设计理念是“面向服务”，它关注的是 Kubernetes 的 __Service__ 资源，而不是底层的 Pods，是大多数应用监控场景的首选方案。
 
 以下是一个 ServiceMonitor 的配置示例：
 ```yaml
@@ -88,13 +88,13 @@ spec:
 
 通过这个 `ServiceMonitor` 配置，声明了 Prometheus 应该去 `insight-system` 命名空间下，查找所有带有 `micrometer-prometheus-discovery: "true"` 标签的 Service，然后通过这些 Service 的 `http` 端口，每 30 秒抓取一次 `/actuator/prometheus` 路径上的指标。
 
-__endpoints__ 为一个数组， 同时可以创建多个 __endpoints__ 。每个 __endpoints__ 包含三个字段，每个字段的含义如下：
+__endpoints__ 为一个数组，同时可以创建多个 __endpoints__。每个 __endpoints__ 包含三个字段，每个字段的含义如下：
 
-- __`port`__：必填，指定采集数据需要通过的端口，设置的端口为采集的 Service 端口所设置的 __name__ 。
+- __`port`__：必填，指定采集数据需要通过的端口，设置的端口为采集的 Service 端口所设置的 __name__。
   
-- __`path`__：可选，指定 Prometheus 的采集路径。在本次示例中，指定为 __/actuator/prometheus__ 。默认抓取路径是 /metrics；
+- __`path`__：可选，指定 Prometheus 的采集路径。在本次示例中，指定为 __/actuator/prometheus__。默认抓取路径是 /metrics；
   
-- __`interval`__：可选，指定 Prometheus 对当前 __endpoints__ 采集的周期。在本次示例中设定为 __30s__ 。默认使用 Prometheus 的全局抓取间隔；
+- __`interval`__：可选，指定 Prometheus 对当前 __endpoints__ 采集的周期。在本次示例中设定为 __30s__。默认使用 Prometheus 的全局抓取间隔；
 
 #### PodMonitor
 __PodMonitor__ 的设计理念是 “面向实例”，它直接关注 Kubernetes 的 __Pod__ 资源。
@@ -128,11 +128,11 @@ Spec 字段定义了 PodMonitor 的核心行为，即如何发现和抓取监控
 
 - __`selector`__ 必填，是一个 Pod 选择器，用来筛选 Pod 资源。
   
-- __`namespaceSelector`__ 选填（但建议填写），是一个 __命名空间选择器__ ，用来限制 Pod 的搜索范围。
+- __`namespaceSelector`__ 选填（但建议填写），是一个 __命名空间选择器__，用来限制 Pod 的搜索范围。
   
 - __`podMetricsEndpoints`__ __必填__，是一个 __抓取配置__ 列表，定义了 Prometheus 应该如何从选中的 Pod 中抓取指标，是配置的核心。
 
-我们继续详细的描述 `podMetricsEndpoints` 列表中的字段详情：
+下面详细说明 `podMetricsEndpoints` 列表中的字段：
 
 - __`port`__：__必填__，指定要抓取 Pod 的哪个端口。这里的值（`metrics`）指的是 Pod `.spec.containers` 列表中 `ports` 定义中 `name` 为 `metrics` 的端口。例如，Pod 的定义可能类似这样：
 
@@ -159,7 +159,7 @@ containers:
 
 - __完整的 Kubernetes 服务发现__：除了 Pod 和 Service 之外，Kubernetes 还支持通过 Node，Ingress 和 EndpointSlice 方式暴露指标接口。
   
-- __监控非 Kubernetes 资源__：核心能力是允许用户脱离 Kubernetes 的服务发现机制。通过 `static_configs` 字段访问集群外部的静态目标（如虚拟机、物理服务器或外部 PaaS 服务）。
+- __监控非 Kubernetes 资源__：核心能力是允许用户脱离 Kubernetes 的服务发现机制。通过 `staticConfigs` 字段访问集群外部的静态目标（如虚拟机、物理服务器或外部 PaaS 服务）。
   
 - __解锁更多的服务发现机制__：它将 Prometheus 内置的多种服务发现（Service Discovery, SD）能力引入了 Operator 框架。
   
@@ -167,7 +167,7 @@ containers:
   
 #### ScrapeConfig
 
-__示例：使用 `static_config` 监控外部虚拟机__
+__示例：使用 `staticConfigs` 监控外部虚拟机__
 
 以下示例展示了如何监控两台运行 Node Exporter 的外部虚拟机（IP: `10.0.1.10`, `10.0.1.11`）。
   
@@ -193,7 +193,7 @@ spec:
       replacement: '${1}'
 ```
 
-配置解析:
+配置解析：
 
 - __`staticConfigs`__: 此字段用于定义一组静态监控目标。
   
@@ -201,4 +201,4 @@ spec:
      
    - __`labels`__: 为从这组目标采集的所有时间序列数据附加了 `job` 和 `env` 标签，便于后续查询与聚合。
     
-- __`relabelings`__: 此处演示了一个可选的高级用法，通过正则表达式从目标的 `address` 内部标签中提取 IP 地址，并赋值给 `instance` 标签，以实现更清晰的实例区分。
+- __`relabelings`__：此处演示了一个可选的高级用法，通过正则表达式从目标的 `__address__` 内部标签中提取 IP 地址，并赋值给 `instance` 标签，以实现更清晰的实例区分。
