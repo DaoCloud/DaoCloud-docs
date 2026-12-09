@@ -26,22 +26,22 @@ Follow the steps below to create a service:
     | Parameter        | Description                                                  | Example   |
     | ---------------- | ------------------------------------------------------------ | --------- |
     | Access Type      | **Type**: Not required<br />**Meaning**: Specifies the way Pod services are discovered. Default is cluster internal access (ClusterIP). | ClusterIP |
-    | Service Name     | **Type**: Required<br />**Meaning**: Enter the name of the newly created service.<br />**Note**: Please enter a string of 4 to 63 characters, which can include lowercase letters, numbers, and hyphens (-), and must start with a lowercase letter and end with a lowercase letter or a number. | Svc-01    |
-    | Namespace        | **Type**: Required<br />**Meaning**: Select the namespace where the new service is located. For more information about namespaces, please refer to the [Namespace Overview](../../../kpanda/user-guide/namespaces/createns.md).<br />**Note**: Please enter a string of 4 to 63 characters, which can include lowercase letters, numbers, and hyphens (-), and must start with a lowercase letter and end with a lowercase letter or a number. | default   |
+    | Service Name     | **Type**: Required<br />**Meaning**: Enter the name of the newly created service.<br />**Note**: Please enter a string of 4 to 63 characters, which can include lowercase letters, numbers, and hyphens (-), and must start with a lowercase letter and end with a lowercase letter or a number. | svc-01    |
+    | Namespace        | **Type**: Required<br />**Meaning**: Select the namespace where the new service is located. For more information about namespaces, please refer to the [Namespace Overview](../../../kpanda/user-guide/namespaces/createns.md). | default   |
     | Label Selector   | **Type**: Required<br />**Meaning**: Add labels. Service selects Pods based on labels. Fill in and click "Add". | app:job01 |
     | Port Configuration | **Type**: Required<br />**Meaning**: Add protocol ports to the service. You need to first select the protocol type, currently supporting TCP and UDP.<br />**Port Name**: Enter a custom name for the port.<br />**Service Port (port)**: The access port for the Pod to provide services to the outside world.<br />**Container Port (targetport)**: The actual container port that the workload listens on, used to expose services within the cluster. |           |
     | Session Affinity | **Type**: Optional<br />**Meaning**: When enabled, requests from the same client will be forwarded to the same Pod. | Enabled   |
-    | Maximum Session Timeout | **Type**: Optional<br />**Meaning**: When session affinity is enabled, the maximum session is timeout. Default is 30 seconds. | 30 seconds |
+    | Maximum Session Affinity Duration | **Type**: Optional<br />**Meaning**: When session affinity is enabled, this is the maximum duration for which it is maintained. The default is 30 seconds. | 30 seconds |
     | Labels           | **Type**: Optional<br />**Meaning**: Add labels to the service. |           |
     | Annotations      | **Type**: Optional<br />**Meaning**: Add annotations to the service. |           |
 
-    ![Configurate Parameters](../images/service-02.png)
+    ![Configure Parameters](../images/service-02.png)
 
 4. Click __OK__ to create the service successfully. You will be returned to the service list page, where you can view the access ports corresponding to the service in the service list.
 
 !!! tip
 
-    You can also create a service through __YAML__ .
+    You can also create a service through __YAML__.
 
 ## Update Service
 
@@ -51,7 +51,7 @@ Follow the steps below to update a service:
 
 1. Go to the Edge Unit details page and select __App Mesh__ -> __Service__ in the left navigation bar.
 
-2. Click the service name to enter the service details page. Click the __┇__ button in the top right corner of the page, and select __Update__ from the pop-up menu to modify the service alias, label selector, port configuration, and session affinity settings.
+2. Click the service name to enter the service details page, then click the __Update__ button in the top right corner of the page to modify the service alias, label selector, port configuration, and session affinity settings.
 
     ![Update Service](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/service-03.png)
 
@@ -67,6 +67,6 @@ On the service details page, select the __Event__ tab to view service event info
 
 1. Go to the Edge Unit details page and select __App Mesh__ -> __Service__ in the left navigation bar.
 
-2. Click the service name to enter the service details page. Click the __┇__ button in the top right corner of the page, and select __Delete__ from the pop-up menu to modify the service alias, label selector, port configuration, and session affinity settings.
+2. Click the service name to enter the service details page, then click the __Delete__ button in the top right corner of the page to delete the service.
 
     ![Delete Service](../images/service-05.png)
