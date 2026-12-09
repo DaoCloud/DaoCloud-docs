@@ -1,17 +1,17 @@
-# Create Namespace
+# Namespace Management
 
 A namespace is an abstraction used in Kubernetes to isolate resources.
 
 ## Prerequisites
 
 - The current workspace already has cluster resources. Refer to [Binding Resources](../../../ghippo/user-guide/workspace/quota.md) for more information.
-- The current user is authorized with the __Workspace Admin__ role. Refer to [Workspace Best Practices](../../../ghippo/best-practice/ws-best-practice.md) for details.
+- The current user is authorized with the [__Workspace Admin__](../../intro/permission.md) role. Refer to [Workspace Best Practices](../../../ghippo/best-practice/ws-best-practice.md) for details.
 
 ## Create a Namespace
 
 !!! note
 
-    Only __Workspace Admin__ has the privilege to create namespaces and set namespace quotas. Other roles do not support this operation.
+    Only [__Workspace Admin__](../../intro/permission.md) has the privilege to create namespaces and set namespace quotas. Other roles do not support this operation.
 
 1. Click __Namespaces__ in the left navigation bar of your Workbench, then click __Create__ in the upper right corner.
 
@@ -33,7 +33,7 @@ A namespace is an abstraction used in Kubernetes to isolate resources.
         - The resource quotas for the namespace cannot exceed the resource usage limits set for the current cluster in the workspace.
         - Leaving the request or limit fields empty means no quota is set for the current namespace.
 
-    The currently supported resource quotas in the workspace include CPU requests, CPU limits, memory requests, memory limits, total storage requests, and storage volume claims. The limit values for CPU and memory resources must be greater than the request values.
+    The currently supported resource quotas in the workspace include CPU requests, CPU limits, memory requests, memory limits, total storage requests, and storage volume claims. The limit values for CPU and memory resources must be greater than or equal to the request values.
 
     ![namespace-create02](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/amamba/images/create02.png)
 
