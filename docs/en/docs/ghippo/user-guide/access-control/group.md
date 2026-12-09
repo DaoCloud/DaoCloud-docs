@@ -1,18 +1,18 @@
 # Group
 
-A group is a collection of users. By joining a group, a user can inherit the role permissions of the group. Authorize users in batches through groups to better manage users and their permissions.
+A group is a collection of users. Users can inherit a group's role permissions by joining it. Groups also make it easier to grant permissions to multiple users at once and manage those users and their permissions.
 
 ## Use cases
 
-When a user's permission changes, it only needs to be moved to the corresponding group without affecting other users.
+When a user's permissions change, move the user to the appropriate group without affecting other users.
 
-When the permissions of a group change, you only need to modify the role permissions of the group to apply to all users in the group.
+When a group's permissions change, update its role permissions to apply the changes to all group members.
 
 ## Create group
 
 Prerequisite: Admin or IAM Owner.
 
-1. Enters __Access Control__ , selects __Groups__ , enters the list of groups, and clicks __Create a group__ on the upper right.
+1. The administrator opens __Access Control__ > __Groups__ and clicks __Create a group__ in the upper-right corner of the group list.
 
     ![group button](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group00.png)
 
@@ -20,45 +20,45 @@ Prerequisite: Admin or IAM Owner.
 
     ![fill](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group01.png)
 
-3. Click __OK__ , the group is created successfully, and you will return to the group list page. The first line in the list is the newly created group.
+3. Click __OK__ to create the group. You will return to the group list, where the new group appears in the first row.
 
 ## Add permissions to a group
 
 Prerequisite: The group already exists.
 
-1. Enters __Access Control__ , selects __Groups__ , enters the list of groups, and clicks __┇__ -> __Add permissions__ .
+1. In the group list, the administrator clicks __┇__ -> __Add permissions__ next to a group.
 
     ![add permissions](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group02.png)
 
-2. On the __Add permissions__ page, check the required role permissions (multiple choices are allowed).
+2. On the __Add permissions__ page, select the required role permissions. You can select more than one.
 
     ![button](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group03.png)
 
-3. Click __OK__ to add permissions to the group. Automatically return to the group list, click a group to view the permissions granted to the group.
+3. Click __OK__ to grant the selected permissions. You will be returned automatically to the group list; click a group to view its granted permissions.
 
     ![view](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group04.png)
 
 ## Add users to a group
 
-1. Enters __Access Control__ , selects __Groups__ to display the group list, and on the right side of a group, click __┇__ -> __Add Members__ .
+1. In the group list, the administrator clicks __┇__ -> __Add Members__ next to a group.
 
     ![members](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group05.png)
 
-2. On the __Add Group Members__ page, click the user to be added (multiple choices are allowed). If there is no user available, click __Create a new user__ , first go to create a user, and then return to this page and click the refresh icon to display the newly created user.
+2. On the __Add Group Members__ page, select the users to add (you can select more than one). If no users are available, click __Create a new user__ to create one. Then return to this page and click the refresh icon to display the newly created user.
 
     ![new user](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/group06.png)
 
-3. Click __OK__ to finish adding users to the group.
+3. Click __OK__ to add the selected users to the group.
 
 !!! note
 
-    Users in the group will inherit the permissions of the group; users who join the group can be viewed in the group details.
+    Group members inherit the group's permissions. You can view the members in the group details.
 
 ## Delete group
 
 Note: Deleting a group will not delete the users in the group, but the users in the group will no longer be able to inherit the permissions of the group
 
-1. The administrator enters __Access Control__ , selects __group__ to enter the group list, and on the right side of a group, click __┇__ -> __Delete__ .
+1. In the group list, the administrator clicks __┇__ -> __Delete__ next to a group.
 
     ![delete](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/deletegroup01.png)
 
@@ -66,7 +66,7 @@ Note: Deleting a group will not delete the users in the group, but the users in 
 
     ![confirm](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/deletegroup02.png)
 
-3. Return to the group list, and the screen will prompt that the deletion is successful.
+3. After returning to the group list, a success message appears at the top of the screen.
 
     ![success](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/deletegroup03.png)
 
