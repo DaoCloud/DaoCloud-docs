@@ -54,7 +54,7 @@
 
 支持查看服务事件信息。
 
-服务详情页，选择 __事件__ tab，查看服务事件信息。
+服务详情页，选择 __事件__ 标签页查看服务事件信息。
 
 ![查看服务事件](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kant/images/service-04.png)
 

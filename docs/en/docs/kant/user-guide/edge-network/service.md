@@ -41,7 +41,7 @@ Follow the steps below to create a service:
 
 !!! tip
 
-    You can also create a service through __YAML__ .
+    You can also create a service through __YAML__.
 
 ## Update Service
 
