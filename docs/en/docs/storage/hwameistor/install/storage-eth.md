@@ -4,9 +4,11 @@ HwameiStor supports using a separate network card for data volume synchronizatio
 
 !!! note
 
-    - 【🔥Advance configuration】: Configure the storage network card **before installing** HwameiStor.
-    - 【Configuration during operation】: Changes made after deploying HwameiStor **do not affect previously created data volumes**, which continue to use the previous network card for synchronization.
-    - To modify storage network cards on multiple nodes, configure them one by one. Batch configuration is not currently supported.
+    | Configuration scenario | Description |
+    | --- | --- |
+    | Advance configuration | Configure the storage network card **before installing** HwameiStor. |
+    | Configuration during operation | Changes made after deploying HwameiStor **do not affect previously created data volumes**, which continue to use the previous network card for synchronization. |
+    | Multiple nodes | Configure storage network cards one node at a time. Batch configuration is not currently supported. |
 
 ## Prerequisites
 
