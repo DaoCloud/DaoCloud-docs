@@ -28,6 +28,6 @@ the instructions on this page.
 
     ![Service Settings](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/middleware/elasticsearch/images/update04.png)
 
-5. Return to the message queue, and a message will be displayed in the upper right corner of the screen: __Successfully updated the instance__ .
+5. Return to the Elasticsearch instance list, and a message will be displayed in the upper right corner of the screen: __Successfully updated the instance__ .
 
     ![Successfully Updated](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/middleware/elasticsearch/images/update05.png)
