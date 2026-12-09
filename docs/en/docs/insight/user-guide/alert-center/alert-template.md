@@ -34,7 +34,7 @@ Alert thresholds based on actual environment conditions.
 
 ## Edit Alert Template
 
-Click **┇** next to the target rule, then click **Edit** to enter the editing page for the suppression rule.
+Click **┇** next to the target rule, then click **Edit** to enter the Alert Template editing page.
 
     ![Edit](../../user-guide/images/template04.png){ width=1000px}
 
