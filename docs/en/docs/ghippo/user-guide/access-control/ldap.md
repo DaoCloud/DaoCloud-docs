@@ -30,8 +30,8 @@ In Global Management, the operation steps are as follows:
 
     ![ldap](../../images/ldap01.png)
 
-    | Field | Description |
-    | ----- | ----------- |
+    | Field | Description | Example |
+    | ----- | ----------- | ------- |
     | Vendor | Supports LDAP (Lightweight Directory Access Protocol) and AD (Active Directory) |
     | Identity Provider Name (UI display name) | Used to distinguish different identity providers |
     | Connection URL | The address and port number of the LDAP service, e.g., ldap://10.6.165.2:30061 |
@@ -40,10 +40,10 @@ In Global Management, the operation steps are as follows:
     | Users DN | The full DN of the LDAP tree where your users are located. This DN is the parent of the LDAP users. For example, if the DN of a typical user is similar to “uid='john',ou=users,dc=example,dc=com”, it can be “ou=users,dc=example,dc=com”. | dc=daocloud,dc=io |
     | User Object Classes | All values of the LDAP objectClass attribute for users in LDAP, separated by commas. For example: “inetOrgPerson,organizationalPerson”. New Keycloak users will be written to LDAP with all of these object classes, and existing LDAP user records will be found if they contain all of these object classes.|
     | Enable StartTLS | Encrypts the connection between DCE and LDAP when enabled |
-    | Default Permission | Users/groups have no permissions by default after synchronization |
-    | Full name mapping | Corresponding First name and Last Name |
-    | User Name Mapping | The unique username for the user |
-    | Mailbox Mapping | User email |
+    | Default Permissions | Users/groups have no permissions by default after synchronization |
+    | First/Last name mapping | Corresponding First name and Last Name |
+    | User name mapping | The unique username for the user |
+    | Mailbox mapping | User email |
 
     **Advanced Config**
 
@@ -72,6 +72,6 @@ In Global Management, the operation steps are as follows:
     1. After you have established a trust relationship between the enterprise user management system
        and DCE through the LDAP protocol, you can synchronize the users or groups in the enterprise
        user management system to DCE at one time through auto/manual synchronization.
-    1. After synchronization, the administrator can authorize groups/groups in batches, and users
+    1. After synchronization, the administrator can grant permissions to users and groups in batches, and users
        can log in to DCE through the account/password in the enterprise user management system.
     1. See the [LDAP Operations Demo Video](../../../videos/ghippo.md#integration-with-ldap-users-and-user-groups) for a hands-on tutorial.
