@@ -11,7 +11,7 @@ If you find a job to be redundant, expired, or no longer needed for any other re
 
     <!-- ![Delete](../../images/delete01.png) -->
 
-2. In the pop-up window, confirm the job you want to delete, enter the job name, and then click **Delete**.
+2. In the confirmation dialog, verify the job name and review the deletion warning. Make sure the job has completed, then click the OK button.
 
     <!-- ![Confirm deletion](../../images/delete02.png) -->
 
