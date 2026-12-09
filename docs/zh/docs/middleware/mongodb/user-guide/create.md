@@ -7,9 +7,9 @@ hide:
 
 接入 MongoDB 数据库后，参照以下步骤创建 MongoDB 实例。
 
-1. 在实例列表中，点击右上角的 __新建实例__ 。
+1. 首次使用时，点击 __立即部署__ 。已有实例时，在实例列表中点击右上角的 __新建实例__ 。
 
-    ![创建](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/mongodb/images/create1.jpg)
+    ![首次使用时立即部署](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/mongodb/images/create1.jpg)
 
 2. 在 __创建 MongoDB 实例__ 页面中，配置 __基本信息__ 后，点击 __下一步__ 。
 

@@ -7,7 +7,7 @@ hide:
 
 After connecting to the MongoDB database, follow the steps below to create a MongoDB instance.
 
-1. In the instance list, click __New Instance__ in the upper right corner.
+1. When using MongoDB for the first time, click __Deploy Now__. If instances already exist, click __New Instance__ in the upper right corner of the instance list.
 
 
 
