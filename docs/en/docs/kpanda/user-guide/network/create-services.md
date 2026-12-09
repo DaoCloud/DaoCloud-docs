@@ -1,12 +1,11 @@
 # Create a Service
 
 In a Kubernetes cluster, each Pod has an internal independent IP address, but Pods in the workload may be
-created and deleted at any time, and directly using the Pod IP address cannot provide external services.
+created and deleted at any time, so Pod IP addresses do not provide a stable access point.
 
-This requires creating a service. Through the service you get a fixed IP address, which decouples the
-front-end and back-end of the workload and enables external users to access the service. In addition, the
-service also provides the load balancing (LoadBalancer) feature, enabling users to access workloads from
-the public network.
+You can create a service for service discovery and access, decoupling the front end and back end of a workload.
+Different service types support different access methods: for example, you can access workloads through a
+cluster IP, node port, or load balancer, or use ExternalName to map a service name to an external domain.
 
 ## Prerequisites
 
@@ -86,8 +85,8 @@ the public network.
 
     === "Create ExternalName service"
 
-        Select __External Service (ExternalName)__ , which means exposing the service by mapping it to an external domain name.
-        Services of this type do not create the typical ClusterIP or NodePort; instead, they resolve the DNS name to redirect requests to the external service address.
+        Select __External Service (ExternalName)__ to map the service name to an external domain.
+        This type returns a DNS CNAME record pointing to that domain; it does not allocate a ClusterIP or proxy traffic.
 
         | Parameter | Description | Example value |
         | --- | :--- | :--- |
