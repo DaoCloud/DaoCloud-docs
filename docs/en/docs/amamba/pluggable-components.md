@@ -168,7 +168,8 @@ If you chose not to enable it during the deployment of DCE, follow the instructi
     **Parameter Description:**
 
     - Name: Please fill in __argo-rollouts__, recommended.
-    - Version: Default selection is __2.32.0__, the addon repository currently only has this version.
+    - Version: Select a version from the addon repository that is compatible with your Workbench version.
+      The screenshot uses __2.32.2__ as an example. See the [technical overview](intro/tech-overview.md) for component version information.
     - Namespace: Please select __argo-rollouts__, recommended.
 
     **Enable contour**
