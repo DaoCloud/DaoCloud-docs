@@ -20,7 +20,7 @@ DCE 平台存在三种角色范围，能够灵活、有效地解决您在权限�
 - Audit Owner
 - AILab Owner
 
-![预置平台角色](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/ghippo/images/newrole01.png)
+![预置平台角色](../../images/add-role.png)
 
 同时，DCE 还支持用户创建自定义平台角色，可根据需要自定义角色内容。
 如创建一个平台角色，包含应用工作台的所有功能权限，由于应用工作台依赖于工作空间，
