@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
 <title id="title">AI Usage &amp; Operations Management</title>
-<desc id="desc">Platform telemetry feeds the d.run Operations Cockpit, turning usage and health data into operational analysis and O&amp;M actions.</desc>
+<desc id="desc">Platform telemetry feeds the d.run Business Cockpit, turning usage and health data into operational analysis and O&amp;M actions.</desc>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#4d79a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <marker id="arrowSoft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#8aa8c7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -24,7 +24,7 @@
 <text x="34" y="39" text-anchor="start" class="small">From platform telemetry to operations &amp; O&amp;M actions</text>
 <rect x="30" y="70" width="792" height="342" rx="17" class="panel"/>
 <path d="M30 119H822" class="lineSoft"/>
-<text x="58" y="101" text-anchor="start" class="title">d.run Operations Cockpit</text>
+<text x="58" y="101" text-anchor="start" class="title">d.run Business Cockpit</text>
 <rect x="698" y="84" width="93" height="23" rx="8" class="chip"/>
 <text x="744" y="100" text-anchor="middle" class="micro">Organization view</text>
 <rect x="52" y="139" width="230" height="205" rx="12" class="panelTint"/>

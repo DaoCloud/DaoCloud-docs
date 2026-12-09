@@ -245,8 +245,8 @@ For detailed parameter introduction, refer to [clusterConfig.yaml](./commercial/
     The core fields of the d.run manifest are described as follows:
 
     - `global.installMode` is set to `cloud`.
-    - LLM Studio (`hydra`) is enabled by default; Cockpit (`crane`) is disabled by default.
-    - Comparison with [Token Factory](../../tf/install/index.md): `global.tokenfactory.enable` is not enabled, and Cockpit is not enabled by default.
+    - LLM Studio (`hydra`) is enabled by default; Business Cockpit (`crane`) is disabled by default.
+    - Comparison with [Token Factory](../../tf/install/index.md): `global.tokenfactory.enable` is not enabled, and Business Cockpit is not enabled by default.
 
 2. After the installation is complete, the command line will prompt a successful installation. You can access the console using the URL provided on the screen with the default account and password (admin/changeme).
 

@@ -103,7 +103,7 @@ d.run Token Factory is an integrated platform built by DaoCloud for AI intellige
         <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
       </a>
       <a class="tf-arch-card tf-arch-card--ops" href="crane/intro/">
-        <span class="tf-arch-card-title">Cockpit</span>
+        <span class="tf-arch-card-title">Business Cockpit</span>
         <span class="tf-arch-card-tip">Operations data visualization</span>
       </a>
       <a class="tf-arch-card tf-arch-card--ops" href="leopard/">
@@ -233,7 +233,7 @@ As a high-efficiency AI Token production and management system built for intelli
   <a class="tf-path-step" style="--path-c:#8e24aa" href="crane/intro/">
     <span class="tf-path-num">5</span>
     <span class="tf-path-title">Operate &amp; Settle</span>
-    <span class="tf-path-desc">Cockpit for operations, Billing Center for metering</span>
+    <span class="tf-path-desc">Business Cockpit for operations, Billing Center for metering</span>
     <span class="tf-path-go">Go →</span>
   </a>
 </div>

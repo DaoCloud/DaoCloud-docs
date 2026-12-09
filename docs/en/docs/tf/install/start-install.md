@@ -246,7 +246,7 @@ For detailed parameter introduction, refer to [clusterConfig.yaml](./commercial/
 
     - `global.installMode` is set to `cloud`.
     - The core component enables the `global.tokenfactory.enable: true` parameter.
-    - LLM Studio (`hydra`) and Cockpit (`crane`) are enabled by default.
+    - LLM Studio (`hydra`) and Business Cockpit (`crane`) are enabled by default.
 
 2. After the installation is complete, the command line will prompt a successful installation. You can access the console using the URL provided on the screen with the default account and password (admin/changeme).
 

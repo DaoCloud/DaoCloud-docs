@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
   <title id="title">d.run Token Factory at a Glance</title>
-  <desc id="desc">d.run Token Factory consists of user and admin views, four capability layers, and Lego-style composable modules. Cloud Native AI: LLM Studio (Hydra), AI Apps (dak), Turbo Inference, Compute Cloud (zestu). Cloud Native Infrastructure: Containers, Registry, Devices, Network, Storage. Operations: Cockpit, Copilot, Billing Center. O&amp;M: Insight, Global Management. It turns heterogeneous compute into metered, operable Token services.</desc>
+  <desc id="desc">d.run Token Factory consists of user and admin views, four capability layers, and Lego-style composable modules. Cloud Native AI: LLM Studio (Hydra), AI Apps (dak), Turbo Inference, Compute Cloud (zestu). Cloud Native Infrastructure: Containers, Registry, Devices, Network, Storage. Operations: Business Cockpit, Copilot, Billing Center. O&amp;M: Insight, Global Management. It turns heterogeneous compute into metered, operable Token services.</desc>
   <style>
     /* Dark mode adaptation: site palette defaults to auto (follows OS). CSS rules override presentation attributes. */
     @media (prefers-color-scheme: dark) {
@@ -99,7 +99,7 @@
   <rect x="44" y="374" width="912" height="106" rx="10" fill="#fff3e0" stroke="#ffa726" stroke-width="1"/>
   <line x1="590" y1="386" x2="590" y2="468" stroke="#ffa726" stroke-width="1.5"/>
   <rect x="55" y="385" width="170" height="84" rx="8" fill="#ffffff" stroke="#ffe0b2"/>
-  <text x="66" y="408" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1a2330">Cockpit</text>
+  <text x="66" y="408" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1a2330">Business Cockpit</text>
   <text x="214" y="407" text-anchor="end" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="9" fill="#9aa8bc">crane</text>
   <text x="66" y="431" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#5c6775">Compute · Token · Revenue</text>
   <text x="66" y="451" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif" font-size="10.5" fill="#8a96a8">Ops &amp; capacity view</text>

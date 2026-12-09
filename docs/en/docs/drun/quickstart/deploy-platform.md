@@ -23,7 +23,7 @@ This tutorial walks you through an offline installation of d.run AI Operating Sy
     !!! note
 
         For d.run AI Operating System, use the manifest `manifest-cloud.yaml`: LLM Studio (`hydra`)
-        is enabled by default, while Cockpit (`crane`) is disabled by default.
+        is enabled by default, while Business Cockpit (`crane`) is disabled by default.
         This differs from the `manifest-cloud-tokfact.yaml` used by
         [Token Factory](../../tf/install/index.md).
 

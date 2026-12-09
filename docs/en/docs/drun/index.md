@@ -105,7 +105,7 @@ d.run leverages the world's top-three Kubernetes scheduling technology and core 
         <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
       </a>
       <a class="tf-arch-card tf-arch-card--ops" href="crane/intro/">
-        <span class="tf-arch-card-title">Cockpit</span>
+        <span class="tf-arch-card-title">Business Cockpit</span>
         <span class="tf-arch-card-tip">Operations data visualization</span>
       </a>
     </div>
@@ -255,7 +255,7 @@ As an AI operating system designed for enterprises, d.run integrates compute sch
   <a class="drun-path-step" style="--path-c:#8e24aa" href="crane/intro/">
     <span class="drun-path-num">5</span>
     <span class="drun-path-title">Operational Insight</span>
-    <span class="drun-path-desc">Monitor end-to-end token operations in the Cockpit</span>
+    <span class="drun-path-desc">Monitor end-to-end token operations in the Business Cockpit</span>
     <span class="drun-path-go">Go →</span>
   </a>
 </div>

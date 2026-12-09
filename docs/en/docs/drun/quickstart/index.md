@@ -80,7 +80,7 @@ Complete the tutorials in order. Each tutorial can be performed independently an
       <a class="qs-path-step" style="--path-c:#8e24aa" href="operations/">
         <span class="qs-path-num">5</span>
         <span class="qs-path-title">Operations Insight</span>
-        <span class="qs-path-desc">Review end-to-end token operations in the Cockpit</span>
+        <span class="qs-path-desc">Review end-to-end token operations in the Business Cockpit</span>
         <span class="qs-path-go">Go →</span>
       </a>
     </div>
