@@ -40,8 +40,8 @@ Ensure that your cluster is successfully connected to the `Container Management`
     Parameter explanations for the above screenshot:
 
     - `pfNames`: List of Physical Function (PF) names for SR-IOV.
-    - `pfNames` -> `numVfs`: Number of Virtual Functions (VFs) per Physical Function (PF).
-    - `pfNames` -> `resourceName`: Resource name of the SRIOV network device plugin endpoint.
+    - `SriovNetworkNodePolicy` -> `numVfs`: Number of Virtual Functions (VFs) per Physical Function (PF).
+    - `SriovNetworkNodePolicy` -> `resourceName`: Resource name of the SRIOV network device plugin endpoint.
     - `NodeSelector` -> `labelKey`: Key of the NodeSelector label.
     - `NodeSelector` -> `labelValue`: Value of the NodeSelector label.
 
