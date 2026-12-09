@@ -36,7 +36,7 @@ Pod 调度失败次数、容器 OOM 内存耗尽次数、存储卷挂载失败�
 
 ## 其他操作
 
-1. 在事件列表中操作列的图标，可查看某一事件的元数据信息。
+1. 在事件列表中点击操作列的图标，可查看某一事件的元数据信息。
 
     ![history](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/event01.png){ width="1000"}
 

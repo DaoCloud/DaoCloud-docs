@@ -1,6 +1,6 @@
 # Event Query
 
-DCE Insight supports event querying by cluster and namespace.
+DCE Insight supports event querying by cluster and namespace, provides an event status distribution chart, and displays statistics for important events.
 
 ## Steps
 
@@ -32,15 +32,15 @@ The event list is presented chronologically based on time. You can sort the even
 
 By clicking on the ⚙️ icon on the right side, you can customize the displayed columns according to your preferences and needs.
 
+![Select columns](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/event02.png)
+
 Additionally, you can click the refresh icon to update the current event list when needed.
 
 ## Other Operations
 
 1. Click the icon in the Operation column of the event list to view the metadata of an event.
 
-    ![history](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/event02.png)
-
-2. Click the __Context__ tab at the top to view the historical event records of the resource corresponding to the event.
+2. View the historical event records of the resource corresponding to the event in the __Context__ section.
 
     ![history](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/insight/images/event03.png)
 
