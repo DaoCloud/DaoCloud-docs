@@ -20,7 +20,7 @@ For more information on open source Grafana, see
 
     - Click the dropdown menu in the upper-left corner of the dashboard to switch between clusters.
 
-    - Click the lower-right corner of the dashboard to switch the time range for queries.
+    - Click the upper-right corner of the dashboard to switch the time range for queries.
 
     ![Dashboard](../images/dashboard00.png)
 

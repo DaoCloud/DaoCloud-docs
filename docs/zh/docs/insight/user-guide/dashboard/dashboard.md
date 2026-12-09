@@ -17,7 +17,7 @@ Grafana 是一种开源的数据可视化和监控平台，它提供了丰富的
 
     - 点击仪表盘左上侧的下拉框可切换集群。
 
-    - 点击仪表盘右下侧可切换查询的时间范围。
+    - 点击仪表盘右上侧可切换查询的时间范围。
 
     ![dashboard](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/dashboard00.png){ width="1000"}
 
