@@ -5,7 +5,7 @@ Date: 2024-07-30
 
 # Instructions to Connect a Modbus Device
 
-This article introduces how to connect an end devices based on the Modbus protocol to DCE Cloud Edge Collaboration and interact with the cloud.
+This article introduces how to connect an end device based on the Modbus protocol to DCE Cloud Edge Collaboration and interact with the cloud.
 A simulated device is used as an example to introduce the overall implementation process.
 
 The process to connect an end device is as follows:
@@ -20,8 +20,8 @@ graph TD
 
 click B "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#connecting-end-devices-to-edge-nodes"
 click C "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#creating-device-models"
-click D "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#creating-terminal-devices"
-click E "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#deploying-the-device-mapper"
+click D "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#creating-end-devices"
+click E "https://docs.daocloud.io/en/kant/best-practice/modbus-device-demo.html#deploying-the-mapper-device"
 ```
 
 ## Preparation work
@@ -95,8 +95,8 @@ Please ensure the device model parameters are set as follows:
 ## Deploying the Mapper device
 
 The Mapper device is primarily used to collect device data, and it operates as a deployment.
-Once the Mapper is deployed, the operating data of the device can be retrieved. In this practice scenario,
-the temperature and humidity values collected by the Mapper can be seen on the device details page.
+After the Mapper is deployed and successfully collects and reports data,
+the actual temperature and humidity values can be viewed on the device details page.
 
 In real application scenarios, you can modify the implementation and behavior of the Mapper according to business needs
 to complete DMI standard functions such as data push, data pull, data storage in databases, edge-side localization processing, and device linkage.
@@ -124,6 +124,14 @@ Parameters for creating deployments:
 
 ## Verifying Device Operation
 
-After completing the above steps, you can go to the device details page, and see the operating data of the device on the interface. In this scenario, you will see the temperature and humidity values. In this article, the data values of the mock device will not change.
+After completing the above steps, go to the device details page and check the __Actual Value__ and __Report Time__
+for temperature and humidity to confirm whether the reported data has been received.
+The simulated device used in this article reports fixed values, so the data values will not change after successful reporting.
+
+!!! note
+
+    Expected values are not collected data. If __Actual Value__ and __Report Time__ are both `-`,
+    the page does not yet show reported device data and cannot confirm successful data collection.
+    Verify data collection using the actual values and report times, not the expected values.
 
 <!--add image later-->
