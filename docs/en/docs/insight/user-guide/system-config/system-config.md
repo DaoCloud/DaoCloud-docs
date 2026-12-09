@@ -7,7 +7,7 @@ hide:
 
  __System Configuration__ displays the default storage time of metrics, logs, traces and the default Apdex threshold.
 
-1. Click the right navigation bar and select __System Configuration__.
+1. Click the left navigation bar and select __System Configuration__.
 
     ![System Configuration](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/systemconfig00.png)
 

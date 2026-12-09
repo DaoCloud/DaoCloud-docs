@@ -7,7 +7,7 @@ hide:
 
  __系统配置__ 展示指标、日志、链路默认的保存时长以及默认的 Apdex 阈值。
 
-1. 点击右侧导航栏，选择 __系统配置__。
+1. 点击左侧导航栏，选择 __系统配置__。
 
     ![系统配置](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/insight/images/systemconfig00.png)
 
