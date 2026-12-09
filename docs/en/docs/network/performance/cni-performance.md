@@ -65,13 +65,13 @@ This test uses the netperf tool for performance testing, and the test commands f
 - Time delay - long connection
 
     ```shell
-    netperf -t TCP_RR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY. STDDEV_LATENCY"
+    netperf -t TCP_RR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY,STDDEV_LATENCY"
     ```
 
 - Time delay - short link
 
     ```shell
-    netperf -t TCP_CRR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY. STDDEV_LATENCY"
+    netperf -t TCP_CRR -H <serverIP> -p <serverPort> -l 60 -- -r 1024 -O "MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P90_LATENCY,P99_LATENCY,MEAN_LATENCY,STDDEV_LATENCY"
     ```
 
 ## Test results
@@ -97,7 +97,7 @@ For the four test metrics, the test results for different CNI patterns in differ
 
     | Test Cases | Conclusions |
     | --- | --- |
-    | Service to node (on the same node)  | Macvlan is the best and followed by Cilium, and Calico has similarly worse performance in three modes |
+    | Service to node (on the same node) | Macvlan-Standalone has the highest throughput (16.6 Gbit/s), followed by SR-IOV-Standalone (15.8 Gbit/s). The three Calico modes perform similarly (11.77-12.07 Gbit/s), while Cilium (VXLAN) is lower (8.30 Gbit/s) |
     | Service to node (across nodes) | Macvlan, Calico-IPIP, Calico-underlay, and Cilium-VXLAN have similar performance, while Calico-VXLAN is the worst |
     | Service to pod (on the same node) | Macvlan has the best performance and is followed by Cilium.  Calico has similarly worse performance in all three modes |
     | Service to pod (across nodes) | Both Macvlan and Cilium perform better than Calico |

@@ -90,7 +90,7 @@
     
     | 测试用例 | 结论 |
     | --- | --- |
-    | Service 和节点间, 位于同节点 | Macvlan 性能最好，Cilium 次之，Calico 三种模式表现相近，性能都较差 |
+    | Service 和节点间，位于同节点 | Macvlan-Standalone 性能最高（16.6 Gbit/s），SR-IOV-Standalone 次之（15.8 Gbit/s）；三种 Calico 模式表现相近（11.77-12.07 Gbit/s），Cilium (VXLAN) 较低（8.30 Gbit/s） |
     | Service 和节点间, 位于不同节点 | Macvlan、Calico-ipip、Calico-underlay、Cilium-vxlan 性能相近，Calico-vxlan 较差 |
     | Service 和 Pod 间，位于同节点 | Macvlan 性能最好，Cilium 次之，Calico 三种模式表现相近，性能都较差 |
     | Service 和 Pod 间，位于不同节点 | Macvlan 和 Cilium 性能较好，Calico 较差 |
@@ -124,7 +124,7 @@
     |测试用例| Cilium(VXLAN) | Calico(VXLAN) | Calico(IPIP) | Calico(underlay) | Macvlan-Standalone |SR-IOV-Standalone |
     | --- | --- | --- | --- | --- | --- | --- |
     | 节点间 | 9.16 | 9.16 | 9.16 | 9.16 | 9.16 | 9.16 |
-    | Pod 和节点间，位于相同节点 | 12.6| 12.6 | 13.8 | 14.23 | 14.2 | 16.4 | 15.8 |
+    | Pod 和节点间，位于相同节点 | 12.6 | 13.8 | 14.23 | 14.2 | 16.4 | 15.8 |
     | Pod 和节点间，位于不同节点 | 3.02 | 1.5 7 | 8.24 | 9.2 | 9.15 | 9.09 |
     | Pod 和 Pod 间，位于同节点 | 15.3 | 10.2 | 10.33 | 10.27 | 22.2 | 14.1 |
     | Pod 和 Pod 间，位于不同节点 | 8.30 | 1.37 | 4.51 | 3.89 | 9.18 | 9.21 |
