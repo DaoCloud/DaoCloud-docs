@@ -30,15 +30,15 @@ In Global Management, the operation steps are as follows:
 
     ![ldap](../../images/ldap01.png)
 
-    | Field | Description | Example |
-    | ----- | ----------- | ------- |
+    | Field | Description |
+    | ----- | ----------- |
     | Vendor | Supports LDAP (Lightweight Directory Access Protocol) and AD (Active Directory) |
     | Identity Provider Name (UI display name) | Used to distinguish different identity providers |
     | Connection URL | The address and port number of the LDAP service, e.g., ldap://10.6.165.2:30061 |
-    | Bind DN | The DN of the LDAP administrator, which Keycloak will use to access the LDAP server | cn=admin,dc=daocloud,dc=com |
+    | Bind DN | The DN of the LDAP administrator, which Keycloak will use to access the LDAP server |
     | Bind credentials | The password of the LDAP administrator. This field can retrieve its value from a vault using the ${vault.ID} format. |
-    | Users DN | The full DN of the LDAP tree where your users are located. This DN is the parent of the LDAP users. For example, if the DN of a typical user is similar to “uid='john',ou=users,dc=example,dc=com”, it can be “ou=users,dc=example,dc=com”. | dc=daocloud,dc=io |
-    | User Object Classes | All values of the LDAP objectClass attribute for users in LDAP, separated by commas. For example: “inetOrgPerson,organizationalPerson”. New Keycloak users will be written to LDAP with all of these object classes, and existing LDAP user records will be found if they contain all of these object classes.|
+    | Users DN | The full DN of the LDAP tree where your users are located. This DN is the parent of the LDAP users. For example, if the DN of a typical user is similar to “uid='john',ou=users,dc=example,dc=com”, it can be “ou=users,dc=example,dc=com”. |
+    | User Object Classes | All values of the LDAP objectClass attribute for users in LDAP, separated by commas. For example: “inetOrgPerson,organizationalPerson”. New Keycloak users will be written to LDAP with all of these object classes, and existing LDAP user records will be found if they contain all of these object classes. |
     | Enable StartTLS | Encrypts the connection between DCE and LDAP when enabled |
     | Default Permissions | Users/groups have no permissions by default after synchronization |
     | First/Last name mapping | Corresponding First name and Last Name |
