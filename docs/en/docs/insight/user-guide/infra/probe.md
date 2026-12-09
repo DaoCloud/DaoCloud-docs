@@ -67,7 +67,7 @@ Click the probe name to view the monitoring status of each target in the probe t
 
 | Metric Name | Description |
 | -- | -- |
-| Current Status Response | Shows the probe target's current status (for example, UP), not its HTTP status code. See the HTTP Status Code panel for the HTTP response code. |
+| Current Status Response | Shows the probe target's current status (for example, UP). |
 | Ping Status | Indicates whether the probe request was successful. 1 indicates a successful probe request, and 0 indicates a failed probe request. |
 | IP Protocol | Indicates the IP protocol version used in the probe request. |
 | SSL Expiry | Represents the earliest expiration time of the SSL/TLS certificate. |
