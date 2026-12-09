@@ -35,11 +35,11 @@ preparews[prepare workspace] --> preparens[prepare namespace]
 judge -.unbound.->nstows[bind namespace to workspace] -->wsperm[manage workspace access]
 judge -.bound.->createns[Create a new namespace]
 
-click preparews "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_3"
-click preparens "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_4"
-click nstows "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_5"
-click wsperm "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_6"
-click createns "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_4"
+click preparews "#prepare-workspace"
+click preparens "#prepare-the-namespace"
+click nstows "#bind-the-namespace-to-the-workspace"
+click wsperm "#add-members-to-the-workspace-and-authorize"
+click createns "#prepare-the-namespace"
 ```
 
 !!! tip

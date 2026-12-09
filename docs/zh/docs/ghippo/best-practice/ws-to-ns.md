@@ -35,11 +35,11 @@ preparews[准备工作空间] --> preparens[准备命名空间]
 judge -.未绑定.->nstows[将命名空间绑定到工作空间] --> wsperm[管理工作空间访问权限]
 judge -.已绑定.->createns[创建新的命名空间]
 
-click preparews "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_3"
-click preparens "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_4"
-click nstows "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_5"
-click wsperm "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_6"
-click createns "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns/#_4"
+click preparews "#_3"
+click preparens "#_4"
+click nstows "#_5"
+click wsperm "#_6"
+click createns "#_4"
 ```
 
 !!! tip
