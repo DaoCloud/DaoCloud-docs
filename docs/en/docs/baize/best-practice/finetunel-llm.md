@@ -164,7 +164,7 @@ ensuring consistency with the JupyterLab Kernel for subsequent code execution.
 ### Preprocess Data
 
 First, preprocess the `AdvertiseGen` dataset, standardizing the data to meet the
-`Lora` pre-training format requirements. Save the processed data to the `AdvertiseGen_fix` folder.
+`LoRA` fine-tuning format requirements. Save the processed data to the `AdvertiseGen_fix` folder.
 
 ```python
 import json
@@ -194,7 +194,7 @@ def convert_adgen(data_dir: Union[str, Path], save_dir: Union[str, Path]):
     save_dir = _resolve_path(save_dir)
 
     train_file = data_dir / 'train.json'
-    if train_file is_file():
+    if train_file.is_file():
         out_file = save_dir / train_file.relative_to(data_dir)
         _convert(train_file, out_file)
 
@@ -220,7 +220,7 @@ Key parameters to focus on include:
 
 <!-- ![Key parameters](./images/fine-tunel-chatglm3-15.png) -->
 
-Open a new terminal window and use the following command for local fine-tuning testing.
+In a new Notebook cell, run the following command for local fine-tuning testing.
 Ensure that the parameter configurations and paths are correct:
 
 ```bash
@@ -258,7 +258,7 @@ you can submit the fine-tuning task to the AI Lab for large-scale training and f
 
 <!-- ![Job list](./images/fine-tunel-chatglm3-18.png) -->
 
-Use `Pytorch` to create a fine-tuning task. Select the resources of the cluster you need to use
+Use `PyTorch` to create a fine-tuning task. Select the resources of the cluster you need to use
 based on your actual situation. Ensure to meet the resource requirements mentioned earlier.
 
 <!-- ![Job resource configuration](./images/fine-tunel-chatglm3-19.png) -->
