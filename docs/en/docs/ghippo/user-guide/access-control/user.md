@@ -1,6 +1,6 @@
 # User
 
-A user refers to a user created by the platform administrator Admin or the access control administrator IAM Owner on the __Global Management__ -> __Access Control__ -> __Users__ page, or a user connected through LDAP / OIDC .
+A user refers to a user created by the platform administrator Admin or the access control administrator IAM Owner on the __Global Management__ -> __Access Control__ -> __Users__ page, or a user connected through LDAP / OIDC.
 The username represents the account, and the user logs in to the DaoCloud Enterprise platform through the username and password.
 
 Having a user account is a prerequisite for users to access the platform. The newly created user does not have any permissions by default. For example, you need to assign corresponding role permissions to users, such as granting administrator permissions to submodules in __User List__ or __User Details__ .
@@ -11,7 +11,7 @@ This page introduces operations such as creating, authorizing, disabling, enabli
 
 ## Create user
 
-Prerequisite: You have the platform administrator Admin permission or the access control administrator IAM Admin permission.
+Prerequisite: You have the platform administrator Admin permission or the access control administrator IAM Owner permission.
 
 1. The administrator enters __Access Control__ , selects __Users__ , enters the user list, and clicks __Create User__ on the upper right.
 
