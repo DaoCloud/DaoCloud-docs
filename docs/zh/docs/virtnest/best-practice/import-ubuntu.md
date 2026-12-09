@@ -198,21 +198,22 @@ spec:
 
 ## 进入 VNC 检查是否成功运行
 
-1. 修改虚拟机的网络配置
-
 1. 查看当前网络
 
-    在实际导入完成时，如下图所示的配置已经完成。然而，需要注意的是，enp1s0接口并没有包含inet字段，因此无法连接到外部网络。
+    导入完成后，通过 `ip a` 查看网卡及其 IP 地址。下图中，`enp1s0` 已显示 IPv4 地址 `10.0.2.2/24`。
+    如果网卡没有 IPv4 地址，或导入后的网卡名称与现有配置不一致，请检查并按需调整网络配置。
     
     ![查看网络配置](../images/import-ubuntu04.png)
 
 1. 配置 netplan
 
-    在上图所示的配置中，将 ethernets 中的对象更改为 enp1s0，并使用 DHCP 获得 IP 地址。
+    如需调整，可检查 `/etc/netplan/00-installer-config.yaml` 中的 `ethernets` 配置，
+    确保网卡名称与 `ip a` 的输出一致。下图展示了使用 DHCP 获取 IPv4 地址的配置示例；
+    请根据实际网络环境选择合适的配置。
         
     ![配置 netplan](../images/import-ubuntu05.png)
 
-1. 将 netplan 配置应用到系统网络配置中
+1. 如果修改了 netplan 配置，将其应用到系统网络配置中
 
     ```sh
     sudo netplan apply
