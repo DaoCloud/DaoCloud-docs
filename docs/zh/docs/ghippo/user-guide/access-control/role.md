@@ -11,15 +11,16 @@ DCE 平台存在三种角色范围，能够灵活、有效地解决您在权限�
 ## 平台角色
 
 平台角色是粗粒度权限，对平台上所有相关资源具有相应权限。通过平台角色可以赋予用户对所有集群、所有工作空间等的增删改查权限，
-而不能具体到某一个集群或某一个工作空间。DCE 提供了 5 个预置的、用户可直接使用的平台角色：
+而不能具体到某一个集群或某一个工作空间。DCE 提供了 6 个预置的、用户可直接使用的平台角色：
 
 - Admin
 - Kpanda Owner
 - Workspace and Folder Owner
 - IAM Owner
 - Audit Owner
+- AILab Owner
 
-![5 个预置平台角色](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/ghippo/images/newrole01.png)
+![预置平台角色](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/ghippo/images/newrole01.png)
 
 同时，DCE 还支持用户创建自定义平台角色，可根据需要自定义角色内容。
 如创建一个平台角色，包含应用工作台的所有功能权限，由于应用工作台依赖于工作空间，
