@@ -38,7 +38,7 @@ spec:
 
 以上配置表示只有 `default-pool` 的 IP 池会通过该 L2Advertisement 资源宣告 ARP。
 
-- 前往自定义资源模块创建 L2Advertisement 资源:
+- 前往自定义资源模块创建 IPAddressPool 资源:
 
 ![metallb_ipaddresspool](../../images/metallb-ipaddresspool.png)
 
