@@ -1,20 +1,20 @@
 # 部署应用工作台可插拔组件
 
-应用工作台中的一些功能借助了开源组件的能力，从应用工作台 v0.21.0 版本开始，采取可插拔的设计模式，解藕了相关的功能组件，
+应用工作台中的一些功能借助了开源组件的能力，从应用工作台 v0.21.0 版本开始，采取可插拔的设计模式，解耦了相关的功能组件，
 所以在部署应用工作台时，您可以在安装器的 __manifest.yaml__ 文件中选择是否开启。如果安装时没有开启，您也可以通过下文指导进行启用。
 
 关于每个组件的对应的功能如下：
 
-|  组件   | 功能  |  备注 ｜
+|  组件   | 功能  |  备注 |
 |  ----  | ----  | ---- |
-| argo-cd  | 持续部署 | 安装时默认安装 ｜
+| argo-cd  | 持续部署 | 安装时默认安装 |
 | argo-rollouts  | 灰度发布 | 安装时默认不安装 |
 | vela-core  | OAM 应用 | 安装时默认不安装 |
 
 !!! note
 
     如果需要在安装 DCE 时开启或关闭应用工作台的相关组件，可以在部署时设置 __manifest.yaml__
-    中的 __enable__ 关键字来通过设置 true 或者 fasle 选择是否启用。
+    中的 __enable__ 关键字来通过设置 true 或者 false 选择是否启用。
 
 <a name="deploying-the-argo-cd-component"></a>
 
@@ -70,7 +70,7 @@
 
 对于 Addon 中的 argo-cd 组件，我们基于开源版本做了一些配置，主要更改如下：
 
-- 修改 helm template 中的 image 改为 `registry:repository:tag` 的三段式结构，可以通过 global.imageRegistry 来设置全局的仓库地址
+- 修改 helm template 中的 image 改为 `registry/repository:tag` 的三段式结构，可以通过 global.imageRegistry 来设置全局的仓库地址
 - 修改了 argo-cd 的下面两个 configmap，用以鉴权，这部分直接安装 addon 中的 argo-cd 即可，不需要手动操作
 
 ```shell
@@ -85,8 +85,13 @@ data:
 kind: ConfigMap
 metadata:
   name: argocd-cm
+```
 
+```shell
 [root@demo-dev-master1 ~]# kubectl get cm -n argocd argocd-rbac-cm -o yaml
+```
+
+```yaml
 apiVersion: v1
 data:
   policy.csv: |
@@ -164,14 +169,14 @@ metadata:
     **参数说明：**
 
     - 名称：按需要填，建议填写 __argo-rollouts__
-    - 版本：默认选择为 __2.32.0__，addon 仓库目前仅有该版本
+    - 版本：从 addon 仓库中选择与应用工作台版本兼容的版本，图中以 __2.32.2__ 为例。组件版本信息请参阅[技术架构](intro/tech-overview.md)
     - 命名空间：建议填写 __argo-rollouts__
 
     **开启 contour**
 
     应用工作台在新版本 v0.24.0 支持了基于 contour 的流量控制的灰度发布策略，如果需要使用该能力，需要执行如下事项：
 
-    - 定义 `value.yaml` 中的 `initContainers` 字段下的参数：
+    - 定义 `values.yaml` 中的 `initContainers` 字段下的参数：
 
         ```yaml
         argo-rollouts:
