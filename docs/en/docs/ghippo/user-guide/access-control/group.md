@@ -58,7 +58,7 @@ Prerequisite: The group already exists.
 
 Note: Deleting a group will not delete the users in the group, but the users in the group will no longer be able to inherit the permissions of the group
 
-1. The administrator enters __Access Control__ , selects __group__ to enter the group list, and on the right side of a group, click __┇__ -> __Delete__ .
+1. The administrator enters __Access Control__ , selects __Groups__ to enter the group list, and on the right side of a group, click __┇__ -> __Delete__ .
 
     ![delete](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/ghippo/images/deletegroup01.png)
 

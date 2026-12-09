@@ -62,7 +62,7 @@
 
     ![删除按钮](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deletegroup01.png)
 
-2. 点击 __移除__ 删除用户组。
+2. 点击 __删除__ 删除用户组。
 
     ![确认删除](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deletegroup02.png)
 
