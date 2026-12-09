@@ -15,10 +15,10 @@ Lobe Chat offers multiple deployment and installation methods.
 This document uses Docker as an example to explain how to use Hydra’s model services.
 
 ```bash
-# Lobe Chat supports configuring API Key and API Host directly at deployment
-$ docker run -d -p 3210:3210 \
-    -e OPENAI_API_KEY=sk-xxxx \  # Enter your API Key
-    -e OPENAI_PROXY_URL=https://chat.d.run/v1 \  # Enter your API Host
+# Replace the API Key with your own and set the API Host for your service type
+docker run -d -p 3210:3210 \
+    -e OPENAI_API_KEY=sk-xxxx \
+    -e OPENAI_PROXY_URL=https://chat.d.run/v1 \
     -e ENABLED_OLLAMA=0 \
     -e ACCESS_CODE=drun \
     --name lobe-chat \
@@ -33,11 +33,13 @@ Lobe Chat also supports adding model provider configurations after deployment.
 
 Add your API Key and API Host obtained from Hydra.
 
+The OpenAI configuration addresses below have been checked against Lobe Chat v1.51.0; for other versions, refer to their documentation.
+
 * **API Key:** Enter your API Key
 * **API Host:**
 
-    * For MaaS, use `https://chat.d.run`
-    * For independently deployed model services, check model instance details, usually `https://<region>.d.run`
+    * For MaaS, use `https://chat.d.run/v1`
+    * For independently deployed model services, check model instance details, usually `https://<region>.d.run/v1`
 
 * Configure custom model, e.g., `public/deepseek-r1`
 

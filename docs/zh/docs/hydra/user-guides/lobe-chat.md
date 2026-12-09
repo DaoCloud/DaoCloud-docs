@@ -16,10 +16,10 @@ Lobe Chat 提供了多种部署安装方式。
 本文以 Docker 为例，主要介绍如何使用 Hydra 的模型服务。
 
 ```bash
-# lobechat 支持在部署时直接配置 API Key 和 API Host
-$ docker run -d -p 3210:3210 \
-    -e OPENAI_API_KEY=sk-xxxx \  # 输入您的 API Key
-    -e OPENAI_PROXY_URL=https://chat.d.run/v1 \  # 输入您的 API Host
+# 将 API Key 替换为您的 API Key，API Host 根据服务类型设置
+docker run -d -p 3210:3210 \
+    -e OPENAI_API_KEY=sk-xxxx \
+    -e OPENAI_PROXY_URL=https://chat.d.run/v1 \
     -e ENABLED_OLLAMA=0 \
     -e ACCESS_CODE=drun \
     --name lobe-chat \
@@ -34,10 +34,12 @@ Lobe Chat 也支持在部署后，用户自行去添加模型服务商配置。
 
 添加您从 Hydra 获取的 API Key 和 API Host。
 
+以下 OpenAI 配置地址已按 Lobe Chat v1.51.0 的行为核对；其他版本请参考对应版本的文档。
+
 - API Key：输入您的 API Key
 - API Host：
-    - MaaS 输入使用 `https://chat.d.run`
-    - 独立部署的模型服务，查看模型实例详情，一般是 `https://<region>.d.run`
+    - MaaS 输入使用 `https://chat.d.run/v1`
+    - 独立部署的模型服务，查看模型实例详情，一般是 `https://<region>.d.run/v1`
 - 配置自定义模型：如 `public/deepseek-r1`
 
 ## Lobe Chat 使用演示
