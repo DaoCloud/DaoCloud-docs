@@ -7,7 +7,8 @@ alert notifications may deviate.
 
 ## Parameter Configuration
 
-In the Alertmanager configuration, set the following parameters:
+The following is a timing-only configuration example. The receiver has no notification integration, so this configuration
+does not send notifications as written. Add an integration to the receiver before using it.
 
 ```yaml
 route:  
