@@ -684,6 +684,7 @@ nav:
               - 经营价值: drun/crane/user-guide/business-value.md
               - 财务运营: drun/crane/user-guide/finops.md
               - 生产运营: drun/crane/user-guide/production-operations.md
+              - 模拟数据: drun/crane/user-guide/datafaker.md
               - 风险防护: drun/crane/user-guide/security-protection.md
               - Release Notes: drun/crane/intro/release-notes.md
           - Copilot 智能工作台:

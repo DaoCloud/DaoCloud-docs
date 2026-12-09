@@ -631,6 +631,7 @@ nav:
               - Business Value: tf/crane/user-guide/business-value.md
               - Financial Operations: tf/crane/user-guide/finops.md
               - Production Operations: tf/crane/user-guide/production-operations.md
+              - Simulated Data: tf/crane/user-guide/datafaker.md
               - Security Protection: tf/crane/user-guide/security-protection.md
               - Release Notes: tf/crane/intro/release-notes.md
           - Copilot Workbench:

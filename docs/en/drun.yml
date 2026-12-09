@@ -682,6 +682,7 @@ nav:
               - Business Value: drun/crane/user-guide/business-value.md
               - Financial Operations: drun/crane/user-guide/finops.md
               - Production Operations: drun/crane/user-guide/production-operations.md
+              - Simulated Data: drun/crane/user-guide/datafaker.md
               - Security Protection: drun/crane/user-guide/security-protection.md
               - Release Notes: drun/crane/intro/release-notes.md
           - Copilot Workbench:
