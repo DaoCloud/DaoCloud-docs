@@ -16,7 +16,7 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 1. 登录源端节点，执行备份操作：
 
-    ````shell
+    ```shell
     # 进入源端 Pod
     kubectl exec -it [Pod 名称] -- /bin/bash
     # 锁表，防止数据出现不一致情况
@@ -31,18 +31,18 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
     kubectl cp [源 Pod 名称]:/path/to/backup.sql /path/on/local/computer/backup.sql
     # 将备份文件复制到目标节点。
     scp backup.sql [用户名]@[目标节点地址]:[存放路径]
-    ````
+    ```
 
 2. 登录目标端节点，执行恢复操作：
 
-    ````shell
+    ```shell
     # 将备份文件从所在节点复制到目标端 Pod 上。
     kubectl cp backup.sql [目标端 Pod 名称]:[存放路径] -n [命名空间]
     # 进入目标端 Pod
     kubectl exec -it [目标端 Pod 名称] -n [命名空间] -- /bin/bash
     # 进入目标端 pod，执行数据恢复命令
     shell> mysql -u [用户名] -p [数据库名称] < backup.sql
-    ````
+    ```
 
 ## 增量数据同步
 
@@ -52,11 +52,11 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 1. 进入中间件的参数配置页面，确定以下配置参数：
 
-    ````configuration
+    ```configuration
     server-id = <实例的唯一标识符> #源实例与目标实例的 ID 必须不同
     log-bin = <二进制日志文件的路径和名称>
     binlog-format = Mixed
-    ````
+    ```
 
     其中 __server-id__ 未在参数配置页面提供，修改方法如下：
 
@@ -73,9 +73,9 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 	进入 mysql 服务的控制台，执行以下创建命令。该用户专用于集群间数据同步，出于安全性考虑，建议创建该用户。
 
-    ````mysql
+    ```mysql
     mysql> grant replication slave, replication client on *.* to 'rep'@'%' identified by '123456ab';
-    ````
+    ```
 
     参数解释：
 
@@ -101,9 +101,9 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 1. 确保目标端的 server-id 与源端不同，如需配置可参考源端配制方法。
 
-    ````mysql
+    ```mysql
     server-id = <目标端集群的唯一标识符>
-    ````
+    ```
 
     !!! note
 
@@ -111,7 +111,7 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 2. 在目标端的 mysql 命令行中配置源端信息：
 
-    ````mysql
+    ```mysql
     mysql> CHANGE MASTER TO
              MASTER_HOST = '<源集群的 Nodeport 服务 IP 地址>',
              MASTER_PORT = <源集群的 Nodeport 节点端口>,
@@ -120,19 +120,19 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
              MASTER_LOG_FILE = '<源集群的 File 值>', # 源端操作中记录的 File 值
              MASTER_LOG_POS = <源集群的 Position 值>, # 源端操作中记录的 Position 值
              MASTER_RETRY_COUNT = <重试连接的次数>;  # 0 为无限制
-    ````
+    ```
 
     其中 File 与 Position 字段可在源端的控制台查看，查看命令如下：
 
-    ````mysql
+    ```mysql
     mysql> SHOW MASTER STATUS;
-    ````
+    ```
 
     ![sync](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/mysql/images/sync04.png)
 
     样例：
 
-    ````mysql
+    ```mysql
     mysql> CHANGE MASTER TO
              MASTER_HOST = '172.30.120.202',
              MASTER_PORT = 32470,
@@ -141,19 +141,19 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
              MASTER_LOG_FILE = 'mysql-bin.000003',
              MASTER_LOG_POS = 2595935,
              MASTER_RETRY_COUNT = 0;
-    ````
+    ```
 
 3. 启动同步，启动后将自动持续执行两实例间的数据同步；
 
-    ````mysql
+    ```mysql
     mysql> start slave;
-    ````
+    ```
 
 4. 状态检测，重点关注以下两项，状态为 __Yes__ ，表示复制功能已开始运行。
 
-    ````mysql
+    ```mysql
     mysql> SHOW SLAVE STATUS\G
-    ````
+    ```
 
     ![sync](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/mysql/images/sync05.png)
 
@@ -167,13 +167,13 @@ MySQL 自带的复制能力提供了主从、多从、多主、级联等多种�
 
 当源端出现故障后，目标端转换角色对外提供服务，需要首先解除主从同步关系。操作如下
 
-````mysql
+```mysql
 # 如需解除主从关系，首先需要停止从节点角色
 mysql> stop slave; 
 mysql> reset slave all;
 # 重启目标端的数据库服务
 mysql> service mysql restart
-````
+```
 
 重启后，目标端实例将恢复独立运行。
 
