@@ -870,6 +870,7 @@ nav:
                   - Service Topology: insight/user-guide/trace/topology.md
                   - Service: insight/user-guide/trace/service.md
                   - Trace Query: insight/user-guide/trace/trace.md
+                  - Slow SQL Analysis (Beta): insight/user-guide/data-query/slow-sql.md
               - Alert Center:
                   - insight/user-guide/alert-center/index.md
                   - Alert Rules: insight/user-guide/alert-center/alert-policy.md

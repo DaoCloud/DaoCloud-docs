@@ -873,6 +873,7 @@ nav:
                   - 服务拓扑: insight/user-guide/trace/topology.md
                   - 服务: insight/user-guide/trace/service.md
                   - 调用链: insight/user-guide/trace/trace.md
+                  - 慢 SQL 分析（Beta）: insight/user-guide/data-query/slow-sql.md
               - 告警:
                   - insight/user-guide/alert-center/index.md
                   - 告警策略: insight/user-guide/alert-center/alert-policy.md
