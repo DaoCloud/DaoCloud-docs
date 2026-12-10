@@ -134,7 +134,13 @@ Token 工厂是 DaoCloud 面向 AI 智算场景打造的一体化平台，围绕
 依托 Token 工厂管家与统一运营体系，完成资源、生产、成本、供需的全局管控，面向终端用户、管理员、运营者、运维者提供能力，
 推动智算中心业务定位从 "提供算力" 升级为 "生产和运营 Token"。
 
-![d.run Token 工厂效能平台全景图](images/tf-modules.svg)
+=== "模块化 Token 工厂"
+
+    ![模块化 Token 工厂](./images/5-cake.png)
+
+=== "Token 工厂全景图"
+
+    ![d.run Token 工厂效能平台全景图](images/tf-modules.svg)
 
 ## 客户成功故事
 
