@@ -117,23 +117,25 @@ metadata:
 
     ![vela01](./images/vela01.png)
 
+    截图仅供界面参考，安装参数请以以下说明为准。
+
     参数说明：
 
     - 名称：请填写 __kubevela__
-    - 版本：默认选择为 __1.7.7__，addon 仓库目前仅有该版本
+    - 版本：从 addon 仓库中选择与应用工作台版本兼容的版本，参阅[技术架构](intro/tech-overview.md)中的版本信息
     - 命名空间：请选择 __vela-system__
 
     !!! note
 
         - 其余参数均使用默认值即可。
-        - 注意：__applicationRevisionLimit__ 这个参数表示 OAM 应用版本的数量限制，默认是 10，可根据选择是否更改。
+        - __applicationRevisionLimit__ 表示 OAM 应用版本的数量限制，可按需调整。
 
 4. 点击右下角确定按钮即可完成安装。可以查看 __vela-system__ 命名空间下的相关的负载是否均处于 __运行中__ 状态判断。
 
 5. 确认上述的负载成功部署后，在当前集群详情左侧菜单栏的 __配置项与密钥__ -> __配置项__，切换到 __amamba-system__ 命名空间下，
    搜索 __amamba-config__，点击 __编辑 YAML__。
 
-6. 在 __data->amamba-config.yaml__ 中添加如下参数：
+6. 在 __data->amamba-config.yaml__ 中设置以下参数；如果已有 `generic` 或 `kubevela` 字段，请在现有字段中修改或添加，避免重复：
 
     ```yaml
     generic:
@@ -141,11 +143,13 @@ metadata:
         namespace: vela-system # (1)!
     ```
 
-    1. kubevela 实际安装的命名空间
+    1. kubevela 实际安装的命名空间，必须与步骤 3 中选择的命名空间一致。
 
     ![vela02](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/amamba/images/vela02.png)
 
-7. 修改完成后，在当前集群详情左侧菜单栏的 __工作负载__ -> __容器__ ，分别搜索 __amamba-apiserver__ 、
+    截图中的 `kubevela-system` 仅为示例；按照本文步骤安装时，请填写 `vela-system`。
+
+7. 修改完成后，在当前集群详情左侧菜单栏的 __工作负载__ -> __容器组__ ，分别搜索 __amamba-apiserver__ 、
    __amamba-syncer__ ，并依次进行重启。
 
 8. 重启成功后，即可前往 __应用工作台__ 模块使用 OAM 应用能力。
