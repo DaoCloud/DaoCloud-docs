@@ -136,7 +136,7 @@ Token 工厂是 DaoCloud 面向 AI 智算场景打造的一体化平台，围绕
 
 === "模块化 Token 工厂"
 
-    ![模块化 Token 工厂](./images/5-cake.png)
+    ![模块化 Token 工厂](./images/5-cake.svg)
 
 === "Token 工厂全景图"
 

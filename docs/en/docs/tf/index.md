@@ -130,7 +130,13 @@ d.run Token Factory is an integrated platform built by DaoCloud for AI intellige
 
 As a high-efficiency AI Token production and management system built for intelligent computing centers, Token Factory helps traditional computing centers upgrade to an efficient, profitable Token production and operations model. The platform uniformly manages NVIDIA and domestic heterogeneous computing power, relying on intelligent scheduling and inference optimization to transform distributed GPU resources into low-cost, highly stable, tradable standardized token services. Through the Token Factory manager and unified operations system, it achieves global management of resources, production, costs, and supply-demand, providing capabilities to end users, administrators, operators, and O&M personnel, and driving the intelligent computing center's business positioning to upgrade from "providing compute power" to "producing and operating tokens."
 
-![The d.run Token Factory at a glance](images/tf-modules.svg)
+=== "Modular Token Factory"
+
+    ![The modular Token Factory](./images/5-cake.svg)
+
+=== "Token Factory overview"
+
+    ![The d.run Token Factory at a glance](images/tf-modules.svg)
 
 ## Customer success stories
 
