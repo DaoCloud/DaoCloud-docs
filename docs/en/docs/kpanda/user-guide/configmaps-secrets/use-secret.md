@@ -49,7 +49,7 @@ metadata:
    name: secret-env-pod
 spec:
    containers:
-   -name: mycontainer
+   - name: mycontainer
      image: redis
      env:
        - name: SECRET_USERNAME
@@ -97,7 +97,7 @@ metadata:
    name: mypod
 spec:
    containers:
-   -name: mypod
+   - name: mypod
      image: redis
      volumeMounts:
      - name: foo

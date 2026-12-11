@@ -1,6 +1,6 @@
 ---
 MTPE: windsonsea
-date: 2025-03-18
+date: 2026-12-11
 ---
 
 # Container Management Release Notes
@@ -9,6 +9,45 @@ This page provides the Release Notes for container management to help you
 understand the evolution path and feature changes from release to release.
 
 *[kpanda]: Internal development codename for DaoCloud container management
+
+## 2026-11-30
+
+### v0.52.0
+
+- **Added** a cluster GPU resource overview and a GPU card list showing the Pods running on each card, with support for Ascend and NVIDIA HAMi.
+- **Added** support for viewing logs from the previous container instance.
+- **Added** external access addresses to the Ingress list.
+- **Added** CloudShell session extensions of 1, 3, or 6 hours and a display of the remaining time.
+- **Added** APIs to query GPU vendors and models in a cluster and query GPU configurations across clusters with `ListClusterGPUSetting`.
+- **Added** the `Ascend-NPU` full-card type using the unified Ascend resource name `huawei.com/npu`, supporting models such as Ascend 950DT.
+- **Added** Helm chart publication in OCI format, available at `oci://release.daocloud.io/kpanda/charts/kpanda`.
+- **Fixed** missing GPU metrics in resource usage for Ascend 910B and Ascend 950DT nodes. GPU and GPU memory utilization now use `kpanda_gpu_device_*` metrics and require Insight Agent v1.46.0 or later.
+- **Fixed** an issue where the user list was not filtered by the current cluster and namespace when a folder administrator granted namespace permissions.
+- **Fixed** the `spec.chart: Required value` error when uninstalling Helm applications without a HelmApp, such as applications deployed directly using the Helm CLI or installer.
+- **Fixed** an issue where cross-cluster IngressClass queries returned no results when ingress-nginx in a subcluster was configured with `--watch-namespace`.
+- **Fixed** incorrect ranges and units for computing power and memory in the `MLU-VGPU` and Iluvatar vGPU types.
+- **Fixed** node memory allocation rates being multiplied by ten when Insight was not installed or relevant metrics were missing.
+- **Fixed** navigation to workload details.
+- **Upgraded** Clusterpedia to v0.9.1 and busybox in the chart's Redis initialization container to v1.38.0.
+- **Upgraded** nvidia-vgpu (HAMi community edition) to v2.11.0, nvidia-vgpu-commercial (HAMi enterprise edition) to v2.11.0-r0, and gpu-operator to v26.3.3.
+
+## 2026-10-30
+
+### v0.51.0
+
+- **Added** GPU configuration support for Iluvatar BI-V150 vGPU (`Iluvatar-vgpu-bi-v150`) and the full-card type `Iluvatar-gpu-com` reported by newer device plugins.
+- **Added** GPU configuration support for Ascend 910C full cards (`Ascend-910C`) and vNPU partitioning (`Ascend-910C-VNPU`).
+- **Added** the `node.kpanda.io/gpu-product` node label to record the GPU model.
+- **Added** optional automatic Argo CD cluster registration, disabled by default. When enabled, it synchronizes managed, newly created, and newly integrated subclusters and keeps their access addresses and short-lived credentials up to date.
+- **Added** the `previous_logs` CloudShell API type for retrieving logs from a container's previously terminated instance.
+- **Added** the `openssl` command-line tool to the `kpanda-shell` image.
+- **Improved** Helm repository creation to validate connectivity first and reject the repository if validation fails.
+- **Improved** `CreateResource` error messages to include the resource's namespace.
+- **Fixed** an issue where a Helm repository created with an OCI-prefixed address appeared running despite a validation failure. A single repository failure no longer interrupts a full OCI Registry scan.
+- **Fixed** installation or upgrade with Helm v3.9 failing when the Clusterpedia external database DSN was a string.
+- **Fixed** the allocated Pod count in node details including completed (`Succeeded` or `Failed`) Pods.
+- **Fixed** an `Unauthenticated` response when in-cluster components such as AI Lab called the GPU device list API.
+- **Fixed** a critical vulnerability in the `kpanda-shell` image by upgrading its base image to `cloudtty/cloudshell:v0.8.10`.
 
 ## 2026-08-30
 
@@ -25,8 +64,8 @@ understand the evolution path and feature changes from release to release.
 - **Added** support for Alibaba PPU heterogeneous GPU cards.
 - **Added** upgrade of the HAMi community edition to v2.9.0.
 - **Added** support for connecting etcd backup to HTTPS object storage.
-- **Improved** added GPU usage and memory usage columns to the namespace list page.
-- **Improved** specified GPU cards require insight-agent to be installed.
+- **Improved** the namespace list page by adding GPU usage and memory usage columns.
+- **Improved** handling of specified GPU cards, which require insight-agent to be installed.
 - **Improved** the node check timeout.
 
 ## 2026-06-30
@@ -114,12 +153,12 @@ understand the evolution path and feature changes from release to release.
 - **Added** support for cluster-specific `resolv.conf`.  
 - **Added** support for configuring and displaying `nodeSelector` in workloads.  
 - **Improved** automatic retry time for Helm installation.  
-- **Improved** Dce5.0 interface data refresh to prevent stale data.  
+- **Improved** DCE 5.0 interface data refresh to prevent stale data.
 - **Fixed** an issue where Helm installation was blocked by Baize kueue webhook.  
 - **Fixed** an issue where KPanda nodes could not switch GPU mode after GPU training tasks completed.  
 - **Fixed** GPU Operator v24.6.0+1 installation failure when deploying with installer.  
 - **Fixed** an issue where users with `wsadmin`/`wsedit` permissions could not configure container security policies in namespaces.  
-- **Fixed** Helm application installation failure could not be updated.  
+- **Fixed** an issue where a Helm application could not be updated after installation failed.
 - **Fixed** Helm repository information loss during installation or failure.  
 - **Fixed** delayed status display after Helm application uninstall.  
 - **Fixed** CloudShell permission leakage issue.  
@@ -166,7 +205,7 @@ understand the evolution path and feature changes from release to release.
 
 ### v0.36.0
 
-- **Added** a packaged addon for Muxi `metax-exporter`, used to collect Muxi GPU device metrics in the cluster environment, with graphical visualization available in the observability module after installation.
+- **Added** a packaged addon for Muxi `metax-exporter`, used to collect Muxi GPU device metrics in the cluster environment, with graphical visualization available in Insight after installation.
 - **Added** a packaged addon for Muxi `metax-extensions`, providing the `gpu-device` and `gpu-label` components to enable essential resource registration and allocation capabilities for containers using Muxi GPUs.
 - **Added** a packaged addon for Muxi `metax-operator`, which includes all components, further cloud-native optimized beyond `metax-extensions` to reduce cluster resource burden and simplify operations.
 - **Fixed** an issue with the display of the snapshot creation button in the PVC list.
@@ -234,7 +273,7 @@ understand the evolution path and feature changes from release to release.
 - **Improved** the text prompt for available GPU computing power in full GPU card mode
 - **Fixed** an issue where the bound workspace was not displayed after binding a namespace, requiring a manual page refresh
 - **Improved** compatibility with PVs where volumeMode is set to block
-- **Improved** cleaned up intermediate images after merging Addon image architectures
+- **Improved** cleanup of intermediate images after merging Addon image architectures
 
 #### Fixes
 
@@ -333,16 +372,16 @@ understand the evolution path and feature changes from release to release.
 #### Features
 
 - **Added** support for installing Koordinator plugins via Addon, completing online and offline mixed scheduling.
-- **Added** UI supports 7-day or custom date options when generating kubeconfig.
-- **Added** Helm charts support viewing Helm content and generated orchestration files on the interface.
+- **Added** support for selecting 7 days or a custom date when generating kubeconfig.
+- **Added** support for viewing Helm chart content and generated orchestration files in the interface.
 - **Added** offline gpu-operator default operating system support for CentOS 7, Ubuntu 22.04, Ubuntu 20.04.
 - **Added** support for Ascend NPU virtualization in document format.
-- **Added** NPU monitoring dashboard supports switching between Chinese and English.
-- **Added** gpu-operator supports enabling RDMA.
+- **Added** support for switching between Chinese and English in the NPU monitoring dashboard.
+- **Added** support for enabling RDMA in gpu-operator.
 
 #### Improvements
 
-- **Improved** added domain name field to Ingress list.
+- **Improved** the Ingress list by adding a domain name field.
 - **Improved** support for "Cluster Vendor" name in global service clusters (Daocloud Kubean).
 - **Improved** Kpanda performance.
 - **Fixed** an issue where certificates generated by kpanda's `GetClusterAdminKubeConfig`
@@ -379,7 +418,7 @@ understand the evolution path and feature changes from release to release.
 #### Features
 
 - **Added** support for K3s as a Kubernetes distribution for connected clusters.
-- **Added** GPU status monitoring, viewable on the observability platform via XDI metrics.
+- **Added** GPU status monitoring, viewable in Insight via XDI metrics.
 - **Added** support for GPU scheduling Spread (cluster level).
 - **Added** support for GPU scheduling Binpack (cluster level).
 - **Added** support for GPU node scheduling Spread (cluster level).
@@ -511,9 +550,9 @@ understand the evolution path and feature changes from release to release.
 
 #### Features
 
-- **Added** cloudtty provides SSH proxy functionality
+- **Added** SSH proxy functionality to cloudtty
 - **Added** support for connecting to master nodes
-- **Added** application backup plans can now be created via YAML
+- **Added** support for creating application backup plans via YAML
 - **Added** capability to select backup objects based on resource type for application backup
 - **Added** support for deleting cluster inspection templates
 - **Added** deployment of NPU monitoring panel through npu-exportor
@@ -747,10 +786,10 @@ understand the evolution path and feature changes from release to release.
 
 #### Features
 
-- **Added** helm app interface supports viewing Helm operation logs.
+- **Added** support for viewing Helm operation logs in the Helm app interface.
 - **Added** workload clusters support heterogeneous node integration.
 - **Added** batch import of nodes supported for cluster creation.
-- **Added** container storage supports creating NFS-type data volumes.
+- **Added** support for creating NFS-type data volumes in container storage.
 - **Added** support for vGPU, with automatic detection of node CPUs and support
   for adding negative CPU quota in workload configuration.
 
@@ -799,7 +838,7 @@ understand the evolution path and feature changes from release to release.
   creating a cluster in an offline environment.
 - **Fixed** an issue where upgrading a cluster with version 1.26 or above failed due to changes
   in the Kubernetes container registry.
-- **Fixed** an issues related to namespace-level users not being able to use StorageClasses to create PVs.
+- **Fixed** an issue where namespace-level users could not use StorageClasses to create PVs.
 - **Fixed** an issue where specifying a namespace when creating a route did not take effect.
 - **Fixed** an issue where the date returned incorrectly after upgrading the cluster.
 
@@ -859,7 +898,7 @@ understand the evolution path and feature changes from release to release.
 #### Fixes
 
 - **Fixed** helm app configuration missing issue
-- **Fixed** an issues with creation failure due to ns inconsistency while creating multiple types of resources using yaml
+- **Fixed** a creation failure caused by inconsistent namespaces when creating multiple types of resources using YAML
 - **Fixed** the failure to select Docker 19.03 runtime using Kirin operating system
 - **Fixed** incorrect translation of English interface
 
@@ -927,7 +966,7 @@ understand the evolution path and feature changes from release to release.
 - **Fixed** DNS configuration issue forcing users to fill in upstream DNS while creating a cluster.
 - **Fixed** Workload version records sorted out of order.
 - **Fixed** Kubean upgrade via Helm not working.
-- **Fixed** Last exception promptmissing while creating a cluster.
+- **Fixed** a missing last-exception prompt when creating a cluster.
 - **Fixed** an issue that the workload status is displayed incorrectly or cannot be refreshed in some cases.
 - **Fixed** an issue of missing prompt for Workspace deletion.
 - **Fixed** an issue of incorrect display of resource utilization information in some cases.
@@ -966,7 +1005,7 @@ understand the evolution path and feature changes from release to release.
 
 #### Fixes
 
-- **Fixed** an issues with not being able to add new nodes with a password.
+- **Fixed** an issue where new nodes could not be added with a password.
 - **Fixed** Error in obtaining the cluster kubeconfig accessed in Token mode.
 - **Fixed** Cannot get full users and groups when granting permissions.
 - **Fixed** an issue unbinding the workspace original permissions when the Bindingsync component is abnormal.
@@ -980,11 +1019,11 @@ understand the evolution path and feature changes from release to release.
 
 #### Features
 
-- **Added** Replicatsets productization:
-    - Replicatsets can be managed using the WEB terminal (CloudTTY).
-    - Support for viewing Replicatsets monitoring, logs, Yaml, events, and containers.
-    - Support for viewing Replicatsets details.
-    - Linkage **Workbench**, the lifecycle of Replicatsets is managed by grayscale publishing.
+- **Added** ReplicaSet support:
+    - ReplicaSets can be managed using the web terminal (CloudTTY).
+    - Support for viewing ReplicaSet monitoring, logs, YAML, events, and containers.
+    - Support for viewing ReplicaSet details.
+    - Integration with **Workbench** to manage the ReplicaSet lifecycle through grayscale publishing.
 - **Added** Pod details page.
 - **Added** Namespace details page.
 - **Added** Use the WEB terminal to upload files to the container and download files from the Pod to the local.
@@ -1052,4 +1091,4 @@ understand the evolution path and feature changes from release to release.
 
 #### Fixes
 
-- **Fixed** an issues with selected namespaces being automatically converted to all namespaces on resource switch.
+- **Fixed** an issue where selected namespaces were automatically changed to all namespaces when switching resources.

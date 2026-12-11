@@ -29,7 +29,7 @@ Please perform the following steps to install the __velero__ plugin for your clu
 
     ![Find velero](../../images/backup1.png)
 
-2. Read the introduction of the __velero__ plugin, select the version and click the __Install__ button. This page will take __5.2.0__ version as an example to install, and it is recommended that you install __5.2.0__ and later versions.
+2. Read the introduction of the __velero__ plugin, select the version and click the __Install__ button. This page uses __v4.0.2__ as an example and recommends installing __v4.0.2__ or later.
 
     ![Install velero](../../images/backup2.png)
 
@@ -37,7 +37,7 @@ Please perform the following steps to install the __velero__ plugin for your clu
 
      - Name: Enter the plugin name, please note that the name can be up to 63 characters, can only contain lowercase letters, numbers and separators ("-"), and must start and end with lowercase letters or numbers, such as metrics-server-01.
      - Namespace: The namespace for plugin installation, which defaults to __velero__.
-     - Version: The version of the plugin, here we take __5.2.0__ version as an example.
+     - Version: The plugin version. This example uses __v4.0.2__.
      - Wait: An optional setting. When enabled, all associated resources must be ready before the application installation is marked as successful.
      - Deletion failed: An optional setting. Enabling it also enables Wait. If installation fails, the installation-related resources are removed.
      - Detailed Logs: An optional setting that enables detailed installation logs.
@@ -54,8 +54,8 @@ Please perform the following steps to install the __velero__ plugin for your clu
 
         - __Use secret__: Keep the default configuration __true__.
         - __Secret name__: Keep the default configuration __velero-s3-credential__.
-        - __SecretContents.aws_access_key_id = <modifiy>__: Configure the username for accessing object storage, replace __<modifiy>__ with the actual parameter.
-        - __SecretContents.aws_secret_access_key = <modifiy>__: Configure the password for accessing object storage, replace __<modifiy>__ with the actual parameter.
+        - `SecretContents.aws_access_key_id`: Configure the username for accessing object storage.
+        - `SecretContents.aws_secret_access_key`: Configure the password for accessing object storage.
 
     !!! note " __Use existing secret__ parameter example is as follows:"
 

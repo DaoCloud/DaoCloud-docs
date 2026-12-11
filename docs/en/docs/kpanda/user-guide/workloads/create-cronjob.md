@@ -61,14 +61,26 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
      When configuring container-related parameters, you must correctly fill in the container name and image parameters, otherwise you will not be able to proceed to the next step. After filling in the configuration with reference to the following requirements, click __OK__ .
 
+     - Container Type: Defaults to `Worker Container`. For init containers, see the [Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).
      - Container Name: Up to 63 characters, lowercase letters, numbers and separators ("-") are supported. Must start and end with a lowercase letter or number, eg nginx-01.
-     - Image: Enter the address or name of the image. When entering the image name, the image will be pulled from the official [DockerHub](https://hub.docker.com/) by default. After accessing the [container registry](../../../kangaroo/intro/index.md) module of DCE, you can click the right side to select the image ` to select the image.
+     - Image: Select an image from the list. Image names are pulled from [Docker Hub](https://hub.docker.com/) by default. With [Container Registry](../../../kangaroo/intro/index.md) integrated in DCE, click __Select Image__ to choose an image.
+     - Image Version: Select a version from the dropdown list.
      - Image Pull Policy: After checking __Always pull the image__ , the image will be pulled from the registry every time the workload restarts/upgrades. If it is not checked, only the local mirror will be pulled, and only when the mirror does not exist locally, it will be re-pulled from the container registry. For more details, refer to [Image Pull Policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy).
+     - Registry Secret: Optional. If the registry requires authentication, first [create a Secret](../configmaps-secrets/create-secret.md).
      - Privileged container: By default, the container cannot access any device on the host. After enabling the privileged container, the container can access all devices on the host and enjoy all the permissions of the running process on the host.
      - CPU/Memory Quota: Requested value (minimum resource to be used) and limit value (maximum resource allowed to be used) of CPU/Memory resource. Please configure resources for containers as needed to avoid resource waste and system failures caused by excessive container resources. The default value is shown in the figure.
-     - GPU Exclusive: Configure the GPU usage for the container, only positive integers are supported. The GPU quota setting supports setting exclusive use of the entire GPU card or part of the vGPU for the container. For example, for an 8-core GPU card, enter the number __8__ to let the container exclusively use the entire length of the card, and enter the number __1__ to configure a 1-core vGPU for the container.
+     - GPU Configuration: Configure GPU usage for the container using positive integers.
+         - Full-card mode: Specify the number of physical GPU cards. The container uses each card exclusively; the count cannot exceed the number of cards on a single node.
+         - Virtualization mode:
+             - Physical cards: Specify the number of physical cards, up to the number on a single node.
+             - GPU compute: Specify the percentage of computing power per physical card, up to 100%.
+             - GPU memory: Specify the amount of memory per physical card.
+             - Scheduling policy (Binpack/Spread): Schedule by GPU card and node. Binpack favors the same card on the same node; Spread favors different cards on different nodes. Combine the two dimensions as needed. Workload-level policies take precedence over conflicting cluster-level policies.
+             - Task priority: High-priority tasks receive GPU compute first; normal tasks reduce or suspend their use until the higher-priority tasks finish. This is useful for online and offline workload colocation.
+             - Model: Schedule the workload to a specified GPU model.
+         - MIG mode: Specify the partition profile and the number of partitions to use.
 
-         > Before setting exclusive GPU, the administrator needs to install the GPU card and driver plug-in on the cluster nodes in advance, and enable the GPU feature in [Cluster Settings](../clusterops/cluster-settings.md).
+     > Before configuring GPUs, an administrator must install [GPU Operator](../gpu/nvidia/install_nvidia_driver_of_operator.md) and, for vGPU mode, [nvidia-vgpu](../gpu/nvidia/vgpu/vgpu_addon.md), and enable the GPU feature in [Cluster Settings](../clusterops/cluster-settings.md).
 
 === "Lifecycle (optional)"
 

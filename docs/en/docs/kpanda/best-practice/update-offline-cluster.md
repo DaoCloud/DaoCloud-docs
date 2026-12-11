@@ -11,12 +11,12 @@ Date: 2024-10-25
 
 This guide is applicable to the following offline scenarios:
 
-- You can follow the operational guidelines to deploy the recommended Kubernetes version in a non-GUI environment created by the DCE platform.
+- You can deploy a Kubernetes version that is not recommended in the UI for clusters created on the DCE platform.
 - You can upgrade the Kubernetes version of worker clusters created using the DCE platform by generating incremental offline packages.
 
 The overall approach is as follows:
 
-1. Build the offline package on an integrated node.
+1. Build the offline package on an internet-connected node.
 2. Import the offline package to the bootstrap node.
 3. Update the Kubernetes version manifest for the [global service cluster](../user-guide/clusters/cluster-role.md#global-service-cluster).
 4. Use the DCE UI to create or upgrade the Kubernetes version of the worker cluster.
@@ -25,11 +25,11 @@ The overall approach is as follows:
 
     For a list of currently supported offline Kubernetes versions, refer to the [list of Kubernetes versions supported by Kubean](../../community/kubean.md#kubernetes-compatibility).
 
-## Building the Offline Package on an Integrated Node
+## Building the Offline Package on an Internet-Connected Node { #building-the-offline-package-on-an-integrated-node }
 
-Since the offline environment cannot connect to the internet, you need to prepare an **integrated node** in advance to build the incremental offline package and start Docker or Podman services on this node. Refer to [How to Install Docker?](../../blogs/2023/230315-install-on-linux.md)
+Since the offline environment cannot connect to the internet, prepare an **internet-connected node** to build the incremental offline package and start Docker or Podman on it. Refer to [How to Install Docker?](../../blogs/2023/230315-install-on-linux.md)
 
-1. Check the status of the Docker service on the integrated node.
+1. Check the status of the Docker service on the internet-connected node.
 
     ```bash
     ps aux | grep docker
@@ -43,7 +43,7 @@ Since the offline environment cannot connect to the internet, you need to prepar
     root     13024  0.0  0.0 112824   980 pts/0    S+   23:45   0:00 grep --color=auto docker
     ```
 
-2. Create a file named __manifest.yml__ in the __/root__ directory of the integrated node with the following command:
+2. Create a file named __manifest.yml__ in the __/root__ directory of the internet-connected node with the following command:
 
     ```bash
     vi manifest.yml
@@ -102,7 +102,7 @@ Since the offline environment cannot connect to the internet, you need to prepar
 
 ## Importing the Offline Package to the Bootstrap Node
 
-1. Copy the __/data__ files from the integrated node to the __/root__ directory of the bootstrap node. On the **integrated node** , run the following command:
+1. Copy the __/data__ files from the internet-connected node to the __/root__ directory of the bootstrap node. On the **internet-connected node**, run the following command:
 
     ```bash
     scp -r data root@x.x.x.x:/root
@@ -155,10 +155,16 @@ Since the offline environment cannot connect to the internet, you need to prepar
 
 ## Updating the Kubernetes Version Manifest for the Global Service Cluster
 
-Run the following command on the bootstrap node to deploy the `localartifactset` resource to the global service cluster:
+Run the following commands on the bootstrap node to deploy the `localartifactset` and `manifest` resources to the global service cluster:
 
 ```bash
-kubectl apply -f data/kubeanofflineversion.cr.patch.yaml
+# Deploy the localArtifactSet resource in the data directory.
+cd ./data
+kubectl apply -f localartifactset.cr.yaml
+
+# Download and deploy the release-2.21 manifest.
+wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-d6f688f.yaml
+kubectl apply -f manifest-2.21-d6f688f.yaml
 ```
 
 ## Next Steps

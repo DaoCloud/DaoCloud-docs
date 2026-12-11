@@ -8,9 +8,9 @@ Before authorizing users/groups, complete the following preparations:
 
 - The user/group to be authorized has been created in the global management, refer to [User](../../../ghippo/user-guide/access-control/user.md).
 
-- Only [ __Kpanda Owner__ ](../../../ghippo/user-guide/access-control/global.md) and [`Cluster Admin`](permission-brief.md) of the current cluster have Cluster authorization capability. For details, refer to [Permission Description](permission-brief.md).
+- Only [__Kpanda Owner__](../../../ghippo/user-guide/access-control/global.md) and [`Cluster Admin`](permission-brief.md) of the current cluster have Cluster authorization capability. For details, refer to [Permission Description](permission-brief.md).
 
-- only [ __Kpanda Owner__ ](../../../ghippo/user-guide/access-control/global.md), [`Cluster Admin`](permission-brief.md) for the current cluster, [`NS Admin`](permission-brief.md) of the current namespace has namespace authorization capability.
+- Only [__Kpanda Owner__](../../../ghippo/user-guide/access-control/global.md), [`Cluster Admin`](permission-brief.md) for the current cluster, and [`NS Admin`](permission-brief.md) of the current namespace have namespace authorization capability.
 
 ## Cluster Authorization
 

@@ -105,21 +105,21 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 !!! note
 
-    此特性适用于 Kubernetes 1.8.0 或更高的版本。
+    此特性适用于 Kubernetes v1.8.0 或更高版本。
 
 启用客户端证书轮换，配置参数如下：
 
 - kubelet 进程接收 --rotate-certificates 参数，该参数决定 kubelet 在当前使用的 证书即将到期时，是否会自动申请新的证书。
 
 - kube-controller-manager 进程接收 --cluster-signing-duration 参数
-  （在 1.19 版本之前为 --experimental-cluster-signing-duration），用来控制签发证书的有效期限。
+  （在 v1.19 版本之前为 --experimental-cluster-signing-duration），用来控制签发证书的有效期限。
 
 更多详情参考[为 kubelet 配置证书轮换](https://kubernetes.io/zh-cn/docs/tasks/tls/certificate-rotation/)。
 
 ## 自动更新证书
 
 为了更高效便捷处理已过期或者即将过期的 kubernetes 集群证书，可参考
-[k8s 版本集群证书更新](https://github.com/yuyicai/update-kube-cert/blob/master/README-zh_CN.md)。
+[k8s 版本集群证书更新](https://github.com/yuyicai/update-kube-cert/blob/master/README.md)。
 
 ## 关闭自动更新证书
 

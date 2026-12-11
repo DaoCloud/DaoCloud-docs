@@ -44,7 +44,7 @@ Here is how to set GPU alert rules. Using GPU utilization as an example, users s
 
 **Goal:** Trigger an alert if the GPU utilization stays above 80% continuously for 5 seconds.
 
-1. On the observability page, click **Alerting** -> **Alert Policies** -> **Create Alert Policy**.
+1. In Insight, click **Alerting** -> **Alert Policies** -> **Create Alert Policy**.
 
     <!-- ![Create Alert Rule](../../images/create-gpu-alarm.png) -->
 

@@ -17,7 +17,7 @@
 <tr>
 <td>新增界面查询 PVC 事件</td>
 <td>支持在图形界面上直观地查阅集群中所有 PVC 事件的级别、相关 K8s 组件、操作对象、事件名称、发生的时间等信息</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/user-guide/storage/pvc/">数据卷声明 (PVC)</a></td>
 </tr>
 <tr>
@@ -30,37 +30,37 @@
   <li><code>activeDeadlineSeconds</code>：系统尝试终止 Job 之前 Job 可以持续活跃的秒数，这个时间长度是相对于 startTime 的； 字段值必须为正整数。如果 Job 被挂起， 则当 Job 再次恢复时，此计时器会被停止并重置。</li>
 </ul>
 </td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/user-guide/workloads/create-job/">创建 Job</a></td>
 </tr>
 <tr>
 <td>集成自主开源的存储组件 HwameiStor</td>
 <td>支持在<code>容器存储</code>中查看本地存储资源概览等信息</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/user-guide/storage/sc/">存储池</a></td>
 </tr>
 <tr>
 <td>新增集群巡检功能</td>
 <td>支持对集群进行秒级巡检，目前这是 Alpha 特性</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/user-guide/clusterops/latest-operations/">集群最近操作</a></td>
 </tr>
 <tr>
 <td>新增应用备份功能</td>
 <td>支持在图形界面上快速备份和恢复应用，目前这是 Alpha 特性</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/user-guide/backup/deployment/">备份工作负载</a></td>
 </tr>
 <tr>
 <td>新增平台备份功能</td>
 <td>支持对 etcd 数据进行备份和恢复，目前这是 Alpha 特性</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/kpanda/best-practice/etcd-backup/">ETCD 备份还原</a></td>
 </tr>
 <tr>
 <td>新增<code>全局管理</code>的自定义角色管理集群</td>
 <td>支持通过全局管理创建自定义角色来管理集群</td>
-<td>0.16.0</td>
+<td>v0.16.0</td>
 <td><a href="https://docs.daocloud.io/ghippo/user-guide/access-control/custom-role/">创建自定义角色</a></td>
 </tr>
 </tbody>

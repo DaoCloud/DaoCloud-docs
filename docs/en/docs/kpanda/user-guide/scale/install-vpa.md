@@ -9,7 +9,9 @@ The Vertical Pod Autoscaler, VPA, can make the resource allocation of the cluste
 
 This section describes how to install the __vpa__ plugin.
 
-    In order to use VPA policies, not only the __vpa__ plugin needs to be installed, but also [install the __metrics-server__ plugin](install-metrics-server.md).
+!!! note
+
+    To use VPA policies, install both the __vpa__ plugin and the [__metrics-server__ plugin](install-metrics-server.md).
 
 ## Prerequisites
 
@@ -31,7 +33,7 @@ Refer to the following steps to install the __vpa__ plugin for the cluster.
 
     ![vpa](../images/installvpa.png)
 
-3. Read the relevant introduction of the plug-in, select the version and click the __Install__ button. It is recommended to install __1.5.0__ or later.
+3. Read the relevant introduction of the plug-in, select the version and click the __Install__ button. It is recommended to install __v1.5.0__ or later.
 
     ![Install](../images/installvpa1.png)
 
@@ -41,7 +43,7 @@ Refer to the following steps to install the __vpa__ plugin for the cluster.
 
     - Name: Enter the plugin name, please note that the name can be up to 63 characters, can only contain lowercase letters, numbers, and separators ("-"), and must start and end with lowercase letters or numbers, such as kubernetes-cronhpa-controller.
     - Namespace: Select which namespace the plugin will be installed in, here we take __default__ as an example.
-    - Version: The version of the plugin, here we take the __1.5.0__ version as an example.
+    - Version: The version of the plugin, here we take the __v4.5.0__ version as an example.
     - Ready Wait: When enabled, it will wait for all associated resources under the application to be in the ready state before marking the application installation as successful.
     - Failed to delete: If the plugin installation fails, delete the associated resources that have already been installed. When enabled, __Wait__ will be enabled synchronously by default.
     - Detailed log: When enabled, a detailed log of the installation process will be recorded.
@@ -54,9 +56,10 @@ Refer to the following steps to install the __vpa__ plugin for the cluster.
 
     !!! warning
 
-    If you need to delete the __vpa__ plugin, you should go to the __Helm Apps__ list page to delete it completely.
+        To delete the __vpa__ plugin completely, go to the __Helm Apps__ list page.
 
-    If you delete the plug-in under the __Auto Scaling__ tab of the workload, this only deletes the workload copy of the plug-in, and the plug-in itself is still not deleted, and an error will be prompted when the plug-in is reinstalled later.
+        Deleting the plugin under the workload's __Auto Scaling__ tab only deletes its workload copy.
+        The plugin itself remains installed, and an error will occur if you try to reinstall it.
 
 6. Go back to the __Auto Scaling__ tab under the workload details page, and you can see that the interface displays __Plug-in installed__ . Now you can start [Create VPA](create-vpa.md) policy.
 

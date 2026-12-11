@@ -52,7 +52,7 @@ Please perform the following steps to install the __metrics-server__ plugin for 
 
 4. Advanced parameter configuration
 
-    - If the cluster network cannot access the __k8s.gcr.io__ repository, please try to modify the __repositort__ parameter to __repository: k8s.m.daocloud.io/metrics-server/metrics-server__ .
+    - If the cluster network cannot access the __k8s.gcr.io__ repository, set __repository__ to __k8s.m.daocloud.io/metrics-server/metrics-server__ .
 
     - An SSL certificate is also required to install the __metrics-server__ plugin. To bypass certificate verification, you need to add __- --kubelet-insecure-tls__ parameter at __defaultArgs:__ .
 
@@ -103,7 +103,7 @@ Please perform the following steps to install the __metrics-server__ plugin for 
         livenessProbe:
           httpGet:
             path: /livez
-            port:https
+            port: https
             scheme: HTTPS
           initialDelaySeconds: 0
           periodSeconds: 10
@@ -111,7 +111,7 @@ Please perform the following steps to install the __metrics-server__ plugin for 
         readinessProbe:
           httpGet:
             path: /readyz
-            port:https
+            port: https
             scheme: HTTPS
           initialDelaySeconds: 20
           periodSeconds: 10

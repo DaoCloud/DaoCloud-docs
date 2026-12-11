@@ -89,7 +89,7 @@ systemReserved: {cpu: "2", memory: "2Gi", ephemeral-storage: "10Gi"}
     calicoctl patch felixconfiguration default -p '{"spec": {"iptablesRefreshInterval": "30s","ipsetsRefreshInterval": "120s"}}'
     ```
 
-4. Ensure the `calico-node` uses the correct iptables backend in high kernel versions (> 3.13):
+4. Set the Calico iptables backend to `Auto` so `calico-node` uses `iptables-nft` on kernels newer than 3.13:
 
     ```bash
     kubectl set env daemonSet/calico-node -n kube-system FELIX_IPTABLESBACKEND=Auto

@@ -2,9 +2,9 @@
 
 DCE Container Management provides three types of security scans:
 
-- Compliance Scan: Conducts security scans on cluster nodes based on [CIS Benchmark](https://github.com/aquasecurity/kube-bench/tree/main/cfg).
-- Authorization Scan: Checks for security and compliance issues in the Kubernetes cluster, records and verifies authorized access, object changes, events, and other activities related to the Kubernetes API.
-- Vulnerability Scan: Scans the Kubernetes cluster for potential vulnerabilities and risks, such as unauthorized access, sensitive information leakage, weak authentication, container escape, etc.
+- Compliance Scan: Scans cluster nodes against the [CIS Benchmark](https://github.com/aquasecurity/kube-bench/tree/main/cfg). The benchmark provides security configuration guidance and automated checks, such as kube-bench, to help clusters meet a security baseline.
+- Authorization Scan: Uses kube-audit to examine access control and operational transparency. Audit logs help administrators trace resource access and identify unauthorized access, sensitive data exposure, unsafe operations, and potential permission misuse. This supports troubleshooting, incident response, and compliance.
+- Vulnerability Scan: Uses kube-hunter to identify known vulnerabilities and configuration errors, such as unauthorized access, exposed services and API endpoints, and incorrectly configured roles and bindings. It also reports CVE vulnerabilities, which have unique identifiers in the [CVE database](https://www.mitre.org/) maintained by organizations including MITRE.
 
 ## Compliance Scan
 

@@ -366,7 +366,7 @@ nav:
                   - Deploy HAMi Enterprise Edition: drun/kpanda/best-practice/hami-enterprise-installation.md
                   - Backup and Restore etcd: drun/kpanda/best-practice/etcd-backup.md
                   - Cross-Cluster Backup and Restore MySQL: drun/kpanda/best-practice/backup-mysql-on-nfs.md
-                  - Quickly Build Dify LLM Application Development Platform: drun/kpanda/best-practice/dify-use.md
+                  - Build Dify LLM Platform: drun/kpanda/best-practice/dify-use.md
                   - Working Cluster Practices:
                       - Harden Self-built Working Cluster: drun/kpanda/best-practice/hardening-cluster.md
                       - Offline Deploy/Upgrade Working Cluster: drun/kpanda/best-practice/update-offline-cluster.md
@@ -383,8 +383,8 @@ nav:
                   - Co-located Workloads:
                       - Co-located Workloads Overview: drun/kpanda/best-practice/co-located/index.md
                       - koordinator Install: drun/kpanda/best-practice/co-located/install.md
-                  - Get Permanent TOKEN When Integrating External Cluster: drun/kpanda/best-practice/get-kubeconfig.md
-                  - Best Practices for Maximum Pod Count per Physical Machine: drun/kpanda/best-practice/max-pod.md
+                  - Get Permanent Cluster Token: drun/kpanda/best-practice/get-kubeconfig.md
+                  - Max Pods per Physical Machine: drun/kpanda/best-practice/max-pod.md
           - Device Management:
               - drun/topohub/intro/index.md
               - Intro:

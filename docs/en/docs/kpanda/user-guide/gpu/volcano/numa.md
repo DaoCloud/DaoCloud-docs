@@ -25,7 +25,7 @@ When a Pod specifies a topology policy, Volcano filters nodes according to the p
 | ------------------- | -------------- | -------------- |
 | none | All nodes allowed: none, best-effort, restricted, single-numa-node | No CPU topology filtering |
 | best-effort | Only nodes with `best-effort` policy allowed | Prefer single NUMA node allocation; if unavailable, allow multiple NUMA nodes to satisfy CPU request |
-| restricted | Only nodes with `restricted` policy allowed | Strict: If a single NUMA node has enough CPUs to satisfy the request, allocate within that NUMA node only. If insufficient, Pod is unschedulable. If no single NUMA node fits, multiple NUMA nodes allowed |
+| restricted | Only nodes with `restricted` policy allowed | If a single NUMA node's CPU capacity is at least the requested amount, allocation must stay within one NUMA node; the Pod is unschedulable if its remaining CPUs are insufficient. If the request exceeds a single NUMA node's capacity, allocation across multiple NUMA nodes is allowed. |
 | single-numa-node | Only nodes with `single-numa-node` policy allowed | CPU allocation strictly within a single NUMA node |
 
 ## Configuring NUMA Affinity Scheduling
@@ -51,7 +51,7 @@ When a Pod specifies a topology policy, Volcano filters nodes according to the p
 
 ## Usage Examples
 
-1. Example 1: Configure NUMA affinity in a stateless workload.
+1. Example 1: Configure NUMA affinity in a stateless workload. <a id="eg1"></a>
 
     ```yaml
     kind: Deployment
@@ -62,12 +62,12 @@ When a Pod specifies a topology policy, Volcano filters nodes according to the p
       replicas: 1
       selector:
         matchLabels:
-           app: numa-test
+          app: numa-test
       template:
         metadata:
           labels:
-             app: numa-test
-         annotations:
+            app: numa-test
+          annotations:
             volcano.sh/numa-topology-policy: single-numa-node  # set topology policy
         spec:
           containers:
@@ -84,7 +84,7 @@ When a Pod specifies a topology policy, Volcano filters nodes according to the p
           - name: default-secret
     ```
 
-2. Example 2: Create a Volcano Job using NUMA affinity.
+2. Example 2: Create a Volcano Job using NUMA affinity. <a id="eg2"></a>
 
     ```yaml
     apiVersion: batch.volcano.sh/v1alpha1

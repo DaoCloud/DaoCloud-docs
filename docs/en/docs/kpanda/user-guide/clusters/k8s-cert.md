@@ -114,7 +114,7 @@ For more details, refer to [Configure kubelet certificate rotation](https://kube
 ## Automatic Certificate Renewal
 
 To more efficiently handle expired or expiring certificates, refer to the following guide:
-[k8s version cluster certificate renewal](https://github.com/yuyicai/update-kube-cert/blob/master/README-zh_CN.md).
+[k8s version cluster certificate renewal](https://github.com/yuyicai/update-kube-cert/blob/master/README.md).
 
 ## Disable Automatic Certificate Renewal
 

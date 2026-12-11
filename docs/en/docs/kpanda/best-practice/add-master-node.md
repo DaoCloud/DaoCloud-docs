@@ -6,6 +6,8 @@ This article provides a step-by-step guide on how to manually scale the control 
 
     It is recommended to enable high availability mode when creating the worker cluster in the interface. Manually scaling the control nodes of the worker cluster involves certain operational risks, so please proceed with caution.
 
+    If the first control node fails or becomes abnormal and you need to replace or reconnect it, see [Replace the first control node of a worker cluster](replace-first-master-node.md).
+
 ## Prerequisites
 
 - A worker cluster has been created using the DCE platform. You can refer to the documentation on [Creating a Worker Cluster](../user-guide/clusters/create-cluster.md).

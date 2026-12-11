@@ -289,11 +289,6 @@ nav:
                       - Health Check: kpanda/user-guide/workloads/pod-config/health-check.md
                       - Cluster Scheduling: kpanda/user-guide/workloads/pod-config/scheduling-policy.md
               - Autoscaling:
-                  - Knative:
-                    - Intro: kpanda/user-guide/scale/knative/knative.md
-                    - Install Knative: kpanda/user-guide/scale/knative/install.md
-                    - Use Cases: kpanda/user-guide/scale/knative/scene.md
-                    - Usage Practices: kpanda/user-guide/scale/knative/playground.md   
                   - Install metrics-server: kpanda/user-guide/scale/install-metrics-server.md
                   - Install kubernetes-cronhpa-controller: kpanda/user-guide/scale/install-cronhpa.md
                   - Install VPA Plugin: kpanda/user-guide/scale/install-vpa.md
@@ -301,6 +296,11 @@ nav:
                   - Create HPA based on Custom Metrics: kpanda/user-guide/scale/custom-hpa.md
                   - Create VPA Policy: kpanda/user-guide/scale/create-vpa.md
                   - HPA and CronHPA Compatibility Rules: kpanda/user-guide/scale/hpa-cronhpa-compatibility-rules.md
+                  - Other Options:
+                    - Knative Intro: kpanda/user-guide/scale/knative/knative.md
+                    - Install Knative: kpanda/user-guide/scale/knative/install.md
+                    - Knative Use Cases: kpanda/user-guide/scale/knative/scene.md
+                    - Knative Practices: kpanda/user-guide/scale/knative/playground.md
               - Helm Apps:
                   - Helm Charts: kpanda/user-guide/helm/README.md
                   - Upload Helm Charts: kpanda/user-guide/helm/upload-helm.md
@@ -340,9 +340,9 @@ nav:
                   - Offline Upgrade Cluster Inspection: kpanda/user-guide/inspect/offline-upgrade.md
               - Backup Recovery:
                   - Intro: kpanda/user-guide/backup/index.md
-                  - etcd Backup: kpanda/user-guide/backup/etcd-backup.md
                   - Install Velero: kpanda/user-guide/backup/install-velero.md
                   - Back up Deployment: kpanda/user-guide/backup/deployment.md
+                  - etcd Backup: kpanda/user-guide/backup/etcd-backup.md
                   - Offline Upgrade Backup Recovery: kpanda/user-guide/backup/offline-upgrade.md
               - Security Management:
                   - Scan Types: kpanda/user-guide/security/index.md
@@ -413,27 +413,28 @@ nav:
                   - Pod and GPU: kpanda/user-guide/gpu/gpupod.md
                   - GPU FAQs: kpanda/user-guide/gpu/FAQ.md
               - Best Practices:
+                  - Install HAMi Enterprise: kpanda/best-practice/hami-enterprise-installation.md
                   - Back up and Restore etcd: kpanda/best-practice/etcd-backup.md
-                  - Cross-cluster Backup and Restore of MySQL Apps: kpanda/best-practice/backup-mysql-on-nfs.md
-                  - Strengthen a Self-built Worker Cluster: kpanda/best-practice/hardening-cluster.md
-                  - Offline Upgrade Worker Clusters: kpanda/best-practice/update-offline-cluster.md
-                  - Add Heterogeneous Nodes to Worker Cluster: kpanda/best-practice/multi-arch.md
-                  - Scale Worker Nodes of Global Service Cluster: kpanda/best-practice/add-worker-node-on-global.md
-                  - Create Ubuntu Worker Cluster with CentOS: kpanda/best-practice/create-ubuntu-on-centos-platform.md
-                  - Create Red Hat 9.2 Worker Cluster on CentOS: kpanda/best-practice/create-redhat9.2-on-centos-platform.md
-                  - Scale Controller Nodes of Worker Cluster: kpanda/best-practice/add-master-node.md
-                  - Create Cluster with Non-supported OS: kpanda/best-practice/use-otherlinux-create-custer.md
-                  - Migrate DCE 4.0 to DCE: kpanda/best-practice/dce4-5-migration.md
-                  - Offline Deploy and Upgrade Legacy Kubean: kpanda/best-practice/kubean-low-version.md
-                  - Replace a Master Node in Worker Cluster: kpanda/best-practice/replace-first-master-node.md
-                  - Get Permanent Token for External Clusters: kpanda/best-practice/get-kubeconfig.md
+                  - Cross-Cluster MySQL Backup: kpanda/best-practice/backup-mysql-on-nfs.md
                   - Build Dify LLM Platform: kpanda/best-practice/dify-use.md
-                  - HAMi Enterprise Installation: kpanda/best-practice/hami-enterprise-installation.md
+                  - Worker Cluster Practices:
+                      - Harden Worker Clusters: kpanda/best-practice/hardening-cluster.md
+                      - Offline Worker Cluster Upgrade: kpanda/best-practice/update-offline-cluster.md
+                      - Add Heterogeneous Nodes: kpanda/best-practice/multi-arch.md
+                      - Scale Control Nodes: kpanda/best-practice/add-master-node.md
+                      - Replace First Control Node: kpanda/best-practice/replace-first-master-node.md
+                  - Scale Global Cluster Workers: kpanda/best-practice/add-worker-node-on-global.md
+                  - Create Ubuntu Worker Cluster with CentOS: kpanda/best-practice/create-ubuntu-on-centos-platform.md
+                  - Create Red Hat Cluster on CentOS: kpanda/best-practice/create-redhat9.2-on-centos-platform.md
+                  - Create Cluster with Non-supported OS: kpanda/best-practice/use-otherlinux-create-custer.md
+                  - Migrate DCE 4.0 to 5.0: kpanda/best-practice/dce4-5-migration.md
+                  - Offline Deploy and Upgrade Legacy Kubean: kpanda/best-practice/kubean-low-version.md
+                  - Limit Docker Disk Usage: kpanda/best-practice/limit-disk-usage-docker.md
                   - K3s Edge Cluster Management: kpanda/best-practice/k3s-lcm.md
                   - Co-located Workloads:
                       - Intro: kpanda/best-practice/co-located/index.md
                       - Koordinator Offline Installation: kpanda/best-practice/co-located/install.md
-                  - Limit Docker Disk Usage: kpanda/best-practice/limit-disk-usage-docker.md
+                  - Get Permanent Cluster Token: kpanda/best-practice/get-kubeconfig.md
                   - Max Pods Running on a Physical Machine: kpanda/best-practice/max-pod.md
           - Multicloud Management:
               - Intro:

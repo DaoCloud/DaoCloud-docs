@@ -270,7 +270,7 @@ After the data of the backup cluster is backed up, restore the resources and dat
 
 The following describes the steps for image repository image migration.
 
-1. Integrate the DCE 4.0 image repository with the Kangaroo repository integration (admin). Refer to [Repository Integration](../../kangaroo/integrate/integrate-admin/integrate-admin.md) for the operation steps.
+1. Integrate the DCE 4.0 image repository with Container Registry as an administrator. Refer to [Repository Integration](../../kangaroo/integrate/integrate-admin/integrate-admin.md) for the operation steps.
 
     <!-- ![Source Repository Integration](../images/4-5-registry-01.png) -->
 

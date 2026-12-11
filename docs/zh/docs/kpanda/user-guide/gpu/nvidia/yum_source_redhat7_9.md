@@ -43,9 +43,9 @@ DCE 预置了 CentOS 7.9，内核为 3.10.0-1160 的 GPU Operator 离线包。�
 
 ![driveimage](../images/driveimage.png)
 
-### 3. 向火种节点仓库上传 Red Hat GPU Opreator 离线镜像
+### 3. 向火种节点仓库上传 Red Hat GPU Operator 离线镜像 { #3-red-hat-gpu-opreator }
 
-参考[向火种节点仓库上传 Red Hat GPU Opreator 离线镜像](./push_image_to_repo.md)。
+参考[向火种节点仓库上传 Red Hat GPU Operator 离线镜像](./push_image_to_repo.md)。
 
 !!! note
 
