@@ -17,7 +17,7 @@ Harbor is mainly promoted as the Container Registry in DCE to provide image serv
 
 ## Sharing public images 
 
-Assuming that you have created a Managed Harbor or integrated to an external harbor, follow the steps below to 
+Assuming that you have created a Managed Harbor or integrated an external Harbor, follow the steps below to
 share a public image with all namespaces:
 
 ```mermaid
@@ -27,10 +27,10 @@ create[Create managed Harbor] --> setpublic[Create a registry space and set it t
 --> push[Push image]
 --> deploy[Deploy application]
 
-click create "https://docs.daocloud.io/en/kangaroo/hosted/"
-click setpublic "https://docs.daocloud.io/en/kangaroo/integrate/create-space/"
-click push "https://docs.daocloud.io/en/kangaroo/quickstart/push/"
-click deploy "https://docs.daocloud.io/en/kpanda/user-guide/workloads/create-deployment/"
+click create "../../managed/harbor/"
+click setpublic "../../integrate/integrate-admin/registry-space/"
+click push "../push/"
+click deploy "../../../kpanda/user-guide/workloads/create-deployment/"
 ```
 
 Expected Result: When users on the platform deploy applications in the namespace, they can select images in the 
@@ -42,7 +42,7 @@ public registry space for deployment through the image selector.
 
 ## Sharing private images
 
-Assuming that you have created a Managed Harbor or integrated to an external harbor, follow the steps below 
+Assuming that you have created a Managed Harbor or integrated an external Harbor, follow the steps below
 to share a private image with the namespace under the specified workspace (tenant):
 
 The prerequisites are:
@@ -50,26 +50,26 @@ The prerequisites are:
 ```mermaid
 graph TB
 
-create[Workspace created] --> bind[Namespace and workspace binded]
+create[Workspace created] --> bind[Namespace bound to workspace]
 
-click create "https://docs.daocloud.io/en/ghippo/user-guide/workspace/workspace/"
-click bind "https://docs.daocloud.io/en/ghippo/user-guide/workspace/quota/"
+click create "../../../ghippo/user-guide/workspace/workspace/"
+click bind "../../../ghippo/user-guide/workspace/quota/#bind-namespace-to-workspace"
 ```
 Concrete steps are as follows:
 
 ```mermaid
 graph TB
 
-create[Create managed Harbor] --> setpublic[Create a registry space and set it to public]
+create[Create managed Harbor] --> setprivate[Create a registry space and set it to private]
 --> push[Push image]
 --> bind[Registry space binding workspace]
 --> deploy[Deploy application]
 
-click create "https://docs.daocloud.io/en/kangaroo/hosted/"
-click setpublic "https://docs.daocloud.io/en/kangaroo/integrate/create-space/"
-click push "https://docs.daocloud.io/en/kangaroo/quickstart/push/"
-click bind "https://docs.daocloud.io/en/kangaroo/integrate/integrate-admin/bind-to-ws/"
-click deploy "https://docs.daocloud.io/en/kpanda/user-guide/workloads/create-deployment/"
+click create "../../managed/harbor/"
+click setprivate "../../integrate/integrate-admin/registry-space/"
+click push "../push/"
+click bind "../../integrate/integrate-admin/bind-to-ws/"
+click deploy "../../../kpanda/user-guide/workloads/create-deployment/"
 ```
 
 Expected Result: Only when deploying applications in namespaces under this workspace, can you use the image selector 
