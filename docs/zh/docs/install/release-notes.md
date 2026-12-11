@@ -10,6 +10,21 @@
 *[Skoala]: DCE 微服务引擎的开发代号
 *[Hydra]: DCE 大模型服务平台的开发代号
 
+## 2026-11-30
+
+### v1.47.0
+
+!!! note
+
+     安装器版本号由 v0.46.0 跃升至 v1.47.0，完成从 0 到 1 的跨越，标志着 d.run 与 DCE 进入成熟运营阶段。
+
+- **优化** 默认 Kubernetes 升级到 v1.36.5
+
+!!! note
+
+    - Kubean 的默认 spray-job 镜像要求节点使用 Python 3.9 至 3.14（含）。安装、升级或重置集群前，系统会检查各节点的 Python 版本。若节点当前使用的 Python 版本低于 3.9，需先将其升级至支持范围，或另行安装受支持的版本，并通过节点级变量 ansible_python_interpreter 指定对应的解释器路径。
+    - 不兼容变更：manifest 中 middlewares 的键名现须与对应的 operator Chart 名称一致。升级前请检查并更新旧 manifest 中的键名，例如将 mysql 改为 mysql-operator。继续使用旧键名会导致 manifest 解析失败。
+
 ## 2026-10-31
 
 ### v0.46.0
