@@ -4,7 +4,7 @@ This document describes how to use Cambricon GPUs in DCE.
 
 ## Prerequisites
 
-* DCE container management platform has been [deployed](../../../../install/index.md) and is running properly.
+* Container Management platform has been [deployed](../../../../install/index.md) and is running properly.
 * The container management module has either [connected to a Kubernetes cluster](../../clusters/integrate-cluster.md) or [created a Kubernetes cluster](../../clusters/create-cluster.md), and the UI interface of the cluster is accessible.
 * The current cluster has installed the Cambricon firmware, drivers, and DevicePlugin component. For installation details, please refer to the official documentation:
 

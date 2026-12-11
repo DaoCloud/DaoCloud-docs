@@ -452,4 +452,4 @@ HAMi 企业版安装完成后，您可以：
 
 - [HAMi 项目官网](https://project-hami.io) - HAMi 项目的官方网站和文档
 - [HAMi GitHub 仓库](https://github.com/Project-HAMi/HAMi) - 源代码和问题反馈
-- [DCE 容器管理文档](../user-guide/clusters/create-cluster.md) - DCE 集群创建和管理指南
+- [容器管理文档](../user-guide/clusters/create-cluster.md) - DCE 集群创建和管理指南

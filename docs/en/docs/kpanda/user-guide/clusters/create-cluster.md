@@ -6,7 +6,7 @@ hide:
 
 # Create Worker Clusters
 
-In DCE Container Management, clusters can have four [roles](./cluster-role.md):
+In Container Management, clusters can have four [roles](./cluster-role.md):
 global service cluster, management cluster, worker cluster, and integrated cluster.
 An integrated cluster can only be integrated from third-party vendors (see [Integrate Cluster](./integrate-cluster.md)).
 

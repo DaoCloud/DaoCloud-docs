@@ -5,7 +5,7 @@ hide:
 
 # Latest News on Container Management Features
 
-This page provides updates on DCE container management.
+This page provides updates on Container Management.
 
 ## April 2023
 
