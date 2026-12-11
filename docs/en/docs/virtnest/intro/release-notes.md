@@ -8,6 +8,21 @@ Date: 2024-10-10
 This page provides the release notes for VirtNest (Virtual Machine),
 allowing you to understand the evolution path and feature changes of each version.
 
+## 2026-07-17
+
+### v0.21.0
+
+- **Upgraded** KubeVirt from v1.2.2 to v1.7.4 and CDI from v1.61.5 to v1.64.0.
+- **Fixed** an issue where SpiderMultusConfig could not be queried when Spiderpool was installed outside the kube-system namespace.
+
+## 2026-05-19
+
+### v0.20.0
+
+- **Added** support for searching virtual machines by operating system and status on the virtual machine list page.
+- **Added** search to the virtual machine event list.
+- **Fixed** an issue where the virtual machine network VLAN ID was displayed incorrectly.
+
 ## 2025-08-31
 
 ### v0.19.0
