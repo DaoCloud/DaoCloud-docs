@@ -1,35 +1,35 @@
 {
-  "pv": 51881,
-  "uv": 32247,
-  "updated": "2026-12-10T22:59:16.477Z",
+  "pv": 54034,
+  "uv": 32689,
+  "updated": "2026-12-11T15:19:37.130Z",
   "bots": {
-    "pv": 7043,
-    "uv": 6728
+    "pv": 7356,
+    "uv": 7037
   },
   "ua_top": [
     {
       "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15",
-      "n": 18963,
+      "n": 18965,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 4670,
+      "n": 5045,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 4457,
+      "n": 4873,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile S",
-      "n": 4323,
+      "n": 4563,
       "bot": true
     },
     {
       "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 3464,
+      "n": 3643,
       "bot": false
     },
     {
@@ -39,20 +39,15 @@
     },
     {
       "ua": "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots) AppleWebKit/537",
-      "n": 1315,
+      "n": 1328,
       "bot": true
     }
   ],
   "daily": {
-    "2026-11-26": {
-      "pv": 57,
-      "uv": 55,
-      "bot": 0
-    },
     "2026-11-27": {
-      "pv": 1677,
-      "uv": 1044,
-      "bot": 358
+      "pv": 89,
+      "uv": 87,
+      "bot": 60
     },
     "2026-11-28": {
       "pv": 7935,
@@ -115,9 +110,14 @@
       "bot": 338
     },
     "2026-12-10": {
-      "pv": 3554,
-      "uv": 913,
-      "bot": 379
+      "pv": 3590,
+      "uv": 949,
+      "bot": 388
+    },
+    "2026-12-11": {
+      "pv": 2117,
+      "uv": 444,
+      "bot": 304
     }
   }
 }
