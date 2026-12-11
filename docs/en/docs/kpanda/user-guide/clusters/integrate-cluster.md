@@ -9,12 +9,12 @@ hide:
 
 With the features of integrating clusters, DCE allows you to manage on-premise and cloud clusters of various providers in a unified manner. This is quite important in avoiding the risk of being locked in by a certain providers, helping enterprises safely migrate their business to the cloud.
 
-In DCE Container Management module, you can integrate a cluster of the following providers: standard Kubernetes clusters, Redhat Openshift, SUSE Rancher, VMware Tanzu, Amazon EKS, Aliyun ACK, Huawei CCE, Tencent TKE, etc.
+In DCE Container Management, you can integrate standard Kubernetes clusters and clusters from providers including DaoCloud KubeSpray, DaoCloud ClusterAPI, DaoCloud Enterprise 4.0, Red Hat OpenShift, SUSE Rancher, VMware Tanzu, Amazon EKS, Aliyun ACK, Huawei CCE, and Tencent TKE.
 
 ## Prerequisites
 
-- Prepare a cluster of K8s v1.22+ and ensure its network connectivity.
-- The operator should have the [NS Editor](../permissions/permission-brief.md) or higher permissions.
+- Prepare a cluster running Kubernetes v1.22 or later, and ensure network connectivity between it and the Container Management cluster.
+- The operator should have the [Kpanda Owner](../permissions/permission-brief.md) or higher permissions.
 
 ## Steps
 
@@ -38,7 +38,8 @@ In DCE Container Management module, you can integrate a cluster of the following
 
 !!! note
 
-    The status of the newly integrated cluster is __Integrating__ , which will become __Running__ after the integration succeeds.
+    - The status of the newly integrated cluster is __Integrating__ , which will become __Running__ after the integration succeeds.
+    - If the cluster remains in __Integrating__ , check whether the integration script ran successfully on the target cluster. For details, see [Cluster Status](cluster-status.md).
 
 ## References
 

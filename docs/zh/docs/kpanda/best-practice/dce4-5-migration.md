@@ -28,7 +28,7 @@
 !!! note
 
     - 被纳管的 DCE 4.0 集群和还原集群中安装的 velero，对象存储配置必须保持一致。
-    - 如果您需要进行 Pod 迁移，请将表单参数中的 __Migration Plugin Configuration__ 开关打开（**velero 5.2.0+** 版本支持此配置）。
+    - 如果您需要进行 Pod 迁移，请将表单参数中的 __Migration Plugin Configuration__ 开关打开（**velero v5.2.0+** 版本支持此配置）。
 
 ![安装 plugin](../images/4-5-03.png)
 
@@ -150,11 +150,11 @@
     9. 填写 backup 包含资源 kind，不区分大小写
     10. 处理 resources labels
     11. 添加 labels key1:values
-    12. 删除 lables key3:values，匹配 key,values
-    13. 删除 lables key4，只匹配 key，不匹配 values
-    14. 替换 lables key5:source -> key5:dest
-    15. 替换 lables key6: -> key6:dest，不匹配 key6 values
-    16. 替换 lables key7:source -> key7:""
+    12. 删除 labels key3:values，匹配 key,values
+    13. 删除 labels key4，只匹配 key，不匹配 values
+    14. 替换 labels key5:source -> key5:dest
+    15. 替换 labels key6: -> key6:dest，不匹配 key6 values
+    16. 替换 labels key7:source -> key7:""
     17. 填写 backup 包含资源 kind，不区分大小写
     18. 处理 resources template annotations
     19. 处理 resources template spec 的 annotations 或者 labels，取决于 domain 配置
@@ -324,7 +324,7 @@ annotations:
 !!! note
     - 迁移时，DCE 中创建的 IP 地址，应与 DCE 4.0 中使用的 IP 地址保持一致，且创建的副本数量保持一致。
 
-1. 在 __还原集群__ 中安装 Helm 应用 spiderpool，安装流程参考[安装 spiderpool ](../../network/modules/spiderpool/install/install.md)。
+1. 在 __还原集群__ 中安装 Helm 应用 spiderpool，安装流程参考[安装 spiderpool](../../network/modules/spiderpool/install/install.md)。
 
     ![安装 spiderpool](../images/4-5-underlay-01.png)
 
@@ -332,7 +332,7 @@ annotations:
 
     ![网络配置](../images/4-5-underlay-02.png)
 
-3. 查看 DCE4 中使用的 IP 地址，在 DCE5.0  __静态 IP 池__ 中创建与 DCE4 中相同的子网 IP 地址及 IP 池。子网及 IP 池的使用请参考[创建子网及 IP 池 ](../../network/config/ippool/createpool.md)。
+3. 查看 DCE4 中使用的 IP 地址，在 DCE5.0  __静态 IP 池__ 中创建与 DCE4 中相同的子网 IP 地址及 IP 池。子网及 IP 池的使用请参考[创建子网及 IP 池](../../network/config/ippool/createpool.md)。
 
     ![创建子网](../images/4-5-underlay-03.png)
 

@@ -4,7 +4,7 @@ This page explains how to install or upgrade the cluster inspection module after
 
 !!! info
 
-    The term __kocllie__ mentioned in the following commands or scripts is the internal development codename for the cluster inspection module.
+    The term __kcollie__ mentioned in the following commands or scripts is the internal development codename for the cluster inspection module.
 
 ## Loading Images from the Downloaded Package
 
@@ -28,10 +28,10 @@ First, locate a node (such as a spark node) that can connect to both the image r
 
         ```yaml title="load-image.yaml"
         source:
-          intermediateBundlesPath: kocllie # Path where the __load-image.yaml__ file is executed on the node.
+          intermediateBundlesPath: kcollie # Path where the __load-image.yaml__ file is executed on the node.
         target:
           containerRegistry: 10.16.10.111 # Image repository address
-          containerRepository: release.daocloud.io/kocllie # Image repository path
+          containerRepository: release.daocloud.io/kcollie # Image repository path
           repo:
             kind: HARBOR # Helm Chart repository type
             url: http://10.16.10.111/chartrepo/release.daocloud.io # Helm repository address
@@ -50,10 +50,10 @@ First, locate a node (such as a spark node) that can connect to both the image r
 
         ```yaml title="load-image.yaml"
         source:
-          intermediateBundlesPath: kocllie # Path where the __load-image.yaml__ file is executed on the node.
+          intermediateBundlesPath: kcollie # Path where the __load-image.yaml__ file is executed on the node.
         target:
           containerRegistry: 10.16.10.111 # Image repository URL
-          containerRepository: release.daocloud.io/kocllie # Image repository path
+          containerRepository: release.daocloud.io/kcollie # Image repository path
           repo:
             kind: LOCAL
             path: ./local-repo # Local path to the chart
@@ -73,10 +73,18 @@ First, locate a node (such as a spark node) that can connect to both the image r
 
 Unzip and load the image files.
 
-1. Unzip the tar package.
+1. Extract the outer archive.
 
     ```shell
-    tar xvf kocllie.bundle.tar
+    tar xvf kcollie.amd64.tar
+    ```
+
+    This produces `kcollie.bundle.tar`.
+
+2. Extract the bundle.
+
+    ```shell
+    tar xvf kcollie.bundle.tar
     ```
 
     After successful extraction, you will have three files:
@@ -85,7 +93,7 @@ Unzip and load the image files.
     - images.tar
     - original-chart
 
-2. Load the images from the tar file into Docker or containerd.
+3. Load the images from the tar file into Docker or containerd.
 
     === "Docker"
 
@@ -113,7 +121,7 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
     1. Check if the cluster inspection Helm repository exists.
 
         ```shell
-        helm repo list | grep kocllie
+        helm repo list | grep kcollie
         ```
 
         If the result is empty or shows the following prompt, proceed to the next step; otherwise, skip the next step.
@@ -125,25 +133,25 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
     2. Add the cluster inspection Helm repository.
 
         ```shell
-        helm repo add kocllie http://{harbor url}/chartrepo/{project}
+        helm repo add kcollie http://{harbor url}/chartrepo/{project}
         ```
 
     3. Update the cluster inspection Helm repository.
 
         ```shell
-        helm repo update kocllie
+        helm repo update kcollie
         ```
 
     4. Select the version of cluster inspection module you want to install (it is recommended to install the latest version).
 
         ```shell
-        helm search repo kocllie/kocllie --versions
+        helm search repo kcollie/kcollie --versions
         ```
 
         ```none
-        [root@master ~]# helm search repo kocllie/kocllie --versions
+        [root@master ~]# helm search repo kcollie/kcollie --versions
         NAME                   CHART VERSION  APP VERSION  DESCRIPTION
-        kocllie/kocllie  0.20.0          v0.20.0       A Helm chart for kocllie
+        kcollie/kcollie  0.20.0          v0.20.0       A Helm chart for kcollie
         ...
         ```
 
@@ -152,14 +160,14 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
         Before upgrading the cluster inspection module, it is recommended to run the following command to back up the `--set` parameters of the previous version.
 
         ```shell
-        helm get values kocllie -n kocllie-system -o yaml > bak.yaml
+        helm get values kcollie -n kcollie-system -o yaml > bak.yaml
         ```
 
-    6. Update kocllie crds.
+    6. Update kcollie CRDs. The command extracts the chart into `kcollie/`; keep the current working directory unchanged so this relative path resolves correctly.
 
         ```shell
-        helm pull kocllie/kocllie --version 0.6.0 && tar -zxf kocllie-0.6.0.tgz
-        kubectl apply -f kocllie/crds
+        helm pull kcollie/kcollie --version 0.6.0 && tar -zxf kcollie-0.6.0.tgz
+        kubectl apply -f kcollie/crds
         ```
 
     7. Run `helm upgrade` .
@@ -171,8 +179,8 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
         ```
 
         ```shell
-        helm upgrade kocllie kocllie/kocllie \
-          -n kocllie-system \
+        helm upgrade kcollie kcollie/kcollie \
+          -n kcollie-system \
           -f ./bak.yaml \
           --set global.imageRegistry=$imageRegistry \
           --version 0.6.0
@@ -180,21 +188,27 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
 
 === "Upgrade via chart package"
 
-    1. Backup `--set` parameters.
+    1. Extract the chart package and enter the `original-chart` directory. Run the remaining commands from this directory.
+
+        ```shell
+        cd original-chart
+        ```
+
+    2. Backup `--set` parameters.
 
         Before upgrading the cluster inspection module, it is recommended to run the following command to back up the `--set` parameters of the previous version.
 
         ```shell
-        helm get values kocllie -n kocllie-system -o yaml > bak.yaml
+        helm get values kcollie -n kcollie-system -o yaml > bak.yaml
         ```
 
-    2. Update kocllie crds.
+    3. Update kcollie CRDs.
 
         ```shell
         kubectl apply -f ./crds
         ```
 
-    3. Run `helm upgrade` .
+    4. Run `helm upgrade`.
 
         Before the upgrade, it is recommended to modify the __global.imageRegistry__ field in the __bak.yaml__ file to the current image repository address being used.
 
@@ -203,8 +217,8 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
         ```
 
         ```shell
-        helm upgrade kocllie . \
-          -n kocllie-system \
+        helm upgrade kcollie . \
+          -n kcollie-system \
           -f ./bak.yaml \
           --set global.imageRegistry=$imageRegistry
         ```

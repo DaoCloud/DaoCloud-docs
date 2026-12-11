@@ -129,7 +129,7 @@
 
 !!! note
 
-    从 kpanda 的 v0.21.0 版本开始，redis 支持设置 sentinal 密码，如果使用哨兵模式的 redis，升级时需要变更 --set global.db.redis.url。例如：
+    从 kpanda 的 v0.21.0 版本开始，Redis 支持设置 Sentinel 密码。如果使用哨兵模式的 Redis，升级时需要变更 `--set global.db.redis.url`。例如：
     
     - 原来是：`redis+sentinel://:3wPxzWffdn@rfs-mcamel-common-redis-cluster.mcamel-system.svc.cluster.local:26379/mymaster`
     - 现在就要改成：`redis+sentinel://:3wPxzWffdn@rfs-mcamel-common-redis-cluster.mcamel-system.svc.cluster.local:26379/mymaster?master_password=3wPxzWffdn`

@@ -20,7 +20,7 @@ hide:
 创建集群之前需要满足一定的前提条件：
 
 - 根据业务需求准备一定数量的节点，且节点 OS 类型和 CPU 架构一致。
-- 推荐 Kubernetes 版本 1.29.5，具体版本范围，参阅 [DCE 集群版本支持体系](./cluster-version.md)，
+- 推荐 Kubernetes 版本 v1.29.5，具体版本范围参阅 [DCE 集群版本支持体系](./cluster-version.md)。
   目前最新版 DCE 支持自建工作集群版本范围在 `v1.28.0-v1.30.2`。如需创建低版本的集群，请参考[集群版本支持范围](./cluster-version.md)、[部署与升级 Kubean 向下兼容版本](../../best-practice/kubean-low-version.md)。
 - 目标主机需要允许 IPv4 转发。如果 Pod 和 Service 使用的是 IPv6，则目标服务器需要允许 IPv6 转发。
 - DCE 暂不提供对防火墙的管理功能，您需要预先自行定义目标主机防火墙规则。为了避免创建集群的过程中出现问题，建议禁用目标主机的防火墙。

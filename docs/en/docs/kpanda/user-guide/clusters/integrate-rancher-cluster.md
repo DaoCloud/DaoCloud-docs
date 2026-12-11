@@ -163,7 +163,7 @@ Perform the following steps on any local node where __kubelet__ is installed:
     ```
 
     - __{cluster-name}__ : the name of your Rancher cluster.
-    - __{APIServer}__ : the access address of the cluster, usually refering to the IP address of the control node + port "6443", such as `https://10.X.X.X:6443` .
+    - __{APIServer}__ : the access address of the cluster, usually the IP address of the control node and port `6443`, such as `https://10.X.X.X:6443`.
 
     For example,
 

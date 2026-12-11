@@ -197,7 +197,7 @@
 
 !!! note
 
-    标签 `kpanda.io/managed-by=my-cluster` 中的 vaule 值为接入集群时指定的集群名称，默认为 `my-cluster`，具体依据您的实际情况。
+    标签 `kpanda.io/managed-by=my-cluster` 中的值为接入集群时指定的集群名称，默认为 `my-cluster`，具体依据您的实际情况。
 
     ![标签](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/add-global-node02.png)
 

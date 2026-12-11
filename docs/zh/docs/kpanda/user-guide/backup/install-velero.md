@@ -23,7 +23,7 @@ velero 是一个备份和恢复 Kubernetes 集群资源的开源工具。它可�
 
     ![备份恢复](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/backup1.png)
 
-1. 阅读 __velero__ 插件相关介绍，选择版本后点击 __安装__ 按钮。本文将以 __4.0.2__ 版本为例进行安装，推荐安装 __4.0.2__ 或更高版本。
+1. 阅读 __velero__ 插件相关介绍，选择版本后点击 __安装__ 按钮。本文将以 __v4.0.2__ 版本为例进行安装，推荐安装 __v4.0.2__ 或更高版本。
 
     ![备份恢复](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/images/backup2.png)
 
@@ -35,7 +35,7 @@ velero 是一个备份和恢复 Kubernetes 集群资源的开源工具。它可�
 
         - 名称：必填参数，输入插件名称，请注意名称最长 63 个字符，只能包含小写字母、数字及分隔符（“-”）,且必须以小写字母或数字开头及结尾，例如 metrics-server-01。
         - 命名空间：插件安装的命名空间，默认为 __velero__ 命名空间。
-        - 版本：插件的版本，此处以 __4.0.2__ 版本为例。
+        - 版本：插件的版本，此处以 __v4.0.2__ 版本为例。
         - 就绪等待：可选参数，启用后，将等待应用下所有关联资源处于就绪状态，才会标记应用安装成功。
         - 失败删除：可选参数，开启后，将默认同步开启就绪等待。如果安装失败，将删除安装相关资源。
         - 详细日志：可选参数，开启后将输出安装过程的详细日志。
@@ -50,8 +50,8 @@ velero 是一个备份和恢复 Kubernetes 集群资源的开源工具。它可�
 
             - __Use secret__ ：保持默认配置 __true__ 。
             - __Secret name__ ：保持默认配置 __velero-s3-credential__ 。
-            - __SecretContents.aws_access_key_id = <modifiy>__ ：配置访问对象存储的用户名，替换 __<modifiy>__ 为真实参数。
-            - __SecretContents.aws_secret_access_key = <modifiy>__ ：配置访问对象存储的密码，替换 __<modifiy>__ 为真实参数。
+            - `SecretContents.aws_access_key_id`：配置访问对象存储的用户名。
+            - `SecretContents.aws_secret_access_key`：配置访问对象存储的密码。
 
                 ```config "SecretContents 样例"
                 [default]

@@ -25,12 +25,11 @@ Refer to the following steps for details.
 1. Confirm that the kernel version is within the range corresponding to the "binary installation" method, 
    and then you can directly install the NPU driver firmware.
 2. For firmware and driver downloads, refer to: [Firmware Download Link](https://www.hiascend.com/zh/hardware/firmware-drivers/community?product=2&model=15&cann=6.3.RC2.alpha005&driver=1.0.20.alpha)
-3. For firmware installation, refer to: [Install NPU Driver Firmware](https://www.hiascend.com/document/detail/zh/quick-installation/23.0.RC2/quickinstg/800_3000/quickinstg_800_3000_0001.html)
+3. For firmware installation, see [Install NPU Drivers and Firmware](https://www.hiascend.com/document/detail/zh/canncommercial/800/softwareinst/instg/instg_0005.html) and select the guide for your product model and version.
 
 ### Install NPU Driver
 
-1. If the driver is not installed, refer to the official Ascend documentation for installation. For example, 
-   for Ascend910, refer to: [910 Driver Installation Document](https://www.hiascend.com/document/detail/zh/Atlas%20200I%20A2/23.0.RC3/EP/installationguide/Install_87.html).
+1. If the driver is not installed, see the official [driver and firmware installation guide](https://www.hiascend.com/document/detail/zh/canncommercial/800/softwareinst/instg/instg_0005.html) and select the guide for your product model and version.
 2. Run the command `npu-smi info`, and if the NPU information is returned normally, it indicates that the NPU driver 
    and firmware are ready.
 
@@ -126,7 +125,7 @@ chown root:root /var/log/mindx-dl/devicePlugin
 !!! note
 
     Please create the corresponding log directory for each required component. In this example, only the Device Plugin component is needed.
-    For other component requirements, refer to the [official documentation](https://www.hiascend.com/document/detail/zh/mindx-dl/50rc3/clusterscheduling/clusterschedulingig/dlug_installation_016.html)
+    For other components, see the [MindCluster 6.0.0 log directory instructions](https://www.hiascend.com/document/detail/zh/mindcluster/600/clustersched/installation/schedulingig/dlug_installation_019.html) and check the version of the components you use.
 
 ### Create Node Labels
 
@@ -153,7 +152,7 @@ Functional module path: __Container Management__ -> __Cluster__, click the name 
 
 -  __DevicePlugin__: Provides a general device plugin mechanism and standard device API interface for Kubernetes to use devices. It is recommended to use the default image and version.
 -  __NpuExporter__: Based on the Prometheus/Telegraf ecosystem, this component provides interfaces to help users monitor the Ascend series AI processors and container-level allocation status. It is recommended to use the default image and version.
--  __ServiceMonitor__: Disabled by default. If enabled, you can view NPU-related monitoring in the observability module. To enable, ensure that the insight-agent is installed and running, otherwise, the ascend-mindxdl installation will fail.
+-  __ServiceMonitor__: Disabled by default. If enabled, you can view NPU-related monitoring in Insight. To enable, ensure that the insight-agent is installed and running, otherwise, the ascend-mindxdl installation will fail.
 -  __isVirtualMachine__: Disabled by default. If the NPU node is a virtual machine scenario, enable the isVirtualMachine parameter.
 
 After a successful installation, two components will appear under the corresponding namespace, as shown below:

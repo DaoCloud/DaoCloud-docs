@@ -128,7 +128,7 @@ Perform the following steps on a node that has internet access and can access th
 
     The `TARGET_KERNEL_VERSION` parameter is used to specify the kernel version of the cluster nodes.
     
-    Note: You don't need to include the distribution identifier (e.g., __ .el7.x86_64__ ).
+    Note: You don't need to include the distribution identifier (e.g., `.el7.x86_64`).
     For example:
 
     ```bash

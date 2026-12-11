@@ -144,7 +144,7 @@ Follow the steps below to create an etcd backup.
 
 ## View Backup Policy Logs
 
-Click __Logs__ to view the log content. By default, 100 lines are displayed. If you want to see more log information or download the logs, you can follow the prompts above the logs to go to the observability module.
+Click __Logs__ to view the log content. By default, 100 lines are displayed. If you want to see more log information or download the logs, you can follow the prompts above the logs to go to Insight.
 
 ## View Backup POlicy Details
 

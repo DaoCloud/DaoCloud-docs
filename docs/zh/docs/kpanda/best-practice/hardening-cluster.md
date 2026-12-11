@@ -7,9 +7,9 @@
 
 扫描环境说明：
 
-- kubernetes version: 1.25.4
-- containerd: 1.7.0
-- kubean version: 0.4.9
+- kubernetes version: v1.25.4
+- containerd: v1.7.0
+- kubean version: v0.4.9
 - kubespary version: v2.22
 
 ### 未通过扫描项
@@ -48,7 +48,7 @@
 ### 加固配置以通过 CIS 扫描
 
 kubespray 官方为了解决这些安全扫描问题，在 v2.22 中添加默认值解决了一部分问题，
-更多细节请参考 [kubespray 加固文档](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/hardening.md)。
+更多细节请参考 [kubespray 加固文档](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/operations/hardening.md)。
 
 - 通过修改 kubean var-config 配置文件来添加参数：
 

@@ -9,12 +9,12 @@ DaoCloud Enterprise 5.0 基于集群的不同功能定位对集群进行了角�
 
 | 支持的功能 | 描述 |
 | -------- | ---- |
-| K8s 版本 | 1.22+ |
+| K8s 版本 | v1.22+ |
 | 操作系统 | RedHat 7.6 x86/ARM, RedHat 7.9 x86, RedHat 8.4 x86/ARM, RedHat 8.6 x86；<br>Ubuntu 18.04 x86, Ubuntu 20.04 x86；<br>CentOS 7.6 x86/AMD, CentOS 7.9 x86/AMD |
 | 集群全生命周期管理 | 支持 |
 | K8s 资源管理 | 支持 |
 | 云原生存储 | 支持 |
-| 云原生网络 | Calico、Cillium、Multus 和其它 CNI |
+| 云原生网络 | Calico、Cilium、Multus 和其他 CNI |
 | 策略管理 | 支持网络策略、配额策略、资源限制、灾备策略、安全策略 |
 
 ## 管理集群
@@ -26,12 +26,12 @@ DaoCloud Enterprise 5.0 基于集群的不同功能定位对集群进行了角�
 
 | 支持的功能 | 描述 |
 | -------- | ---- |
-| K8s 版本 | 1.22+ |
+| K8s 版本 | v1.22+ |
 | 操作系统 | RedHat 7.6 x86/ARM, RedHat 7.9 x86, RedHat 8.4 x86/ARM, RedHat 8.6 x86；<br>Ubuntu 18.04 x86, Ubuntu 20.04 x86；<br>CentOS 7.6 x86/AMD, CentOS 7.9 x86/AMD |
 | 集群全生命周期管理 | 支持 |
 | K8s 资源管理 | 支持 |
 | 云原生存储 | 支持 |
-| 云原生网络 | Calico、Cillium、Multus 和其它 CNI |
+| 云原生网络 | Calico、Cilium、Multus 和其他 CNI |
 | 策略管理 | 支持网络策略、配额策略、资源限制、灾备策略、安全策略 |
 
 ## 工作集群
@@ -40,12 +40,12 @@ DaoCloud Enterprise 5.0 基于集群的不同功能定位对集群进行了角�
 
 | 支持的功能 | 描述 |
 | -------- | ---- |
-| K8s 版本 | 支持 K8s 1.22 及以上版本 |
+| K8s 版本 | 支持 K8s v1.22 及以上版本 |
 | 操作系统 | RedHat 7.6 x86/ARM, RedHat 7.9 x86, RedHat 8.4 x86/ARM, RedHat 8.6 x86；<br>Ubuntu 18.04 x86, Ubuntu 20.04 x86；<br>CentOS 7.6 x86/AMD, CentOS 7.9 x86/AMD |
 | 集群全生命周期管理 | 支持 |
 | K8s 资源管理 | 支持 |
 | 云原生存储 | 支持 |
-| 云原生网络 | Calico、Cillium、Multus 和其它 CNI |
+| 云原生网络 | Calico、Cilium、Multus 和其他 CNI |
 | 策略管理 | 支持网络策略、配额策略、资源限制、灾备策略、安全策略 |
 
 ## 接入集群
@@ -55,7 +55,7 @@ DaoCloud Enterprise 5.0 基于集群的不同功能定位对集群进行了角�
 
 | 支持的功能 | 描述 |
 | -------- | ---- |
-| K8s 版本 | 1.18+ |
+| K8s 版本 | v1.18+ |
 | 支持友商 | Vmware Tanzu、Amazon EKS、Redhat Openshift、SUSE Rancher、阿里 ACK、华为 CCE、腾讯 TKE、标准 K8s 集群、Daocloud DCE |
 | 集群全生命周期管理 | 不支持 |
 | K8s 资源管理 | 支持 |

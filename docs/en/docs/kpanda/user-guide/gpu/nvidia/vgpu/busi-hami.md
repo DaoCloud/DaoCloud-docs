@@ -23,7 +23,7 @@ The installation procedure of the commercial edition is basically the same as th
 | Heterogeneous card support | All NVIDIA | All NVIDIA;<br>All PPU;<br>Ascend 910A, 910B2, 910B3, 910B4, 910B4-1, 910C (slicing not supported), 310P;<br>Metax Xiyun series GPU (including C550/C500/C500X/C290/C280/N260 and other models);<br>Hygon;<br>Cambricon;<br>Enflame;<br>Kunlunxin;<br>Moore Threads;<br>Iluvatar and more | — |
 | vGPU resource slicing | Computing power slicing | Computing power slicing;<br>Memory slicing | — |
 | Scheduling capability | For NVIDIA GPU:<br>Binpack/Spread<br>Specify the GPU card model<br>Specify a specific card | For NVIDIA GPU:<br>Binpack/Spread<br>Specify the GPU card model<br>Specify a specific card<br>Task priority | — |
-| Monitoring capability | Supported | Supported | Can be integrated with the observability module via ServiceMonitor |
+| Monitoring capability | Supported | Supported | Can be integrated with Insight via ServiceMonitor |
 | Enterprise-level support | Open-source community support | Commercial support | — |
 | License management | No License required | License activation required | — |
 
@@ -61,7 +61,7 @@ The installation method of the commercial Addon is the same as that of the open-
     | `deviceMemoryScaling` | The GPU memory usage ratio, with a default value of 1. A value greater than 1 indicates that virtual memory is enabled. If the physical memory of the GPU is M, when configured as S, the total memory of the sliced vGPUs is S × M. |
     | `deviceSplitCount` | The maximum number of tasks that can be sliced from a single GPU, with a default value of 10. At most N tasks can exist simultaneously on each GPU (where N is the value of this parameter). |
     | `Resources` | The resource requests and limits of components such as vgpu-device-plugin and vgpu-scheduler. |
-    | `ServiceMonitor` | Disabled by default. Once enabled, you can go to the observability module to view vGPU-related monitoring. If you need to enable it, make sure that insight-agent is installed and running; otherwise, the NVIDIA vGPU Addon installation will fail. |
+    | `ServiceMonitor` | Disabled by default. Once enabled, you can go to Insight to view vGPU-related monitoring. If you need to enable it, make sure that insight-agent is installed and running; otherwise, the NVIDIA vGPU Addon installation will fail. |
 
     To modify advanced parameters, you can edit them directly in the YAML column.
 
