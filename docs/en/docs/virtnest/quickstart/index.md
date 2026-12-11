@@ -76,10 +76,10 @@ Fill in the image-related information according to the table below, then click _
    and the image URL. Custom virtual machine images are also supported.
 
     | Operating System | Version | Image Address |
-    | :--------------: | :------------------: | ------------- |
-    |      CentOS      |       CentOS 7.9      | release-ci.daocloud.io/virtnest/system-images/centos-7.9-x86_64:v1 |
-    |      Ubuntu      |     Ubuntu 22.04      | release-ci.daocloud.io/virtnest/system-images/ubuntu-22.04-x86_64:v1 |
-    |      Debian      |       Debian 12       | release-ci.daocloud.io/virtnest/system-images/debian-12-x86_64:v1 |
+    | :--------------: | :-----: | ------------- |
+    | CentOS | CentOS 7.9 | `release-ci.daocloud.io/virtnest/system-images/centos-7.9-x86_64:v1` |
+    | Ubuntu | Ubuntu 22.04 | `release-ci.daocloud.io/virtnest/system-images/ubuntu-22.04-x86_64:v1` |
+    | Debian | Debian 12 | `release-ci.daocloud.io/virtnest/system-images/debian-12-x86_64:v1` |
 
 - Image Secret: Only supports the default (Opaque) type of key, for specific operations you can refer to [Create Secret](../vm/create-secret.md).
 

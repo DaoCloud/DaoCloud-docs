@@ -61,9 +61,9 @@
 
  | 操作系统 |   对应版本 | 镜像地址 |
  | :------: | :----------: | -------------------------------------------------------------------- |
- |  CentOS |  CentOS 7.9 | release-ci.daocloud.io/virtnest/system-images/centos-7.9-x86_64:v1 |
- |  Ubuntu | Ubuntu 22.04 | release-ci.daocloud.io/virtnest/system-images/ubuntu-22.04-x86_64:v1 |
- |  Debian |  Debian 12 | release-ci.daocloud.io/virtnest/system-images/debian-12-x86_64:v1 |
+ |  CentOS |  CentOS 7.9 | `release-ci.daocloud.io/virtnest/system-images/centos-7.9-x86_64:v1` |
+ |  Ubuntu | Ubuntu 22.04 | `release-ci.daocloud.io/virtnest/system-images/ubuntu-22.04-x86_64:v1` |
+ |  Debian |  Debian 12 | `release-ci.daocloud.io/virtnest/system-images/debian-12-x86_64:v1` |
 
 - 镜像密钥：仅支持默认（Opaque）类型密钥，具体格式请参考[创建密钥](../vm/create-secret.md)。
 
