@@ -28,7 +28,7 @@ This page describes how to configure multiple NICs for workload Pods in combinat
 
     ![Create Image](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/useippool01.png)
 
-2. On the `Deployments` page, complete the infor,ation input of `Basic Information`, `Container Settings`, and `Service Settings`. Then, go to `Advanced Settings` and click `Container Network Card` —> `Configuration`.
+2. On the `Deployments` page, complete `Basic Information`, `Container Settings`, and `Service Settings`. Then, go to `Advanced Settings` and click `Container Network Card` —> `Configuration`.
 
     ![Container Network Card](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/useippool02.png)
 
@@ -53,17 +53,21 @@ This page describes how to configure multiple NICs for workload Pods in combinat
 
     **Manually select an existing IP pool**
 
-    To manually select an IP pool, you need to create an IP pool in advance. You can select the range of the IP pool as `shared IP pool`, add the current `application affinity IP pool`, and add the current `namespace affinity IP pool`.
+    To manually select an IP pool, create it in advance. You can select an [IP pool associated with the selected Multus CNI configuration](../ippool/createpool.md), including a shared IP pool or one with affinity for the current application, namespace, or node.
 
     ![Manual Selection](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/useippool03.png)
 
-    Note: If the chosen [IP Pool Creation Time](../ippool/createpool.md) has added node affinity like: `zone:beijing`, please add the corresponding label `zone:beijing` when creating the workload. For use cases, please refer to: [Instructions for use](../../config/ippool/ippoolusage.md)![zone-beijing](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/zone-beijing.png)
+    When cluster nodes have access to different subnets, the selected IP pool may only be usable on some nodes. When creating the workload, manually configure required [node affinity](../../../kpanda/user-guide/workloads/pod-config/scheduling-policy.md) under **Advanced Settings** -> **Scheduling Policy** so that Pods can only be scheduled on nodes that can use the selected IP pool. For example, if the IP pool's node selector is `zone: beijing`, the workload should match nodes with that label, rather than adding the label to the workload itself. Confirm the correspondence between node labels and subnets with your administrator.
+
+    IP pool node affinity filters pools available on the node after the Pod is scheduled; it is not the workload's scheduling constraint. If the node does not match the selected IP pool, an IP cannot be allocated from that pool. If no node satisfies the workload's scheduling constraints, the Pod cannot be scheduled. For more scenarios, see [IP pool usage](../ippool/ippoolusage.md).
+
+    ![zone-beijing](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/zone-beijing.png)
 
     **Automatically create fixed IP pool**
 
-    You only need to select the corresponding subnet to automatically create a fixed IP pool
+    Select the corresponding subnet to automatically create a fixed IP pool. If the subnet is only usable on some nodes, also configure workload node affinity as described above so that Pods are scheduled on nodes that can use the subnet.
 
-    ![Auyomatically Create](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/useippool04.png)
+    ![Automatically Create](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/network/images/useippool04.png)
 
     **Use the default IP pool**
     Create an IP pool in advance, and in the Multus CNI configuration, select the network card with the default IP pool to use the default IP pool function. For details, please refer to: [Creating a Multus CR](../multus-cr.md)
