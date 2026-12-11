@@ -67,16 +67,16 @@ Since the offline environment cannot connect to the internet, prepare an **inter
     mkdir data
     ```
 
-    Run the following command to generate the offline package using the kubean `airgap-patch` image. Make sure the tag of the `airgap-patch` image matches the Kubean version, and that the Kubean version covers the Kubernetes version you wish to upgrade.
+    Run the following command to generate the offline package using the kubean `airgap-patch` image. Make sure the image tag matches the selected Kubean artifact version and that the artifact supports the Kubernetes version you wish to upgrade.
 
     ```bash
-    # Assuming the Kubean version is v0.13.9
+    # Assuming Kubean artifact release-2.24, which supports Kubernetes v1.28.0
     docker run \
         -v $(pwd)/data:/data \
         -v $(pwd)/manifest.yml:/manifest.yml \
         -e ZONE=CN \
         -e MODE=FULL \
-        ghcr.m.daocloud.io/kubean-io/airgap-patch:v0.13.9
+        ghcr.m.daocloud.io/kubean-io/airgap-patch:2.24-1688e05
     ```
 
     | Environment Variable | Description of Available Values | Default Value |
@@ -155,16 +155,18 @@ Since the offline environment cannot connect to the internet, prepare an **inter
 
 ## Updating the Kubernetes Version Manifest for the Global Service Cluster
 
-Run the following commands on the bootstrap node to deploy the `localartifactset` and `manifest` resources to the global service cluster:
+On an internet-connected node, download the manifest that matches the Kubean artifact version and copy it to the bootstrap node:
 
 ```bash
-# Deploy the localArtifactSet resource in the data directory.
-cd ./data
-kubectl apply -f localartifactset.cr.yaml
+wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.24-1688e05.yml
+scp manifest-2.24-1688e05.yml root@x.x.x.x:/root/
+```
 
-# Download and deploy the release-2.21 manifest.
-wget https://raw.githubusercontent.com/kubean-io/kubean-manifest/main/manifests/manifest-2.21-d6f688f.yaml
-kubectl apply -f manifest-2.21-d6f688f.yaml
+Replace `x.x.x.x` with the IP address of the bootstrap node. Then, on the bootstrap node, deploy the `localartifactset` and `manifest` resources to the global service cluster:
+
+```bash
+kubectl apply -f ./data/localartifactset.cr.yaml
+kubectl apply -f /root/manifest-2.24-1688e05.yml
 ```
 
 ## Next Steps

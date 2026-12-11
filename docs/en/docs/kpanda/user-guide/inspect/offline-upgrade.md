@@ -163,7 +163,7 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
         helm get values kcollie -n kcollie-system -o yaml > bak.yaml
         ```
 
-    6. Update kcollie CRDs. Extract and enter `original-chart` first.
+    6. Update kcollie CRDs. The command extracts the chart into `kcollie/`; keep the current working directory unchanged so this relative path resolves correctly.
 
         ```shell
         helm pull kcollie/kcollie --version 0.6.0 && tar -zxf kcollie-0.6.0.tgz
@@ -188,7 +188,13 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
 
 === "Upgrade via chart package"
 
-    1. Backup `--set` parameters.
+    1. Extract the chart package and enter the `original-chart` directory. Run the remaining commands from this directory.
+
+        ```shell
+        cd original-chart
+        ```
+
+    2. Backup `--set` parameters.
 
         Before upgrading the cluster inspection module, it is recommended to run the following command to back up the `--set` parameters of the previous version.
 
@@ -196,13 +202,13 @@ There are two upgrade methods. You can choose the corresponding upgrade approach
         helm get values kcollie -n kcollie-system -o yaml > bak.yaml
         ```
 
-    2. Update kcollie CRDs. Extract and enter `original-chart` first.
+    3. Update kcollie CRDs.
 
         ```shell
         kubectl apply -f ./crds
         ```
 
-    3. Run `helm upgrade` .
+    4. Run `helm upgrade`.
 
         Before the upgrade, it is recommended to modify the __global.imageRegistry__ field in the __bak.yaml__ file to the current image repository address being used.
 
