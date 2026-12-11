@@ -1424,8 +1424,8 @@ nav:
                       - Global Management Audit Items: ghippo/user-guide/audit/gproduct-audit/ghippo.md
               - Operations Management:
                   - ghippo/user-guide/report-billing/index.md
+                  - Offline Upgrade Operations Management: ghippo/user-guide/report-billing/gmagpie-offline-install.md
                   - Reports: ghippo/user-guide/report-billing/report.md
-                  - Upgrade Operations Management: ghippo/user-guide/report-billing/gmagpie-offline-install.md
                   - Configure the Time Zone for Statistics: ghippo/user-guide/report-billing/statistic-timezone.md
                   - Billing and Accounting: ghippo/user-guide/report-billing/billing.md
                   - Custom GPU Metrics Configuration: ghippo/user-guide/report-billing/gpu-metrics-config.md
