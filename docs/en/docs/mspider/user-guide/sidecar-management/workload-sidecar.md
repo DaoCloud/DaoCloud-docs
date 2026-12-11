@@ -16,6 +16,7 @@ The columns are defined as follows:
 | ----------- | ---------- |
 | Workload    | All workloads in the selected cluster (excluding system workloads that cannot have sidecars injected) |
 | Status      | Three statuses:<br />Injected - The automatic sidecar injection is completed.<br />Uninjected - Automatic sidecar injection is disabled.<br />Pending Restart - The istio-injection of the corresponding namespace has changed but the related Pod has not been restarted yet. |
+| Workload Type | The type of workload. By default, service mesh supports sidecar injection for Deployment, DaemonSet, and StatefulSet workloads. Custom workload types can be supported through [configuration](../../best-practice/use-custom-workloads.md). |
 | Namespace   | The namespace to which this workload belongs. |
 | Service     | The service(s) related to this workload, which may contain multiple items. You can click to expand the list. |
 | Injected Pod/All Pods | The injection status of the workload's Pods. The format is "Number of pods with sidecars injected / Total number of injectable Pods." If the injection status of the workload is "Injected," but some Pods are Uninjected, such as 3/5, this item will be highlighted to remind you of the failed injections. |
@@ -89,15 +90,16 @@ this operation. Follow these steps:
 
 ## Set Resource Quota for Sidecar
 
-You can set CPU and memory limits for one or more workloads that have had sidecars injected. Follow these steps:
+You can set CPU and memory requests and limits for one or more workloads that have had sidecars injected.
+This operation restarts the associated Pods, so ensure that they can be restarted before proceeding.
 
 1. Select one or more workloads that have had sidecars injected, click __Sidecar Resource Quota__ at the top right.
 
     ![Resource quota](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/images/sc-disable01.png)
 
-2. In the pop-up dialog, set the resource quota for the selected workload(s) and click __OK__ .
+2. In the pop-up dialog, set CPU and memory requests and limits, select __Restart Now__, and click __OK__ .
 
-    ![Set rResource quota](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/images/wl-sidecar07.png)
+    ![Set resource quota](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/images/wl-sidecar07.png)
 
 3. Return to the workload list, and you can see that the resource quotas of the selected
    workloads are displayed in the __CPU Request/Limit__ and __Memory Request/Limit__ columns.
