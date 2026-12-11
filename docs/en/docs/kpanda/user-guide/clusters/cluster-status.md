@@ -5,7 +5,7 @@ date: 2024-06-06
 
 # Cluster Status
 
-DCE Container Management module can manage two types of clusters: integrated clusters and created clusters.
+Container Management module can manage two types of clusters: integrated clusters and created clusters.
 
 - Integrated clusters: clusters created in other platforms and now integrated into DCE.
 - Created clusters: clusters created in DCE.

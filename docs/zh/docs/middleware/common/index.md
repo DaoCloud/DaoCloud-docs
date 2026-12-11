@@ -14,7 +14,7 @@ hide:
 ## 前提条件
 
 1. 在 DCE 平台中创建[工作空间](../../ghippo/user-guide/workspace/workspace.md)
-2. 如需直接创建中间件实例，还需要在 DCE 容器管理模块中[创建](../../kpanda/user-guide/clusters/create-cluster.md)或[接入](../../kpanda/user-guide/clusters/integrate-cluster.md)集群。
+2. 如需直接创建中间件实例，还需要在 容器管理模块中[创建](../../kpanda/user-guide/clusters/create-cluster.md)或[接入](../../kpanda/user-guide/clusters/integrate-cluster.md)集群。
 
 ## 操作步骤
 

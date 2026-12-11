@@ -43,7 +43,7 @@ The Koordinator scheduling system supports five types of QoS:
 
 ### Prerequisites
 
-- The DCE container management platform has been deployed and is running properly.
+- The Container Management platform has been deployed and is running properly.
 - The container management module has been integrated with a Kubernetes cluster or a Kubernetes cluster has been created, and the cluster UI can be accessed.
 - Koordinator has been installed on the current cluster and is running properly. For installation steps, refer to [Koordinator Offline Installation](./install.md).
 

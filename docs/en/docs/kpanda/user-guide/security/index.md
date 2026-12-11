@@ -1,6 +1,6 @@
 # Types of Security Scans
 
-DCE Container Management provides three types of security scans:
+Container Management provides three types of security scans:
 
 - Compliance Scan: Scans cluster nodes against the [CIS Benchmark](https://github.com/aquasecurity/kube-bench/tree/main/cfg). The benchmark provides security configuration guidance and automated checks, such as kube-bench, to help clusters meet a security baseline.
 - Authorization Scan: Uses kube-audit to examine access control and operational transparency. Audit logs help administrators trace resource access and identify unauthorized access, sensitive data exposure, unsafe operations, and potential permission misuse. This supports troubleshooting, incident response, and compliance.

@@ -6,7 +6,7 @@
 *[Ghippo]: DCE 全局管理的开发代号
 *[insight-agent]: DCE 实现可观测性 Insight 能力的必需组件，默认安装在 insight-system 命名空间
 *[Kangaroo]: DCE 镜像仓库的开发代号
-*[Kpanda]: DCE 容器管理的开发代号
+*[Kpanda]: 容器管理的开发代号
 *[Skoala]: DCE 微服务引擎的开发代号
 *[Hydra]: DCE 大模型服务平台的开发代号
 
