@@ -770,7 +770,6 @@ nav:
                   - Create VM: virtnest/quickstart/index.md
                   - Update VM: virtnest/quickstart/update.md
                   - Access VM: virtnest/quickstart/access.md
-                  - Access VM by NodePort: virtnest/quickstart/nodeport.md
                   - VM Details: virtnest/quickstart/detail.md
               - Manage Virtual Machine:
                   - VM Management Overview: virtnest/vm/index.md
