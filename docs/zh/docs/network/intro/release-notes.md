@@ -1,8 +1,7 @@
-# Spidernet Release Notes
+# 云原生网络 Release Notes
 
-本页列出 Spidernet 的 Release Notes，便于您了解各版本的演进路径和特性变化。
+本页列出云原生网络的 Release Notes，便于您了解各版本的演进路径和特性变化。
 
-*[Spidernet]: DaoCloud 网络模块的内部开发代号
 *[Spiderpool]: 一个基于 K8s 构建的 Underlay 和 RDMA 网络方案，兼容裸金属、虚拟机和公有云等运行环境，目前已入选 CNCF Sandbox
 *[EgressGateway]: DaoCloud 在 GitHub 上开源的、基于 K8s 构建的出口网关方案
 *[IPAM]: IP Address Management 的缩写，即 IP 地址管理
@@ -96,7 +95,7 @@
 
 !!! note
 
-    Spidernet 是部署在全局服务集群，对底层 Spiderpool 项目的资源进行创建、删除等一些操作的 API 项目，
+    云原生网络的 API 服务 `spidernet` 部署在全局服务集群，对底层 Spiderpool 项目的资源进行创建、删除等操作。
     Spiderpool 项目位于 Addon 中，由用户自行安装、管理与维护，但 Spiderpool 项目自 v0.9.3
     版本起修复了一些重要问题，详情参考
     [Spiderpool Release Notes](../modules/spiderpool/release-notes.md)。若您使用的是
@@ -336,7 +335,7 @@
 
 #### 优化
 
-- **优化** Spidernet API，适配 **Spiderpool v0.4.0** 新版 CRD
+- **优化** `spidernet` API，适配 **Spiderpool v0.4.0** 新版 CRD
 
 #### 修复
 

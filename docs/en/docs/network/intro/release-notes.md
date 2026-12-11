@@ -3,12 +3,11 @@ MTPE: windsonsesa
 date: 2024-05-11
 ---
 
-# Spidernet Release Notes
+# Cloud Native Network Release Notes
 
-This page lists the Release Notes of Spidernet, so that you can understand the
+This page lists the release notes for Cloud Native Network, so that you can understand the
 evolution path and feature changes of each version.
 
-*[Spidernet]: The dev name of general network module in DaoCloud
 *[Spiderpool]: A CNCF sandbox project, an underlay and RDMA network solution of the Kubernetes for bare metal, VM and any public cloud
 *[EgressGateway]: DaoCloud's open-source egress gateway solution built on K8s and available on GitHub
 *[IPAM]: IP Address Management
@@ -21,8 +20,8 @@ evolution path and feature changes of each version.
 
 - **Added** CRUD support for the eni-vlan CNI type, including the `masters`, `ippools`, and
   `validateIaasNetConfig` (gateway connectivity check switch) configurations.
-- **Added** automatic addition of the `ipam.spidernet.io/iaas-provider: <vendor>` annotation
-  when creating a SpiderIPPool in IaaS provider mode, which the spiderpool webhook syncs to the
+- **Added** automatic addition of the `ipam.spidernet.io/iaas-provider:` annotation
+  when creating a SpiderIPPool in IaaS provider mode, which the Spiderpool webhook syncs to the
   label monitored by the external provider.
 - **Removed** the `vlanMode` configuration of the vlan CNI; only the static `vlanId` is retained.
 - **Upgraded** the spiderpool dependency to v1.3.0-rc0 and adapted to the IaaSProviderConfig
@@ -55,8 +54,8 @@ evolution path and feature changes of each version.
 
 - **Fixed** an issue where users could not access the network management interface due to
   permission problems.
-- **Fixed** an issue where NS-level IP pools could only be used by applications in their own
-  namespace; other namespaces are blocked from using them.
+- **Fixed** an issue by restricting NS-level IP pools to applications in their own namespace and
+  blocking other namespaces from using them.
 
 ## 2025-09-30
 
@@ -121,8 +120,8 @@ evolution path and feature changes of each version.
 
 !!! note
 
-    Spidernet is an API project deployed within the global cluster, designed to facilitate operations
-    such as creating and deleting resources for the underlying Spiderpool project. The Spiderpool
+    The Cloud Native Network API service, `spidernet`, is deployed within the global service cluster
+    and facilitates operations such as creating and deleting resources for the underlying Spiderpool project. The Spiderpool
     project is located in the Addon section and is managed, maintained, and installed by the user.
     Since v0.9.3, the Spiderpool project has resolved several critical issues. For more details,
     refer to the [Spiderpool Release Notes](../modules/spiderpool/release-notes.md). If you are using
@@ -132,30 +131,30 @@ evolution path and feature changes of each version.
 
 ### v0.15.0
 
-- Compatibile with **Spiderpool v0.9.3**
+- Compatible with **Spiderpool v0.9.3**
 
 - **Fixed** ListAllSubnetsAndIPPoolsAndMultus API fails to filter pools by namespace affinity
 - **Fixed** ListMultusCniConfig API pointer value comparison judgment error, and fix the problem of
   SR-IOV being written as ipvlan in the judgment
 - **Added** support interface to create ovs-cni type Multus CR
 
-## 2023-04-30
+## 2024-04-30
 
 ### v0.14.0
 
-- Compatibile with **Spiderpool v0.9.1**
-- Compatibile with **EgressGateway v0.5.1**
+- Compatible with **Spiderpool v0.9.1**
+- Compatible with **EgressGateway v0.5.1**
 
 - **Improved** workload network configuration, supports seamless Multus CR, allowing applications to directly select IPpool
 - **Fixed** an issue where the namespace in multusName was empty, now automatically concatenating the namespace where Spiderpool resides
 - **Added** support for creating SR-IOV node policies, configuring either Ethernet or InfiniBand network types
 
-## 2023-01-30
+## 2024-01-30
 
 ### v0.13.0
 
-- Compatibile with **Spiderpool v0.9.1**
-- Compatibile with **EgressGateway v0.4.0**
+- Compatible with **Spiderpool v0.9.1**
+- Compatible with **EgressGateway v0.4.0**
 
 #### New Features
 
@@ -255,7 +254,7 @@ evolution path and feature changes of each version.
 - **Added** support for assigning static IP addresses to KubeVirt virtual machines.
 - **Added** Installation of CNI, OVS, and RDMA in the initialization container of SpiderAgent.
 
-#### Improvementss
+#### Improvements
 
 - **Improved** Upgrade OpenTelemetry version to 1.19.0.
 - **Improved** During Spiderpool initialization, if the default SpiderMultusConfig network is not empty,
@@ -344,7 +343,7 @@ Compatible with **Spiderpool v0.4.1**
 
 - **Fixed** subnet sorting issue based on IP in `spidernet`
 
-## 2022-04-28
+## 2023-04-28
 
 ### v0.6.0
 
@@ -356,7 +355,7 @@ Compatible with **Spiderpool v0.4.1**
 - **Fixed** Controller timeout when adding large number of IPs
 - **Fixed** Affinity can be filled in Chinese
 - **Fixed** Workload name does not match with namespace
-- **Fixed** Auto pool display problem
+- **Fixed** fixed pool display problem
 - **Fixed** Route deletion issue
 - **Fixed** Paging number display issue
 - **Fixed** Get IP pools by Pod issue
@@ -368,13 +367,15 @@ Compatible with **Spiderpool v0.4.1**
 - **Added** Show IP total and used number
 - **Added** `e2e` automatically uses the latest version of the DCE component
 
-## 2022-03-28
+## 2023-03-28
 
 ### v0.5.0
 
+Compatible with **Spiderpool v0.4.0**
+
 #### Improvements
 
-- **Improved** Spidernet API, adapted to **Spiderpool v0.4.0** new version CRD
+- **Improved** `spidernet` API, adapted to **Spiderpool v0.4.0** new version CRD
 
 #### Fixes
 
@@ -385,7 +386,7 @@ Compatible with **Spiderpool v0.4.1**
 - **Fixed** Click "Container Network Card" several times, but can't get data.
 - **Fixed** Spidernet-UI Service Label in `Spidernet Chart` is incorrect.
 
-## 2022-02-28
+## 2023-02-28
 
 ### v0.4.4
 
