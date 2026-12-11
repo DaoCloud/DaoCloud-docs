@@ -165,7 +165,7 @@ scp manifest-2.24-1688e05.yml root@x.x.x.x:/root/
 Replace `x.x.x.x` with the IP address of the bootstrap node. Then, on the bootstrap node, deploy the `localartifactset` and `manifest` resources to the global service cluster:
 
 ```bash
-kubectl apply -f ./data/localartifactset.cr.yaml
+kubectl apply -f /root/data/localartifactset.cr.yaml
 kubectl apply -f /root/manifest-2.24-1688e05.yml
 ```
 
