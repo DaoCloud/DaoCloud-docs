@@ -126,22 +126,26 @@ to deploy and utilize the OAM application capabilities provided by the Workbench
 
     ![vela01](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/amamba/images/vela01.png)
 
+    The screenshot illustrates the interface only. Use the installation parameters below.
+
     Parameter explanation:
 
-    - Name: Enter __kubevela__ (recommended)
-    - Version: By default, select __1.7.7__ as the addon repository only has this version available
-    - Namespace: Select __vela-system__ (recommended)
+    - Name: Enter __kubevela__
+    - Version: Select a version from the addon repository that is compatible with your Workbench version.
+      See the version information in the [technical overview](intro/tech-overview.md).
+    - Namespace: Select __vela-system__
 
     !!! note
 
         - Use the default values for the rest of the parameters.
-        - Note that the parameter __applicationRevisionLimit__ indicates the limit on the number of OAM application versions, which is set to 10 by default but can be changed based on your preference.
+        - The __applicationRevisionLimit__ parameter limits the number of OAM application revisions and can be adjusted as needed.
 
 4. Click the __OK__ button on the bottom right corner to complete the installation. You can check if the relevant workloads under the __vela-system__ namespace are all in the __Running__ state.
 
 5. Once you have confirmed the successful deployment of the above workloads, go to the current cluster's details page and navigate to the left sidebar menu and select __ConfigMaps & Secrets__ -> __ConfigMaps__ . Search for __amamba-config__ in namespace __amamba-system__ and click __Edit YAML__ .
 
-6. In the __data->amamba-config.yaml__ section, add the following parameters:
+6. Set the following parameter in __data->amamba-config.yaml__. If `generic` or `kubevela` already exists,
+   update or add the parameter under the existing fields to avoid duplicates:
 
     ```yaml
     generic:
@@ -149,11 +153,13 @@ to deploy and utilize the OAM application capabilities provided by the Workbench
         namespace: vela-system # (1)!
     ```
 
-    1. The namespace where kubevela is installed
+    1. The namespace where kubevela is installed. It must match the namespace selected in step 3.
 
     ![vela02](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/amamba/images/vela02.png)
 
-7. After making the changes, go to the left sidebar menu of the current cluster's details page and select __Workloads__ -> __Containers__ . Search for __amamba-apiserver__ and __amamba-syncer__ respectively, and restart them one by one.
+    The screenshot shows `kubevela-system` as an example; use `vela-system` when following these instructions.
+
+7. After making the changes, go to the left sidebar menu of the current cluster's details page and select __Workloads__ -> __Pods__ . Search for __amamba-apiserver__ and __amamba-syncer__ respectively, and restart them one by one.
 
 8. Once the restart is successful, you can access the __Workbench__ module to utilize the OAM application capabilities.
 
