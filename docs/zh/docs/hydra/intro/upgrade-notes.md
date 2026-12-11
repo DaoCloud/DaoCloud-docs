@@ -2,6 +2,25 @@
 
 本页说明将 Hydra 升级到新版本时需要注意的相关事项。请根据当前版本选择对应章节。
 
+## 升级至 v0.21.x 后服务启动失败 {#upgrade-v021-startup}
+
+使用 DCE 5.0 安装器 v1.47.0 升级至 Hydra v0.21.x 后，如果 `hydra-apiserver` 启动失败，可按以下步骤更新 Redis 和 RabbitMQ 连接配置。
+
+1. 进入 `kpanda-global-cluster` 集群，在 `hydra-system` 命名空间中找到 Helm 应用 `hydra`，编辑其 `values.yaml`。
+
+1. 在已有的 `global.config` 字段下修改 Redis 和 RabbitMQ 连接地址。将占位符替换为当前环境的实际信息，保留其他配置。
+
+    ```yaml
+    global:
+      config:
+        redis:
+          url: "redis://:{password}@{server_name}:{port}"
+        leopard_metering:
+          event_uri: "amqp://{username}:{password}@{server_name}:{port}"
+    ```
+
+1. 保存配置并更新 Helm 应用 `hydra`，然后重启 `hydra-apiserver` 工作负载。
+
 ## 从 v0.16.0 / v0.17.1 升级到 v0.18.3 {#upgrade-to-v0183}
 
 Hydra 从 v0.18.3 开始，MaaS 启停状态、集群和 Workspace 可见范围统一以 Knoway `ModelRoute` CR 为准。
