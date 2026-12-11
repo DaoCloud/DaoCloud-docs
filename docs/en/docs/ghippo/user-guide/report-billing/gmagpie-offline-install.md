@@ -10,8 +10,12 @@ after [downloading it from the Download Center](../../../download/modules/gmagpi
 
 ## Loading Image from the Installation Package
 
+!!! info
+
+    Prerequisite: Upload the offline package to the target node.
+
 You can load the image using either of the following methods. It is recommended to choose
-the chart-syncer method when an registry already exists in the environment,
+the chart-syncer method when a registry already exists in the environment,
 as it is more efficient and convenient.
 
 ### Synchronize Images to Registry using chart-syncer
@@ -43,7 +47,7 @@ as it is more efficient and convenient.
               password: "Harbor12345" # (9)!
         ```
 
-        1. Use the relative path to run the `charts-syncer` command, not the relative path
+        1. Use the path relative to where the `charts-syncer` command is run, not the relative path between this YAML file and the offline package.
         2. Modify it to your registry URL.
         3. Modify it to your registry.
         4. It can also be any other supported Helm Chart repository category.
@@ -73,7 +77,7 @@ as it is more efficient and convenient.
               password: "Harbor12345" # (6)!
         ```
 
-        1. Use the relative path to run the `charts-syncer` command, not the relative path between this YAML file and the offline package.
+        1. Use the path relative to where the `charts-syncer` command is run, not the relative path between this YAML file and the offline package.
         2. Modify it to your registry URL.
         3. Modify it to your registry.
         4. Local path of the chart.
