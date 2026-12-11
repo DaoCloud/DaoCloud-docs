@@ -24,11 +24,11 @@ Without migrating data, switch the production end first, and then switch the con
 #### Operating procedures
 
 1. Switch the message producer to the cluster __rabbitmq-cluster-b__ , and stop producing messages to the __rabbitmq-cluster-a__ cluster.
-2. The consumer consumes the messages in __rabbitmq-cluster-a__ and __rabbitmq-cluster-b__ clusters at the same time. When all the messages in the __rabbitmq-cluster-a__ cluster are consumed, switch the message consumer to __rabbitmq -cluster-b__ In the cluster, the data migration is completed.
+2. The consumer consumes messages from both __rabbitmq-cluster-a__ and __rabbitmq-cluster-b__ at the same time. When all messages in __rabbitmq-cluster-a__ have been consumed, switch the consumer to __rabbitmq-cluster-b__ to complete the migration.
 
-#### Authentication method
+#### Verification
 
-- Viewed on the RabbitMQ Management Web UI page.
+- Check the RabbitMQ Management Web UI.
 
     <!--screenshot-->
 
@@ -45,13 +45,17 @@ Without migrating data, switch the production end first, and then switch the con
     - ip: the IP address of the RabbitMQ Management WebUI using the __rabbitmq-cluster-a__ cluster
     - port: the port number of the RabbitMQ Management WebUI using the __rabbitmq-cluster-a__ cluster
 
-- In the Overview view, the number of consumed messages (Ready) and the number of unacknowledged messages (Unacked) are both 0, indicating that the consumption is complete.
+- In the source cluster's top-level __Overview__ view, confirm that both ready messages (Ready) and unacknowledged messages (Unacked) are 0.
+  Alternatively, check that `queue_totals.messages_ready` and `queue_totals.messages_unacknowledged` in the API response above are both 0.
+  Make sure the account can view statistics for all vhosts in the source cluster; otherwise, the totals may be incomplete. Missing statistics must not be treated as 0.
+
+    A single queue's __Overview__ on the __Queues__ page only verifies that queue, not the entire cluster.
 
     <!--screenshot-->
 
 ### Option II
 
-Migrate the data first, and then switch the production end and the consumer end at the same time. Data migration is done with the help of the shove plugin.
+Migrate the data first, and then switch the production end and the consumer end at the same time. Data migration is done with the help of the shovel plugin.
 
 > The principle of shovel data migration is to consume the messages in the __rabbitmq-cluster-a__ cluster and produce the messages to the __rabbitmq-cluster-b__ cluster. After the migration, the messages in the __rabbitmq-cluster-a__ cluster are cleared. It is recommended to migrate offline, and the business will be interrupted.
 
