@@ -819,6 +819,7 @@ nav:
               - Install, Login and Upgrade:
                   - drun/ghippo/install/index.md
                   - Offline Upgrade Global Management: drun/ghippo/install/offline-install.md
+                  - Rollback Guide: drun/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: drun/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: drun/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: drun/ghippo/install/oem.md
