@@ -8,6 +8,7 @@ nav:
               - 我们是 K8s 认证服务商: drun/intro/kcsp.md
               - Release Notes:
                   - 索引: drun/drun-rn/index.md
+                  - v1.47.0-20261130 发布: drun/drun-rn/20261130.md
                   - v0.46.0-20261031 发布: drun/drun-rn/20261031.md
                   - v0.45.0-20260930 发布: drun/drun-rn/20260930.md
               - DaoCloud 产品支持政策: drun/intro/support.md
