@@ -650,6 +650,7 @@ nav:
               - Voucher: tf/leopard/voucher.md
               - Credit Limit: tf/leopard/credit_limit.md
               - Activity Center: tf/leopard/activitycenter.md
+              - Rollback Guide: tf/leopard/rollback.md
       - OAM:
           - Insight:
               - tf/insight/intro/index.md
