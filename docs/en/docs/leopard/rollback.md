@@ -6,7 +6,7 @@ This page describes how to roll Billing Center (Leopard) back to a specific hist
 
 !!! danger "Back up the database first"
 
-    Rolling back a database is irreversible. Back up the Leopard database completely and verify that the backup can be restored before proceeding. If no pre-upgrade backup is available, do not continue with a manual rollback.
+    Rolling back a database is irreversible. Back up the Leopard database completely before you start and verify that the backup can be restored. If no pre-upgrade backup is available, manual SQL rollback is the only option and carries higher risk. Have someone familiar with the database evaluate it before proceeding.
 
 - **Database rollback not required:**
   If the source and target versions have no database schema changes, such as patch updates within the same minor version or a rollback between v0.19.x and v0.20.x, skip to [Step 3](#step-3-helm-upgrade) to run `helm upgrade`.
@@ -22,7 +22,7 @@ Set environment variables:
 ```sh
 export RELEASE_NAME=leopard
 export NAMESPACE=leopard-system
-export TARGET_VERSION=<target-version, e.g. 0.20.1>
+export TARGET_VERSION=0.20.1  # Replace with the target version, without the v prefix
 ```
 
 ## Rollback Procedure {#rollback-steps}
@@ -38,18 +38,30 @@ kubectl scale deploy -n "$NAMESPACE" \
   --replicas=0
 ```
 
-Wait until the corresponding Pods have fully exited:
+Wait until all related Pods have exited (checked every 5 seconds, for up to about 2 minutes). The command stops on query errors or timeout; investigate before continuing:
 
 ```sh
-kubectl get pod -n "$NAMESPACE" | grep -E "apiserver|bill-server" || echo "All relevant Pods have exited"
+wait_for_pods_exit() {
+  for i in $(seq 1 30); do
+    pods=$(kubectl get pod -n "$NAMESPACE" -o name) || {
+      echo "Failed to query Pods. Check cluster connectivity and permissions." >&2
+      return 1
+    }
+    printf '%s\n' "$pods" | grep -Eq "apiserver|bill-server" || return 0
+    sleep 5
+  done
+  echo "Timed out waiting for Pods to exit. Investigate before continuing." >&2
+  return 1
+}
+wait_for_pods_exit || exit 1
 ```
 
 ### 2. Roll back the database {#step-2-rollback-database}
 
 - **Preferred: restore the pre-upgrade database backup.**
-  If a pre-upgrade backup of the Leopard database is available, restore it directly.
-- **Without a backup: run the rollback SQL manually.**
-  Connect to the Leopard database (connection details can be obtained from the deployment credentials Secret), run the version-specific rollback SQL, and change the migration version back to the target version.
+  If a pre-upgrade backup of the Leopard database is available, restore it directly. This is the safest option.
+- **Without a pre-upgrade backup: run the rollback SQL manually (high risk).**
+  Back up the current database and verify that the backup can be restored first. Then connect to the Leopard database (connection details can be obtained from the deployment credentials Secret), run the version-specific rollback SQL, and change the migration version back to the target version.
 
 ```sql
 -- 1. Check the current migration version
@@ -73,13 +85,20 @@ SELECT version, dirty FROM schema_migrations;
 
 !!! warning "Check values"
 
-    If the current values contain parameters specific to the newer version, or a manually pinned higher-version image `tag`, export the existing values, remove those parameters, and replace `--reuse-values` with `-f values.yaml`. Otherwise, `helm upgrade` may fail or continue to use the newer image.
+    Export the user-supplied values first, remove parameters specific to the newer version and any manually pinned higher-version image `tag`, and then use `--reset-values -f values.yaml` so the target Chart's defaults take effect. `--reuse-values` retains the coalesced values from the last release, which can preserve older Chart defaults and high-version images and leave the rollback incomplete.
+
+```sh
+# Export user-supplied values (without --all, so Chart defaults are excluded)
+helm get values "$RELEASE_NAME" -n "$NAMESPACE" -o yaml > values.yaml
+```
+
+Review and clean up `values.yaml` by removing newer-version-only parameters and high-version image tags, then run the rollback:
 
 ```sh
 helm upgrade "$RELEASE_NAME" <chart-repo>/leopard \
   --version "$TARGET_VERSION" \
   -n "$NAMESPACE" \
-  --reuse-values \
+  --reset-values -f values.yaml \
   --wait --timeout 10m
 ```
 

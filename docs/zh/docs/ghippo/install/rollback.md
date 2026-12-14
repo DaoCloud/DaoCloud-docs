@@ -6,7 +6,7 @@
 
 !!! danger "先备份数据库"
 
-    回退数据库属于不可逆操作。请在操作前对 Ghippo 主库、审计库（如启用）以及 Keycloak 数据库做完整备份，并确认备份可恢复。
+    回退数据库属于不可逆操作。请在操作前对 Ghippo 主库、审计库（如启用）以及 Keycloak 数据库做完整备份，并确认备份可恢复。若没有升级前的全库备份，只能通过手动 SQL 回退，风险更高，请由熟悉数据库的人员评估后操作。
 
 - **适用范围：**
   本流程仅适用于 Keycloak 未跨大版本、且目标版本支持当前数据库类型的场景。例如 v1.52.0 启用达梦 DM8 后，不可回退至 v0.51.x；跨 Keycloak 大版本时，需要停掉全部组件，并通过升级前的全库备份恢复。
@@ -37,20 +37,30 @@ kubectl scale deploy -n "$NAMESPACE" \
   --replicas=0
 ```
 
-确认相关 Pod 已全部退出：
+等待相关 Pod 全部退出（每 5 秒检查一次，最多约 2 分钟）。查询失败或超时会中止，请排查后再继续：
 
 ```sh
-kubectl get pod -n "$NAMESPACE" \
-  -o custom-columns=NAME:.metadata.name,STATUS:.status.phase \
-  | grep -E "apiserver|controller-manager|auditserver" || echo "相关 Pod 已全部退出"
+wait_for_pods_exit() {
+  for i in $(seq 1 30); do
+    pods=$(kubectl get pod -n "$NAMESPACE" -o name) || {
+      echo "查询 Pod 失败，请先排查集群连接与权限" >&2
+      return 1
+    }
+    printf '%s\n' "$pods" | grep -Eq "apiserver|controller-manager|auditserver" || return 0
+    sleep 5
+  done
+  echo "等待超时，相关 Pod 仍未退出，请排查后再继续" >&2
+  return 1
+}
+wait_for_pods_exit || exit 1
 ```
 
 ### 2. 回退数据库 {#step-2-rollback-database}
 
 - **优先：恢复升级前备份。**
   如果有升级前的数据库备份，直接恢复备份即可，这是最稳妥的方式。
-- **无备份时：手动执行回退 SQL。**
-  连接对应数据库（连接信息通常保存在部署凭据 `Secret` 中），按目标版本执行相应的回退 SQL，并将迁移版本号改回目标版本。
+- **无升级前备份时：手动执行回退 SQL（高风险）。**
+  先备份当前数据库并确认可恢复，再连接对应数据库（连接信息通常保存在部署凭据 `Secret` 中），按目标版本执行相应的回退 SQL，并将迁移版本号改回目标版本。
 
 ```sql
 -- 1. 查看当前迁移版本
@@ -79,13 +89,20 @@ SELECT version, dirty FROM schema_migrations;
 
 !!! warning "检查 values"
 
-    若当前 values 中包含新版本独有的参数，或手动固定了高版本镜像 `tag`，请先导出现有 values 并删除这些参数，再用 `-f values.yaml` 替代 `--reuse-values`。否则 `helm upgrade` 可能失败，或仍使用高版本镜像。
+    先导出用户自定义 values，删除其中新版本独有的参数和手动固定的高版本镜像 `tag`，再使用 `--reset-values -f values.yaml`，让目标 Chart 的默认值生效。`--reuse-values` 会沿用上次 release 的 coalesced values，可能残留旧 Chart 的默认值和高版本镜像，导致回退不彻底。
 
-```bash
+```sh
+# 导出用户自定义 values（不加 --all，不含 Chart 默认值）
+helm get values "$RELEASE_NAME" -n "$NAMESPACE" -o yaml > values.yaml
+```
+
+检查并清理 `values.yaml`，删除新版本独有的参数和高版本镜像 `tag` 后，执行回退：
+
+```sh
 helm upgrade "$RELEASE_NAME" <chart-repo>/ghippo \
   --version "$TARGET_VERSION" \
   -n "$NAMESPACE" \
-  --reuse-values \
+  --reset-values -f values.yaml \
   --wait --timeout 10m
 ```
 

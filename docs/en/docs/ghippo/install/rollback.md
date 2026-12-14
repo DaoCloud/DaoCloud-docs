@@ -6,7 +6,7 @@ This page explains how to roll back Global Management (Ghippo) to a previous ver
 
 !!! danger "Back up the database first"
 
-    Rolling back a database is irreversible. Before you start, create full backups of the primary Ghippo database, the audit database (if enabled), and the Keycloak database, and verify that the backups can be restored.
+    Rolling back a database is irreversible. Before you start, create full backups of the primary Ghippo database, the audit database (if enabled), and the Keycloak database, and verify that the backups can be restored. If no pre-upgrade full backup is available, manual SQL rollback is the only option and carries higher risk. Have someone familiar with the database evaluate it before proceeding.
 
 - **Applicable scenarios:**
   This procedure applies only when Keycloak has not crossed a major version and the target version supports the current database type. For example, after Dameng DM8 support is enabled in v1.52.0, you cannot roll back to v0.51.x. If a Keycloak major-version change is involved, stop all components and restore from the full backup taken before the upgrade.
@@ -37,20 +37,30 @@ kubectl scale deploy -n "$NAMESPACE" \
   --replicas=0
 ```
 
-Verify that all related pods have exited:
+Wait until all related pods have exited (checked every 5 seconds, for up to about 2 minutes). The command stops on query errors or timeout; investigate before continuing:
 
 ```sh
-kubectl get pod -n "$NAMESPACE" \
-  -o custom-columns=NAME:.metadata.name,STATUS:.status.phase \
-  | grep -E "apiserver|controller-manager|auditserver" || echo "All related pods have exited"
+wait_for_pods_exit() {
+  for i in $(seq 1 30); do
+    pods=$(kubectl get pod -n "$NAMESPACE" -o name) || {
+      echo "Failed to query pods. Check cluster connectivity and permissions." >&2
+      return 1
+    }
+    printf '%s\n' "$pods" | grep -Eq "apiserver|controller-manager|auditserver" || return 0
+    sleep 5
+  done
+  echo "Timed out waiting for pods to exit. Investigate before continuing." >&2
+  return 1
+}
+wait_for_pods_exit || exit 1
 ```
 
 ### 2. Roll Back the Database {#step-2-rollback-database}
 
 - **Preferred: restore the pre-upgrade backup.**
   If you have a database backup from before the upgrade, restore it directly. This is the safest option.
-- **Without a backup: run rollback SQL manually.**
-  Connect to the corresponding database (connection details are usually stored in the deployment credentials `Secret`), run the version-specific rollback SQL, and set the schema migration version back to the target version.
+- **Without a pre-upgrade backup: run the rollback SQL manually (high risk).**
+  Back up the current database and verify that the backup can be restored first. Then connect to the corresponding database (connection details are usually stored in the deployment credentials `Secret`), run the version-specific rollback SQL, and set the schema migration version back to the target version.
 
 ```sql
 -- 1. Check the current migration version
@@ -79,13 +89,20 @@ SELECT version, dirty FROM schema_migrations;
 
 !!! warning "Check values"
 
-    If the current values contain parameters specific to the newer version, or a manually pinned higher-version image `tag`, export the current values and remove those parameters first. Then use `-f values.yaml` instead of `--reuse-values`. Otherwise, `helm upgrade` may fail or still use the newer image.
+    Export the user-supplied values first, remove parameters specific to the newer version and any manually pinned higher-version image `tag`, and then use `--reset-values -f values.yaml` so the target Chart's defaults take effect. `--reuse-values` retains the coalesced values from the last release, which can preserve older Chart defaults and high-version images and leave the rollback incomplete.
 
-```bash
+```sh
+# Export user-supplied values (without --all, so Chart defaults are excluded)
+helm get values "$RELEASE_NAME" -n "$NAMESPACE" -o yaml > values.yaml
+```
+
+Review and clean up `values.yaml` by removing newer-version-only parameters and high-version image tags, then run the rollback:
+
+```sh
 helm upgrade "$RELEASE_NAME" <chart-repo>/ghippo \
   --version "$TARGET_VERSION" \
   -n "$NAMESPACE" \
-  --reuse-values \
+  --reset-values -f values.yaml \
   --wait --timeout 10m
 ```
 
