@@ -4,7 +4,7 @@
 
 ## 升级至 v0.21.x 后服务启动失败 {#upgrade-v021-startup}
 
-使用 DCE 5.0 安装器 v1.47.0 升级至 Hydra v0.21.x 后，如果 `hydra-apiserver` 启动失败，可按以下步骤更新 Redis 和 RabbitMQ 连接配置。
+使用安装器 v1.47.0 升级至 Hydra v0.21.x 后，如果 `hydra-apiserver` 启动失败，可按以下步骤更新 Redis 和 RabbitMQ 连接配置。
 
 1. 进入 `kpanda-global-cluster` 集群，在 `hydra-system` 命名空间中找到 Helm 应用 `hydra`，编辑其 `values.yaml`。
 
