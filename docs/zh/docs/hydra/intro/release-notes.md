@@ -18,12 +18,12 @@
 
 **运维管理**
 
-- **新增** 模型配置支持设置最大输出 Token 数。
+- **新增** 模型配置支持设置最大输出 Token 数
 - **新增** 隐私保护设置，支持配置用户输入/输出内容保留策略
 
 !!! note
 
-    使用 DCE 5.0 安装器 v1.47.0 升级至 Hydra v0.21.x 后，可能出现 `hydra-apiserver` 启动失败的问题。处理方法参见[升级注意事项](upgrade-notes.md#upgrade-v021-startup)。
+    使用安装器 v1.47.0 升级至 Hydra v0.21.x 后，可能出现 `hydra-apiserver` 启动失败的问题。处理方法参见[升级注意事项](upgrade-notes.md#upgrade-v021-startup)。
 
 ## 2026-10-31
 
