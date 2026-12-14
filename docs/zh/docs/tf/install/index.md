@@ -14,7 +14,7 @@ Token 工厂采用离线安装：在称为[火种节点](./commercial/deploy-arc
 
 !!! tip "版本说明"
 
-    以安装器 v0.46.0 为例，安装器、离线包与 osPackage 三者的版本必须相互匹配，各版本变化请查阅
+    以安装器 v1.47.0 为例，安装器、离线包与 osPackage 三者的版本必须相互匹配，各版本变化请查阅
     [安装器 Release Notes](./release-notes.md)。
 
 ## 安装流程

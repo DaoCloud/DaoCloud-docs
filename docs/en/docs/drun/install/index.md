@@ -16,7 +16,7 @@ images, osPackage offline packages, and optionally Addon offline packages.
 
 !!! tip "Version note"
 
-    Using installer v0.46.0 as an example: the versions of the installer, the offline image package, and the
+    Using installer v1.47.0 as an example: the versions of the installer, the offline image package, and the
     osPackage packages must match each other. For version changes, see the
     [installer Release Notes](./release-notes.md).
 
