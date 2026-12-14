@@ -1371,6 +1371,7 @@ nav:
               - Install, Login, and Upgrade:
                   - ghippo/install/index.md
                   - Offline Upgrade: ghippo/install/offline-install.md
+                  - Rollback Guide: ghippo/install/rollback.md
                   - Customize Reverse Proxy Address: ghippo/install/reverse-proxy.md
                   - Enable Isolation Mode between Folders/Workspaces: ghippo/install/user-isolation.md
                   - Customize Global Management with an OEM Image Before Installation: ghippo/install/oem.md

@@ -780,6 +780,7 @@ nav:
               - Install, Login and Upgrade:
                   - tf/ghippo/install/index.md
                   - Offline Upgrade Global Management: tf/ghippo/install/offline-install.md
+                  - Rollback Guide: tf/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: tf/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: tf/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: tf/ghippo/install/oem.md
