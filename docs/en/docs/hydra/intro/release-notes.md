@@ -4,6 +4,41 @@ This page lists the release notes for LLM Studio, helping you understand version
 
 *[hydra]: Internal codename for DaoCloud's LLM Studio
 
+## 2026-11-30
+
+### v0.21.3
+
+**User View**
+
+- **Added** support for updating service configurations in model deployments
+- **Added** support for deploying models through inference acceleration services in the Model Marketplace and Model Management, improving inference efficiency and reducing inference costs
+- **Added** support for displaying a notice on model details and Model Playground pages when vouchers cannot be used
+- **Added** support for viewing model history status in model deployments, making it easier to track service status changes
+- **Added** a toggle for queue scheduling configuration, so you can decide whether queue scheduling is required based on business needs
+
+**Admin Console**
+
+- **Added** support for setting the maximum number of output tokens in model configurations
+- **Added** privacy protection settings, supporting configuration of user input/output retention policies
+
+!!! note
+
+    After upgrading to Hydra v0.21.x with installer v1.47.0, `hydra-apiserver` may fail to start. For details, see [Upgrade Notes](upgrade-notes.md#upgrade-v021-startup).
+
+## 2026-10-31
+
+### v0.20.0
+
+**User View**
+
+- **Added** support for mounting PVC storage in Model Management, inference services, and fine-tuning jobs
+
+**Admin Console**
+
+- **Added** MaaS model rate-limiting rules, supporting more flexible rate-limiting policies
+- **Optimized** load balancing strategies for MaaS models: round-robin, least requests, random, consistent hashing, and more
+- **Optimized** support for editing model information when a MaaS model is disabled
+
 ## 2026-09-30
 
 ### v0.19.3
@@ -20,6 +55,7 @@ This page lists the release notes for LLM Studio, helping you understand version
 
 - **Added** upstream endpoint health status display in MaaS Model Management
 - **Optimized** multimodal forwarding configuration for MaaS models, with updated product interactions
+- **Optimized** support for editing model information when a MaaS model is disabled
 
 ## 2026-08-31
 
