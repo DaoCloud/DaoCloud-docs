@@ -14,7 +14,7 @@ The following describes how to select a workspace using MinIO as an example, and
 ## Prerequisites
 
 1. Create a [workspace](../../ghippo/user-guide/workspace/workspace.md) in the DCE platform
-2. If you need to create a middleware instance directly, you also need to [create](../../kpanda/user-guide/clusters/create-cluster.md) or [integrate](../../kpanda/user-guide/clusters/integrate-cluster.md) a cluster in the DCE container management module.
+2. If you need to create a middleware instance directly, you also need to [create](../../kpanda/user-guide/clusters/create-cluster.md) or [integrate](../../kpanda/user-guide/clusters/integrate-cluster.md) a cluster in the Container Management module.
 
 ## Procedure
 

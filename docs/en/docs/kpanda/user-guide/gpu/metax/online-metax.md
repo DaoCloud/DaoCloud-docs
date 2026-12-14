@@ -4,7 +4,7 @@ This section provides guidance on installing the Metax `metax-gpu-extensions` an
 
 ## Prerequisites
 
-- The [DCE container management platform](../../../../install/index.md) is deployed and running normally.
+- The [Container Management platform](../../../../install/index.md) is deployed and running normally.
 - Container Management has an [integrated](../../clusters/integrate-cluster.md) or [created](../../clusters/create-cluster.md) Kubernetes cluster whose UI is accessible.
 - GPUs in the cluster have not been virtualized and are not in use by other applications.
 

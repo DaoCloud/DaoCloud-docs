@@ -9,7 +9,7 @@ hide:
 
 With the features of integrating clusters, DCE allows you to manage on-premise and cloud clusters of various providers in a unified manner. This is quite important in avoiding the risk of being locked in by a certain providers, helping enterprises safely migrate their business to the cloud.
 
-In DCE Container Management, you can integrate standard Kubernetes clusters and clusters from providers including DaoCloud KubeSpray, DaoCloud ClusterAPI, DaoCloud Enterprise 4.0, Red Hat OpenShift, SUSE Rancher, VMware Tanzu, Amazon EKS, Aliyun ACK, Huawei CCE, and Tencent TKE.
+In Container Management, you can integrate standard Kubernetes clusters and clusters from providers including DaoCloud KubeSpray, DaoCloud ClusterAPI, DaoCloud Enterprise 4.0, Red Hat OpenShift, SUSE Rancher, VMware Tanzu, Amazon EKS, Aliyun ACK, Huawei CCE, and Tencent TKE.
 
 ## Prerequisites
 
