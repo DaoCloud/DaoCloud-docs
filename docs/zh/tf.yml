@@ -653,6 +653,7 @@ nav:
               - 代金券: tf/leopard/voucher.md
               - 限额管理: tf/leopard/credit_limit.md
               - 活动中心: tf/leopard/activitycenter.md
+              - 回滚操作指南: tf/leopard/rollback.md
               - Release Notes: tf/leopard/release-notes.md
       - 运维管理:
           - 可观测性:
