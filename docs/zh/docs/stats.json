@@ -1,58 +1,53 @@
 {
-  "pv": 62892,
-  "uv": 39457,
-  "updated": "2026-12-14T14:24:25.600Z",
+  "pv": 65137,
+  "uv": 40256,
+  "updated": "2026-12-15T14:05:05.569Z",
   "bots": {
-    "pv": 8280,
-    "uv": 7935
+    "pv": 8798,
+    "uv": 8440
   },
   "ua_top": [
     {
       "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/15",
-      "n": 24270,
+      "n": 24274,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 5457,
-      "bot": false
-    },
-    {
-      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
-      "n": 5300,
+      "n": 5739,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile S",
-      "n": 5234,
+      "n": 5661,
       "bot": true
     },
     {
-      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 4033,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
+      "n": 5455,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
-      "n": 2333,
+      "n": 4276,
+      "bot": false
+    },
+    {
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like ",
+      "n": 2334,
       "bot": false
     },
     {
       "ua": "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots) AppleWebKit/537",
-      "n": 1363,
+      "n": 1397,
       "bot": true
     }
   ],
   "daily": {
-    "2026-11-30": {
-      "pv": 167,
-      "uv": 160,
-      "bot": 93
-    },
     "2026-12-01": {
-      "pv": 5782,
-      "uv": 5434,
-      "bot": 393
+      "pv": 178,
+      "uv": 150,
+      "bot": 78
     },
     "2026-12-02": {
       "pv": 1576,
@@ -115,9 +110,14 @@
       "bot": 296
     },
     "2026-12-14": {
-      "pv": 7462,
-      "uv": 5739,
-      "bot": 290
+      "pv": 7690,
+      "uv": 5963,
+      "bot": 414
+    },
+    "2026-12-15": {
+      "pv": 2017,
+      "uv": 604,
+      "bot": 394
     }
   }
 }
