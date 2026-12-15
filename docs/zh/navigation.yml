@@ -11,6 +11,7 @@ nav:
               - 我们是 K8s 认证服务商: dce/kcsp.md
               - Release Notes:
                   - 索引: dce/dce-rn/index.md
+                  - v1.47.0-20261130 发布: dce/dce-rn/20261130.md
                   - v0.46.0-20261031 发布: dce/dce-rn/20261031.md
                   - v0.45.0-20260930 发布: dce/dce-rn/20260930.md
                   - v0.44.0-20260831 发布: dce/dce-rn/20260831.md
@@ -1375,6 +1376,7 @@ nav:
               - 安装、登录和升级:
                   - ghippo/install/index.md
                   - 离线升级全局管理: ghippo/install/offline-install.md
+                  - 回滚操作指南: ghippo/install/rollback.md
                   - 自定义反向代理服务器地址: ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: ghippo/install/user-isolation.md
                   - 安装前使用 OEM 镜像定制全局管理: ghippo/install/oem.md
@@ -1573,6 +1575,7 @@ nav:
   - 博客:
       - 博文索引: blogs/index.md
       - 2026:
+          - Kubernetes v1.38 发布: blogs/2026/k8s-1.38-release.md
           - 用 PSI 诊断资源争用: blogs/2026/using-psi.md
           - Kubernetes v1.38 抢先看: blogs/2026/k8s-v138-sneak-peek.md
           - DaoCloud 八年 KubeCon 历程: blogs/2026/kubecon.md

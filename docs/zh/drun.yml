@@ -8,6 +8,7 @@ nav:
               - 我们是 K8s 认证服务商: drun/intro/kcsp.md
               - Release Notes:
                   - 索引: drun/drun-rn/index.md
+                  - v1.47.0-20261130 发布: drun/drun-rn/20261130.md
                   - v0.46.0-20261031 发布: drun/drun-rn/20261031.md
                   - v0.45.0-20260930 发布: drun/drun-rn/20260930.md
               - DaoCloud 产品支持政策: drun/intro/support.md
@@ -73,6 +74,7 @@ nav:
                   - 用量统计: drun/hydra/usage.md
               - 运维管理:
                   - 模型广场管理: drun/hydra/oam/index.md
+                  - 模型提供商管理: drun/hydra/oam/model-provider.md
                   - MaaS模型管理: drun/hydra/oam/maas.md
                   - 智能路由: drun/hydra/oam/auto-route.md
                   - 模型部署管理: drun/hydra/oam/mdm.md
@@ -821,6 +823,7 @@ nav:
               - 安装、登录和升级:
                   - drun/ghippo/install/index.md
                   - 离线升级全局管理: drun/ghippo/install/offline-install.md
+                  - 回滚操作指南: drun/ghippo/install/rollback.md
                   - 自定义反向代理服务器地址: drun/ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: drun/ghippo/install/user-isolation.md
                   - 安装前使用 OEM 镜像定制全局管理: drun/ghippo/install/oem.md

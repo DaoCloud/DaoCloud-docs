@@ -8,6 +8,7 @@ nav:
               - 我们是 K8s 认证服务商: tf/intro/kcsp.md
               - Release Notes: 
                   - 索引: tf/tf-rn/index.md
+                  - v1.47.0-20261130 发布: tf/tf-rn/20261130.md
                   - v0.46.0-20261031 发布: tf/tf-rn/20261031.md
                   - v0.45.0-20260930 发布: tf/tf-rn/20260930.md
               - DaoCloud 产品支持政策: tf/intro/support.md
@@ -71,6 +72,7 @@ nav:
                   - 用量统计: tf/hydra/usage.md
               - 运维管理:
                   - 模型广场管理: tf/hydra/oam/index.md
+                  - 模型提供商管理: tf/hydra/oam/model-provider.md
                   - MaaS模型管理: tf/hydra/oam/maas.md
                   - 智能路由: tf/hydra/oam/auto-route.md
                   - 模型部署管理: tf/hydra/oam/mdm.md
@@ -653,6 +655,7 @@ nav:
               - 代金券: tf/leopard/voucher.md
               - 限额管理: tf/leopard/credit_limit.md
               - 活动中心: tf/leopard/activitycenter.md
+              - 回滚操作指南: tf/leopard/rollback.md
               - Release Notes: tf/leopard/release-notes.md
       - 运维管理:
           - 可观测性:
@@ -784,6 +787,7 @@ nav:
               - 安装、登录和升级:
                   - tf/ghippo/install/index.md
                   - 离线升级全局管理: tf/ghippo/install/offline-install.md
+                  - 回滚操作指南: tf/ghippo/install/rollback.md
                   - 自定义反向代理服务器地址: tf/ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: tf/ghippo/install/user-isolation.md
                   - 安装前使用 OEM 镜像定制全局管理: tf/ghippo/install/oem.md

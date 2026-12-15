@@ -11,6 +11,7 @@ nav:
               - DaoCloud is a KCSP: dce/kcsp.md
               - Release Notes:
                   - Index: dce/dce-rn/index.md
+                  - v1.47.0-20261130 Released: dce/dce-rn/20261130.md
                   - v0.46.0-20261031 Released: dce/dce-rn/20261031.md
                   - v0.45.0-20260930 Released: dce/dce-rn/20260930.md
                   - v0.44.0-20260831 Released: dce/dce-rn/20260831.md
@@ -1371,6 +1372,7 @@ nav:
               - Install, Login, and Upgrade:
                   - ghippo/install/index.md
                   - Offline Upgrade: ghippo/install/offline-install.md
+                  - Rollback Guide: ghippo/install/rollback.md
                   - Customize Reverse Proxy Address: ghippo/install/reverse-proxy.md
                   - Enable Isolation Mode between Folders/Workspaces: ghippo/install/user-isolation.md
                   - Customize Global Management with an OEM Image Before Installation: ghippo/install/oem.md

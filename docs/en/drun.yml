@@ -8,6 +8,7 @@ nav:
               - DaoCloud is a KCSP: drun/intro/kcsp.md
               - Release Notes:
                   - Index: drun/drun-rn/index.md
+                  - v1.47.0-20261130 Released: drun/drun-rn/20261130.md
                   - v0.46.0-20261031 Released: drun/drun-rn/20261031.md
                   - v0.45.0-20260930 Released: drun/drun-rn/20260930.md
               - DaoCloud Support Policy: drun/intro/support.md
@@ -73,6 +74,7 @@ nav:
                   - Usage Statistics: drun/hydra/usage.md
               - Admin:
                   - Model Plaza Management: drun/hydra/oam/index.md
+                  - Model Provider Management: drun/hydra/oam/model-provider.md
                   - MaaS Model Management: drun/hydra/oam/maas.md
                   - Smart Routing: drun/hydra/oam/auto-route.md
                   - Model Serving Management: drun/hydra/oam/mdm.md
@@ -819,6 +821,7 @@ nav:
               - Install, Login and Upgrade:
                   - drun/ghippo/install/index.md
                   - Offline Upgrade Global Management: drun/ghippo/install/offline-install.md
+                  - Rollback Guide: drun/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: drun/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: drun/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: drun/ghippo/install/oem.md

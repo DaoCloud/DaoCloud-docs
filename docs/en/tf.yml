@@ -8,6 +8,7 @@ nav:
               - DaoCloud is a KCSP: tf/intro/kcsp.md
               - Release Notes:
                   - Index: tf/tf-rn/index.md
+                  - v1.47.0-20261130 Released: tf/tf-rn/20261130.md
                   - v0.46.0-20261031 Released: tf/tf-rn/20261031.md
                   - v0.45.0-20260930 Released: tf/tf-rn/20260930.md
               - DaoCloud Support Policy: tf/intro/support.md
@@ -71,6 +72,7 @@ nav:
                   - Usage Statistics: tf/hydra/usage.md
               - Admin:
                   - Model Plaza Management: tf/hydra/oam/index.md
+                  - Model Provider Management: tf/hydra/oam/model-provider.md
                   - MaaS Model Management: tf/hydra/oam/maas.md
                   - Smart Routing: tf/hydra/oam/auto-route.md
                   - Model Serving Management: tf/hydra/oam/mdm.md
@@ -650,6 +652,7 @@ nav:
               - Voucher: tf/leopard/voucher.md
               - Credit Limit: tf/leopard/credit_limit.md
               - Activity Center: tf/leopard/activitycenter.md
+              - Rollback Guide: tf/leopard/rollback.md
       - OAM:
           - Insight:
               - tf/insight/intro/index.md
@@ -780,6 +783,7 @@ nav:
               - Install, Login and Upgrade:
                   - tf/ghippo/install/index.md
                   - Offline Upgrade Global Management: tf/ghippo/install/offline-install.md
+                  - Rollback Guide: tf/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: tf/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: tf/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: tf/ghippo/install/oem.md
