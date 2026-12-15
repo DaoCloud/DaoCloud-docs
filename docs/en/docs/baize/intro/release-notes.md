@@ -13,11 +13,20 @@ so that you can learn its evolution path and feature changes.
     Features labeled as Beta may undergo changes; please use them with caution
     and provide prompt feedback if you encounter any issues.
 
+## 2026-11-30
+
+### v0.32.1
+
+- **Added** support for selecting the NFS protocol version for NFS data sources in data spaces
+- **Added** support for configuring S3 TLS connections for S3 data sources in data spaces
+- **Enhanced** the Notebook image-saving logic so that users can set the image tag on each save
+- **Fixed** an issue where a PVC already mounted by a training job could still be mounted in a data space
+
 ## 2026-10-31
 
 ### v0.31.1
 
-- **Enhanced** upgraded kube-snapshot to v0.2.15
+- **Upgraded** kube-snapshot to v0.2.15
 - **Fixed** an issue where the overview dashboard failed to load
 
 ## 2026-09-30
