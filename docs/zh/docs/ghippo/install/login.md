@@ -51,10 +51,12 @@ judge -.错误.->fail[提示错误]
 3. 查看导航分类的排序。
 
     ```shell
-    kubectl --context "[你的集群]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,ORDER:.spec.order"
+    kubectl --context "[你的集群]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,CATEGORY:.spec.name,ORDER:.spec.order"
     ```
 
-    根据上一步的 `CATEGORY` 找到对应的分类资源，记下原有的 `ORDER`。
+    一级入口的 `spec.category` 与导航分类的 `spec.name` 对应。
+    将第 2 步记下的 `CATEGORY` 与 `CATEGORY` 列匹配，找到对应的分类资源，
+    记下同一行的 `RESOURCE` 和原有的 `ORDER`。
     分类之间和同一分类内的一级入口都按 `order` 从大到小排列。
 
 4. 将目标分类移到导航最上方。

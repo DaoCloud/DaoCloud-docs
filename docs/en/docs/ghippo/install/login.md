@@ -46,17 +46,19 @@ After the adjustment, the left navigation is also displayed in the new order.
     kubectl --context "[your cluster]" get gproductnavigators.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,DISPLAY_ZH:.spec.localizedName.zh-CN,CATEGORY:.spec.category,ORDER:.spec.order,URL:.spec.url"
     ```
 
-    Find the target entry in the `DISPLAY_ZH` column, for example, "Container Management".
+    Find the target entry in the `DISPLAY_ZH` column, for example, "容器管理" (Container Management).
     Note the `RESOURCE` and `CATEGORY` in the same row, which correspond to the entry resource name and its category.
     `ORDER` is the sorting value of the entry within its category, and `URL` is the entry address.
 
 3. View the sorting of the navigation categories.
 
     ```shell
-    kubectl --context "[your cluster]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,ORDER:.spec.order"
+    kubectl --context "[your cluster]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,CATEGORY:.spec.name,ORDER:.spec.order"
     ```
 
-    Find the corresponding category resource based on the `CATEGORY` from the previous step and note its original `ORDER`.
+    The `spec.category` of a first-level entry corresponds to the `spec.name` of a navigation category.
+    Match the `CATEGORY` from step 2 against the `CATEGORY` column to find the corresponding category resource,
+    and note the `RESOURCE` and original `ORDER` in that row.
     Categories and first-level entries within the same category are all sorted by `order` in descending order.
 
 4. Move the target category to the top of the navigation.
