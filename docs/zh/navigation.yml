@@ -1575,6 +1575,7 @@ nav:
   - 博客:
       - 博文索引: blogs/index.md
       - 2026:
+          - Kubernetes v1.38 发布: blogs/2026/k8s-1.38-release.md
           - 用 PSI 诊断资源争用: blogs/2026/using-psi.md
           - Kubernetes v1.38 抢先看: blogs/2026/k8s-v138-sneak-peek.md
           - DaoCloud 八年 KubeCon 历程: blogs/2026/kubecon.md
