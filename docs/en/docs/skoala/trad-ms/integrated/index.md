@@ -61,7 +61,7 @@ The microservice engine currently only supports updating the configuration of Na
 
     ![remove](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/integrate-remove01.png)
 
-2. Enter the registry name to confirm that it is the exact one you want to remove, then click __Delete__ .
+2. Enter the registry name, then click __Delete__ in the confirmation dialog.
 
     ![remove](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/integrate-remove02.png)
 

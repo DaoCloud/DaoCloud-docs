@@ -60,18 +60,17 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
     When configuring container-related parameters, it is essential to correctly fill in the container name and image parameters; 
     otherwise, you will not be able to proceed to the next step. 
-    After filling in the configuration according to the following requirements, click __OK__.
+    After filling in the configuration according to the following requirements, click __Next__.
 
     ![Basic Info](../images/deploy05.png)
     
-    - Container Type: The default is `Work Container`. For information on init containers, see the [K8s Official Documentation]
-     (https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).
+    - Container Type: The default is `Worker Container`. For information on init containers, see the [K8s Official Documentation](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/).
     - Container Name: No more than 63 characters, supporting lowercase letters, numbers, and separators ("-"). 
       It must start and end with a lowercase letter or number, for example, nginx-01.
     - Image:
         - Image: Select an appropriate image from the list. When entering the image name, the default is to pull the image 
          from the official [DockerHub](https://hub.docker.com/).
-          After integrating the [Image Repository](../../../kangaroo/intro/index.md) module of DCE, 
+          After integrating the [Container Registry](../../../kangaroo/intro/index.md) module of DCE,
           you can click the __Choose an image__ button on the right to choose an image.
         - Image Version: Select an appropriate version from the dropdown list.
         - Image Pull Policy: By checking __Always pull the image__, the image will be pulled from the repository each time 
@@ -84,13 +83,18 @@ Container setting is divided into six parts: basic information, lifecycle, healt
     - CPU/Memory Request: The request value (the minimum resource needed) and the limit value (the maximum resource allowed) 
       for CPU/memory resources. Configure resources for the container as needed to avoid resource waste and system failures 
       caused by container resource overages. Default values are shown in the figure.
-    - GPU Configuration: Configure GPU usage for the container, supporting only positive integers. 
-      The GPU quota setting supports configuring the container to exclusively use an entire GPU card or part of a vGPU.
-      For example, for a GPU card with 8 cores, entering the number __8__ means the container exclusively uses the entire card, 
-      and entering the number __1__ means configuring 1 core of the vGPU for the container.
-    
-    > Before setting the GPU, the administrator needs to pre-install the GPU card and driver plugin on the cluster node 
-      and enable the GPU feature in the [Cluster Settings](../clusterops/cluster-settings.md).
+    - GPU Configuration: Configure GPU usage for the container using positive integers.
+        - Full-card mode: Specify the number of physical GPU cards. The container uses each card exclusively; the count cannot exceed the number of cards on a single node.
+        - Virtualization mode:
+            - Physical cards: Specify the number of physical cards, up to the number on a single node.
+            - GPU compute: Specify the percentage of computing power per physical card, up to 100%.
+            - GPU memory: Specify the amount of memory per physical card.
+            - Scheduling policy (Binpack/Spread): Schedule by GPU card and node. Binpack favors the same card on the same node; Spread favors different cards on different nodes. Combine the two dimensions as needed. Workload-level policies take precedence over conflicting cluster-level policies.
+            - Task priority: High-priority tasks receive GPU compute first; normal tasks reduce or suspend their use until the higher-priority tasks finish. This is useful for online and offline workload colocation.
+            - Model: Schedule the workload to a specified GPU model.
+        - MIG mode: Specify the partition profile and the number of partitions to use.
+
+    > Before configuring GPUs, an administrator must install [GPU Operator](../gpu/nvidia/install_nvidia_driver_of_operator.md) and, for vGPU mode, [nvidia-vgpu](../gpu/nvidia/vgpu/vgpu_addon.md), and enable the GPU feature in [Cluster Settings](../clusterops/cluster-settings.md).
 
 === "Lifecycle (optional)"
 
@@ -112,7 +116,7 @@ Container setting is divided into six parts: basic information, lifecycle, healt
 
 === "Data storage (optional)"
 
-    Configure the settings for container mounting data volumes and data persistence. For details, refer to [Container Data Storage Setting](pod-config/env-variables.md).
+    Configure the settings for container mounting data volumes and data persistence. For details, refer to [Container Data Storage Setting](../storage/pv.md).
 
     ![Data storage](../images/deploy09.png)
 
@@ -142,14 +146,14 @@ Advanced setting includes four parts: Network Settings, Upgrade Policy, Scheduli
 
 === "Network Settings"
 
-    1. For container NIC setting, refer to [Workload Usage IP Pool](../../../network/config/use-ippool/usage.md)
+    1. If [SpiderPool](../../../network/modules/spiderpool/index.md) and [Multus](../../../network/modules/multus-underlay/index.md) are deployed in the cluster, you can configure container network interfaces. See [Workloads Using IP Pools](../../../network/config/use-ippool/usage.md).
     2. DNS setting
 
     In some cases, the application will have redundant DNS queries. Kubernetes provides DNS-related setting options for applications, which can effectively reduce redundant DNS queries and increase business concurrency in certain cases.
     
     - DNS Policy
     
-        - Default: Make container use kubelet's __-The domain name resolution file pointed to by the -resolv-conf__ parameter. This setting can only resolve external domain names registered on the Internet, but cannot resolve cluster internal domain names, and there is no invalid DNS query.
+        - Default: Make the container use the domain name resolution file pointed to by kubelet's __--resolv-conf__ parameter. This setting can only resolve external domain names registered on the Internet, but cannot resolve cluster internal domain names, and there is no invalid DNS query.
         - ClusterFirstWithHostNet: The domain name file of the host to which the application is connected.
         - ClusterFirst: application docking with Kube-DNS/CoreDNS.
         - None: New option value introduced in Kubernetes v1.9 (Beta in v1.10). After setting to None, dnsConfig must be set. At this time, the domain name resolution file of the container will be completely generated through the setting of dnsConfig.
@@ -224,7 +228,7 @@ In addition to image, you can also create deployments more quickly through YAML 
              app: nginx
          spec:
            containers:
-           -name: nginx
+           - name: nginx
              image: nginx:1.14.2
              ports:
              - containerPort: 80

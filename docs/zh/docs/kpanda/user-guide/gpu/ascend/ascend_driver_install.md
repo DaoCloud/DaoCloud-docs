@@ -16,12 +16,11 @@
 
 1. 安装前请确认内核版本在“二进制安装”安装方式对应的版本范围内，则可以直接安装NPU驱动固件。
 2. 固件与驱动下载请参考[固件下载地址](https://www.hiascend.com/zh/hardware/firmware-drivers/community?product=2&model=15&cann=6.3.RC2.alpha005&driver=1.0.20.alpha)
-3. 固件安装请参考[安装 NPU 驱动固件](https://www.hiascend.com/document/detail/zh/quick-installation/23.0.RC2/quickinstg/800_3000/quickinstg_800_3000_0001.html)
+3. 固件安装请参考[安装 NPU 驱动和固件](https://www.hiascend.com/document/detail/zh/canncommercial/800/softwareinst/instg/instg_0005.html)，并根据实际产品型号选择相应版本的安装指南。
 
 ### 安装 NPU 驱动
 
-1. 如驱动未安装，请参考昇腾官方文档进行安装。例如 Ascend910，参考
-   [910 驱动安装文档](https://www.hiascend.com/document/detail/zh/Atlas%20200I%20A2/23.0.RC3/EP/installationguide/Install_87.html)。
+1. 如驱动未安装，请参考昇腾官方[驱动和固件安装文档](https://www.hiascend.com/document/detail/zh/canncommercial/800/softwareinst/instg/instg_0005.html)，并根据实际产品型号选择相应版本的安装指南。
 2. 运行 __npu-smi info__ 命令，并且能够正常返回 NPU 信息，表示 NPU 驱动与固件已就绪。
 
 ![昇腾信息](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/kpanda/user-guide/gpu/images/npu-smi-info.png)
@@ -114,7 +113,7 @@ chown root:root /var/log/mindx-dl/devicePlugin
 !!! note
 
     请分别为所需组件创建对应的日志目录，当前案例中只需要 Device Plugin 组件。
-    如果有其他组件需求请参考[官方文档](https://www.hiascend.com/document/detail/zh/mindx-dl/50rc3/clusterscheduling/clusterschedulingig/dlug_installation_016.html)
+    如果有其他组件需求，请参考 [MindCluster 6.0.0 日志目录说明](https://www.hiascend.com/document/detail/zh/mindcluster/600/clustersched/installation/schedulingig/dlug_installation_019.html)，并核对所用组件版本。
 
 ### 创建节点 Label
 

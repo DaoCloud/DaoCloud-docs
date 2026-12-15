@@ -26,7 +26,7 @@ Under the scan configuration tab, clicking the name of a scan configuration disp
 
     
 
-## Updat/Delete Scan Configuration
+## Update or Delete a Scan Configuration { #updatdelete-scan-configuration }
 
 After a scan configuration has been successfully created, it can be updated or deleted according to your needs.
 

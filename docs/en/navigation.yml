@@ -10,13 +10,16 @@ nav:
               - Use Cases: dce/scenario.md
               - DaoCloud is a KCSP: dce/kcsp.md
               - Release Notes:
+                  - Index: dce/dce-rn/index.md
+                  - v1.47.0-20261130 Released: dce/dce-rn/20261130.md
+                  - v0.46.0-20261031 Released: dce/dce-rn/20261031.md
                   - v0.45.0-20260930 Released: dce/dce-rn/20260930.md
                   - v0.44.0-20260831 Released: dce/dce-rn/20260831.md
                   - v0.43.0-20260731 Released: dce/dce-rn/20260731.md
-                  - v0.42.0-20260630 Released: dce/dce-rn/20260630.md
-                  - v0.41.0-20260531 Released: dce/dce-rn/20260531.md
-                  - v0.40.0-20260430 Released: dce/dce-rn/20260430.md
-                  - Earlier Releases:
+                  - Legacy Releases:
+                      - v0.42.0-20260630 Released: dce/dce-rn/20260630.md
+                      - v0.41.0-20260531 Released: dce/dce-rn/20260531.md
+                      - v0.40.0-20260430 Released: dce/dce-rn/20260430.md
                       - v0.39.0-20260331 Released: dce/dce-rn/20260331.md
                       - v0.38.0-20260131 Released: dce/dce-rn/20260131.md
                       - v0.37.0-20251231 Released: dce/dce-rn/20251231.md
@@ -287,11 +290,6 @@ nav:
                       - Health Check: kpanda/user-guide/workloads/pod-config/health-check.md
                       - Cluster Scheduling: kpanda/user-guide/workloads/pod-config/scheduling-policy.md
               - Autoscaling:
-                  - Knative:
-                    - Intro: kpanda/user-guide/scale/knative/knative.md
-                    - Install Knative: kpanda/user-guide/scale/knative/install.md
-                    - Use Cases: kpanda/user-guide/scale/knative/scene.md
-                    - Usage Practices: kpanda/user-guide/scale/knative/playground.md   
                   - Install metrics-server: kpanda/user-guide/scale/install-metrics-server.md
                   - Install kubernetes-cronhpa-controller: kpanda/user-guide/scale/install-cronhpa.md
                   - Install VPA Plugin: kpanda/user-guide/scale/install-vpa.md
@@ -299,6 +297,11 @@ nav:
                   - Create HPA based on Custom Metrics: kpanda/user-guide/scale/custom-hpa.md
                   - Create VPA Policy: kpanda/user-guide/scale/create-vpa.md
                   - HPA and CronHPA Compatibility Rules: kpanda/user-guide/scale/hpa-cronhpa-compatibility-rules.md
+                  - Other Options:
+                    - Knative Intro: kpanda/user-guide/scale/knative/knative.md
+                    - Install Knative: kpanda/user-guide/scale/knative/install.md
+                    - Knative Use Cases: kpanda/user-guide/scale/knative/scene.md
+                    - Knative Practices: kpanda/user-guide/scale/knative/playground.md
               - Helm Apps:
                   - Helm Charts: kpanda/user-guide/helm/README.md
                   - Upload Helm Charts: kpanda/user-guide/helm/upload-helm.md
@@ -338,9 +341,9 @@ nav:
                   - Offline Upgrade Cluster Inspection: kpanda/user-guide/inspect/offline-upgrade.md
               - Backup Recovery:
                   - Intro: kpanda/user-guide/backup/index.md
-                  - etcd Backup: kpanda/user-guide/backup/etcd-backup.md
                   - Install Velero: kpanda/user-guide/backup/install-velero.md
                   - Back up Deployment: kpanda/user-guide/backup/deployment.md
+                  - etcd Backup: kpanda/user-guide/backup/etcd-backup.md
                   - Offline Upgrade Backup Recovery: kpanda/user-guide/backup/offline-upgrade.md
               - Security Management:
                   - Scan Types: kpanda/user-guide/security/index.md
@@ -363,6 +366,7 @@ nav:
               - GPU Management:
                   - Intro: kpanda/user-guide/gpu/index.md
                   - GPU Matrix: kpanda/user-guide/gpu/gpu_matrix.md
+                  - Integrating a Heterogeneous GPU: kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPUs:
                       - NVIDIA GPU Modes: kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -410,27 +414,28 @@ nav:
                   - Pod and GPU: kpanda/user-guide/gpu/gpupod.md
                   - GPU FAQs: kpanda/user-guide/gpu/FAQ.md
               - Best Practices:
+                  - Install HAMi Enterprise: kpanda/best-practice/hami-enterprise-installation.md
                   - Back up and Restore etcd: kpanda/best-practice/etcd-backup.md
-                  - Cross-cluster Backup and Restore of MySQL Apps: kpanda/best-practice/backup-mysql-on-nfs.md
-                  - Strengthen a Self-built Worker Cluster: kpanda/best-practice/hardening-cluster.md
-                  - Offline Upgrade Worker Clusters: kpanda/best-practice/update-offline-cluster.md
-                  - Add Heterogeneous Nodes to Worker Cluster: kpanda/best-practice/multi-arch.md
-                  - Scale Worker Nodes of Global Service Cluster: kpanda/best-practice/add-worker-node-on-global.md
-                  - Create Ubuntu Worker Cluster with CentOS: kpanda/best-practice/create-ubuntu-on-centos-platform.md
-                  - Create Red Hat 9.2 Worker Cluster on CentOS: kpanda/best-practice/create-redhat9.2-on-centos-platform.md
-                  - Scale Controller Nodes of Worker Cluster: kpanda/best-practice/add-master-node.md
-                  - Create Cluster with Non-supported OS: kpanda/best-practice/use-otherlinux-create-custer.md
-                  - Migrate DCE 4.0 to DCE: kpanda/best-practice/dce4-5-migration.md
-                  - Offline Deploy and Upgrade Legacy Kubean: kpanda/best-practice/kubean-low-version.md
-                  - Replace a Master Node in Worker Cluster: kpanda/best-practice/replace-first-master-node.md
-                  - Get Permanent Token for External Clusters: kpanda/best-practice/get-kubeconfig.md
+                  - Cross-Cluster MySQL Backup: kpanda/best-practice/backup-mysql-on-nfs.md
                   - Build Dify LLM Platform: kpanda/best-practice/dify-use.md
-                  - HAMi Enterprise Installation: kpanda/best-practice/hami-enterprise-installation.md
+                  - Worker Cluster Practices:
+                      - Harden Worker Clusters: kpanda/best-practice/hardening-cluster.md
+                      - Offline Worker Cluster Upgrade: kpanda/best-practice/update-offline-cluster.md
+                      - Add Heterogeneous Nodes: kpanda/best-practice/multi-arch.md
+                      - Scale Control Nodes: kpanda/best-practice/add-master-node.md
+                      - Replace First Control Node: kpanda/best-practice/replace-first-master-node.md
+                  - Scale Global Cluster Workers: kpanda/best-practice/add-worker-node-on-global.md
+                  - Create Ubuntu Worker Cluster with CentOS: kpanda/best-practice/create-ubuntu-on-centos-platform.md
+                  - Create Red Hat Cluster on CentOS: kpanda/best-practice/create-redhat9.2-on-centos-platform.md
+                  - Create Cluster with Non-supported OS: kpanda/best-practice/use-otherlinux-create-custer.md
+                  - Migrate DCE 4.0 to 5.0: kpanda/best-practice/dce4-5-migration.md
+                  - Offline Deploy and Upgrade Legacy Kubean: kpanda/best-practice/kubean-low-version.md
+                  - Limit Docker Disk Usage: kpanda/best-practice/limit-disk-usage-docker.md
                   - K3s Edge Cluster Management: kpanda/best-practice/k3s-lcm.md
                   - Co-located Workloads:
                       - Intro: kpanda/best-practice/co-located/index.md
                       - Koordinator Offline Installation: kpanda/best-practice/co-located/install.md
-                  - Limit Docker Disk Usage: kpanda/best-practice/limit-disk-usage-docker.md
+                  - Get Permanent Cluster Token: kpanda/best-practice/get-kubeconfig.md
                   - Max Pods Running on a Physical Machine: kpanda/best-practice/max-pod.md
           - Multicloud Management:
               - Intro:
@@ -767,7 +772,6 @@ nav:
                   - Create VM: virtnest/quickstart/index.md
                   - Update VM: virtnest/quickstart/update.md
                   - Access VM: virtnest/quickstart/access.md
-                  - Access VM by NodePort: virtnest/quickstart/nodeport.md
                   - VM Details: virtnest/quickstart/detail.md
               - Manage Virtual Machine:
                   - VM Management Overview: virtnest/vm/index.md
@@ -806,7 +810,8 @@ nav:
                   - Benefits: insight/intro/benefits.md
                   - Scenario: insight/intro/scenarios.md
                   - Permissions: insight/intro/permission.md
-                  - Release Notes: insight/intro/release-notes.md
+                  - Insight Release Notes: insight/intro/release-notes.md
+                  - Dashboard Release Notes: ipavo/intro/release-notes.md
               - Quick Start:
                   - Plan to Deploy:
                       - insight/quickstart/res-plan/index.md
@@ -866,6 +871,7 @@ nav:
                   - Service Topology: insight/user-guide/trace/topology.md
                   - Service: insight/user-guide/trace/service.md
                   - Trace Query: insight/user-guide/trace/trace.md
+                  - Slow SQL Analysis (Beta): insight/user-guide/data-query/slow-sql.md
               - Alert Center:
                   - insight/user-guide/alert-center/index.md
                   - Alert Rules: insight/user-guide/alert-center/alert-policy.md
@@ -955,6 +961,7 @@ nav:
                   - Registration and Configuration Center:
                       - Hosted Registration Center: skoala/trad-ms/hosted/index.md
                       - Service Integration Standards:
+                          - Intro: skoala/standard/index.md
                           - Integrate Sentinel: skoala/standard/sentinel.md
                           - Integrate Nacos SDK: skoala/standard/nacos.md
                           - Integrate Sentinel Monitoring Capabilities: skoala/standard/monitor.md
@@ -986,22 +993,23 @@ nav:
                       - Microservices Management: skoala/trad-ms/integrated/manage-service.md
                       - Trace Tracking: skoala/trad-ms/integrated/trace.md
               - Plugin Center:
-                  - Intro: skoala/plugins/intro.md
+                  - Intro: skoala/plugins/index.md
                   - Plugin Practices:
-                      - Using JWT Plugin for Microservices: skoala/best-practice/plugins/jwt.md
-                      - Using JWT Plugin for Gateway: skoala/best-practice/jwt.md
-                      - Gateway Authentication Server:
-                          - skoala/best-practice/auth-server.md
-                          - Integrate AK/SK Authentication: skoala/best-practice/ak-sk-demo.md
-                          - Integrate OIDC Authentication: skoala/best-practice/OIDC-auth.md
-                      - Integrate Global Rate Limit Server for Gateway: skoala/best-practice/global-ratelimit.md
+                      - JWT Plugin for Microservices: skoala/plugins/jwt-ms.md
+                      - JWT Plugin for Gateway: skoala/plugins/jwt.md
+                      - Authentication Server:
+                          - Access Authentication Server: skoala/plugins/auth-server.md
+                          - Integrate AK/SK Authentication: skoala/plugins/ak-sk-demo.md
+                          - Integrate OIDC Authentication: skoala/plugins/OIDC-auth.md
+                      - Access Rate Limit Server: skoala/plugins/global-ratelimit.md
                   - Custom Plugin Examples:
-                      - Caching: skoala/best-practice/envoy-extproc-caching-demo-go.md
-                      - Anti: skoala/best-practice/envoy-extproc-anti-demo-go.md
-                      - CRC32: skoala/best-practice/envoy-extproc-crc32-check-demo-go.md
-                      - Conv: skoala/best-practice/envoy-extproc-method-conv-demo-go.md
-                      - Payload Limit: skoala/best-practice/envoy-extproc-payloadlimit-demo-go.md
+                      - Caching: skoala/plugins/envoy-extproc-caching-demo-go.md
+                      - Anti: skoala/plugins/envoy-extproc-anti-demo-go.md
+                      - CRC32: skoala/plugins/envoy-extproc-crc32-check-demo-go.md
+                      - Conv: skoala/plugins/envoy-extproc-method-conv-demo-go.md
+                      - Payload Limit: skoala/plugins/envoy-extproc-payloadlimit-demo-go.md
               - Best Practices:
+                  - Intro: skoala/best-practice/index.md
                   - Microservices Governance Application Example: skoala/best-practice/use-skoala-01.md
                   - API Policy Configuration Example: skoala/best-practice/gateway02.md
                   - Accessing Microservices via Gateway: skoala/best-practice/gateway01.md
@@ -1027,7 +1035,7 @@ nav:
                   - Permissions: ghippo/permissions/mspider.md
                   - Spec for App Integration: mspider/intro/app-spec.md
                   - System Components and Architecture:
-                      - Architecture: mspider/intro/comp-archi-ui/architect.md
+                      - Architecture: mspider/intro/comp-archi-ui/index.md
                       - Control Plane Components: mspider/intro/comp-archi-ui/cp-component.md
                       - System Namespaces: mspider/intro/comp-archi-ui/namespaces.md
                       - Features Supported on UI: mspider/intro/comp-archi-ui/features-on-ui.md
@@ -1364,6 +1372,7 @@ nav:
               - Install, Login, and Upgrade:
                   - ghippo/install/index.md
                   - Offline Upgrade: ghippo/install/offline-install.md
+                  - Rollback Guide: ghippo/install/rollback.md
                   - Customize Reverse Proxy Address: ghippo/install/reverse-proxy.md
                   - Enable Isolation Mode between Folders/Workspaces: ghippo/install/user-isolation.md
                   - Customize Global Management with an OEM Image Before Installation: ghippo/install/oem.md
@@ -1418,8 +1427,8 @@ nav:
                       - Global Management Audit Items: ghippo/user-guide/audit/gproduct-audit/ghippo.md
               - Operations Management:
                   - ghippo/user-guide/report-billing/index.md
+                  - Offline Upgrade Operations Management: ghippo/user-guide/report-billing/gmagpie-offline-install.md
                   - Reports: ghippo/user-guide/report-billing/report.md
-                  - Upgrade Operations Management: ghippo/user-guide/report-billing/gmagpie-offline-install.md
                   - Configure the Time Zone for Statistics: ghippo/user-guide/report-billing/statistic-timezone.md
                   - Billing and Accounting: ghippo/user-guide/report-billing/billing.md
                   - Custom GPU Metrics Configuration: ghippo/user-guide/report-billing/gpu-metrics-config.md
@@ -1478,6 +1487,9 @@ nav:
                   - Onboard Device: topohub/device/index.md
                   - Batch Onboard Devices: topohub/device/batch-access.md
                   - Manage Devices: topohub/device/manage-device.md
+          - DCE Assistant:
+              - copilot/dce-assistant/index.md
+              - Installation: copilot/dce-assistant/install.md
   - Downloads:
       - Download Hub:
           - download/index.md
@@ -1517,6 +1529,7 @@ nav:
               - Cloud Native AI:
                   - LLM Studio: download/modules/hydra.md
                   - AI Lab: download/modules/baize.md
+                  - Turbo Inference: download/modules/inferx.md
                   - ClawOS: download/modules/agentclaw.md
               - Cloud Edge Collaboration: download/modules/kant.md
               - Management:
@@ -1558,6 +1571,8 @@ nav:
   - Blogs:
       - Index: blogs/index.md
       - 2026:
+          - Kubernetes v1.38 Sneak Peek: blogs/2026/k8s-v138-sneak-peek.md
+          - Eight Years of KubeCon, 112 Talks: blogs/2026/kubecon.md
           - KubeCon China 2026 Guide: blogs/2026/kubecon-cn.md
           - Correcting Records for Unfixed K8s CVEs: blogs/2026/k8s-cve.md
           - Server-Side Sharded List and Watch: blogs/2026/server-side-sharded-list-and-watch.md
@@ -1635,7 +1650,6 @@ nav:
       - Ferry: community/ferry.md
       - HAMi: community/hami.md
       - HwameiStor: community/hwameistor.md
-      - KasmCloud: community/kasmcloud.md
       - Kdoctor: community/kdoctor.md
       - KLTS: community/klts.md
       - kube-node-tuning: community/kube-node-tuning.md
@@ -1647,7 +1661,37 @@ nav:
       - Piraeus: community/piraeus.md
       - Spiderpool: community/spiderpool.md
       - Unifabric: community/unifabric.md
-      - DaoCloud Icon Library: community/icons/index.md
-      - Kubean Cluster Integration with Karpenter: native/knowledge/karpenter.md
+      - Image Turbo Site: community/mirror.md
+      - DaoCloud Icons: community/icons/index.md
+      - Integrate Kubean Cluster with Karpenter: native/knowledge/karpenter.md
+  - CLI Playground:
+      - Index: game/index.md
+      - DaoCloud Tools:
+          - Baizectl Commands: game/baizectl.md
+          - DCE CLI Commands: game/dce-cli.md
+          - DCE Installer Commands: game/dce-installer.md
+      - Containers & Cloud Native:
+          - Docker Commands: game/docker.md
+          - Helm Commands: game/helm.md
+          - kubectl Commands: game/kubectl.md
+          - Kustomize Config: game/kustomize.md
+          - YAML Config: game/yaml.md
+      - AI Inference:
+          - Dynamo Commands: game/dynamo.md
+          - llm-d Commands: game/llm-d.md
+          - SGLang Commands: game/sglang.md
+          - vLLM Commands: game/vllm.md
+      - Development & Data:
+          - Git Commands: game/git.md
+          - Go Language: game/go.md
+          - Python Language: game/python.md
+          - JSONPath and jq Queries: game/jsonpath.md
+          - PromQL Queries: game/promql.md
+          - SQL Queries: game/sql.md
+      - Systems & Operations:
+          - Linux Commands: game/linux.md
+          - CRI Troubleshooting: game/cri.md
+          - CSI Troubleshooting: game/csi.md
+          - CNI Network Troubleshooting: game/network.md
   - DaoCloud Website: https://daocloud.io/
 

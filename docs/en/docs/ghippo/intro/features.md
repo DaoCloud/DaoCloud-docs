@@ -10,7 +10,7 @@ This page describes the features of Global Management.
 1. Users
 
     Having a user account is a prerequisite for users to access the DCE platform.
-    [User](../user-guide/access-control/user.md) is created by Admin or IAM Owner in __Global Management__ -> __Access Control__ -> __Users__ page, or connected via LDAP.
+    [Users](../user-guide/access-control/user.md) are created by Admin or IAM Owner on the __Global Management__ -> __Access Control__ -> __Users__ page, or brought in through LDAP.
     Each user has an independent username and password. By granting different permissions to a single or a group of users, users have access to different resources.
 
     ```mermaid
@@ -21,12 +21,12 @@ This page describes the features of Global Management.
         user --> user2[User B]
         user --> user3[User C]
         
-    click user "https://docs.daocloud.io/en/ghippo/user-guide/access-control/user/"
+    click user "../../user-guide/access-control/user/"
     ```
 
 2. Groups
 
-    [group](../user-guide/access-control/group.md) is a collection of multiple users.
+    A [group](../user-guide/access-control/group.md) is a collection of multiple users.
     Users can inherit the role permissions of the group by joining the group. Authorize users in batches through groups to better manage users and their permissions.
 
     ```mermaid
@@ -37,17 +37,17 @@ This page describes the features of Global Management.
         admin --> group[Create group]
         admin --> add[Add user to group]
         
-    click user "https://docs.daocloud.io/en/ghippo/user-guide/access-control/user/"
-    click group "https://docs.daocloud.io/en/ghippo/user-guide/access-control/group/"
-    click add "https://docs.daocloud.io/en/ghippo/user-guide/access-control/group/#add-users-to-a-group"
+    click user "../../user-guide/access-control/user/"
+    click group "../../user-guide/access-control/group/"
+    click add "../../user-guide/access-control/group/#add-users-to-a-group"
     ```
 
 3. Roles
 
     A [role](../user-guide/access-control/role.md) corresponds to a set of permissions.
     Permissions determine the actions that can be performed on a resource. Granting a role to a user grants all the permissions included in that role.
-    You can divide the management rights of different modules to different users,
-    For example, user A manages the container management module, user B manages Workbench module, and jointly manages the observability module.
+    You can divide the management rights of different modules among different users.
+    For example, user A manages the container management module, user B manages audit logs, and both jointly manage the observability module.
 
 4. Workspaces
 
@@ -65,7 +65,7 @@ This page describes the features of Global Management.
 
 6. Platform Settings
 
-    [Platform Settings](../user-guide/platform-setting/about.md) include account security settings, appearance customization, and mail server settings. When it is necessary to manage platform-level settings, such as account security information, platform logos, license authorization, and mail server, Admins can operate through __Settings__ . Admins have exclusive management rights for platform settings.
+    [Platform Settings](../user-guide/platform-setting/about.md) include account security settings, appearance customization, and mail server settings. When it is necessary to manage platform-level settings, such as account security information, platform logos, license authorization, and mail server, Admins can operate through __Platform Settings__ . Admins have exclusive management rights for platform settings.
 
     ```mermaid
     graph LR
@@ -76,11 +76,11 @@ This page describes the features of Global Management.
         about --> mail[Mail server]
         about --> license[Genuine authorization]
         
-    click about "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/about/"
-    click password "https://docs.daocloud.io/en/ghippo/user-guide/password/"
-    click appear "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/appearance/"
-    click mail "https://docs.daocloud.io/en/ghippo/user-guide/platform-setting/mail-server/"
-    click license "https://docs.daocloud.io/en/dce/license0/"
+    click about "../../user-guide/platform-setting/about/"
+    click password "../../user-guide/platform-setting/security/"
+    click appear "../../user-guide/platform-setting/appearance/"
+    click mail "../../user-guide/platform-setting/mail-server/"
+    click license "../../../dce/license0/"
     ```
 
 ## List of Features
@@ -130,13 +130,13 @@ Below is a list of features available:
         - Inherit permissions, subfolders, and workspaces inherit the permissions of users/groups in the parent folder
         - Move folders while changing department mappings in the enterprise
     2. [Workspaces](../user-guide/workspace/workspace.md)
-        - Add users to the workspace/usergroup and authorize
+        - Add users or groups to the workspace and authorize them
         - Add resources to workspace - Resource group, supports 6 resource types
         - Permissions inheritance, resources in the resource group can inherit the roles of the user/group in the workspace and parent folder
-        - Mobile workspaces, after the move, resources/members under it will follow the movement of the workspace
+        - Move workspaces along with their resources and members; inherited permissions change accordingly
         - Add resources to the workspace - Share resources, share a cluster resource with multiple workspaces
         - Resource quotas for each shared cluster resource
-        - Resource quotas through six dimensions: CPU Limit, CPU Request, Memory Limit, Memory Request, total storage request Request Storage, and storage volume statement PersistentVolumeClaim
+        - Resource quotas through six dimensions: CPU Limit, CPU Request, Memory Limit, Memory Request, total storage requests (Request Storage), and persistent volume claims (PersistentVolumeClaim)
 3. [Audit Logs](../user-guide/audit/audit-log.md)
     - Display event name, resource type, resource name, status, operator, and operation time in the list
     - View audit log details from the list
@@ -165,12 +165,12 @@ Below is a list of features available:
         - Customize the top navigation bar, including navigation bar icons, and tab page icons
         - One-click restoration of the appearance configuration of the top navigation bar
     4. [Licensing](../../dce/license0.md)
-        - Show license name, module it belongs to, license level, and expiration time of the license status in the list
+        - Show license name, module, license level, status, and expiration time in the list
         - Manage licenses to ensure submodules are within the validity period
-     5. [About](../user-guide/platform-setting/about.md)
+    5. [About](../user-guide/platform-setting/about.md)
         - Display module version
-        - Support for open source software supported by the demonstration platform
-        - Display technical team style
+        - Display open source software used by the platform
+        - Showcase the technical team
 5. Personal center
     1. [Security Settings](../user-guide/personal-center/security-setting.md)
         - Update login password

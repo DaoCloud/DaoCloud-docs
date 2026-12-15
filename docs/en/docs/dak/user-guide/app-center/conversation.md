@@ -44,7 +44,7 @@ hide:
 <!-- ![manage](../images/manage.jpg) -->
 
 - **Pin**, **Rename**, and **Delete**: In the history pane, click the **┇** on the right side of a chat to pin, rename, or delete the conversation.
-- **Clear**: In the upper left corner of the conversation page, click the 🧹 icon to **clear** the conversation.
+- **Clear**: In the middle of the right side of the conversation page, click the 🧹 icon to **clear** the conversation.
 - **Link Corpus**: In the lower left corner of the input box, click the 📖 icon to link the corpus.
 
     Selection of corpus: The **chat app** will match the most similar corpus in the selected corpus as a reference to answer your questions. A successful operation will indicate that the corpus has been selected. You can also deselect one or more corpora.

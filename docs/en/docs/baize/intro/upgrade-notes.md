@@ -1,19 +1,21 @@
 # Upgrade Notes
 
-This page describes the considerations and precautions when upgrading baize to a new version.
+*[baize]: the code name of AI Lab
+*[hydra]: the code name of the large model service platform
+
+This page describes the considerations and precautions when upgrading AI Lab (code name baize) to a new version.
 
 ## Upgrading from v0.24.1 (or earlier) to v0.25.1
 
-Baize v0.25.1 refactors the data space dependency component `dataset`. Please follow the steps below to perform a manual upgrade.
+- baize v0.25.1 refactors the data space dependency component Dataset. Please follow the steps below to perform a manual upgrade.
+- baize v0.25.1 also refactors the scheduling-aware component Kueue. Please follow the steps below to perform a manual upgrade.
 
-Baize v0.25.1 also refactors the scheduling-aware component `kueue`. Please follow the steps below to perform a manual upgrade.
+### Upgrade Dataset
 
-### Upgrade `dataset`
+The CRD used by baize changes from `datasets.dataset.baize.io` to `datasets.dataset.baizeai.io`. The following sections explain how to perform a smooth upgrade while preserving existing data.
 
-The CRD used by baize changes from **datasets.dataset.baize.io** to **datasets.dataset.baizeai.io**. The following sections explain how to perform a smooth upgrade while preserving existing data.
-
-* Old CRD apiVersion: **datasets.dataset.baize.io**
-* New CRD apiVersion: **datasets.dataset.baizeai.io**
+- Old CRD apiVersion: `datasets.dataset.baize.io`
+- New CRD apiVersion: `datasets.dataset.baizeai.io`
 
 #### Breaking Changes Details
 
@@ -23,20 +25,20 @@ The CRD used by baize changes from **datasets.dataset.baize.io** to **datasets.d
 
 3. [BaizeAI/dataset](https://github.com/BaizeAI/dataset) will be deployed as a Helm application in the `dataset-system` namespace.
 
-4. The CRs of `datasets.dataset.baizeai.io` are distinguished by the label with the key **"app.kubernetes.io/part-of"**, indicating whether they are created by baize or hydra.
+4. The CRs of `datasets.dataset.baizeai.io` are distinguished by the label with the key `"app.kubernetes.io/part-of"`, indicating whether they are created by baize or hydra.
 
 #### Upgrade Steps
 
 1. Upgrade the baize `apiserver` in the Global cluster. After the upgrade, datasets will temporarily disappear from the UI because the `apiserver` queries the new version of the CR.
 
-2. Stop the **baize-agent-cluster-controller** and **baize-agent-jobset-controller** deployments, and keep **kueue-controller-manager** running.
+2. Stop the `baize-agent-cluster-controller` and `baize-agent-jobset-controller` deployments, and keep `kueue-controller-manager` running.
 
     !!! note
 
         Do not upgrade `baize-agent` in worker clusters at this stage to avoid deleting the old CRD.
 
 
-3. Install the Helm application of [BaizeAI/dataset](https://github.com/BaizeAI/dataset) in the worker cluster. After the installation is complete, stop the only deployment in the **dataset-system** namespace.
+3. Install the Helm application of [BaizeAI/dataset](https://github.com/BaizeAI/dataset) in the worker cluster. After the installation is complete, stop the only deployment in the `dataset-system` namespace.
 
 4. At this point, two versions of the CRD coexist in the worker cluster. Do not create any new datasets, either through the UI or via API calls.
 
@@ -48,9 +50,8 @@ The CRD used by baize changes from **datasets.dataset.baize.io** to **datasets.d
 
 5. For datasets that support the preheating type (non-PVC and non-NFS datasets), run the following script. The first parameter is the namespace, and the second parameter is the dataset name.
 
-    !!! note
-
-        This script deletes the **dataset-datasetname-round-1** job. If the logs of this job and its corresponding pod are important, save them beforehand.
+    <details>
+    <summary>Expand to view the complete upgrade script</summary>
 
     ```bash
     #!/bin/bash
@@ -227,36 +228,36 @@ The CRD used by baize changes from **datasets.dataset.baize.io** to **datasets.d
     else
         echo "Step 4: Creating Job..."
         kubectl delete job "$JOB_NAME" -n "$NAMESPACE" 2>/dev/null || true
-        cat <<-EOF | kubectl apply -f -
-	apiVersion: batch/v1
-	kind: Job
-	metadata:
-	  name: $JOB_NAME
-	  namespace: $NAMESPACE
-	  ownerReferences:
-	  - apiVersion: dataset.baizeai.io/v1alpha1
-	    kind: Dataset
-	    name: $DATASET_NAME
-	    uid: $DATASET_UID
-	    controller: true
-	    blockOwnerDeletion: true
-	spec:
-	  template:
-	    spec:
-	      containers:
-	      - name: main
-	        image: 10.6.178.191:5000/demo/busybox:latest
-	        command: ["sh", "-c", "sleep 1"]
-	        resources:
-	          requests:
-	            memory: "16Mi"
-	            cpu: "10m"
-	          limits:
-	            memory: "32Mi"
-	            cpu: "50m"
-	      restartPolicy: Never
-	  backoffLimit: 2
-	EOF
+        cat <<EOF | kubectl apply -f -
+        apiVersion: batch/v1
+        kind: Job
+        metadata:
+          name: $JOB_NAME
+          namespace: $NAMESPACE
+          ownerReferences:
+          - apiVersion: dataset.baizeai.io/v1alpha1
+            kind: Dataset
+            name: $DATASET_NAME
+            uid: $DATASET_UID
+            controller: true
+            blockOwnerDeletion: true
+        spec:
+          template:
+            spec:
+              containers:
+              - name: main
+                image: 10.6.178.191:5000/demo/busybox:latest
+                command: ["sh", "-c", "sleep 1"]
+                resources:
+                  requests:
+                    memory: "16Mi"
+                    cpu: "10m"
+                  limits:
+                    memory: "32Mi"
+                    cpu: "50m"
+              restartPolicy: Never
+          backoffLimit: 2
+    EOF
 
         if [ $? -ne 0 ]; then
             echo "Error: Failed to create Job"
@@ -278,25 +279,30 @@ The CRD used by baize changes from **datasets.dataset.baize.io** to **datasets.d
     echo "Success! All resources created/updated."
     ```
 
-7. After all datasets have been processed using this script, you can upgrade `baize-agent`.
+    </details>
 
-8. After confirming that `baize-agent` has been successfully upgraded, you can delete the old CRs and CRD (depending on your requirements, you may also choose to keep them).
+    !!! note
 
-9. Restore the deployment in **dataset-system** and verify that the status of the Data Space entries in the UI is normal.
+        This script deletes the `dataset-datasetname-round-1` job. If the logs of this job and its corresponding pod are important, save them beforehand.
+
+6. After all datasets have been processed using this script, you can upgrade `baize-agent`.
+
+7. After confirming that `baize-agent` has been successfully upgraded, you can delete the old CRs and CRD (depending on your requirements, you may also choose to keep them).
+
+8. Restore the deployment in `dataset-system` and verify that the status of the Data Space entries in the UI is normal.
 
     !!! note
 
         If the dataset type is NFS, the script modifies the labels and `ownerReferences` of both the PVC and its corresponding PV. For other dataset types, only the PVC is modified.
 
-### Upgrade `kueue`
+### Upgrade Kueue
 
-Starting from Baize v0.25.1, the `kueue` component is decoupled from `baize-agent` and deployed as a standalone plugin (addon) in the **kueue-system** namespace. The purpose is to allow both baize and hydra to share the same `kueue` component. The following sections describe the upgrade procedure in detail.
+Starting from baize v0.25.1, the Kueue component is decoupled from `baize-agent` and deployed as a standalone plugin (Addon) in the `kueue-system` namespace. The purpose is to allow both baize and hydra to share the same Kueue component. The following sections describe the upgrade procedure in detail.
 
 1. After upgrading to v0.25.1, execute the following script:
 
-    !!! note
-
-        Ensure that all workloads have been admitted before running this script.
+    <details>
+    <summary>Expand to view the complete Kueue migration script</summary>
 
     ```bash
     #!/bin/bash
@@ -416,8 +422,14 @@ Starting from Baize v0.25.1, the `kueue` component is decoupled from `baize-agen
     echo "Please immediately proceed to: install kueue and upgrade baize-agent."
     ```
 
-2. Navigate to the worker cluster's **Helm Apps** -> **Helm Templates** page, locate the **kueue** addon, and install it.
+    </details>
 
-3. Navigate to the worker cluster's **Helm Apps** -> **Helm Apps** page, locate **baize-agent** , and perform an update.
+    !!! note
 
-After completing the preceding steps, the `kueue` component can be used normally.
+        Ensure that all workloads have been admitted before running this script.
+
+2. Navigate to the worker cluster's **Helm Apps** -> **Helm Templates** page, locate the `kueue` addon, and install it.
+
+3. Navigate to the worker cluster's **Helm Apps** -> **Helm Apps** page, locate `baize-agent`, and perform an update.
+
+After completing the preceding steps, the Kueue component can be used normally.

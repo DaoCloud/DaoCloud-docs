@@ -45,13 +45,17 @@ RabbitMQ 数据迁移，可以采用如下两种方案：
     - ip：使用 __rabbitmq-cluster-a__  集群的 RabbitMQ Management WebUI 的 IP 地址
     - port：使用 __rabbitmq-cluster-a__  集群的 RabbitMQ Management WebUI 的端口号
 
-- 在 Overview 视图中，消费消息数（Ready）以及未确定的消息数（Unacked）都为 0，说明消费完成。
+- 在源集群的顶层 __Overview__ 视图中，确认待投递消息数（Ready）和未确认消息数（Unacked）均为 0。
+  也可以检查上述 API 返回的 `queue_totals.messages_ready` 和 `queue_totals.messages_unacknowledged` 是否均为 0。
+  请确保使用的账号可以查看源集群所有 vhost 的统计数据，否则统计结果可能不完整；缺少统计数据不能视为 0。
 
-    ![消息数为 0](https://docs.daocloud.io/daocloud-docs-images/docs/middleware/rabbitmq/images/migrate02.png)
+    下图为 __Queues__ 页中单个队列 `test-1` 的示例，只能说明该队列的消息数为 0，不能证明整个集群已消费完成。
+
+    ![单个队列的消息数为 0](https://docs.daocloud.io/daocloud-docs-images/docs/middleware/rabbitmq/images/migrate02.png)
 
 ### 方案二
 
-先迁移数据，然后同时切换生产端和消费端。借助 shove 插件完成数据迁移。
+先迁移数据，然后同时切换生产端和消费端。借助 shovel 插件完成数据迁移。
 
 > shovel 迁移数据的原理是消费 __rabbitmq-cluster-a__ 集群中的消息，将消息生产到 __rabbitmq-cluster-b__  集群中，迁移后 __rabbitmq-cluster-a__  集群中的消息被清空，建议离线迁移，业务会出现中断。
 

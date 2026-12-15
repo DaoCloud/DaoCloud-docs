@@ -39,8 +39,8 @@ hide:
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN name__ ：设置 VXLAN 名称，可使用默认值。
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN port__：设置 VXLAN 端口，可使用默认值。
     - __Feature__ -> __VXLAN Setting__ -> __VXLAN ID__ ：设置 VXLAN ID，可使用默认值。
-    - __Feature__ -> __Iptables Setting__ -> __Backend mode__ ：设置 iptable 的模式，默认选择 auto 模式。
-      若更改，您可以通过在集群主机上运行 “iptables –version” 来查看 iptables 的当前模式。
+    - __Feature__ -> __Iptables Setting__ -> __Backend mode__ ：设置 iptables 的模式，默认选择 auto 模式。
+      若更改，您可以通过在集群主机上运行 `iptables --version` 来查看 iptables 的当前模式。
 
     ![填写参数](../../images/egress-install-4.png)
 
@@ -48,9 +48,9 @@ hide:
 
     - __Controller Setting__ —> __Image Setting__ -> __Image registry__ ：设置镜像名，可使用默认值。
     - __Controller Setting__ —> __Debug Setting__ -> __Log level__ ：设置日志级别，可使用默认值，或者下拉选择其他级别。
-    - __Controller Setting__ —>__Prometheus Setting__ —> __ServiceMonitor Setting__ -> __Log level__ -> __Install__ ：支持开启安装 Prometheus 监控，默认不安装。
+    - __Controller Setting__ —> __Prometheus Setting__ —> __ServiceMonitor Setting__ -> __Install__ ：支持开启安装 Prometheus 监控，默认不安装。
     - __Agent Setting__ —> __Image Setting__ -> __Image registry__ ：设置镜像名，可使用默认值。
-    - __Controller Setting__ —> __Debug Setting__ -> __Log level__ ：设置日志级别，可使用默认值，或者下拉选择其他级别。
-    - __Controller Setting__ —>__Prometheus Setting__ —> __ServiceMonitor Setting__ -> __Log level__ -> __Install__ ：支持开启安装 Prometheus 监控，默认不安装。
+    - __Agent Setting__ —> __Debug Setting__ -> __Log level__ ：设置日志级别，可使用默认值，或者下拉选择其他级别。
+    - __Agent Setting__ —> __Prometheus Setting__ —> __ServiceMonitor Setting__ -> __Install__ ：支持开启安装 Prometheus 监控，默认不安装。
 
 1. 参数设置完成后点击 __确定__ 完成安装，完成后可参考创建出口网关实例和网关策略进行出口网关的使用。

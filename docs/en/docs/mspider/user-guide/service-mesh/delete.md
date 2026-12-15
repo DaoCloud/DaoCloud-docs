@@ -5,9 +5,8 @@ hide:
 
 # Delete Mesh
 
-When users no longer need the mesh governance service, they can use the delete operation.
-Deleting a mesh requires users to complete a series of prerequisite operations
-before activating the __Delete__ button in the dialog box.
+When users no longer need the mesh governance service, they can delete the mesh.
+Depending on the mesh type, they must complete the corresponding steps before deletion.
 
 !!! danger
 
@@ -19,7 +18,7 @@ before activating the __Delete__ button in the dialog box.
 
 2. Depending on the mesh type, the system will automatically detect whether the deletion conditions are met.
 
-    - Delete External Mesh. Only need to confirm the mesh name to complete the deletion operation.
+    - Delete External Mesh. Enter the mesh name, then click __Delete__.
 
         ![External Mesh](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/user-guide/images/deletemesh02.png)
 

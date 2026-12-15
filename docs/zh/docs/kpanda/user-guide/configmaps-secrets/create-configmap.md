@@ -66,15 +66,15 @@
 
 ## 配置项 YAML 示例
 
-    ```yaml
-    kind: ConfigMap
-    apiVersion: v1
-    metadata:
-      name: kube-root-ca.crt
-      namespace: default
-      annotations:
-    data:
-      version: '1.0'
-    ```
+```yaml
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: kube-root-ca.crt
+  namespace: default
+  annotations:
+data:
+  version: '1.0'
+```
 
 [下一步：使用配置项](use-configmap.md){ .md-button }

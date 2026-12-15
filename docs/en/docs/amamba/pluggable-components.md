@@ -78,7 +78,7 @@ to deploy it and use the continuous deployment capability provided by the Workbe
 
 For the argo-cd component in the addon, we made some configuration changes based on the open-source version. The main changes are as follows:
 
-- Modified the helm template to use the three-part structure of __registry:repository:tag__ for the image,
+- Modified the helm template to use the three-part structure of __registry/repository:tag__ for the image,
   which can be set using __global.imageRegistry__ for the global registry address.
 - Modified two configmaps of argo-cd for authentication. These can be installed directly through
   the argo-cd component in the addon, and no manual operation is required.
@@ -94,8 +94,13 @@ data:
 kind: ConfigMap
 metadata:
   name: argocd-cm
+```
 
+```shell
 [root@demo-dev-master1 ~]# kubectl get cm -n argocd argocd-rbac-cm -o yaml
+```
+
+```yaml
 apiVersion: v1
 data:
   policy.csv: |
@@ -121,22 +126,26 @@ to deploy and utilize the OAM application capabilities provided by the Workbench
 
     ![vela01](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/amamba/images/vela01.png)
 
+    The screenshot illustrates the interface only. Use the installation parameters below.
+
     Parameter explanation:
 
-    - Name: Enter __kubevela__ (recommended)
-    - Version: By default, select __1.7.7__ as the addon repository only has this version available
-    - Namespace: Select __vela-system__ (recommended)
+    - Name: Enter __kubevela__
+    - Version: Select a version from the addon repository that is compatible with your Workbench version.
+      See the version information in the [technical overview](intro/tech-overview.md).
+    - Namespace: Select __vela-system__
 
     !!! note
 
         - Use the default values for the rest of the parameters.
-        - Note that the parameter __applicationRevisionLimit__ indicates the limit on the number of OAM application versions, which is set to 10 by default but can be changed based on your preference.
+        - The __applicationRevisionLimit__ parameter limits the number of OAM application revisions and can be adjusted as needed.
 
 4. Click the __OK__ button on the bottom right corner to complete the installation. You can check if the relevant workloads under the __vela-system__ namespace are all in the __Running__ state.
 
 5. Once you have confirmed the successful deployment of the above workloads, go to the current cluster's details page and navigate to the left sidebar menu and select __ConfigMaps & Secrets__ -> __ConfigMaps__ . Search for __amamba-config__ in namespace __amamba-system__ and click __Edit YAML__ .
 
-6. In the __data->amamba-config.yaml__ section, add the following parameters:
+6. Set the following parameter in __data->amamba-config.yaml__. If `generic` or `kubevela` already exists,
+   update or add the parameter under the existing fields to avoid duplicates:
 
     ```yaml
     generic:
@@ -144,11 +153,13 @@ to deploy and utilize the OAM application capabilities provided by the Workbench
         namespace: vela-system # (1)!
     ```
 
-    1. The namespace where kubevela is installed
+    1. The namespace where kubevela is installed. It must match the namespace selected in step 3.
 
     ![vela02](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/amamba/images/vela02.png)
 
-7. After making the changes, go to the left sidebar menu of the current cluster's details page and select __Workloads__ -> __Containers__ . Search for __amamba-apiserver__ and __amamba-syncer__ respectively, and restart them one by one.
+    The screenshot shows `kubevela-system` as an example; use `vela-system` when following these instructions.
+
+7. After making the changes, go to the left sidebar menu of the current cluster's details page and select __Workloads__ -> __Pods__ . Search for __amamba-apiserver__ and __amamba-syncer__ respectively, and restart them one by one.
 
 8. Once the restart is successful, you can access the __Workbench__ module to utilize the OAM application capabilities.
 
@@ -168,14 +179,15 @@ If you chose not to enable it during the deployment of DCE, follow the instructi
     **Parameter Description:**
 
     - Name: Please fill in __argo-rollouts__, recommended.
-    - Version: Default selection is __2.32.0__, the addon repository currently only has this version.
+    - Version: Select a version from the addon repository that is compatible with your Workbench version.
+      The screenshot uses __2.32.2__ as an example. See the [technical overview](intro/tech-overview.md) for component version information.
     - Namespace: Please select __argo-rollouts__, recommended.
 
     **Enable contour**
 
     Workbench supports traffic control based on contour for gray release policy in the new v0.24.0. If you need to use this capability, you need to do the following:
 
-    - Define the parameters under the `initContainers` field in `value.yaml`:
+    - Define the parameters under the `initContainers` field in `values.yaml`:
 
         ```yaml
         argo-rollouts:
@@ -216,7 +228,7 @@ If you chose not to enable it during the deployment of DCE, follow the instructi
 
 5. After successful deployment, you can go to the __Workbench__ module to use the gray release capability based on `cloud-native gateway` in the current cluster.
 
-    ![contour](images/contour01.png)
+    <!-- ![contour](images/contour01.png) -->
 
 !!! note
 

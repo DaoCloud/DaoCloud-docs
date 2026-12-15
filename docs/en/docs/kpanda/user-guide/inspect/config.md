@@ -5,7 +5,7 @@ hide:
 
 # Creating Inspection Configuration
 
-DCE Container Management module provides cluster inspection functionality, which supports inspection at the cluster, node, and pod levels.
+Container Management module provides cluster inspection functionality, which supports inspection at the cluster, node, and pod levels.
 
 - Cluster level: Check the running status of system components in the cluster, including cluster status, resource usage, and specific inspection items for control nodes such as __kube-apiserver__ and __etcd__ .
 - Node level: Includes common inspection items for both control nodes and worker nodes, such as node resource usage, handle count, PID status, and network status.
@@ -41,7 +41,7 @@ Here's how to create an inspection configuration.
 After creating the inspection configuration, it will be automatically displayed in the inspection configuration list. Click the more options button on the right of the configuration to immediately perform an inspection, modify the inspection configuration or delete the inspection configuration and reports.
 
 - Click __Inspection__ to perform an inspection once based on the configuration.
-- Click __Inspection Configuration__ to modify the inspection configuration.
+- Click __Update Inspect Settings__ to modify the inspection configuration.
 - Click __Delete__ to delete the inspection configuration and reports.
 
     ![basic](../images/inspection-list-more.png)

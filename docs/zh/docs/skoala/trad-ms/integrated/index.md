@@ -56,7 +56,7 @@
 
     ![进入移除页面](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete-1.png)
 
-2. 输入注册中心的名称，点击 __移除__ 。
+2. 输入注册中心的名称，在确认弹窗中点击 __删除__ 。
 
     ![进入移除页面](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/delete-2.png)
 

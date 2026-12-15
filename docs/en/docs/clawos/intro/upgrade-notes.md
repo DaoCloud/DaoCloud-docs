@@ -43,7 +43,7 @@ skillhubChart:
 
 The following values are important:
 
-- `skillhub.publicHost` must be a node IP reachable by OpenClaw instances. NodePort listens on every cluster node; the master node is not required.
+- `skillhub.publicHost` must be a node IP reachable by OpenClaw instances. NodePort listens on every node in the cluster, so entering a master node IP is not required.
 - `skillhubChart.secrets.scannerLlmApiKey`, `scannerLlmBaseUrl`, `scannerLlmModel`, and `scanner.analyzers.llmProvider` configure LLM analysis for Skill Scanner.
 - `scannerLlmBaseUrl` must point to an OpenAI-compatible `/v1` endpoint. `scannerLlmModel` uses the LiteLLM route format, such as `openai/public/minimax-m25`.
 - When `useLlm`, `useBehavioral`, and `enableMeta` are all enabled, Scanner combines LLM, behavioral, and meta analysis results.

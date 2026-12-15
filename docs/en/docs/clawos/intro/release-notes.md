@@ -1,6 +1,17 @@
 # Release Notes
 
-This page lists the release notes for ClawOS, providing an overview of version evolution and feature changes. ClawOS is designed for enterprise-grade AI agent scenarios, offering DCE-based OpenClaw managed runtime capabilities that help users quickly create, access, and manage their own AI digital employees. OpenClaw is no longer just a passive AI assistant that answers questions, but an agent runtime capable of proactively planning tasks, invoking tools, executing code, operating files, and completing end-to-end workflows.
+This page lists the release notes for ClawOS, providing an overview of version evolution and feature changes.
+
+The ClawOS agent governance platform is designed for enterprise-grade AI agent scenarios, offering managed OpenClaw runtime capabilities that help users quickly create, access, and manage their own AI digital employees. OpenClaw is no longer just a passive AI assistant that answers questions, but an agent runtime capable of proactively planning tasks, invoking tools, executing code, operating files, and completing end-to-end workflows.
+
+## 2026-11-30
+
+### v0.8.0
+
+- **Added** when creating or updating an OpenClaw instance, the context length, maximum output Token count, and image input support of the primary and fallback models are automatically retrieved from the LLM platform, replacing the previously hardcoded default values. Unset or invalid values fall back to the OpenClaw defaults
+- **Added** the Helm Chart is now also published in OCI format and can be pulled via `oci://release.daocloud.io/agentclaw/charts/agentclaw`
+- **Upgraded** the default OpenClaw image to 2026.7.1-1
+- **Fixed** upgraded Nginx in the SkillHub Web image to 1.31.9 to address security vulnerabilities
 
 ## 2026-08-31
 
@@ -64,8 +75,8 @@ This page lists the release notes for ClawOS, providing an overview of version e
 #### AgentClaw Server
 
 - **Added** `ListWorkspaceAgentImage` API to list available Agent container images
-- **Added** full CRUD API for Agent instances (**AgentInstance**): create, query, update, delete
-- **Added** Grafana **Overview** dashboard
+- **Added** full CRUD API for Agent instances (AgentInstance): create, query, update, delete
+- **Added** Grafana Overview dashboard
 - **Fixed** Nil token causing exceptions when listing Agent instances
 - **Fixed** pagination errors in Agent instance list
 - **Optimized** unified `/v1` prefix for all API base URLs

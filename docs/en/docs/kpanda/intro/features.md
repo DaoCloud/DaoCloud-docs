@@ -25,9 +25,11 @@ The main features of container management are as follows:
 | | [Affinity and Anti-Affinity](../user-guide/workloads/pod-config/scheduling-policy.md): Supports defining affinity and anti-affinity for scheduling between Pods, as well as affinity and anti-affinity between Pods and nodes, meeting custom business scheduling requirements. |
 | | Container Security User Setting: Supports setting the container running user. If running with Root privileges, enter Root user ID 0. |
 | | [Custom Resource (CRD) Support](../user-guide/crd/create.md): Supports lifecycle management such as creation, configuration, and deletion of custom resources. |
-| Service and Routing | [Service](../user-guide/network/create-services.md) is a Kubernetes-native resource that provides cloud native load balancing capabilities and is accessed through a fixed IP address and port. The currently supported Service types include: |
+| Service and Routing | [Service](../user-guide/network/create-services.md) is a Kubernetes-native resource for service discovery and access. The currently supported Service types include: |
 | | &nbsp;&nbsp;Intra-Cluster Access (ClusterIP): Access services only within the cluster. |
-| | &nbsp;&nbsp;Node Access (NodePort): Access using the node IP + service port. |
+| | &nbsp;&nbsp;Node Access (NodePort): Access services using a node IP and node port. |
+| | &nbsp;&nbsp;Load Balancing (LoadBalancer): Expose services through an external load balancer. |
+| | &nbsp;&nbsp;External Service (ExternalName): Map the service name to an external domain using a DNS CNAME, without proxying traffic. |
 | Namespace Management | [Namespace Management](../user-guide/namespaces/createns.md): Supports namespace creation, quota setting, resource limit setting, and more. |
 | | Cross-Cluster Namespace Management: Supports unified management and efficient retrieval of cross-cluster namespaces, enabling namespace management in multicloud and disaster recovery scenarios. |
 | Container Storage | [Data Volume Management](../user-guide/storage/pv.md): Supports local storage, file storage, and block storage, which are accessed through CSI capabilities and provided for use by application workloads. |

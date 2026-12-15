@@ -11,7 +11,7 @@ hide:
 
     ![移除集群](https://docs.daocloud.io/daocloud-docs-images/docs/mspider/images/remo-cluster01.png)
 
-2. 在弹出窗口中，确认信息无误后，点击 __确定__ 。
+2. 在弹出窗口中，确认信息无误并按提示输入集群名，然后点击 __删除__ 。
 
     ![移除集群](https://docs.daocloud.io/daocloud-docs-images/docs/mspider/images/remo-cluster02.png)
 

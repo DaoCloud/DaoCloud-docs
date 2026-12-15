@@ -55,7 +55,7 @@ Firstly, let's create an allowed egress access address. In this example, we will
 
 ### Create Gateway
 
-Note the use of __ISTIO_MUTAL__ to enable authorization policies.
+Note the use of __ISTIO_MUTUAL__ mode to enable authorization policies.
 
 ![image](../images/egress-and-authorized-10.png)
 

@@ -18,9 +18,9 @@ and [Building Offline Yum Source for Red Hat 8.4](./upgrade_yum_source_redhat8_4
 - The kernel version of the cluster nodes where the gpu-operator is to be deployed must be
   completely consistent. The distribution and GPU card model of the nodes must fall within
   the scope specified in the [GPU Support Matrix](../gpu_matrix.md).
-- The user has already installed v0.20.0 or above of the
-  [addon offline package](../../../../download/addon/history.md) on the platform
-  (Addon has supported installing the gpu-operator since v0.12, but the gpu-operator only has built-in support for CentOS 7.9).
+- The user has already installed v0.12.0 or above of the
+  [addon offline package](https://docs.daocloud.io/en/download/addon/history/) on the platform
+  (Addon v0.20 and later includes images for Ubuntu 22.04, Ubuntu 20.04, and CentOS 7.9).
 - When installing the gpu-operator, select v23.9.0+2 or above.
 
 ## Steps
@@ -124,11 +124,11 @@ After completing the configuration and creation of the above parameters:
         kubectl label nodes {node} nvidia.com/mig.config="custom-config" --overwrite
         ```
 
-    After spliting, applications can [use MIG GPU resources](mig/mig_usage.md).
+    After splitting, applications can [use MIG GPU resources](mig/mig_usage.md).
 
 ## Upgrade Notes
 
 1. Known issue: After upgrading gpu-operator from v23.9.0+3 to v24.6.0+1, `gpu-operator-node-feature-discovery-master` stays in a crash state.
 2. Solution: On the __Helm Applications__ page, search for __gpu-operator__ , click the __Update__ button in the operation column, enter the update page, select version 24.6.0+1, and then set upgradeCRD to true.
 
-    ![Upgrade GPU operator](../images/updategpuoperator.png)
+    <!-- ![Upgrade GPU operator](../images/updategpuoperator.png) -->

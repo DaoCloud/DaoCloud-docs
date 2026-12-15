@@ -9,7 +9,7 @@ A workload is an application running on Kubernetes, and in Kubernetes, whether y
 
 - [Deployment](../create-deployment.md)
 - [StatefulSet](../create-statefulset.md)
-- [Daemonset](../create-daemonset.md)
+- [DaemonSet](../create-daemonset.md)
 - [Job](../create-job.md)
 - [CronJob](../create-cronjob.md)
 

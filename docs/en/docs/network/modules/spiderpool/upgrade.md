@@ -145,16 +145,31 @@ After correctly uploading the offline Chart and image packages to the offline en
 in the previous steps, you can now perform the upgrade via the 5.0 UI.
 In versions below v0.7.0, Spiderpool was used in conjunction with the Multus-underlay plugin,
 while the new version of Spiderpool has integrated the Multus plugin.
-When updating via UI, turn off the **Install Multus CNI** button to avoid redundant
-installation. As shown in the image below, click **Update** and wait for the update to complete.
+When upgrading from a version below v0.7.0 to a later version with integrated Multus,
+disable Multus CNI installation to avoid installing it twice.
 
-![disable multus](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/spiderpool-disable-multus.png)
+1. In the target cluster, open the **Helm Apps** list, find the existing spiderpool app,
+   click **┇** on its row, and select **Update**. Only Helm apps installed through the UI
+   can be updated through the UI; see [Update the Helm app](../../../kpanda/user-guide/helm/helm-app.md#update-the-helm-app).
 
-- __Multus Setting__ -> __MultusCNI__ -> __Default CNI Name__ : Cluster default CNI name.  When updating,
-  this value should be consistent with the one filled in during installation. If the value is empty during
-  installation, Spiderpool will automatically obtain the default CNI based on the existing CNI conf file
-  in /etc/cni/net.d/. At this time Update Spiderpool. Fill in the value corresponding to the field in
-  the /etc/cni/net.d/00-multus.config file: `clusterNetwork`, such as calico.
+    The following image shows the update entry point using the dao-2048 app as an example:
+
+    ![Example Helm app update entry point](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/helm08.png)
+
+2. In the update form, select the target version and check the configuration. When upgrading from
+   a version below v0.7.0, turn off **Multus Setting** -> **MultusCNI** -> **Install Multus CNI**.
+   If using YAML, set `multus.multusCNI.install` to `false`.
+
+    The following image shows the installation form only to identify the setting; it is not the update form:
+
+    ![Multus CNI setting in the installation form](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/spiderpool-disable-multus.png)
+
+    When updating, **Multus Setting** -> **MultusCNI** -> **Default CNI Name** should match the value
+    entered during installation. If it was empty, Spiderpool automatically obtains the default CNI from
+    the existing CNI conf files in `/etc/cni/net.d/`. In that case, enter the value of `clusterNetwork`
+    from `/etc/cni/net.d/00-multus.config`, such as `calico`.
+
+3. After checking the configuration, click **OK** at the bottom and wait for the update to complete.
 
 ## Verification
 

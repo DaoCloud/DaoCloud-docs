@@ -6,7 +6,7 @@
 
     calico 支持通过 `GlobalNetworkPolicy` 和 `NetworkPolicy` 对 Pod 的 Egress/Ingress 流量进行管控。
 
-    特定 Namespace 的 Pod 只能与此 Namespace 下的 Pod 通信。若 namespace 具有 Label: `environment == "development`，则该 namespace 下的 Pod 只能与同一 namespace 下的 Pod 通信：
+    特定 Namespace 的 Pod 只能与此 Namespace 下的 Pod 通信。若 namespace 具有 Label: `environment == "development"`，则该 namespace 下的 Pod 只能与同一 namespace 下的 Pod 通信：
 
     ```yaml
     apiVersion: projectcalico.org/v3
@@ -99,7 +99,7 @@
 
     3. 使用 `serviceAccountSelector` 筛选 Policy 的作用目标：
 
-        只有 `serviceAccountSelector` 匹配 `'role == "intern"` 的 Pod 之间才能互相访问：
+        只有 `serviceAccountSelector` 匹配 `role == "intern"` 的 Pod 之间才能互相访问：
 
         ```yaml
         apiVersion: projectcalico.org/v3
@@ -261,7 +261,7 @@ Calico 的 Policy 实现依赖于 `IPtables`。
 
 性能测试结果（仅供参考）:
 
-- 当规则数增加到 1000 条以上时，`IPtables` 模式下的吞吐量大幅度增加。
+- 当规则数增加到 1000 条以上时，`IPtables` 模式下的吞吐量明显下降。
 
 ![Throughput](https://docs.daocloud.io/daocloud-docs-images/docs/network/images/throughput.svg)
 

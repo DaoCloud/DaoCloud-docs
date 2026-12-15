@@ -16,7 +16,7 @@ This page lists some common questions and solutions for ClawOS.
 
     - Uses container technology as a secure sandbox for each agent
     - Leverages Kubernetes to ensure data security across compute, network, and storage layers
-    - All data and conversations are processed through the DCE LLM platform, ensuring sensitive data protection
+    - All data and conversations are processed through the LLM platform, ensuring sensitive data protection
 
 ??? "Can I upload files for OpenClaw to analyze?"
 
@@ -25,7 +25,7 @@ This page lists some common questions and solutions for ClawOS.
     You can do this in the following ways:
 
     1. Send files to OpenClaw via Feishu chat
-    2. Upload and manage files through the DCE file management interface
+    2. Upload and manage files through the file management interface
 
 ??? "OpenClaw instance creation failed"
 

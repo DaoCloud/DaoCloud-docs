@@ -22,11 +22,12 @@
       再把 SVG 注入 closed shadow root；其加载器仅在
       `typeof mermaid == "undefined"` 时才回落到 unpkg.com，所以必须先于 bundle
       引入（本文件缺失时仍会自动降级到 CDN，不会白图）。
+      navigation.instant 下 head 脚本只在首次加载执行，逐页条件加载会让
+      instant 翻页到达的 mermaid 页面回落 unpkg CDN，因此改为无条件加载；
+      无 mermaid 的页面只多一次可缓存的脚本请求。
       不要在这里调用 mermaid.run()：bundle 会把 <pre> 替换成已渲染的 <div>，
       再跑一遍等于渲染空节点。 -#}
-  {%- if page and page.content and 'class="mermaid"' in page.content %}
   <script src="{{ 'overrides/assets/javascripts/mermaid.min.js' | url }}"></script>
-  {%- endif %}
   {{ super() }}
   <script src="{{ 'overrides/assets/javascripts/bundle.b97a6647.min.js' | url }}"></script>
   <script>

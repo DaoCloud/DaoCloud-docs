@@ -1,6 +1,6 @@
 # Gateway API 实例访问配置
 
-ClawOS 实例的 UI（OpenClaw web/ noVNC / filebrowser）与 MS Teams 回调可以通过 Gateway API 统一入口暴露。
+ClawOS 实例的 UI（OpenClaw web、noVNC、filebrowser）与 MS Teams 回调可以通过 Gateway API 统一入口暴露。
 管理员只需在集群里准备一个打了 label 的 Gateway，ClawOS 会在创建实例时自动挑中它并生成 HTTPRoute；
 挑不到可用 Gateway 时，实例自动回退 NodePort 直连，不影响创建。
 
@@ -62,15 +62,15 @@ spec:
 这个地址会被直接拼上 `/agentclaw/<instanceID>/...` 前缀，作为下发给用户的访问链接，
 所以它必须是 **用户浏览器实际访问的地址**，而不是集群内部地址。
 
-### 方式一：注解显式指定（推荐）
+=== "方式一：注解显式指定（推荐）"
 
-注解一旦存在就以它为准，不再看 `status.addresses`。格式必须是 `scheme://host[:port]`，
-写得不合法会导致该 Gateway 整体不可用（回退 NodePort）。
+    注解一旦存在就以它为准，不再看 `status.addresses`。格式必须是 `scheme://host[:port]`，
+    写得不合法会导致该 Gateway 整体不可用（回退 NodePort）。
 
-### 方式二：不写注解，自动推导
+=== "方式二：不写注解，自动推导"
 
-取 `status.addresses` 中第一个非空 `value`，拼成 `<listener 协议小写>://<value>`；
-listener 端口不是该协议的默认端口（HTTP 80 / HTTPS 443）时才追加 `:<port>`，IPv6 地址自动加方括号。
+    取 `status.addresses` 中第一个非空 `value`，拼成 `<listener 协议小写>://<value>`；
+    listener 端口不是该协议的默认端口（HTTP 80 / HTTPS 443）时才追加 `:<port>`，IPv6 地址自动加方括号。
 
 ## 多个 Gateway 时怎么选
 

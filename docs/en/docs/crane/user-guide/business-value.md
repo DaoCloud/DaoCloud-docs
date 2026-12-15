@@ -5,7 +5,7 @@ The Business Value page is intended for business managers. Use it to review plat
 ## How to Open
 
 1. Log in to the Token Factory console.
-2. In the product navigation, open **Cockpit** and select **Business Value**.
+2. In the product navigation, open **Business Cockpit** and select **Business Value**.
 
 ![Business Value page](../images/crane-01.png)
 
@@ -76,9 +76,9 @@ The department token usage ranking and department concentration analysis help yo
 
 ## Related Documents
 
-**Intended audience:** users who want to learn more about Cockpit and cost management.
+**Intended audience:** users who want to learn more about Business Cockpit and cost management.
 
 - [Business Overview Panel](./singlepage.md)
-- [What Is Cockpit](../intro/index.md)
-- [Cockpit Release Notes](../intro/release-notes.md)
+- [What Is Business Cockpit](../intro/index.md)
+- [Business Cockpit Release Notes](../intro/release-notes.md)
 - [Billing Center](../../leopard/index.md)

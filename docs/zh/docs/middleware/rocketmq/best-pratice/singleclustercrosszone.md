@@ -263,7 +263,7 @@ Controller 运行于机房 B，基于 Dledger Controller 的主从转换机制�
 
         ```bash
         ./mqadmin clusterList -n 127.0.0.1:9876
-        ````
+        ```
 
         ![mutizone](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/rocketmq/images/crosszone07.png){ width=700px }
 

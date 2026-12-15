@@ -6,7 +6,7 @@ date: 2023-07-23
 
 在业务场景中，我们需要限制只允许服务来访问某些特定的服务，这里可以组合 Istio 能力来进行统一的管理。
 
-在 Istio 中，我们可以使用 __Egress__ 来控制服务对外访问的流量，同时也可以使用 __Service Entry__ 来控制网格外服务，结合授权策略 (Authorized Policy) 来控制服务对外访问的权限。本文将介绍如何使用 Egress 和授权策略来控制服务对外访问的流量和权限。
+在 Istio 中，我们可以使用 __Egress__ 来控制服务对外访问的流量，同时也可以使用 __Service Entry__ 来控制网格外服务，结合授权策略 (Authorization Policy) 来控制服务对外访问的权限。本文将介绍如何使用 Egress 和授权策略来控制服务对外访问的流量和权限。
 
 ## 准备工作
 
@@ -42,7 +42,7 @@ date: 2023-07-23
 
 ### 创建 Service Entry
 
-这里我们首先创建一个允许的出口访问地址，这里我们使用了 **baidu** 的地址，可以安装如图进行操作
+这里我们首先创建一个允许的出口访问地址，这里我们使用了 **baidu** 的地址，请按照图示进行操作。
 
 ![image](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/mspider/images/egress-and-authorized-05.png)
 
@@ -52,9 +52,9 @@ date: 2023-07-23
 
 ![image](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/mspider/images/egress-and-authorized-09.png)
 
-### 创建 网关规则
+### 创建网关规则
 
-注意使用 __ISTIO_MUTAL__ ，这样才可以用授权策略
+注意使用 __ISTIO_MUTUAL__ 模式，这样才可以使用授权策略。
 
 ![image](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/mspider/images/egress-and-authorized-10.png)
 
@@ -82,6 +82,6 @@ date: 2023-07-23
 
 ### 从其他应用的 Pod 中访问 baidu
 
-此时因为有限定来源服务，所以对于从其他服务发起的咨询，会被拒绝。
+此时因为有限定来源服务，所以从其他服务发起的请求会被拒绝。
 
 ![image](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/mspider/images/egress-and-authorized-13.png)

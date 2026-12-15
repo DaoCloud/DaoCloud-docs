@@ -89,11 +89,13 @@ systemReserved: {cpu: "2", memory: "2Gi", ephemeral-storage: "10Gi"}
     calicoctl patch felixconfiguration default -p '{"spec": {"iptablesRefreshInterval": "30s","ipsetsRefreshInterval": "120s"}}'
     ```
 
-4. Ensure the `calico-node` uses the correct iptables backend in high kernel versions (> 3.13):
+4. Set the Calico iptables backend to `Auto` to let Calico detect the node's iptables backend:
 
     ```bash
     kubectl set env daemonSet/calico-node -n kube-system FELIX_IPTABLESBACKEND=Auto
     ```
+
+  Calico v3.26.0 and later supports automatic backend detection. For earlier versions, set `FELIX_IPTABLESBACKEND` manually to `NFT` or `LEGACY`. A kernel newer than 3.13 does not by itself guarantee that `iptables-nft` is selected.
 
 5. Set the IP pool subnet mask to `/16` and BlockSize to `/26` to avoid IP exhaustion.  
    > These must be set during cluster installation; they cannot be changed afterward.

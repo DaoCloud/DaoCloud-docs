@@ -1,6 +1,6 @@
-# HwameiStor Release Notes
+# 云原生存储 Release Notes
 
-本页列出 HwameiStor 相关的 Release Notes，便于您了解各版本的演进路径和特性变化。
+本页列出云原生存储中 HwameiStor 本地存储的 Release Notes，便于您了解各版本的演进路径和特性变化。
 
 ## 2024-10-30
 
@@ -90,7 +90,7 @@
 - **修复** 清理 localvolumemigrate 副本时出现 pending 的错误
 - **修复** 索引器设置失败时添加退出系统语句
 - **修复** StorageNodePoolDiskGet 获取 localdisk 错误的问题
-- **修复** 用户删除 pvc 但未创建 pv 时的音量泄漏
+- **修复** 用户删除 PVC 但未创建 PV 时的卷泄漏
 
 ## 2023-11-30
 
@@ -163,7 +163,7 @@
 
 ### v0.10.3
 
-- **优化** Helm 模板中权限功相关内容
+- **优化** Helm 模板中权限相关内容
 
 ## 2023-5-25
 

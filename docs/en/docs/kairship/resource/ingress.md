@@ -23,7 +23,7 @@ You can follow the steps below.
 
     ![Create Ingress](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kairship/images/create-ingress02.png)
 
-3. It supports one-click conversion of sub-cluster services to multicloud ingress. Click __Convert Now__ on the list page, 
+3. It supports one-click conversion of sub-cluster ingress to multicloud ingress. Click __Convert Now__ on the list page,
    select the ingress under the specified worker cluster and namespace, and click __OK__ to convert successfully.
 
     ![Convert Now](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kairship/images/create-ingress03.png)

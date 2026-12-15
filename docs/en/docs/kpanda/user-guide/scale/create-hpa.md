@@ -1,12 +1,12 @@
-# Create HPA
+# Create an HPA Based on Built-in Metrics
 
 DaoCloud Enterprise 5.0 supports scaling of Pod resources based on metrics (Horizontal Pod Autoscaling, HPA).
-Users can dynamically adjust the number of copies of Pod resources by setting CPU utilization, memory usage, and custom metrics.
+Users can dynamically adjust the number of Pod replicas by setting CPU utilization, memory usage, and custom metrics.
 For example, after setting an auto scaling policy based on the CPU utilization metric for the workload,
-when the CPU utilization of the Pod exceeds/belows the metric threshold you set, the workload controller
+when the CPU utilization of the Pod exceeds/falls below the metric threshold you set, the workload controller
 will automatically increase/decrease the number of Pod replicas.
 
-This page describes how to configure auto scaling based on built-in metrics and custom metrics for workloads.
+This page describes how to configure auto scaling based on built-in metrics for workloads.
 
 !!! note
 
@@ -20,7 +20,7 @@ The system has two built-in scaling metrics of CPU and memory to meet users' bas
 
 ### Prerequisites
 
-Before configuring the built-in index auto scaling policy for the workload, the following prerequisites need to be met:
+Before configuring the built-in metric auto scaling policy for the workload, the following prerequisites need to be met:
 
 - [Integrated the Kubernetes cluster](../clusters/integrate-cluster.md) or
   [created the Kubernetes cluster](../clusters/create-cluster.md),
@@ -36,7 +36,7 @@ Before configuring the built-in index auto scaling policy for the workload, the 
 
 ### Steps
 
-Refer to the following steps to configure the built-in index auto scaling policy for the workload.
+Refer to the following steps to configure the built-in metric auto scaling policy for the workload.
 
 1. Click __Clusters__ on the left navigation bar to enter the cluster list page. Click a cluster name to enter the __Cluster Details__ page.
 
@@ -54,7 +54,7 @@ Refer to the following steps to configure the built-in index auto scaling policy
 
      
 
-5. Create custom metric auto scaling policy parameters.
+5. Configure the built-in metric auto scaling policy parameters.
 
 
     - Policy Name: Enter the name of the scaling policy. Please note that the name can be up to 63 characters long and can only contain lowercase letters, numbers, and separators ("-"). It must also start and end with a lowercase letter or number, for example, hpa-my-dep.

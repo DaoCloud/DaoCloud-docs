@@ -44,7 +44,7 @@
 
     ![添加命名空间权限](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/perm06.png)
 
-3. 返回命名空间权限管理页面，屏幕出现消息： __添加集群权限成功__ 。
+3. 返回命名空间权限管理页面，屏幕出现消息： __添加命名空间权限成功__ 。
 
     ![添加成功](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/perm07.png)
 

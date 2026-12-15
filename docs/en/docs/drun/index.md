@@ -61,7 +61,7 @@ d.run leverages the world's top-three Kubernetes scheduling technology and core 
         <span class="tf-arch-card-tip">Cloud Native integrated training and inference</span>
       </a>
       <a class="tf-arch-card tf-arch-card--model" href="inferx/">
-        <span class="tf-arch-card-title">InferX Suite</span>
+        <span class="tf-arch-card-title">Turbo Inference</span>
         <span class="tf-arch-card-tip">Inference acceleration and engine management</span>
       </a>
       <a class="tf-arch-card tf-arch-card--model" href="clawos/intro/">
@@ -105,7 +105,7 @@ d.run leverages the world's top-three Kubernetes scheduling technology and core 
         <span class="tf-arch-card-tip">Intelligent O&M assistant</span>
       </a>
       <a class="tf-arch-card tf-arch-card--ops" href="crane/intro/">
-        <span class="tf-arch-card-title">Cockpit</span>
+        <span class="tf-arch-card-title">Business Cockpit</span>
         <span class="tf-arch-card-tip">Operations data visualization</span>
       </a>
     </div>
@@ -129,6 +129,88 @@ d.run leverages the world's top-three Kubernetes scheduling technology and core 
 As an AI operating system designed for enterprises, d.run integrates compute scheduling, large model inference, and operations governance into a unified platform. The platform uniformly manages NVIDIA and domestic heterogeneous computing power, relying on granular scheduling and full-stack inference optimization to transform distributed GPU resources into low-cost, highly stable token services. It features a visual operations cockpit that presents real-time data across the entire chain of compute consumption, model invocations, and token production. The built-in d.run Copilot intelligent assistant lowers the barrier for all enterprise departments to adopt AI, driving long-term business intelligence upgrades.
 
 ![The d.run AI Operating System at a glance](images/drun-modules.svg)
+
+## Customer success stories
+
+<style>
+/* 客户成功故事卡片 */
+.md-typeset .story-marquee{display:grid;margin:1.2rem 0 2rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.md-typeset .story-track{display:flex;width:max-content;animation:story-move 46s linear infinite}
+.md-typeset .story-marquee:hover .story-track{animation-play-state:paused}
+.md-typeset .story-group{display:flex;gap:1rem;padding-right:1rem;align-items:stretch}
+.md-typeset .story-card{width:330px;flex:none;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--md-default-fg-color--lightest);background:var(--md-default-bg-color);transition:transform .2s ease,border-color .2s ease}
+.md-typeset .story-card:hover{transform:translateY(-3px);border-color:var(--s1)}
+.md-typeset .story-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;height:62px;padding:0 .9rem;background:linear-gradient(120deg,var(--s1),var(--s2))}
+.md-typeset .story-card-high{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-typeset .story-card-ind{font-size:.62rem;color:rgba(255,255,255,.92);background:rgba(255,255,255,.18);padding:.14rem .55rem;border-radius:999px;white-space:nowrap;flex:none}
+.md-typeset .story-card-body{display:flex;flex-direction:column;flex:1;padding:.7rem .9rem .85rem}
+.md-typeset .story-card-name{font-weight:700;font-size:.95rem;margin:0}
+.md-typeset .story-card-desc{font-size:.75rem;line-height:1.55;color:var(--md-default-fg-color--light);margin:.3rem 0 .7rem}
+.md-typeset .story-card-metrics{display:flex;gap:1rem;margin-top:auto;flex-wrap:wrap}
+.md-typeset .story-card-metrics span{font-size:.62rem;color:var(--md-default-fg-color--light)}
+.md-typeset .story-card-metrics b{display:block;font-size:1rem;font-weight:700;color:var(--s1)}
+@keyframes story-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+[data-md-color-scheme="slate"] .md-typeset .story-card{border-color:rgba(148,163,184,.18);background:rgba(148,163,184,.06)}
+[data-md-color-scheme="slate"] .md-typeset .story-card-metrics b{color:var(--s2)}
+@media (prefers-reduced-motion: reduce){.md-typeset .story-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.md-typeset .story-track{animation:none;width:auto}.md-typeset .story-group[aria-hidden="true"]{display:none}}
+</style>
+
+<div class="story-marquee" aria-label="Customer success stories">
+  <div class="story-track">
+    <div class="story-group">
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">Full-stack solution</span><span class="story-card-ind">Finance</span></div>
+        <div class="story-card-body"><p class="story-card-name">Asset management group</p><p class="story-card-desc">China top-500 financial group; full-stack AI infra from GPU planning to LLM adaptation</p><div class="story-card-metrics"><span><b>Reliable</b>compute supply</span><span><b>Multi-scenario</b>AI services</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI all-in-one</span><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Panel maker</p><p class="story-card-desc">Leading LCD panel manufacturer running high-performance GPU clusters on AI appliances for scenario-based model applications</p><div class="story-card-metrics"><span><b>30%</b>R&D efficiency</span><span><b>10,000+</b>AI agents</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI knowledge base</span><span class="story-card-ind">Japan</span></div>
+        <div class="story-card-body"><p class="story-card-name">OMRON</p><p class="story-card-desc">Global automation leader with an enterprise AI knowledge base for manufacturing and administration</p><div class="story-card-metrics"><span><b>65%</b>curation time saved</span><span><b>60%</b>support efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">First HK LLM</span><span class="story-card-ind">Hong Kong</span></div>
+        <div class="story-card-body"><p class="story-card-name">HKGAI</p><p class="story-card-desc">High-efficiency compute cluster powering Hong Kong's first LLM and the HKGAI Studio platform</p><div class="story-card-metrics"><span><b>90%</b>GPU utilization</span><span><b>60%</b>faster fine-tuning</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">Compute services</span><span class="story-card-ind">Shanghai</span></div>
+        <div class="story-card-body"><p class="story-card-name">ModelSpeed Space</p><p class="story-card-desc">Compute service platform for China's first LLM innovation ecosystem community, lowering the bar via pooling, elastic scheduling, and cost optimization</p><div class="story-card-metrics"><span><b>One-stop</b>compute-model-app</span><span><b>First</b>LLM innovation community</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI super node</span><span class="story-card-ind">Domestic compute</span></div>
+        <div class="story-card-body"><p class="story-card-name">Shanghai Cube</p><p class="story-card-desc">China's first open-architecture intelligent computing supernode, co-developed with domestic compute vendors for large-scale adoption</p><div class="story-card-metrics"><span><b>80%</b>of imported flagship performance</span><span><b>Full-stack</b>chip-system-platform domestication</span></div></div>
+      </div>
+    </div>
+    <div class="story-group" aria-hidden="true">
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">Full-stack solution</span><span class="story-card-ind">Finance</span></div>
+        <div class="story-card-body"><p class="story-card-name">Asset management group</p><p class="story-card-desc">China top-500 financial group; full-stack AI infra from GPU planning to LLM adaptation</p><div class="story-card-metrics"><span><b>Reliable</b>compute supply</span><span><b>Multi-scenario</b>AI services</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI all-in-one</span><span class="story-card-ind">Manufacturing</span></div>
+        <div class="story-card-body"><p class="story-card-name">Panel maker</p><p class="story-card-desc">Leading LCD panel manufacturer running high-performance GPU clusters on AI appliances for scenario-based model applications</p><div class="story-card-metrics"><span><b>30%</b>R&D efficiency</span><span><b>10,000+</b>AI agents</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI knowledge base</span><span class="story-card-ind">Japan</span></div>
+        <div class="story-card-body"><p class="story-card-name">OMRON</p><p class="story-card-desc">Global automation leader with an enterprise AI knowledge base for manufacturing and administration</p><div class="story-card-metrics"><span><b>65%</b>curation time saved</span><span><b>60%</b>support efficiency</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">First HK LLM</span><span class="story-card-ind">Hong Kong</span></div>
+        <div class="story-card-body"><p class="story-card-name">HKGAI</p><p class="story-card-desc">High-efficiency compute cluster powering Hong Kong's first LLM and the HKGAI Studio platform</p><div class="story-card-metrics"><span><b>90%</b>GPU utilization</span><span><b>60%</b>faster fine-tuning</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">Compute services</span><span class="story-card-ind">Shanghai</span></div>
+        <div class="story-card-body"><p class="story-card-name">ModelSpeed Space</p><p class="story-card-desc">Compute service platform for China's first LLM innovation ecosystem community, lowering the bar via pooling, elastic scheduling, and cost optimization</p><div class="story-card-metrics"><span><b>One-stop</b>compute-model-app</span><span><b>First</b>LLM innovation community</span></div></div>
+      </div>
+      <div class="story-card" style="--s1:#1B66F5;--s2:#5B8CFF">
+        <div class="story-card-top"><span class="story-card-high">AI super node</span><span class="story-card-ind">Domestic compute</span></div>
+        <div class="story-card-body"><p class="story-card-name">Shanghai Cube</p><p class="story-card-desc">China's first open-architecture intelligent computing supernode, co-developed with domestic compute vendors for large-scale adoption</p><div class="story-card-metrics"><span><b>80%</b>of imported flagship performance</span><span><b>Full-stack</b>chip-system-platform domestication</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 ## Learning Path
 
@@ -173,7 +255,7 @@ As an AI operating system designed for enterprises, d.run integrates compute sch
   <a class="drun-path-step" style="--path-c:#8e24aa" href="crane/intro/">
     <span class="drun-path-num">5</span>
     <span class="drun-path-title">Operational Insight</span>
-    <span class="drun-path-desc">Monitor end-to-end token operations in the Cockpit</span>
+    <span class="drun-path-desc">Monitor end-to-end token operations in the Business Cockpit</span>
     <span class="drun-path-go">Go →</span>
   </a>
 </div>

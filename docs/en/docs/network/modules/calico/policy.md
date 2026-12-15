@@ -13,7 +13,7 @@ Date: 2022-12-23
 
     calico supports control of Egress/Ingress traffic for Pods via `GlobalNetworkPolicy` and `NetworkPolicy`.
 
-    Pods in a particular Namespace can only communicate with Pods under that Namespace. If the namespace has Label: ``environment == "development`'', Pods under that namespace can only communicate with Pods under the same namespace.
+    Pods in a particular Namespace can only communicate with Pods under that Namespace. If the namespace has the label `environment == "development"`, Pods under that namespace can only communicate with Pods under the same namespace.
 
     ```yaml
     apiVersion: projectcalico.org/v3
@@ -34,7 +34,7 @@ Date: 2022-12-23
 
 - Service
 
-    Calico supports control of Kubernetes Service: ``yaml
+    Calico supports policy control for Kubernetes Services:
 
     ```yaml
     apiVersion: projectcalico.org/v3
@@ -60,9 +60,9 @@ Date: 2022-12-23
 
 - VMs
 
-- `ServiceAccount
+- `ServiceAccount`
 
-    Calico supports `ServiceAccount` to flexibly control how policies are applied on Pods: 1.
+    Calico supports `ServiceAccount` to flexibly control how policies are applied on Pods:
 
     1. Use `ServiceAccounts` to restrict the ingress traffic to a Pod.
 
@@ -106,7 +106,7 @@ Date: 2022-12-23
 
     3. The target for filtering Policy using `serviceAccountSelector`.
 
-        Only Pods whose ``serviceAccountSelector` matches ``role == "intern"` can access each other.
+        Only Pods whose `serviceAccountSelector` matches `role == "intern"` can access each other.
 
         ```yaml
         apiVersion: projectcalico.org/v3
@@ -266,7 +266,7 @@ The following tests show the performance changes (including CPU overhead, throug
 
 Performance test results (just an FYI):
 
-- The throughput in `IPtables` mode increases dramatically when the number of rules is increased to 1000 or more.
+- The throughput in `IPtables` mode decreases significantly when the number of rules is increased to 1000 or more.
 
 ![Throughput](https://docs.daocloud.io/daocloud-docs-images/docs/network/images/throughput.svg)
 

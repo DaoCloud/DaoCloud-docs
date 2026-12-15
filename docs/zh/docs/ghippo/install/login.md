@@ -1,7 +1,3 @@
----
-hide:
-  - toc
----
 
 # 登录
 
@@ -28,3 +24,62 @@ judge -.错误.->fail[提示错误]
 用户登录界面如下图。具体登录画面，请与实际产品为准。
 
 ![登录界面](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/login02.png)
+
+## 通过调整导航顺序设置登录后的默认入口
+
+用户从 DCE 平台首页登录后，系统会按导航顺序选择默认入口。
+管理员可以提高目标一级入口的排序优先级，让用户登录后优先进入该模块。
+调整后，左侧导航也会按新的顺序展示。
+
+1. 查看可用的 Kubernetes 上下文。
+
+    ```shell
+    kubectl config get-contexts
+    ```
+
+    将下文的 `[你的集群]` 替换为目标集群对应的 `NAME` 列的值。
+
+2. 查询目标一级入口的资源名和所属分类。
+
+    ```shell
+    kubectl --context "[你的集群]" get gproductnavigators.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,DISPLAY_ZH:.spec.localizedName.zh-CN,CATEGORY:.spec.category,ORDER:.spec.order,URL:.spec.url"
+    ```
+
+    在 `DISPLAY_ZH` 列找到目标栏目，例如「容器管理」。
+    记下同一行的 `RESOURCE` 和 `CATEGORY`，分别对应入口资源名和所属分类。
+    `ORDER` 是入口在分类内的排序值，`URL` 是入口地址。
+
+3. 查看导航分类的排序。
+
+    ```shell
+    kubectl --context "[你的集群]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,ORDER:.spec.order"
+    ```
+
+    根据上一步的 `CATEGORY` 找到对应的分类资源，记下原有的 `ORDER`。
+    分类之间和同一分类内的一级入口都按 `order` 从大到小排列。
+
+4. 将目标分类移到导航最上方。
+
+    将 `[分类资源名]` 替换为上一步查到的分类资源名。
+    将 `110` 替换为大于所有现有分类排序值的整数。
+
+    ```shell
+    kubectl --context "[你的集群]" patch navigatorcategories.ghippo.io "[分类资源名]" --type=merge --patch "spec: {order: 110}"
+    ```
+
+    如果目标入口已排在该分类首位，可以跳过下面的命令。
+    否则，先记录目标入口原有的 `ORDER`，再将 `[一级入口资源名]`
+    替换为第 2 步查到的资源名，并将 `110` 改为大于该分类其他入口的值。
+
+    ```shell
+    kubectl --context "[你的集群]" patch gproductnavigators.ghippo.io "[一级入口资源名]" --type=merge --patch "spec: {order: 110}"
+    ```
+
+5. 在未登录的浏览器窗口中打开 DCE 平台首页并登录。
+
+    确认目标栏目排在左侧导航最上方，并检查实际打开的页面。
+    以「容器管理」为例，可检查是否进入集群列表（`/kpanda/clusters`）。
+    最终打开的子页面由容器管理模块的路由决定，登录账号需有访问权限。
+
+如需恢复原排序，再次执行相同的 `kubectl patch` 命令，
+将修改过的 `order` 分别改回记录的原值。

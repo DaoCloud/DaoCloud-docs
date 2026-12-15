@@ -41,6 +41,6 @@
 
     ![删除](https://docs.daocloud.io/daocloud-docs-images/docs/amamba/images/import04.png)
 
-2. 在二次确认弹窗中点击 __确定__ 。
+2. 在二次确认弹窗中输入仓库名称后，点击 __删除__ 。
 
     ![删除确认](https://docs.daocloud.io/daocloud-docs-images/docs/amamba/images/import05.png)

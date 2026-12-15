@@ -15,7 +15,7 @@
     - Ascend 910（32 核），官方介绍支持，未实际验证
     - Ascend 910（30 核），官方介绍支持，未实际验证
     
-    更多细节参阅[官方虚拟化硬件说明](https://www.hiascend.com/document/detail/zh/mindx-dl/50rc1/AVI/cpaug/cpaug_0005.html)。
+    更多细节参阅 [MindCluster 5.0.0 vNPU 使用说明](https://www.hiascend.com/document/detail/zh/mindcluster/500/clustersched/usage/aviug/cpaug_017.html)，并核对所用组件版本。
 
 请参考[昇腾 NPU 组件安装文档](./ascend_driver_install.md)安装基础环境。
 
@@ -41,7 +41,7 @@ npu-smi set -t create-vnpu -i 13 -c 0 -f vir02
 - `vir02` 指的是切分规格模板
 
 关于 card id 和 chip id，可以通过 npu-smi info 查询，切分规格可通过
-[ascend 官方模板](https://www.hiascend.com/document/detail/zh/mindx-dl/500/AVI/cpaug/cpaug_006.html)进行查询。
+[MindCluster 6.0.0 静态虚拟化模板说明](https://www.hiascend.com/document/detail/zh/mindcluster/600/clustersched/usage/aviug/cpaug_0019.html)进行查询；具体支持的模板请以所用产品和组件版本的文档为准。
 
 切分实例过后可通过下述命令查询切分结果：
 

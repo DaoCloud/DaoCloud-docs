@@ -76,12 +76,12 @@
 
 ## 删除网络策略
 
-有两种途径可以删除网络策略。支持通过表单或 YAML 文件更新网络策略。
+有两种途径可以删除网络策略：
 
-- 在网络策略列表页面，找到需要更新的策略，在右侧的操作栏下选择 __更新__ 即可通过表单更新，选择 __编辑 YAML__ 即可通过 YAML 删除。
+- 在网络策略列表页面，找到需要删除的策略，在右侧的操作栏下选择 __删除__，然后确认删除。
 
     ![删除](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/networkpolicy12.png)
 
-- 点击网络策略的名称，进入网络策略的详情页面后，在页面右上角选择 __更新__ 即可通过表单更新，选择 __编辑 YAML__ 即可通过 YAML 删除。
+- 点击网络策略的名称，进入网络策略的详情页面后，在页面右上角选择 __删除__，然后确认删除。
 
     ![删除](https://docs.daocloud.io/daocloud-docs-images/docs/kpanda/images/networkpolicy13.png)

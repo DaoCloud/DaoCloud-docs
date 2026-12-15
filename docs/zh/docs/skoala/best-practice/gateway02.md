@@ -1,6 +1,6 @@
 # 网关 API 策略
 
-云原生网关支持支持负载均衡、超时重试、黑白名单等十几项 API 策略。本文借助真实的微服务应用演示如何配置各项策略以及每项策略的具体效果。
+云原生网关支持负载均衡、超时重试、黑白名单等十几项 API 策略。本文借助真实的微服务应用演示如何配置各项策略以及每项策略的具体效果。
 
 !!! note
 
@@ -125,13 +125,13 @@
 
     在重试次数为 6 的情况下，预期第一次会访问失败。因为首次正常访问加失败后的 6 次重试，最多只能访问 7 次，达不到所需的 8 次访问。
     
-    但此时手动再次访问该接口，就会显示访问成功，因此此时累计的访问次数已经达到了 8 次。
+    但此时手动再次访问该接口，就会显示访问成功，因为此时累计的访问次数已经达到了 8 次。
     
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw24.png)
 
 ## 请求头重写
 
-1. 启用请求头重写策略，在请求服务时移除 `user-agent` （不区分大小写，并添加 `demo-req`。
+1. 启用请求头重写策略，在请求服务时移除 `user-agent`（不区分大小写），并添加 `demo-req`。
 
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw25.png)
 
@@ -145,7 +145,7 @@
 
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw26.png)
 
-4. 通过测试专用接口 `/request-header` 查看请求服务时是否带上了 `user-agent`。
+4. 通过测试专用接口 `/request-header` 查看请求服务时是否带上了 `demo-req`。
 
     返回了预先设置的值，说明添加了该请求头，重写策略生效。
 
@@ -320,7 +320,7 @@
         </html>
         ```
 
-2. 在上述脚本保存为 html 文件，双击打开该文件。
+2. 将上述脚本保存为 HTML 文件，双击打开该文件。
 
     ![rewrite](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/skoala/images/br-gw32.png)
 

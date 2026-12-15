@@ -13,6 +13,8 @@ Start by clicking on **Data Management** -> **Datasets**, and then select the **
 - The code can be found at: `tensorflow/tf-fashion-mnist-sample`
 
 
+<!-- ![Dataset for training code](../images/baize-01.png) -->
+
 !!! note
 
     Currently, only the `StorageClass` with read-write mode `ReadWriteMany` is supported. Please use NFS or the recommended [JuiceFS](https://juicefs.com/en/).
@@ -24,6 +26,8 @@ For this training session, we will use the Fashion-MNIST dataset, which can be f
 If you're in China, you can use Gitee for a quicker download: [https://gitee.com/samzong_lu/fashion-mnist.git](https://gitee.com/samzong_lu/fashion-mnist.git)
 
 
+<!-- ![Dataset for training data](../images/baize-02.png) -->
+
 !!! note
 
     If the training data dataset isn't created beforehand, it will be automatically downloaded during the training script execution. Preparing the dataset in advance can help speed up the training process.
@@ -31,6 +35,9 @@ If you're in China, you can use Gitee for a quicker download: [https://gitee.com
 ### Dataset: Empty Dataset
 
 AI Lab allows you to use `PVC` as the data source type for datasets. After creating an empty PVC bound to the dataset, you can utilize this empty dataset to store the output datasets from future training jobs, including models and logs.
+
+<!-- ![Empty dataset](../images/baize-03.png) -->
+
 
 
 ## Environment Dependency: TensorFlow
@@ -50,6 +57,8 @@ dependencies:
 prefix: /opt/conda/envs/tensorflow
 ```
 
+<!-- ![Create environment dependencies](../images/baize-08.png) -->
+
 !!! note
 
     After the environment is successfully set up, you only need to mount this environment to the Notebook or training jobs, using the base image provided by AI Lab.
@@ -60,6 +69,8 @@ Prepare your development environment by clicking on **Notebooks** in the navigat
 
 - Associate the [three datasets](#preparing-your-dataset) you prepared earlier, filling in the mount paths as shown in the image below. Make sure to configure the empty dataset in the output dataset location.
 
+
+    <!-- ![Mount path](../images/baize-06.png) -->
 
 - Select and bind the [environment dependency package](#environment-dependency-tensorflow).
 
@@ -96,8 +107,13 @@ Prepare your development environment by clicking on **Notebooks** in the navigat
         Logs will be saved in the output dataset at `/home/jovyan/model/train/logs/`.
 
 
+    <!-- ![Advanced Config](../images/enable-analy.png) -->
+
 5. Return to the training job list and wait for the status to change to **Success**. Click on the **┇** icon on the right side of the list to view details, clone jobs, update priority, view logs, and delete jobs, among other options.
 
 6. Once the job is successfully created, click on **Job Analysis** in the left navigation bar to check the job status and fine-tune your training.
 
+    <!-- ![Submit the training job](../images/othera.png) -->
+
     ![View Job](../images/baize-07.png)
+

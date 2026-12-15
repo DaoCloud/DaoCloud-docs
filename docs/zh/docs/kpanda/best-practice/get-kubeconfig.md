@@ -49,7 +49,7 @@ kubeconfig 内需要使用较长时效的 Token（建议使用永久 Token）。
 
 ## 为 ServiceAccount 生成 Secret
 
-在 Kubernetes 1.24 及以上版本中，创建 ServiceAccount 默认不会创建包含 CA 证书和 user token 的 secret，需要自行关联。
+在 Kubernetes v1.24 及以上版本中，创建 ServiceAccount 默认不会创建包含 CA 证书和 user token 的 secret，需要自行关联。
 
 1. 创建 Secret 的 YAML 配置：
 
@@ -111,6 +111,6 @@ kubectl config view --minify --flatten --raw
 
 !!! note
 
-    - 1.24 及以上的集群版本创建 ServiceAccount 默认不会创建包含 CA 证书和 user token 的 secret，需要自行关联。
+    - v1.24 及以上的集群版本创建 ServiceAccount 默认不会创建包含 CA 证书和 user token 的 secret，需要自行关联。
       参阅 K8s 官方说明：[Kubernetes ServiceAccount](https://kubernetes.io/zh-cn/docs/tasks/configure-pod-container/configure-service-account/#manually-create-an-api-token-for-a-serviceaccount)。
     - 使用 JWT 工具解析 token 可以查看 token 的过期时间，参阅 [jwt.io](https://jwt.io)。

@@ -43,7 +43,9 @@
 
 !!! note
 
-    在用户列表中，点击某个用户，可以进入用户详情页面。
+    - 此处仅可授予平台角色（包括系统平台角色和自定义平台角色）。
+      工作空间角色和文件夹角色请前往 __工作空间与层级__ 中授权，详见[角色和权限管理](./role.md)。
+    - 在用户列表中，点击某个用户，可以进入用户详情页面。
 
 ## 将用户加入用户组
 
@@ -102,7 +104,7 @@
 
     ![删除用户菜单](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deleteuser01.png)
 
-2. 点击 __移除__ 完成删除用户的操作。
+2. 点击 __删除__ 完成删除用户的操作。
 
     ![删除用户确认](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/deleteuser02.png)
 

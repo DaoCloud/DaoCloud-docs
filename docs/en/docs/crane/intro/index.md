@@ -3,18 +3,18 @@ hide:
   - toc
 ---
 
-# What Is Cockpit
+# What Is Business Cockpit
 
-Cockpit is the operations visualization entry point in the Token Factory console. It aggregates compute capacity, token output, revenue and cost, and production health on a single screen, helping you keep track of the platform's business and operating status.
+Business Cockpit (development code name: `crane`) is the operations visualization entry point in the Token Factory console. It aggregates compute capacity, token output, revenue and cost, and production health on a single screen, helping you keep track of the platform's business and operating status.
 
-After you enter Cockpit, the [Business Overview Panel](../user-guide/singlepage.md) opens by default.
+After you enter Business Cockpit, the [Business Overview Panel](../user-guide/singlepage.md) opens by default.
 
 ![Business Overview Panel](../images/singlepage.png)
 
 ## How to Access
 
 1. Log in to the Token Factory console.
-2. In the product navigation, click **Cockpit**.
+2. In the product navigation, click **Business Cockpit**.
 3. You land on **Business Overview** by default. You can also switch to other enabled pages from the product submenu.
 
 ## What You Can Do
@@ -34,7 +34,7 @@ Depending on the deployment mode, the metrics on the Business Overview Panel dif
 ## Related Documents
 
 - [Business Overview Panel](../user-guide/singlepage.md)
-- [Cockpit Release Notes](./release-notes.md)
+- [Business Cockpit Release Notes](./release-notes.md)
 - [Billing Center](../../leopard/index.md): go to Billing Center for operations related to bills, top-ups, and billing
 
 [Download Center](https://docs.daocloud.io/en/download/){ .md-button }

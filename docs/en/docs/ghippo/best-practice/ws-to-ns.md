@@ -35,11 +35,11 @@ preparews[prepare workspace] --> preparens[prepare namespace]
 judge -.unbound.->nstows[bind namespace to workspace] -->wsperm[manage workspace access]
 judge -.bound.->createns[Create a new namespace]
 
-click preparews "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_3"
-click prepares "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_4"
-click nstows "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_5"
-click wsperm "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_6"
-click creates "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-across-clus/#_4"
+click preparews "#prepare-workspace"
+click preparens "#prepare-the-namespace"
+click nstows "#bind-the-namespace-to-the-workspace"
+click wsperm "#add-members-to-the-workspace-and-authorize"
+click createns "#prepare-the-namespace"
 ```
 
 !!! tip
@@ -48,7 +48,7 @@ click creates "https://docs.daocloud.io/ghippo/user-guide/workspace/ws-to-ns-acr
 
 ## Prepare workspace
 
-In order to meet the multi-tenant  use cases, the workspace forms an isolated resource environment based on multiple resources such as clusters, cluster namespaces, meshs, mesh namespaces, multicloud, and multicloud namespaces.
+In order to meet the multi-tenant use cases, the workspace forms an isolated resource environment based on multiple resources such as clusters, cluster namespaces, meshes, mesh namespaces, multicloud, and multicloud namespaces.
 Workspaces can be mapped to various concepts such as projects, tenants, enterprises, and suppliers.
 
 1. Log in to DCE as a user with the admin/folder admin role, and click __Global Management__ at the bottom of the left navigation bar.
@@ -93,7 +93,7 @@ In addition to binding in the namespace list, you can also return to __global ma
 
 1. Click __Global Management__ -> __Workspace and Folder__ -> __Resource Group__ , click a workspace name, and click the __Bind Resource__ button.
 
-1. Select the workspace to be bound (multiple choices are allowed), and click __OK__ to complete the binding.
+1. Select the namespaces to bind (you can select multiple), and click __OK__ to complete the binding.
 
 ## Add members to the workspace and authorize
 

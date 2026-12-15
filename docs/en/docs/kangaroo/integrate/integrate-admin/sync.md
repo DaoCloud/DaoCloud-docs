@@ -25,16 +25,20 @@ DCE container registry allows users to create synchronization policies and add d
 
     ![Configure parameters](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kangaroo/images/sync02.png)
 
+    If the destination registry list is empty, first follow the steps in the Add destination registry section below.
+
     Sync mode:
+
     - Push: synchronize the image to the destination registry.
     - Pull: synchronize the destination registry's image to the current registry.
     - Overwrite: specify whether to overwrite if there are resources with the same name.
     
     Filter:
+
     - Name: filter the resources under the current registry space by name. Leave blank or use `**` to match all resources.
     - Tag: filter the resources under the current registry space by tag/version. Leave blank or use `**` to match all resources.
     
-    Destination registry: if not filled in, the images will be placed in the same registry space as the source registry.
+    Destination registry space: if not filled in, the images will be placed in the same registry space as the source registry.
 
 4. Return to the sync rule list, the newly created rule is enabled by default. Click the `┇` on the right-hand side to run sync, edit, disable, delete.
 
@@ -50,7 +54,7 @@ DCE container registry allows users to create synchronization policies and add d
 
     ![Click the button](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kangaroo/images/target01.png)
 
-3. Add a destination registry.
+3. Select an integrated registry or customize a registry.
 
     ![Select](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/kangaroo/images/target02.png)
 

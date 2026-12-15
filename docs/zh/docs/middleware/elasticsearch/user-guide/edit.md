@@ -23,6 +23,6 @@ hide:
 
     ![更新实例](https://docs.daocloud.io/daocloud-docs-images/docs/middleware/elasticsearch/images/update04.png)
 
-5. 返回消息队列，屏幕右上角将显示消息： __更新实例成功__ 。
+5. 返回 Elasticsearch 实例列表，屏幕右上角将显示消息： __更新实例成功__ 。
 
     ![更新实例](https://docs.daocloud.io/daocloud-docs-images/docs/middleware/elasticsearch/images/update05.png)

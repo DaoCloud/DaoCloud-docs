@@ -2,11 +2,26 @@ nav:
   - d.run Token 工厂效能平台:
       - 概述: tf/index.md
       - 探索和安装:
-          - 介绍:
+          - 产品介绍:
+              - 平台概述: tf/intro/index.md
+              - 功能特性: tf/intro/features.md
               - 我们是 K8s 认证服务商: tf/intro/kcsp.md
-              - Release Notes: tf/tf-rn/20260930.md
+              - Release Notes: 
+                  - 索引: tf/tf-rn/index.md
+                  - v1.47.0-20261130 发布: tf/tf-rn/20261130.md
+                  - v0.46.0-20261031 发布: tf/tf-rn/20261031.md
+                  - v0.45.0-20260930 发布: tf/tf-rn/20260930.md
               - DaoCloud 产品支持政策: tf/intro/support.md
-          - 安装:
+          - 快速入门:
+              - 索引: tf/quickstart/index.md
+              - 安装部署: tf/quickstart/deploy-platform.md
+              - 创建用户与工作空间: tf/quickstart/init-users.md
+              - 创建工作集群: tf/quickstart/join-cluster.md
+              - 部署模型服务: tf/quickstart/deploy-model.md
+              - 体验与调用模型: tf/quickstart/call-model.md
+              - 构建智能应用: tf/quickstart/build-app.md
+              - 运营与计费: tf/quickstart/billing.md
+          - 安装教程:
               - tf/install/index.md
               - 安装依赖项: tf/install/dependency.md
               - 安装准备:
@@ -62,6 +77,7 @@ nav:
                   - 模型部署管理: tf/hydra/oam/mdm.md
                   - 安全策略管理: tf/hydra/oam/security-policy.md
                   - 安全审计日志: tf/hydra/oam/security-audit-logs.md
+                  - 成本分析中心: tf/hydra/oam/cost-analysis-center.md
               - 用户实践场景:
                   - 示例场景介绍: tf/hydra/user-guides/index.md
                   - 在 VSCode 和 Cline 中使用: tf/hydra/user-guides/cline-in-vscode.md
@@ -91,13 +107,22 @@ nav:
                   - 改进意见: tf/dak/data-analysis/suggestions.md
               - 我的反馈: tf/dak/my-feedback/my-feedback.md
           - 推理加速服务:
-              - 什么是推理加速服务: tf/inferx/index.md
-              - FAQ: tf/inferx/faqs.md
+              - 介绍:
+                  - 什么是推理加速: tf/inferx/index.md
+                  - Release Notes: tf/inferx/release-notes.md
+                  - 离线安装: tf/inferx/offline.md
+              - 模型服务:
+                  - 介绍: tf/inferx/model-services/index.md
+                  - 部署前准备: tf/inferx/model-services/prerequisites.md
+                  - 通用模板部署: tf/inferx/model-services/generic-template.md
+                  - 优选模板部署: tf/inferx/model-services/optimized-template.md
+                  - 自定义部署: tf/inferx/model-services/custom.md
               - 最佳实践:
-                  - 离线环境安装 InferX: tf/inferx/guides/offline.md
-                  - 启用集群的 Istio GAIE 特性: tf/inferx/guides/enable-istio-gaie-with-mspider.md
-                  - 模型权重下载与配置: tf/inferx/guides/model-weights-setup.md
-                  - 模型服务对外暴露 (Hydra/Knoway): tf/inferx/guides/export-by-hydra.md
+                  - 启用集群的 Istio GAIE 特性: tf/inferx/best-practice/enable-istio-gaie-with-mspider.md
+                  - 下载与配置模型权重: tf/inferx/best-practice/model-weights-setup.md
+                  - 部署 PD 分离的 GLM 5.3 模型: tf/inferx/best-practice/llm-d-pd-glm.md
+                  - 对外暴露模型服务(Hydra/Knoway): tf/inferx/best-practice/export-by-hydra.md
+              - FAQ: tf/inferx/faqs.md
           - 算力云:
               - tf/zestu/index.md
               - 容器实例:
@@ -120,6 +145,7 @@ nav:
                   - 镜像列表: tf/zestu/myimages/images.md
                   - 保存镜像: tf/zestu/myimages/image-save.md
               - 常见问题: tf/zestu/faq.md
+              - Release Notes: tf/zestu/release-notes.md
       - 云原生底座:
           - 容器管理:
               - tf/kpanda/intro/index.md
@@ -242,6 +268,7 @@ nav:
               - GPU 管理:
                   - GPU 管理概述: tf/kpanda/user-guide/gpu/index.md
                   - GPU 支持矩阵: tf/kpanda/user-guide/gpu/gpu_matrix.md
+                  - 异构 GPU 接入指南: tf/kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU 管理:
                       - NVIDIA GPU模式说明: tf/kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -603,14 +630,18 @@ nav:
       - 运营管理:
           - 驾驶舱:
               - 什么是驾驶舱: tf/crane/intro/index.md
+              - 离线部署: tf/crane/intro/offline-install.md
               - 经营概览面板: tf/crane/user-guide/singlepage.md
               - 经营价值: tf/crane/user-guide/business-value.md
               - 财务运营: tf/crane/user-guide/finops.md
               - 生产运营: tf/crane/user-guide/production-operations.md
+              - 模拟数据: tf/crane/user-guide/datafaker.md
               - 风险防护: tf/crane/user-guide/security-protection.md
               - Release Notes: tf/crane/intro/release-notes.md
           - Copilot 智能工作台:
               - tf/copilot/index.md
+              - 安装: tf/copilot/install.md
+              - 投资回收周期测算: tf/copilot/investment-payback.md
               - 兼容性: tf/copilot/compatibility.md
           - 费用中心:
               - tf/leopard/index.md
@@ -623,6 +654,8 @@ nav:
               - 代金券: tf/leopard/voucher.md
               - 限额管理: tf/leopard/credit_limit.md
               - 活动中心: tf/leopard/activitycenter.md
+              - 回滚操作指南: tf/leopard/rollback.md
+              - Release Notes: tf/leopard/release-notes.md
       - 运维管理:
           - 可观测性:
               - tf/insight/intro/index.md
@@ -753,6 +786,7 @@ nav:
               - 安装、登录和升级:
                   - tf/ghippo/install/index.md
                   - 离线升级全局管理: tf/ghippo/install/offline-install.md
+                  - 回滚操作指南: tf/ghippo/install/rollback.md
                   - 自定义反向代理服务器地址: tf/ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: tf/ghippo/install/user-isolation.md
                   - 安装前使用 OEM 镜像定制全局管理: tf/ghippo/install/oem.md

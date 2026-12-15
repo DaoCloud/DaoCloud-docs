@@ -21,7 +21,7 @@ This document describes how to enable and use Ascend static virtualization capab
     - Ascend 910 (32 cores), officially supported but not verified
     - Ascend 910 (30 cores), officially supported but not verified
 
-    For more details, refer to the [official virtualization hardware documentation](https://www.hiascend.com/document/detail/zh/mindx-dl/50rc1/AVI/cpaug/cpaug_0005.html).
+    For more details, see the [MindCluster 5.0.0 vNPU guide](https://www.hiascend.com/document/detail/zh/mindcluster/500/clustersched/usage/aviug/cpaug_017.html) and check the component version you use.
 
 Refer to the [Ascend NPU Component Installation Documentation](./ascend_driver_install.md)
 for the basic environment setup.
@@ -49,7 +49,8 @@ npu-smi set -t create-vnpu -i 13 -c 0 -f vir02
 - `vir02` refers to the split specification template.
 
 Card id and chip id can be queried using `npu-smi info`. The split specifications can be found in the
-[Ascend official templates](https://www.hiascend.com/document/detail/zh/mindx-dl/500/AVI/cpaug/cpaug_006.html).
+[MindCluster 6.0.0 static virtualization template guide](https://www.hiascend.com/document/detail/zh/mindcluster/600/clustersched/usage/aviug/cpaug_0019.html).
+For supported templates, consult the documentation for your product and component version.
 
 After splitting the instance, you can query the split results using the following command:
 

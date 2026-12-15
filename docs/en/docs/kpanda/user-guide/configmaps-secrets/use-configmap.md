@@ -109,7 +109,7 @@ You can use the ConfigMap as the environment variable of the container through t
 
 When creating a workload through an image, you can use the ConfigMap as the data volume of the container by selecting the storage type as "ConfigMap" on the "Data Storage" interface.
 
-1. Go to the [Image Creation Workload](../workloads/create-deployment.md) page, in the __Container Configuration__ step, select the __Data Storage__ configuration, and click __Add in the __ Node Path Mapping __ list __ button.
+1. Go to the [Image Creation Workload](../workloads/create-deployment.md) page. In the __Container Configuration__ step, select __Data Storage__, and click __Add__ in the __Node Path Mapping__ list.
 
      
 
@@ -128,7 +128,7 @@ metadata:
    name: mypod
 spec:
    containers:
-   -name: mypod
+   - name: mypod
      image: redis
      volumeMounts:
      - name: foo

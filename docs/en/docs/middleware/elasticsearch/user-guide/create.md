@@ -13,7 +13,7 @@ In the list of Elasticsearch instances, do the following to create a new instanc
 
 2. Fill in the __Basic Information__ of the instance. After passing the __Install Environment Check__ , click __Next__ .
 
-    > If the installation environment check is not passed, the page will give the reason for failure and operation suggestions. The common reason is the lack of related components, you can install the corresponding components according to the page prompts.
+    > If the installation environment check fails, the page will show the reason and suggest how to resolve it. A common cause is missing components; install the required components according to the on-screen prompts.
 
     ![Basic Information](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/middleware/elasticsearch/images/create02.png)
 
@@ -26,9 +26,9 @@ In the list of Elasticsearch instances, do the following to create a new instanc
     === "Data Node (enabled by default)"
 
         - Used for storing data, performing data-related operations such as adding, deleting, modifying, searching, aggregating, etc. Data nodes require high resources and need to configure sufficient resources.
-        - **If the __Dedicated Master Node__ is not enabled, the __Data Node__ will act as the `Dedicated Master Node**.
+        - If the __Dedicated Master Node__ is not enabled, the __Data Node__ will act as the master node.
         - At least 1 replica, up to 50 replicas, default 3 replicas.
-        - It is recommended that the number of replicas is an odd number, otherwise there is a risk of brain split.
+        - It is recommended that the number of replicas is an odd number; otherwise, there is a risk of split-brain.
 
         ![Hot Data Node](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/middleware/elasticsearch/images/create03-1.png)
 
@@ -53,7 +53,7 @@ In the list of Elasticsearch instances, do the following to create a new instanc
 
         - Stores historical data and other data with low query frequency and basically no need for writing.
         - At least 2 replicas, up to 50 replicas, default 3 replicas.
-        - If there are both "high query frequency/high write pressure" and "low query frequency/basic no write" data in the business, it is recommended to enable the __Cold Data Node__ to achieve cold and hot data separation.
+        - If the workload includes both data with high query frequency and write pressure and data with low query frequency and little or no write activity, enable the __Cold Data Node__ to separate hot and cold data.
         - After enabling the __Cold Data Node__ , the __Dedicated Master Node__ will be automatically enabled.
 
         ![Cold Node](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/middleware/elasticsearch/images/create03-4.png)

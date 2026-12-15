@@ -165,7 +165,7 @@ Overall architecture:
 1. Check the hosts file of the global node and the configuration of the coredns pod. There should be no additional domain name configurations
 
     ```bash
-    cat /etc/hostes
+    cat /etc/hosts
     ```
   
     ![hosts](../images/hosts.png)

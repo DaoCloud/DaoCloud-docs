@@ -3,9 +3,31 @@
 This page describes important considerations when upgrading Hydra to a new version.
 Choose the section that matches your current version.
 
+## Service fails to start after upgrading to v0.21.x {#upgrade-v021-startup}
+
+After upgrading to Hydra v0.21.x with installer v1.47.0, if `hydra-apiserver` fails to start,
+follow the steps below to update the Redis and RabbitMQ connection settings.
+
+1. Go to the `kpanda-global-cluster` cluster, find the Helm app `hydra` in the `hydra-system`
+   namespace, and edit its `values.yaml`.
+
+1. Under the existing `global.config` field, update the Redis and RabbitMQ connection addresses.
+   Replace the placeholders with the actual values for your environment and keep the other settings.
+
+    ```yaml
+    global:
+      config:
+        redis:
+          url: "redis://:{password}@{server_name}:{port}"
+        leopard_metering:
+          event_uri: "amqp://{username}:{password}@{server_name}:{port}"
+    ```
+
+1. Save the configuration, update the Helm app `hydra`, and then restart the `hydra-apiserver` workload.
+
 ## Upgrading from v0.16.0 / v0.17.1 to v0.18.3 {#upgrade-to-v0183}
 
-Starting from Hydra v0.18.0, MaaS enablement status, cluster assignment, and Workspace visibility
+Starting from Hydra v0.18.3, MaaS enablement status and the cluster and Workspace visibility scopes
 are all based on the Knoway `ModelRoute` CR. The old database fields are kept temporarily
 and are used only as the source for upgrade migration.
 
@@ -23,13 +45,13 @@ with `knoway.enabled=true` by default, so a separate Knoway upgrade is not requi
 
 !!! note
 
-    When upgrading directly from v0.16.0 to v0.18.0, **do not** run `create_maas_model.sql`.
+    When upgrading directly from v0.16.0 to v0.18.3, **do not** run `create_maas_model.sql`.
     The upgrade Job automatically reads the `model` table if the `maas_model` table does not exist.
 
 This section applies to:
 
-- Upgrading from v0.17.1 to v0.18.0
-- Upgrading directly from v0.16.0 (without the MaaS table migration) to v0.18.0
+- Upgrading from v0.17.1 to v0.18.3
+- Upgrading directly from v0.16.0 (without the MaaS table migration) to v0.18.3
 
 | Source version | Migration source used automatically | Migration result |
 | -------------- | ----------------------------------- | ---------------- |
@@ -150,7 +172,7 @@ To prevent model metadata loss during the upgrade, complete the following data t
 
 !!! warning
 
-    If the target version is v0.18.0 or later, do not run `create_maas_model.sql` in this section.
+    If the target version is v0.18.3 or later, do not run `create_maas_model.sql` in this section.
     Follow [Upgrading from v0.16.0 / v0.17.1 to v0.18.3](#upgrade-to-v0183) instead.
 
     Complete this table migration only when you must upgrade to v0.17.1 first.
@@ -272,7 +294,7 @@ and token quota capabilities. When upgrading, note the following:
          enabled: true
     ```
 
-2. In v0.15.0, the Hydra version installed in the global management cluster is bound to the hydra-agent version
+2. In v0.15.0, the Hydra version installed in the global service cluster is bound to the hydra-agent version
    in worker clusters. When you upgrade either component, upgrade both together. Otherwise, usage reporting and
    billing may be affected.
 
@@ -303,6 +325,8 @@ follow the steps below.
 
     ```bash
     cloudshell-worker-ct8cbvdtb6:~# helm ls -n hydra-system | grep agent
+    ```
+    ```
     hydra-agent     hydra-system    1               2026-03-16 10:02:15.663202599 +0000 UTC deployed        hydra-agent-v0.12.3             v0.12.3           
 
     cloudshell-worker-ct8cbvdtb6:~# kubectl get datasets.dataset.baizeai.io -A
@@ -349,6 +373,8 @@ follow the steps below.
 
     ```bash
     cloudshell-worker-ct8cbvdtb6:~# kubectl get datasets.dataset.baizeai.io -A
+    ```
+    ```
     NAMESPACE      NAME           TYPE          URI                            PHASE
     hydra-system   qwen3-0-6b-1   MODEL_SCOPE   modelscope://Qwen/Qwen3-0.6B   PROCESSING
     ```

@@ -22,7 +22,7 @@ graph TB
 start1([Start]) --> require[Requirements to Join Edge Node] --> config[Configure Edge Node] -->oam[Manage Edge Nodes] --> end1([End])
 
 click require "https://docs.daocloud.io/en/kant/user-guide/node/join-rqmt.html"
-click config "https://docs.daocloud.io/en/kant/user-guide/node/access-guide.html"
+click config "https://docs.daocloud.io/en/kant/user-guide/node-v0.19/access-guide/"
 click oam "https://docs.daocloud.io/en/kant/user-guide/node/manage-node.html"
 ```
 

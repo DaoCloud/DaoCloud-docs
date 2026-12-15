@@ -21,7 +21,7 @@ hide:
         user --> user2[用户 B]
         user --> user3[用户 C]
         
-    click user "https://docs.daocloud.io/ghippo/user-guide/access-control/user/"
+    click user "../../user-guide/access-control/user/"
     ```
 
 2. 用户组管理
@@ -37,9 +37,9 @@ hide:
         admin --> group[创建用户组]
         admin --> add[将用户加入用户组]
         
-    click user "https://docs.daocloud.io/ghippo/user-guide/access-control/user/"
-    click group "https://docs.daocloud.io/ghippo/user-guide/access-control/group/"
-    click add "https://docs.daocloud.io/ghippo/user-guide/access-control/group/#_5"
+    click user "../../user-guide/access-control/user/"
+    click group "../../user-guide/access-control/group/"
+    click add "../../user-guide/access-control/group/#_5"
     ```
 
 3. 角色管理
@@ -47,7 +47,7 @@ hide:
     一个[角色](../user-guide/access-control/role.md)对应一组权限。
     权限决定了可以对资源执行的操作。向用户授予某个角色，即授予该角色所包含的所有权限。
     您可以将不同模块的管理权限划分给不同的用户，
-    比如用户 A 管理[容器管理模块](../../kpanda/intro/index.md)，用户 B 管理[应用工作台模块](../../amamba/intro/index.md)，共同管理[可观测性模块](../../insight/intro/index.md)。
+    比如用户 A 管理[容器管理模块](../../kpanda/intro/index.md)，用户 B 管理[审计日志](../user-guide/audit/audit-log.md)，共同管理[可观测性模块](../../insight/intro/index.md)。
 
     ![角色](https://docs.daocloud.io/daocloud-docs-images/docs/ghippo/images/role.png)
 
@@ -87,11 +87,11 @@ hide:
         about --> mail[邮件服务器]
         about --> license[正版授权]
         
-    click about "https://docs.daocloud.io/ghippo/user-guide/platform-setting/about/"
-    click password "https://docs.daocloud.io/ghippo/user-guide/password/"
-    click appear "https://docs.daocloud.io/ghippo/user-guide/platform-setting/appearance/"
-    click mail "https://docs.daocloud.io/ghippo/user-guide/platform-setting/mail-server/"
-    click license "https://docs.daocloud.io/dce/license0/"
+    click about "../../user-guide/platform-setting/about/"
+    click password "../../user-guide/platform-setting/security/"
+    click appear "../../user-guide/platform-setting/appearance/"
+    click mail "../../user-guide/platform-setting/mail-server/"
+    click license "../../../dce/license0/"
     ```
 
 ## 功能清单
@@ -144,7 +144,7 @@ hide:
         - 支持为工作空间添加用户/用户组并授权
         - 支持添加资源到工作空间 - 资源组，支持 6 种资源类型
         - 支持权限继承，资源组中的资源能够继承用户/用户组在工作空间和上级文件夹的角色
-        - 支持移动工作空间。映射企业中的项目变动，移动后其下的资源/成员均会跟随该工作空间移动，权限的继承关系重新发生变化（开发中）
+        - 支持移动工作空间。映射企业中的项目变动，移动后其下的资源/成员均会跟随该工作空间移动，权限的继承关系重新发生变化
         - 支持添加资源到工作空间 - 共享资源，将一个集群资源共享给多个工作空间使用
         - 支持针对每个共享的集群资源进行资源限额
         - 支持通过 CPU Limit、CPU Request 、内存 Limit、内存 Request、存储请求总量 Request Storage、存储卷声明 PersistentVolumeClaim 六个维度进行资源限额
@@ -173,7 +173,7 @@ hide:
         - 支持自定义顶部导航栏，包括导航栏图标、标签页图标等
         - 支持一键还原顶部导航栏外观配置
     4. [正版授权](../../dce/license0.md)
-        - 列表展示许可证名称、所属模块、许可证级别、许可证状态过期时间
+        - 列表展示许可证名称、所属模块、许可证级别、许可证状态、过期时间
         - 支持管理许可证，确保子模块在有效期内
     5. [关于平台](../user-guide/platform-setting/about.md)
         - 支持展示模块版本

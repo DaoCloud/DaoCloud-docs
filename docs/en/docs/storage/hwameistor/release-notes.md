@@ -1,7 +1,7 @@
-# HwameiStor Release Notes
+# Cloud Native Storage Release Notes
 
-This page lists the Release Notes related to HwameiStor, providing an overview of
-the evolution path and feature changes for each version.
+This page lists the Release Notes for HwameiStor local storage within Cloud Native Storage,
+providing an overview of the evolution path and feature changes for each version.
 
 ## 2024-10-30
 
@@ -139,7 +139,7 @@ the evolution path and feature changes for each version.
 - **Added** Automatic disk expansion functionality.
 - **Added** System resource auditing for cluster, storage nodes, disks, and data volumes
 
-#### Improvements
+#### Fixes
 
 - **Fixed** Display issue of NVME disks in LocalStoragePool nodes.
 - **Fixed** an issue with lost replica status during migration operation.
@@ -158,7 +158,7 @@ the evolution path and feature changes for each version.
 
 - **Added** Implementation of IO limitation or QoS.
 - **Added** Use of `/virtual/` detection to identify virtual block devices.
-- **Fixed** Inconsistency in creation time field for StorageClass.
+- **Fixed** Inconsistency in creation time field for storage pools.
 
 ## 2023-5-26
 
@@ -182,7 +182,7 @@ the evolution path and feature changes for each version.
 - **Added** identification and setting of local disk Manager Owner information
 - **Improved** marking disk status as 'inactive' when removal time is received
 - **Improved** dashboard for disk Smart indicators
-- **Added** local StorageClass
+- **Added** local storage pools
 - **Improved** display of UI component statuses
 - **Improved** separation of disk allocation and disk status update processes
 - **Improved** renaming of Exporter port to http-metrics
@@ -254,6 +254,6 @@ the evolution path and feature changes for each version.
 
 - **Added** HwameiStor Dashboard UI, which displays storage resource and storage node usage status
 - **Added** interface for managing HwameiStor storage nodes, local disks, and migration records
-- **Added** StorageClass management functionality, displaying basic information about StorageClass and corresponding nodes
+- **Added** storage pool management functionality, displaying basic information about storage pools and corresponding nodes
 - **Added** local volume management functionality, supporting data volume migration and high availability conversion
 - **Improved** unnecessary logging before data migration and avoided interference from Job execution in other namespaces

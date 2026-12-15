@@ -19,9 +19,9 @@ Cluster flow control mode is designed to solve this problem. In cluster flow con
 
 Follow the steps below to create a cluster flow control rule:
 
-1. Click the name of the target managed registry, then click __Service List__ in the left sidebar and click the  __Service Governance__ option on the right side.
+1. Click the name of the target managed registry, then click __Service List__ in the left sidebar. Click the more options button on the far right and select __Governed__.
 
-    > Note that the microservice you want to govern should have the "Can be governed" status set to "Yes" in order to proceed with the following steps.
+    > The microservice you want to govern must show __True__ in the __Governable__ column to proceed.
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/gov00.png)
 
@@ -38,6 +38,6 @@ Follow the steps below to create a cluster flow control rule:
 
     ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/gov18.png)
 
-4. After creating the rule, you can view it in the list of system rules. Click the more options button on the right side to update or delete the rule.
+4. After creating the rule, you can view it in the cluster flow control list. Click the more options button on the right side to update or delete the rule.
 
-    ![](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/gov19.png)
+    ![Cluster flow control list](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/images/gov19.png)

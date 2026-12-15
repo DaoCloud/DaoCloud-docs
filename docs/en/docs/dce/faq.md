@@ -1473,7 +1473,7 @@ For more questions, refer to [Virtual Machine FAQs](../virtnest/faq/index.md).
 
     - Phenomenon: Error reported even with sufficient resources:
 
-        ![Create VM error one](../virtnest/images/createvm-error01.png)
+        <!-- ![Create VM error one](../virtnest/images/createvm-error01.png) -->
 
     - Solution: [Enable hardware virtualization for nodes](../virtnest/install/install-dependency.md#all-nodes-having-hardware-virtualization-nested-virtualization-enabled)
 
@@ -1485,7 +1485,7 @@ For more questions, refer to [Virtual Machine FAQs](../virtnest/faq/index.md).
 
     **Case 3**
 
-    ![Create VM error three](../virtnest/images/createvm-error03.png)
+    <!-- ![Create VM error three](../virtnest/images/createvm-error03.png) -->
 
     Solution: Run the following command in the worker cluster:
 
@@ -1549,17 +1549,17 @@ For more questions, refer to [Virtual Machine FAQs](../virtnest/faq/index.md).
         Download address:
         https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md
 
-        ![img](../virtnest/faq/images/recog01.png)
+        <!-- ![img](../virtnest/faq/images/recog01.png) -->
 
     1. Install virtio-win iso
 
         After mounting the iso image, click virtio-win-gt-x64 to install. After installation, you can see the added disk
 
-        ![img](../virtnest/faq/images/recog02.png)
+        <!-- ![img](../virtnest/faq/images/recog02.png) -->
 
     1. Effect after adding disk
 
-        ![img](../virtnest/faq/images/recog03.png)
+        <!-- ![img](../virtnest/faq/images/recog03.png) -->
 
 ## Insight
 
@@ -1876,12 +1876,12 @@ For more questions, refer to [Insight](../insight/intro/index.md).
 
 For more questions, refer to [Microservices Engine](../skoala/intro/index.md).
 
-??? "x-kubernets-validations error issue with skoala-init"
+??? "x-kubernetes-validations error issue with skoala-init"
 
     When upgrading skoala-init from v0.11.0 to v0.12.0, an error occurred that prevented the upgrade:
 
     ```console
-    unknown field "x-kubernets-validations" in io.k8s.apiextensions-apiserver....
+    unknown field "x-kubernetes-validations" in io.k8s.apiextensions-apiserver....
     ```
 
     ![error](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/skoala/troubleshoot/images/error.jpg)
@@ -1896,13 +1896,13 @@ For more questions, refer to [Microservices Engine](../skoala/intro/index.md).
 
         A: Confirm that it is correct.
 
-    1. Q: Confirm that the version being used matches the version of the Kubernetes cluster used for testing?
+    1. Q: What are the Kubernetes cluster versions in use and in testing?
 
         A: v1.21 (version being used), v1.26 (version used for testing).
 
     1. Q: Based on the error screenshot and the above information, it is initially inferred that the customer's
        Kubernetes cluster version does not match the corresponding CRD. Additionally, skoala-init provides initial
-       conditional configurations for all microservices, which includes multiple CRDs. According to the
+       configuration for all microservices and includes multiple CRDs. According to the
        skoala-init v0.12.0 ChangeLog, the Gateway-API CRD has been upgraded. Therefore, the inference is:
 
         A: The issue is caused by the upgrade of the Gateway-API.
@@ -1927,7 +1927,7 @@ For more questions, refer to [Microservices Engine](../skoala/intro/index.md).
     - Solution 2: Follow the instructions in [CRD validation error for x-kubernetes-preserve-unknown-fields: true #88252](https://github.com/kubernetes/kubernetes/issues/88252#issuecomment-587250746) and add:
 
         ```shell
-        –validate=false
+        --validate=false
         ```
 
 ??? "Nacos version downgrade issue"
@@ -4356,7 +4356,7 @@ For more questions, refer to [Troubleshooting](../baize/troubleshoot/index.md).
     When installing `baize-agent`, ensure to configure the cluster name. This name will be used
     for Insight metrics collection and **is empty by default, requiring manual configuration** .
 
-    <!-- add screenshot later -->
+    <!-- ![baize-agent-install](../baize/troubleshoot/images/baize-agent01.png) -->
 
     **Insight components in the worker cluster are abnormal**
 
@@ -5118,7 +5118,7 @@ For more questions, refer to [Permissions of All Modules](../ghippo/permissions/
 
         For a complete introduction to role and access management, please refer to [Role and Access Management](../ghippo/user-guide/access-control/role.md).
 
-??? "Application workbench permission description"
+??? "Workbench permission description"
 
     [Workbench](../amamba/intro/index.md) supports three user roles:
 

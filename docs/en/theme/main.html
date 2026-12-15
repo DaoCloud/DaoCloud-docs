@@ -23,11 +23,13 @@
       shadow root; its loader falls back to unpkg.com only while
       `typeof mermaid == "undefined"`, so this must come first (a missing file
       still degrades to the CDN instead of leaving blank diagrams).
+      With navigation.instant, head scripts only execute on the first hard load,
+      so per-page conditional loading would push instant-navigated mermaid pages
+      back to the unpkg CDN — load it unconditionally instead; pages without
+      diagrams only pay one extra cacheable script request.
       Do not call mermaid.run() here: the bundle replaces each <pre> with an
       already-rendered <div>, so a second pass would render an empty node. -#}
-  {%- if page and page.content and 'class="mermaid"' in page.content %}
   <script src="{{ 'overrides/assets/javascripts/mermaid.min.js' | url }}"></script>
-  {%- endif %}
   {{ super() }}
   <script src="{{ 'overrides/assets/javascripts/bundle.b97a6647.min.js' | url }}"></script>
   <script>

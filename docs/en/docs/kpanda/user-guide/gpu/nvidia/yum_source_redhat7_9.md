@@ -15,7 +15,7 @@ This page explains how to build an offline yum repository for Red Hat 7.9 based 
 ## Prerequisites
 
 1. You have installed the v0.12.0 or higher version of the
-   [addon offline package](../../../../download/addon/history.md) on the platform.
+   [addon offline package](https://docs.daocloud.io/en/download/addon/history/) on the platform.
 2. The cluster nodes where the GPU Operator is to be deployed must be Red Hat 7.9 with the exact same kernel version.
 3. Prepare a file server that can be connected to the cluster network where the GPU Operator is to be deployed, such as nginx or minio.
 4. Prepare a node that can access the internet, the cluster where the GPU Operator is to be deployed,
@@ -51,9 +51,9 @@ This page explains how to build an offline yum repository for Red Hat 7.9 based 
 
 ![Driver image](../images/driveimage.png)
 
-### 3. Upload Red Hat GPU Operator Offline Image to Boostrap Node Repository
+### 3. Upload Red Hat GPU Operator Offline Image to Bootstrap Node Repository { #3-upload-red-hat-gpu-operator-offline-image-to-boostrap-node-repository }
 
-Refer to [Upload Red Hat GPU Operator Offline Image to Boostrap Node Repository](./push_image_to_repo.md).
+Refer to [Upload Red Hat GPU Operator Offline Image to Bootstrap Node Repository](./push_image_to_repo.md).
 
 !!! note
 
@@ -69,12 +69,12 @@ Run the following command on the control node of the cluster where the GPU Opera
     # The file name must be CentOS-Base.repo, otherwise it will not be recognized when installing gpu-operator
     cat > CentOS-Base.repo <<  EOF
     [extension-0]
-    baseurl = http://10.5.14.200:9000/centos-base/centos-base # The server file address of the boostrap node, usually {boostrap node IP} + {9000 port}
+    baseurl = http://10.5.14.200:9000/centos-base/centos-base # The server file address of the bootstrap node, usually {bootstrap node IP} + {9000 port}
     gpgcheck = 0
     name = kubean extension 0
     
     [extension-1]
-    baseurl = http://10.5.14.200:9000/centos-base/centos-base # The server file address of the boostrap node, usually {boostrap node IP} + {9000 port}
+    baseurl = http://10.5.14.200:9000/centos-base/centos-base # The server file address of the bootstrap node, usually {bootstrap node IP} + {9000 port}
     gpgcheck = 0
     name = kubean extension 1
     EOF

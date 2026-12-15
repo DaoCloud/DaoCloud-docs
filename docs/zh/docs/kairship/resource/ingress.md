@@ -17,7 +17,7 @@ hide:
 
     ![创建多云路由](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/create-ingress02.png)
 
-3. 支持一键将子集群服务转换为多云路由，点击列表页的 __立即转换__ ，选择指定工作集群和命名空间下的路由，点击确定后可以转换成功。
+3. 支持一键将子集群路由转换为多云路由，点击列表页的 __立即转换__ ，选择指定工作集群和命名空间下的路由，点击确定后可以转换成功。
 
     ![一键转换](https://docs.daocloud.io/daocloud-docs-images/docs/kairship/images/create-ingress03.png)
 

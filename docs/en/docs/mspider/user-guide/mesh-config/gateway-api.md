@@ -68,7 +68,7 @@ Refer to the [Istio Gateway API documentation](https://istio.io/latest/docs/task
 
 **Method 2: Install through Container Management**
 
-Install and configure it in the DCE Container Management module.
+Install and configure it in the Container Management module.
 
 ### External Mesh Mode
 
@@ -78,7 +78,7 @@ For an external mesh, refer to the official documentation of the corresponding I
 
 You can operate Gateway API resources in the following ways:
 
-- **Container Management module:** Operate directly in the DCE Container Management module
+- **Container Management module:** Operate directly in the Container Management module
 
 For more detailed operation steps and configuration examples, see the [Istio Resource Management documentation](https://docs.daocloud.io/mspider/user-guide/mesh-config/istio-resources.html)
 

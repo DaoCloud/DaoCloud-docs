@@ -28,27 +28,30 @@ DCE has two versions: DCE Community and DCE Enterprise.
       <td>DCE Community</td>
       <td>
         <ul>
-          <li><a href="https://docs.daocloud.io/en/ghippo/intro/">Global Management</a></li>
-          <li><a href="https://docs.daocloud.io/en/kpanda/intro/">Container Management</a></li>
-          <li><a href="https://docs.daocloud.io/en/insight/intro/">Insight</a></li>
+          <li><a href="../ghippo/intro/">Global Management</a></li>
+          <li><a href="../kpanda/intro/">Container Management</a></li>
+          <li><a href="../insight/intro/">Insight</a></li>
         </ul>
       </td>
       <td>
-        <a href="https://docs.daocloud.io/en/dce/license0.html">Permanently free license</a>, the 3 modules will receive continuous updates, and you can <a href="https://docs.daocloud.io/en/download/index.html#download-modules">download offline packages for sub-modules</a> anytime.
+        <a href="../dce/license0/">Permanently free license</a>, the 3 modules will receive continuous updates, and you can <a href="https://docs.daocloud.io/en/download/#download-modules">download offline packages for sub-modules</a> anytime.
       </td>
     </tr>
     <tr>
       <td>DCE Enterprise</td>
       <td> <p>On top of DCE Community, more modules are added:</p>
         <ul>
-          <li><a href="https://docs.daocloud.io/en/amamba/intro/"><span style="white-space: nowrap;">Workbench</span></a></li>
-          <li><a href="https://docs.daocloud.io/en/kairship/intro/">Multicloud Management</a></li>
-          <li><a href="https://docs.daocloud.io/en/skoala/intro/"><span style="white-space: nowrap;">Microservice Engine</span></a></li>
-          <li><a href="https://docs.daocloud.io/en/mspider/intro/">Service Mesh</a></li>
-          <li><a href="https://docs.daocloud.io/en/middleware/index.html"><span style="white-space: nowrap;">Middleware</span></a></li>
-          <li><a href="https://docs.daocloud.io/en/kangaroo/intro/">Container Registry</a></li>
-          <li><a href="https://docs.daocloud.io/en/kant/intro/">Cloud Edge Collaboration</a></li>
-          <li><a href="https://docs.daocloud.io/en/virtnest/intro/">Containerized VM</a></li>
+          <li><a href="../amamba/intro/"><span style="white-space: nowrap;">Workbench</span></a></li>
+          <li><a href="../kairship/intro/">Multicloud Management</a></li>
+          <li><a href="../skoala/intro/"><span style="white-space: nowrap;">Microservice Engine</span></a></li>
+          <li><a href="../mspider/intro/">Service Mesh</a></li>
+          <li><a href="../middleware/"><span style="white-space: nowrap;">Middleware</span></a></li>
+          <li><a href="../kangaroo/intro/">Container Registry</a></li>
+          <li><a href="../kant/intro/">Cloud Edge Collaboration</a></li>
+          <li><a href="../virtnest/intro/">Containerized VM</a></li>
+          <li><a href="../topohub/intro/">Device Management</a></li>
+          <li><a href="../network/intro/">Networking</a></li>
+          <li><a href="../storage/hwameistor/intro/">HwameiStor</a></li>
         </ul>
       </td>
       <td>
@@ -85,17 +88,17 @@ end
 start([fa:fa-user DCE Community<br>Installation Process]) --> first
 start --> second
 
-click plan "https://docs.daocloud.io/en/install/community/resources.html"
-click k8s "https://docs.daocloud.io/en/install/community/kind/online.html#install-kind-cluster"
-click tools "https://docs.daocloud.io/en/install/install-tools.html"
-click kind "https://docs.daocloud.io/en/install/community/kind/online.html"
-click s1 "https://docs.daocloud.io/en/install/community/k8s/online.html"
-click s2 "https://docs.daocloud.io/en/install/community/k8s/offline.html"
-click kpanda "https://docs.daocloud.io/en/kpanda/intro/"
-click ghippo "https://docs.daocloud.io/en/ghippo/intro/"
-click insight "https://docs.daocloud.io/en/insight/intro/"
-click free "https://docs.daocloud.io/en/dce/license0.html"
-click ask "https://docs.daocloud.io/en/install/index.html#contact-us"
+click plan "community/resources/"
+click k8s "community/kind/online/#install-kind-cluster"
+click tools "install-tools/"
+click kind "community/kind/online/"
+click s1 "community/k8s/online/"
+click s2 "community/k8s/offline/"
+click kpanda "../kpanda/intro/"
+click ghippo "../ghippo/intro/"
+click insight "../insight/intro/"
+click free "../dce/license0/"
+click ask "#contact-us"
 ```
 
 ## Install DCE Enterprise
@@ -123,19 +126,52 @@ flowchart TB
     other-os -.-> tencent[Install on<br>TencentOS Server]
     other-os -.-> other[Install on<br>Other Linux]
 
-click arch "https://docs.daocloud.io/en/install/commercial/deploy-arch.html"
-click deploy "https://docs.daocloud.io/en/install/commercial/deploy-requirements.html"
-click prepare "https://docs.daocloud.io/en/install/commercial/prepare.html"
-click download "https://docs.daocloud.io/en/install/commercial/start-install.html#step-1-download-the-offline-package"
-click config "https://docs.daocloud.io/en/install/commercial/start-install.html#step-2-configure-clusterconfigyaml"
-click install "https://docs.daocloud.io/en/install/commercial/start-install.html#step-3-start-installation"
-click ocp "https://docs.daocloud.io/en/install/k8s-install/ocp-install-dce5.0.html"
-click ali "https://docs.daocloud.io/en/install/k8s-install/ecs-install-dce5.0.html"
-click uos "https://docs.daocloud.io/en/install/os-install/uos-v20-install-dce5.0.html"
-click oracle "https://docs.daocloud.io/en/install/os-install/oracleLinux-install-dce5.0.html"
-click tencent "https://docs.daocloud.io/en/install/os-install/TencentOS-install-dce5.0.html"
-click other "https://docs.daocloud.io/en/install/os-install/otherlinux.html"
+click arch "commercial/deploy-arch/"
+click deploy "commercial/deploy-requirements/"
+click prepare "commercial/prepare/"
+click download "commercial/start-install/#download-offline-package"
+click config "commercial/start-install/#edit-clusterconfigyaml"
+click install "commercial/start-install/#install"
+click ocp "k8s-install/ocp-install-dce5.0/"
+click ali "k8s-install/ecs-install-dce5.0/"
+click uos "os-install/uos-v20-install-dce5.0/"
+click oracle "os-install/oracleLinux-install-dce5.0/"
+click tencent "os-install/TencentOS-install-dce5.0/"
+click other "os-install/otherlinux/"
 ```
+
+## Offline Upgrade for Sub-modules
+
+Each sub-module provides a standalone offline package, which you can download and upgrade as needed.
+
+<div class="grid cards" markdown>
+
+- :material-microsoft-azure-devops: [Download Workbench](../download/modules/amamba.md) | [Offline Upgrade](../amamba/offline-upgrade.md)
+- :octicons-container-16: [Download Container Management](../download/modules/kpanda.md) | [Offline Upgrade](../kpanda/intro/offline-upgrade.md)
+- :material-cloud-check: [Download MultiCloud Management](../download/modules/kairship.md) | [Offline Upgrade](../kairship/intro/offline-upgrade.md)
+- :material-warehouse: [Download Container Registry](../download/modules/kangaroo.md) | [Offline Upgrade](../kangaroo/intro/upgrade.md)
+- :material-dot-net: [Download Network](../download/modules/spidernet.md) | [Offline Upgrade](../network/intro/offline.md)
+- :material-database: [Download HwameiStor](https://github.com/hwameistor/hwameistor/releases) | [Install HwameiStor](https://hwameistor.io/docs/category/installation)
+- :fontawesome-solid-computer: [Download Virtual Machine](../download/modules/virtnest.md) | [Offline Upgrade](../virtnest/install/offline-install.md)
+- :material-engine: [Download Microservice Engine](../download/modules/skoala.md) | [Offline Upgrade](../skoala/quickstart/skoala-init.md)
+- :material-table-refresh: [Download Service Mesh](../download/modules/mspider.md) | [Offline Upgrade](../mspider/install/offline-upgrade.md)
+- :material-text-search: [Download Elasticsearch](../download/modules/middleware/elasticsearch.md) | [Offline Upgrade](../middleware/elasticsearch/intro/offline-install.md)
+- :material-message-fast: [Download Kafka](../download/modules/middleware/kafka.md) | [Offline Upgrade](../middleware/kafka/intro/offline-install.md)
+- :material-server: [Download MinIO](../download/modules/middleware/minio.md) | [Offline Upgrade](../middleware/minio/intro/offline-install.md)
+- :material-leaf: [Download MongoDB](../download/modules/middleware/mongodb.md) | [Offline Upgrade](../middleware/mongodb/intro/offline-install.md)
+- :material-database: [Download MySQL](../download/modules/middleware/mysql.md) | [Offline Upgrade](../middleware/mysql/intro/offline-install.md)
+- :material-elephant: [Download PostgreSQL](../download/modules/middleware/postgresql.md) | [Offline Upgrade](../middleware/postgresql/intro/offline-install.md)
+- :material-rabbit: [Download RabbitMQ](../download/modules/middleware/rabbitmq.md) | [Offline Upgrade](../middleware/rabbitmq/intro/offline-install.md)
+- :material-lightning-bolt: [Download Redis](../download/modules/middleware/redis.md) | [Offline Upgrade](../middleware/redis/intro/offline-install.md)
+- :material-rocket-launch: [Download RocketMQ](../download/modules/middleware/rocketmq.md) | [Offline Upgrade](../middleware/rocketmq/intro/offline-install.md)
+- :fontawesome-brands-edge-legacy: [Download Cloud Edge Collaboration](../download/modules/kant.md) | [Offline Upgrade](../kant/intro/offline-upgrade.md)
+- :material-devices: [Download Device Management](../download/modules/topohub.md) | [Offline Upgrade](../topohub/intro/install.md)
+- :material-monitor-dashboard: [Download Insight](../download/modules/insight.md) | [Offline Upgrade](../insight/quickstart/install/offline-install.md)
+- :fontawesome-solid-user-group: [Download Global Management](../download/modules/ghippo.md) | [Offline Upgrade](../ghippo/install/offline-install.md)
+
+</div>
+
+After upgrading a sub-module, you may need to [re-import the license and activate it](../dce/license0.md).
 
 ## Contact us
 

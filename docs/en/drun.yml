@@ -3,9 +3,25 @@ nav:
       - Overview: drun/index.md
       - Explore and Install:
           - Introduction:
+              - Product Overview: drun/intro/index.md
+              - Features: drun/intro/features.md
               - DaoCloud is a KCSP: drun/intro/kcsp.md
-              - Release Notes: drun/drun-rn/20260930.md
+              - Release Notes:
+                  - Index: drun/drun-rn/index.md
+                  - v1.47.0-20261130 Released: drun/drun-rn/20261130.md
+                  - v0.46.0-20261031 Released: drun/drun-rn/20261031.md
+                  - v0.45.0-20260930 Released: drun/drun-rn/20260930.md
               - DaoCloud Support Policy: drun/intro/support.md
+          - Quick Start:
+              - Overview: drun/quickstart/index.md
+              - Install d.run AI Operating System: drun/quickstart/deploy-platform.md
+              - Create Users and Workspaces: drun/quickstart/init-users.md
+              - Create a Work Cluster: drun/quickstart/join-cluster.md
+              - Deploy a Model Service: drun/quickstart/deploy-model.md
+              - Try Out and Call Models: drun/quickstart/call-model.md
+              - Train Models in AI Lab: drun/quickstart/train-model.md
+              - Create an Agent: drun/quickstart/deploy-agent.md
+              - Operations Insight: drun/quickstart/operations.md
           - Installation:
               - drun/install/index.md
               - Install Dependencies: drun/install/dependency.md
@@ -36,6 +52,14 @@ nav:
                   - Model Management:
                       - Create Model: drun/hydra/models/index.md
                       - Manage Models: drun/hydra/models/model-manage.md
+                  - Model Fine-tuning:
+                      - Fine-tuning Guide: drun/hydra/finetune/index.md
+                      - Model Management: drun/hydra/finetune/create-model.md
+                      - Dataset Management: drun/hydra/finetune/create-dataset.md
+                      - Fine-tune Configuration: drun/hydra/finetune/create-finetune-config.md
+                      - Fine-tune Task: drun/hydra/finetune/create-finetune-task.md
+                      - Evaluation Task: drun/hydra/finetune/create-evaluation-task.md
+                      - Export Task: drun/hydra/finetune/create-export-task.md
                   - Model Service:
                       - Model Service Overview: drun/hydra/deploy/index.md
                       - Deploy New Model: drun/hydra/deploy/deploy.md
@@ -47,6 +71,7 @@ nav:
                       - Remote File Preheat: drun/hydra/file-storage/file-preheat.md
                       - File Storage Scale: drun/hydra/file-storage/file-scale.md
                   - API Key Management: drun/hydra/apikey.md
+                  - Usage Statistics: drun/hydra/usage.md
               - Admin:
                   - Model Plaza Management: drun/hydra/oam/index.md
                   - Model Provider Management: drun/hydra/oam/model-provider.md
@@ -55,6 +80,7 @@ nav:
                   - Model Serving Management: drun/hydra/oam/mdm.md
                   - Security Policy Management: drun/hydra/oam/security-policy.md
                   - Security Audit Logs: drun/hydra/oam/security-audit-logs.md
+                  - Cost Analysis Center: drun/hydra/oam/cost-analysis-center.md
               - User Practice Scenarios:
                   - Example Scenarios Intro: drun/hydra/user-guides/index.md
                   - Use in VSCode and Cline: drun/hydra/user-guides/cline-in-vscode.md
@@ -150,14 +176,21 @@ nav:
               - Reference:
                   - Gateway API Instance Access: drun/clawos/reference/gateway-access.md
               - FAQ: drun/clawos/faq.md
-          - InferX Suite:
-              - What is InferX: drun/inferx/index.md
-              - FAQs: drun/inferx/faqs.md
+          - Turbo Inference:
+              - What is Turbo Inference: drun/inferx/index.md
+              - Install Offline: drun/inferx/offline.md
+              - Model Services:
+                  - Introduction: drun/inferx/model-services/index.md
+                  - Prerequisites: drun/inferx/model-services/prerequisites.md
+                  - Use Generic Template: drun/inferx/model-services/generic-template.md
+                  - Use Optimized Template: drun/inferx/model-services/optimized-template.md
+                  - Use Custom Deployment: drun/inferx/model-services/custom.md
               - Best Practices:
-                  - Install InferX in Offline Environment: drun/inferx/guides/offline.md
-                  - Enable Istio GAIE Feature for Cluster: drun/inferx/guides/enable-istio-gaie-with-mspider.md
-                  - Model Weight Download and Configuration: drun/inferx/guides/model-weights-setup.md
-                  - Expose Model Service Externally (Hydra/Knoway): drun/inferx/guides/export-by-hydra.md
+                  - Enable Istio GAIE Feature for Cluster: drun/inferx/best-practice/enable-istio-gaie-with-mspider.md
+                  - Download and Set Model Weight: drun/inferx/best-practice/model-weights-setup.md
+                  - Deploy a PD-disaggregated GLM 5.3 Service: drun/inferx/best-practice/llm-d-pd-glm.md
+                  - Expose Model Service (Hydra/Knoway): drun/inferx/best-practice/export-by-hydra.md
+              - FAQs: drun/inferx/faqs.md
       - Cloud Native Infra:
           - Container Management:
               - drun/kpanda/intro/index.md
@@ -284,6 +317,7 @@ nav:
               - GPU Management:
                   - GPU Management Overview: drun/kpanda/user-guide/gpu/index.md
                   - GPU Support Matrix: drun/kpanda/user-guide/gpu/gpu_matrix.md
+                  - Integrating a Heterogeneous GPU: drun/kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU Management:
                       - NVIDIA GPU Mode Notes: drun/kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -334,7 +368,7 @@ nav:
                   - Deploy HAMi Enterprise Edition: drun/kpanda/best-practice/hami-enterprise-installation.md
                   - Backup and Restore etcd: drun/kpanda/best-practice/etcd-backup.md
                   - Cross-Cluster Backup and Restore MySQL: drun/kpanda/best-practice/backup-mysql-on-nfs.md
-                  - Quickly Build Dify LLM Application Development Platform: drun/kpanda/best-practice/dify-use.md
+                  - Build Dify LLM Platform: drun/kpanda/best-practice/dify-use.md
                   - Working Cluster Practices:
                       - Harden Self-built Working Cluster: drun/kpanda/best-practice/hardening-cluster.md
                       - Offline Deploy/Upgrade Working Cluster: drun/kpanda/best-practice/update-offline-cluster.md
@@ -351,8 +385,8 @@ nav:
                   - Co-located Workloads:
                       - Co-located Workloads Overview: drun/kpanda/best-practice/co-located/index.md
                       - koordinator Install: drun/kpanda/best-practice/co-located/install.md
-                  - Get Permanent TOKEN When Integrating External Cluster: drun/kpanda/best-practice/get-kubeconfig.md
-                  - Best Practices for Maximum Pod Count per Physical Machine: drun/kpanda/best-practice/max-pod.md
+                  - Get Permanent Cluster Token: drun/kpanda/best-practice/get-kubeconfig.md
+                  - Max Pods per Physical Machine: drun/kpanda/best-practice/max-pod.md
           - Device Management:
               - drun/topohub/intro/index.md
               - Intro:
@@ -643,16 +677,19 @@ nav:
                   - LVM: drun/storage/terms/lvm.md
                   - PV and PVC: drun/storage/terms/pv_pvc.md
       - Operations:
-          - Cockpit:
-              - What Is Cockpit: drun/crane/intro/index.md
+          - Business Cockpit:
+              - What Is Business Cockpit: drun/crane/intro/index.md
+              - Offline Installation: drun/crane/intro/offline-install.md
               - Business Overview Panel: drun/crane/user-guide/singlepage.md
               - Business Value: drun/crane/user-guide/business-value.md
               - Financial Operations: drun/crane/user-guide/finops.md
               - Production Operations: drun/crane/user-guide/production-operations.md
+              - Simulated Data: drun/crane/user-guide/datafaker.md
               - Security Protection: drun/crane/user-guide/security-protection.md
               - Release Notes: drun/crane/intro/release-notes.md
           - Copilot Workbench:
               - drun/copilot/index.md
+              - Installation: drun/copilot/install.md
               - Compatibility: drun/copilot/compatibility.md
       - OAM:
           - Insight:
@@ -784,6 +821,7 @@ nav:
               - Install, Login and Upgrade:
                   - drun/ghippo/install/index.md
                   - Offline Upgrade Global Management: drun/ghippo/install/offline-install.md
+                  - Rollback Guide: drun/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: drun/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: drun/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: drun/ghippo/install/oem.md

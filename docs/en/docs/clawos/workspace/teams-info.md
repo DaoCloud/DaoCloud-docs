@@ -6,7 +6,7 @@ This document describes how to register a Microsoft Entra single-tenant applicat
 
 Before getting started, make sure:
 
-- You have a customer Microsoft Entra tenant and Azure subscription.
+- You have the customer's Microsoft Entra tenant and Azure subscription.
 - You have permissions to create app registrations and Azure Bots.
 - The Messaging endpoint is a publicly accessible HTTPS URL.
 
@@ -131,26 +131,26 @@ Before the Client Secret expires:
 
 ## Troubleshooting
 
-### Bot Cannot Be Found in Teams
+??? "Bot Cannot Be Found in Teams"
 
-Check whether the Teams channel is enabled and whether the Bot has been added to Teams through the test link or Teams App.
+    Check whether the Teams channel is enabled and whether the Bot has been added to Teams through the test link or Teams App.
 
-### No Response After Sending Messages
+??? "No Response After Sending Messages"
 
-Check the following:
+    Check the following:
 
-- Whether the Messaging endpoint is complete.
-- Whether the endpoint is publicly accessible.
-- Whether the Client ID, Client Secret, and Tenant ID are correct.
-- Whether the Cloud environment is selected correctly.
+    - Whether the Messaging endpoint is complete.
+    - Whether the endpoint is publicly accessible.
+    - Whether the Client ID, Client Secret, and Tenant ID are correct.
+    - Whether the Cloud environment is selected correctly.
 
-### 401 or 403 Errors
+??? "401 or 403 Errors"
 
-Check the following:
+    Check the following:
 
-- Whether the Secret ID was entered by mistake.
-- Whether the Client Secret has expired.
-- Whether the Tenant ID belongs to the tenant where the current app registration was created.
+    - Whether the Secret ID was entered by mistake.
+    - Whether the Client Secret has expired.
+    - Whether the Tenant ID belongs to the tenant where the current app registration was created.
 
 ## References
 

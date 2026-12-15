@@ -17,6 +17,11 @@ data will still be displayed normally. Operation Management data can be retained
 365 days. Statistical data exceeding this retention period will be automatically deleted. You can also download
 reports in CSV or Excel format for further statistics and analysis.
 
+DCE provides two perspectives:
+
+1. Administrators can view all reports and billing information and configure billing rules.
+1. Tenants can view reports and billing information for pods, namespaces, and workspaces within their workspace.
+
 Operation Management is available only for the Standard Edition and above. It is not supported in the Community Edition.
 
 You need to [install or upgrade the Operations Management module](./gmagpie-offline-install.md) first, and then you can experience report management and billing metering.

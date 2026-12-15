@@ -13,13 +13,13 @@ Statistics can be aggregated by Pod, Namespace, Node, and Cluster.
 ### 1. Open the configuration page
 
 1. Log in to the Operations Management console.
-2. In the left navigation pane, choose **Configuration Management** -> **GPU Configuration**.
+2. In the left navigation pane, choose **Configuration** -> **GPU Usage Statistics**.
 
 ![GPU configuration list](../../images/gmagpie-gpu-configs-01.png)
 
-### 2. Create or edit a configuration
+### 2. Add or edit a configuration
 
-1. Click **Create**, or click **Edit** next to an existing configuration.
+1. Click **Add**, or click **Edit** next to an existing configuration.
 2. Enter the basic information in the form:
     - **Vendor**: Enter the GPU vendor identifier, such as `nvidia`.
     - **Status**: Enable or disable the configuration.

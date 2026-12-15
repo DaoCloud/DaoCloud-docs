@@ -1,4 +1,4 @@
-# 向火种节点仓库上传 Red Hat GPU Opreator 离线镜像
+# 向火种节点仓库上传 Red Hat GPU Operator 离线镜像 { #red-hat-gpu-opreator }
 
 本文以 Red Hat 8.4 的 `nvcr.io/nvidia/driver:525.105.17-rhel8.4` 离线驱动镜像为例，介绍如何向火种节点仓库上传离线镜像。
 

@@ -16,7 +16,7 @@ The service mesh provides two ways to create service entries with wizard and YAM
 
 This method is straightforward and intuitive.
 
-1. After entering the selected mesh, click __Traffic Management__ -> __Service Entries__ in the left navigation bar,
+1. After entering the selected mesh, click __Service Management__ -> __Service Entry__ in the left navigation bar,
    and then click the __Create__ button at the top right corner.
 
     ![Create](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/images/entry01.png)
@@ -32,8 +32,8 @@ This method is straightforward and intuitive.
 
 ## Create with YAML
 
-1. After entering the selected mesh, click __Traffic Management__ -> __Service Entries__ in the left navigation bar,
-   and then click the __Create with YAML__ button at the top right corner.
+1. After entering the selected mesh, click __Service Management__ -> __Service Entry__ in the left navigation bar,
+   and then click the __Create by YAML__ button at the top right corner.
 
     ![YAML Creation](https://docs.daocloud.io/daocloud-docs-images/docs/en/docs/mspider/images/entry01.png)
 

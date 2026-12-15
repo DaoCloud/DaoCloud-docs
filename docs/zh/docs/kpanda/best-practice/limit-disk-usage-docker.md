@@ -1,6 +1,6 @@
 # 限制 Docker 单容器可占用的磁盘空间
 
-Docker 在 17.07.0-ce 版本中引入 overlay2.zize，本文介绍如何使用 overlay2.zize 来限制 docker 单容器可占用的磁盘空间。
+Docker 在 v17.07.0-ce 版本中引入 `overlay2.size`，本文介绍如何使用 `overlay2.size` 来限制 Docker 单容器可占用的磁盘空间。
 
 ## 前提条件
 
@@ -50,7 +50,7 @@ sudo dockerd -s overlay2 --storage-opt overlay2.size=1G
     /dev/mapper/centos-swap swap                    swap    defaults        0 0
     ```
 
-    以图示节点设备为例，可以看到 XFS 格式设备 /dev/mapper/centos-root 以默认方式 defauls 挂载到 / 根目录.
+    以图示节点设备为例，可以看到 XFS 格式设备 `/dev/mapper/centos-root` 以默认方式 `defaults` 挂载到 `/` 根目录。
 
 2. 配置 xfs 文件系统使用 pquota 方式挂载。
 

@@ -210,13 +210,7 @@ RedisShake 通常与数据传输的目标 Redis 实例运行于同一集群上�
     address = "172.30.120.202:6379"
     ```
 
-    该配置可在 __集群管理__  -> __redis-a 所在集群__  -> __工作负载__  -> __访问方式__ 中查看。如下图所示：
-
-    ![conf](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/redis/images/sync18.png)
-
-    点击服务名称，进入服务详情，可见 ClusterIP 地址：
-
-    ![conf](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/redis/images/sync19.png)
+    该配置可在 __集群管理__  -> __redis-a 所在集群__  -> __工作负载__  -> __访问方式__ 中查看。进入服务 __redis-a-leader__ 详情，可查看 ClusterIP 地址和服务端口（6379）。
 
 - 目标端实例的访问密码，可在 __实例 redis-a__  的概览页获取该信息:
 

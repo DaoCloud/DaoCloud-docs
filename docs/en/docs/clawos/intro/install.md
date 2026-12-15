@@ -147,7 +147,7 @@ Extract the package and load the image files.
 
 #### Prerequisites
 
-1. Before installation, ensure that the target Kubernetes cluster has the following required helm Apps configured:
+1. Before installation, ensure that the target Kubernetes cluster has the following required Helm Apps configured:
 
     - kpanda (0.45.0+)
     - ghippo (0.48.0+)
@@ -196,7 +196,6 @@ Extract the package and load the image files.
              containers:
              - name: kube-state-metrics
                args:
-              args:
                 - --metric-labels-allowlist=nodes=[feature.node.kubernetes.io/cpu-cpuid.HYPERVISOR]
                 - '--port=8080'
                 - --resources=configmaps,cronjobs,daemonsets,deployments,horizontalpodautoscalers,jobs,limitranges,namespaces,networkpolicies,nodes,persistentvolumeclaims,persistentvolumes,pods,replicasets,replicationcontrollers,resourcequotas,secrets,services,statefulsets,storageclasses

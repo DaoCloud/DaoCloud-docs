@@ -1,7 +1,7 @@
 # Offline Upgrade Backup and Restore Module
 
 This page explains how to install or upgrade the backup and restore module after
-[downloading it from the Download Center](../../../download/modules/kcoral.md).
+[downloading it from the Download Center](https://docs.daocloud.io/en/download/modules/kcoral/).
 
 !!! info
 
@@ -91,17 +91,23 @@ First, find a node that can connect to the container registry and Helm repositor
 
 Unpack and load the image files.
 
-1. Extract the tar package.
+1. Extract the outer archive.
+
+    ```shell
+    tar xvf kcoral.amd64.tar
+    ```
+
+    This produces `kcoral.bundle.tar`.
+
+2. Extract the bundle.
 
     ```shell
     tar xvf kcoral.bundle.tar
     ```
 
-    After successful extraction, you will get three files:
+    After successful extraction, you will get `hints.yaml`, `images.tar`, and `original-chart`.
 
-    - kcoral.bundle.tar
-
-2. Load the images into Docker or containerd from the local directory.
+3. Load the images into Docker or containerd from the local directory.
 
     === "Docker"
 
@@ -194,7 +200,7 @@ There are two upgrade methods. You can choose the appropriate upgrade method bas
         Before upgrading the backup and restore version, it is recommended to run the following command to back up the `--set` parameters of the old version.
 
         ```shell
-        helm get values kcoral -n k pan da-system -o yaml > bak.yaml
+        helm get values kcoral -n kcoral-system -o yaml > bak.yaml
         ```
 
     1. Run `helm upgrade` .

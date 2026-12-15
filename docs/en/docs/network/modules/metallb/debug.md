@@ -59,7 +59,7 @@ spec:
   - 192.168.10.0/24
 ```
 
-The YAML above creates an IP pool named `default` with the IP address `192.168.10.0/24`.
+The YAML above creates an IP pool named `default` with the address range `192.168.10.0/24`.
 
 ## Metallb Debug
 
@@ -93,11 +93,35 @@ If you encounter network connectivity issues when using Metallb, follow these st
     kubectl label nodes <Your_Control_Plane_Node> node.kubernetes.io/exclude-from-external-load-balancers-
     ```
 
-- Filter the Metallb component logs by service name to check whether there is related error information.
-  If there is no obvious log, edit the metallb-speaker DaemonSet and set its log level to Debug.
+- Filter the Metallb component logs by service name to check for related errors. If the logs do not
+  reveal an obvious error, edit the metallb-speaker DaemonSet and set its log level to Debug.
 
     ```bash
     kubectl logs -n metallb-system controller-xxxx | grep <lb_service_name>
 
     kubectl logs -n metallb-system speaker-xxxx | grep <lb_service_name>
     ```
+
+### Ready wait was not enabled during installation
+
+When initializing ARP mode with the DaoCloud-packaged MetalLB Helm chart, enable **Ready Wait**
+(Helm `--wait`) on the installation screen. For example, the
+[0.13.12 chart template](https://github.com/DaoCloud/dce-charts-repackage/blob/99b1c42da930884a1ce28ed0b6521633e98e334e/charts/metallb/metallb/templates/arp.yaml)
+creates an L2Advertisement through a `post-install` hook when `instances.enabled` is enabled.
+Without waiting, the hook may run before the components are ready. Missing resources can have other
+causes, so the absence of the wait option alone does not establish the cause.
+
+If the VIP is unreachable and Ready Wait was not enabled, check the Helm installation status, values
+and hooks, as well as the resources in the cluster:
+
+```bash
+helm status <release_name> -n metallb-system
+helm get values <release_name> -n metallb-system --all
+helm get hooks <release_name> -n metallb-system
+kubectl get l2advertisements,ipaddresspools -n metallb-system
+```
+
+Replace `<release_name>` with the actual Helm release name. If resources are missing, investigate the
+installation errors and original configuration. When restoring them, preserve the original address
+pool, node selectors, interfaces and other settings instead of overwriting them with example settings.
+If the resources exist, continue checking their address pools, node selectors and other settings.

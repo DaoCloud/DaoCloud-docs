@@ -169,7 +169,7 @@ hide:
 
 !!! success
 
-    上述开源项目只是「DaoCloud 道客」技术的冰山一角，更多项目请拭目以待！
+    ![lfx-dev dashboard](./images/lfx-data.png)
 
     世界因技术而精彩，技术因分享而进步。
 

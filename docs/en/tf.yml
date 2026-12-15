@@ -3,9 +3,24 @@ nav:
       - Overview: tf/index.md
       - Explore and Install:
           - Introduction:
+              - Overview: tf/intro/index.md
+              - Features: tf/intro/features.md
               - DaoCloud is a KCSP: tf/intro/kcsp.md
-              - Release Notes: tf/tf-rn/20260930.md
+              - Release Notes:
+                  - Index: tf/tf-rn/index.md
+                  - v1.47.0-20261130 Released: tf/tf-rn/20261130.md
+                  - v0.46.0-20261031 Released: tf/tf-rn/20261031.md
+                  - v0.45.0-20260930 Released: tf/tf-rn/20260930.md
               - DaoCloud Support Policy: tf/intro/support.md
+          - Quick Start:
+              - Overview: tf/quickstart/index.md
+              - Install Token Factory: tf/quickstart/deploy-platform.md
+              - Create Users and Workspaces: tf/quickstart/init-users.md
+              - Create a Work Cluster: tf/quickstart/join-cluster.md
+              - Deploy a Model Service: tf/quickstart/deploy-model.md
+              - Try Out and Call Models: tf/quickstart/call-model.md
+              - Build an Intelligent App: tf/quickstart/build-app.md
+              - Operations and Billing: tf/quickstart/billing.md
           - Installation:
               - tf/install/index.md
               - Install Dependencies: tf/install/dependency.md
@@ -35,6 +50,14 @@ nav:
                   - Model Management:
                       - Create Model: tf/hydra/models/index.md
                       - Manage Models: tf/hydra/models/model-manage.md
+                  - Model Fine-tuning:
+                      - Fine-tuning Guide: tf/hydra/finetune/index.md
+                      - Model Management: tf/hydra/finetune/create-model.md
+                      - Dataset Management: tf/hydra/finetune/create-dataset.md
+                      - Fine-tune Configuration: tf/hydra/finetune/create-finetune-config.md
+                      - Fine-tune Task: tf/hydra/finetune/create-finetune-task.md
+                      - Evaluation Task: tf/hydra/finetune/create-evaluation-task.md
+                      - Export Task: tf/hydra/finetune/create-export-task.md
                   - Model Service:
                       - Model Service Overview: tf/hydra/deploy/index.md
                       - Deploy New Model: tf/hydra/deploy/deploy.md
@@ -46,6 +69,7 @@ nav:
                       - Remote File Preheat: tf/hydra/file-storage/file-preheat.md
                       - File Storage Scale: tf/hydra/file-storage/file-scale.md
                   - API Key Management: tf/hydra/apikey.md
+                  - Usage Statistics: tf/hydra/usage.md
               - Admin:
                   - Model Plaza Management: tf/hydra/oam/index.md
                   - Model Provider Management: tf/hydra/oam/model-provider.md
@@ -54,6 +78,7 @@ nav:
                   - Model Serving Management: tf/hydra/oam/mdm.md
                   - Security Policy Management: tf/hydra/oam/security-policy.md
                   - Security Audit Logs: tf/hydra/oam/security-audit-logs.md
+                  - Cost Analysis Center: tf/hydra/oam/cost-analysis-center.md
               - User Practice Scenarios:
                   - Example Scenarios Intro: tf/hydra/user-guides/index.md
                   - Use in VSCode and Cline: tf/hydra/user-guides/cline-in-vscode.md
@@ -82,14 +107,21 @@ nav:
                   - Shard Hit Ratio: tf/dak/data-analysis/shard-hit-ratio.md
                   - Improvement Suggestions: tf/dak/data-analysis/suggestions.md
               - My Feedback: tf/dak/my-feedback/my-feedback.md
-          - InferX Suite:
-              - What is InferX: tf/inferx/index.md
-              - FAQs: tf/inferx/faqs.md
+          - Turbo Inference:
+              - What is Turbo Inference: tf/inferx/index.md
+              - Install Offline: tf/inferx/offline.md
+              - Model Services:
+                  - Introduction: tf/inferx/model-services/index.md
+                  - Prerequisites: tf/inferx/model-services/prerequisites.md
+                  - Use Generic Template: tf/inferx/model-services/generic-template.md
+                  - Use Optimized Template: tf/inferx/model-services/optimized-template.md
+                  - Use Custom Deployment: tf/inferx/model-services/custom.md
               - Best Practices:
-                  - Install InferX in Offline Environment: tf/inferx/guides/offline.md
-                  - Enable Istio GAIE Feature for Cluster: tf/inferx/guides/enable-istio-gaie-with-mspider.md
-                  - Model Weight Download and Configuration: tf/inferx/guides/model-weights-setup.md
-                  - Expose Model Service Externally (Hydra/Knoway): tf/inferx/guides/export-by-hydra.md
+                  - Enable Istio GAIE Feature for Cluster: tf/inferx/best-practice/enable-istio-gaie-with-mspider.md
+                  - Download and Configure Model Weight: tf/inferx/best-practice/model-weights-setup.md
+                  - Deploy a PD-disaggregated GLM 5.3 Service: tf/inferx/best-practice/llm-d-pd-glm.md
+                  - Expose Model Services (Hydra/Knoway): tf/inferx/best-practice/export-by-hydra.md
+              - FAQs: tf/inferx/faqs.md
           - Compute Cloud:
               - tf/zestu/index.md
               - Container Instance:
@@ -234,6 +266,7 @@ nav:
               - GPU Management:
                   - GPU Management Overview: tf/kpanda/user-guide/gpu/index.md
                   - GPU Support Matrix: tf/kpanda/user-guide/gpu/gpu_matrix.md
+                  - Integrating a Heterogeneous GPU: tf/kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU Management:
                       - NVIDIA GPU Mode Notes: tf/kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -284,7 +317,7 @@ nav:
                   - Deploy HAMi Enterprise Edition: tf/kpanda/best-practice/hami-enterprise-installation.md
                   - Backup and Restore etcd: tf/kpanda/best-practice/etcd-backup.md
                   - Cross-Cluster Backup and Restore MySQL: tf/kpanda/best-practice/backup-mysql-on-nfs.md
-                  - Quickly Build Dify LLM Application Development Platform: tf/kpanda/best-practice/dify-use.md
+                  - Build Dify LLM Platform: tf/kpanda/best-practice/dify-use.md
                   - Working Cluster Practices:
                       - Harden Self-built Working Cluster: tf/kpanda/best-practice/hardening-cluster.md
                       - Offline Deploy/Upgrade Working Cluster: tf/kpanda/best-practice/update-offline-cluster.md
@@ -301,8 +334,8 @@ nav:
                   - Co-located Workloads:
                       - Co-located Workloads Overview: tf/kpanda/best-practice/co-located/index.md
                       - koordinator Install: tf/kpanda/best-practice/co-located/install.md
-                  - Get Permanent TOKEN When Integrating External Cluster: tf/kpanda/best-practice/get-kubeconfig.md
-                  - Best Practices for Maximum Pod Count per Physical Machine: tf/kpanda/best-practice/max-pod.md
+                  - Get Permanent Cluster Token: tf/kpanda/best-practice/get-kubeconfig.md
+                  - Max Pods per Physical Machine: tf/kpanda/best-practice/max-pod.md
           - Image Registry:
               - tf/kangaroo/intro/index.md
               - Intro:
@@ -593,16 +626,20 @@ nav:
                   - LVM: tf/storage/terms/lvm.md
                   - PV and PVC: tf/storage/terms/pv_pvc.md
       - Operations:
-          - Cockpit:
-              - What Is Cockpit: tf/crane/intro/index.md
+          - Business Cockpit:
+              - What Is Business Cockpit: tf/crane/intro/index.md
+              - Offline Installation: tf/crane/intro/offline-install.md
               - Business Overview Panel: tf/crane/user-guide/singlepage.md
               - Business Value: tf/crane/user-guide/business-value.md
               - Financial Operations: tf/crane/user-guide/finops.md
               - Production Operations: tf/crane/user-guide/production-operations.md
+              - Simulated Data: tf/crane/user-guide/datafaker.md
               - Security Protection: tf/crane/user-guide/security-protection.md
               - Release Notes: tf/crane/intro/release-notes.md
           - Copilot Workbench:
               - tf/copilot/index.md
+              - Installation: tf/copilot/install.md
+              - Investment Payback Calculation: tf/copilot/investment-payback.md
               - Compatibility: tf/copilot/compatibility.md
           - Billing Center:
               - tf/leopard/index.md
@@ -615,6 +652,7 @@ nav:
               - Voucher: tf/leopard/voucher.md
               - Credit Limit: tf/leopard/credit_limit.md
               - Activity Center: tf/leopard/activitycenter.md
+              - Rollback Guide: tf/leopard/rollback.md
       - OAM:
           - Insight:
               - tf/insight/intro/index.md
@@ -745,6 +783,7 @@ nav:
               - Install, Login and Upgrade:
                   - tf/ghippo/install/index.md
                   - Offline Upgrade Global Management: tf/ghippo/install/offline-install.md
+                  - Rollback Guide: tf/ghippo/install/rollback.md
                   - Custom Reverse Proxy Server Address: tf/ghippo/install/reverse-proxy.md
                   - Enable Folder/WS Isolation Mode: tf/ghippo/install/user-isolation.md
                   - Use OEM Image to Customize Global Management Before Install: tf/ghippo/install/oem.md

@@ -23,5 +23,6 @@ For more details, refer to [Helm official website](https://helm.sh/).
 
 **Related operations**:
 
+- [Upload a Helm chart](upload-helm.md).
 - [Manage Helm apps](helm-app.md), including installing, updating, uninstalling Helm apps, viewing Helm operation records, etc.
 - [Manage Helm repository](helm-repo.md), including installing, updating, deleting Helm repository, etc.

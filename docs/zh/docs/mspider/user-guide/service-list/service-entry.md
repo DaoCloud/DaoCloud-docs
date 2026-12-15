@@ -9,7 +9,7 @@
 
 这种创建方式比较简单直观。
 
-1. 进入所选网格后，在左侧导航栏点击 __流量治理__ -> __服务条目__ ，点击右上角的 __创建__ 按钮。
+1. 进入所选网格后，在左侧导航栏点击 __服务管理__ -> __服务条目__ ，点击右上角的 __创建__ 按钮。
 
     ![创建](https://docs.daocloud.io/daocloud-docs-images/docs/mspider/images/entry01.png)
 
@@ -27,7 +27,7 @@
 
 ## YAML 创建
 
-1. 进入所选网格后，在左侧导航栏点击 __流量治理__ -> __服务条目__ ，点击右上角的 __YAML 创建__ 按钮。
+1. 进入所选网格后，在左侧导航栏点击 __服务管理__ -> __服务条目__ ，点击右上角的 __YAML 创建__ 按钮。
 
     ![YAML 创建](https://docs.daocloud.io/daocloud-docs-images/docs/mspider/images/entry05.png)
 

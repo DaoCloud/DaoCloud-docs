@@ -247,7 +247,7 @@ The controller runs in Data Center B. Based on the Dledger controller's master/s
 
         ```bash
         ./mqadmin clusterList -n 127.0.0.1:9876
-        ````
+        ```
 
         ![mutizone](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/middleware/rocketmq/images/crosszone07.png){ width=700px }
 

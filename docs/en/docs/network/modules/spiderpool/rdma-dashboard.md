@@ -95,7 +95,7 @@
 
 ![RDMA Dashboard](../../images/rdma/rdma-docs13.png)
 
-This dashboard is divided into 3 sections:
+This dashboard is divided into 4 sections:
 
 - **Summary**
 

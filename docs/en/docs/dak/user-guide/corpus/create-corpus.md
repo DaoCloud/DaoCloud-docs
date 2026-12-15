@@ -7,7 +7,7 @@ hide:
 
 1. On the **My Corpus** page, click the **Create Corpus** button.
 
-2. Fill in the basic information of the corpus according to the requirements below, and click **Next**.
+2. Fill in the basic information of the corpus according to the requirements below, and click **OK**.
 
     * **Corpus Name**: The name can include uppercase and lowercase letters, numbers, and symbols (limited to 20 characters).
 

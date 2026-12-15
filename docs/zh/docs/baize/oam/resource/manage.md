@@ -30,7 +30,7 @@ AI Lab 支持对资源池进行更新、删除操作。
 
     ![删除](../../images/deleate-resource-01.png)
 
-1. 在二次确认删除弹窗中点击 **删除** 。
+1. 在删除确认弹窗中点击 **确定** 。
 
     ![确认删除](../../images/deleate-resource-02.png)
 

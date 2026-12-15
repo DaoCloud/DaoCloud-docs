@@ -5,11 +5,11 @@ The Security Protection page is intended for security operations staff. It summa
 ## How to Open
 
 1. Log in to the Token Factory console.
-2. In the product navigation, open **Cockpit** and select **Security Protection**.
+2. In the product navigation, open **Business Cockpit** and select **Security Protection**.
 
 ![Security Protection page](../images/crane-05.png)
 
-Whether the menu is displayed depends on whether the user has permission to view the Security Protection page. If the menu is not visible, contact the administrator to check the Cockpit permissions.
+Whether the menu is displayed depends on whether the user has permission to view the Security Protection page. If the menu is not visible, contact the administrator to check the Business Cockpit permissions.
 
 ## Filtering Data
 
@@ -38,5 +38,5 @@ Each panel loads and reports errors independently, so when a single panel fails,
 
 ## Related Documents
 
-- [What Is Cockpit](../intro/index.md)
+- [What Is Business Cockpit](../intro/index.md)
 - [Business Overview Panel](./singlepage.md)

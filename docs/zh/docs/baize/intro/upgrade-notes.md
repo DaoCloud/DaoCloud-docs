@@ -1,42 +1,45 @@
-# 升级注意事项
+# AI Lab 升级注意事项
 
-本页说明将 baize 升级到新版本时需要注意的相关事项。
+*[baize]: AI Lab 的开发代号
+*[hydra]: 大模型服务平台的开发代号
+
+本页说明将 AI Lab（开发代号 baize）升级到新版本时需要注意的相关事项。
 
 ## 从 v0.24.1（或更低版本）升级到 v0.25.1
 
-Baize v0.25.1 重构数据空间依赖的组件 dataset，请参考下述步骤进行手动升级。
-Baize v0.25.1 重构调度感知组件 kueue，请参考下述步骤进行手动升级。
+- baize v0.25.1 重构数据空间依赖的组件 Dataset，请参考下述步骤进行手动升级。
+- baize v0.25.1 重构调度感知组件 Kueue，请参考下述步骤进行手动升级。
 
-### 升级 dataset
+### 升级 Dataset
 
-baize 使用的 dataset 的 crd 从 **datasets.dataset.baize.io** 变为 **datasets.dataset.baizeai.io**，下文将详细阐述如何平滑升级，保留原有数据的办法。
+baize 使用的 Dataset 的 CRD 从 `datasets.dataset.baize.io` 变为 `datasets.dataset.baizeai.io`，下文将详细阐述如何平滑升级，保留原有数据的办法。
 
-- 旧版本的 crd 的 apiVersion: **datasets.dataset.baize.io**
-- 新版本的 crd 的 apiVersion: **datasets.dataset.baizeai.io**
+- 旧版本的 CRD 的 apiVersion：`datasets.dataset.baize.io`
+- 新版本的 CRD 的 apiVersion：`datasets.dataset.baizeai.io`
 
-#### Break change 详情
+#### Breaking Changes 详情
 
-1. baize 和 hydra 都会使用[BaizeAI/dataset](https://github.com/BaizeAI/dataset)这个项目来处理 dataset 的调谐
+1. baize 和 hydra 都会使用 [BaizeAI/dataset](https://github.com/BaizeAI/dataset) 这个项目来处理 Dataset 的调谐。
 
-2. baize 项目里将不再包含 dataset controller 相关的代码
+2. baize 项目里将不再包含 Dataset Controller 相关的代码。
 
-3. [BaizeAI/dataset](https://github.com/BaizeAI/dataset) 将会以 helm 的方式部署在 dataset-system 命名空间里
+3. [BaizeAI/dataset](https://github.com/BaizeAI/dataset) 将会以 Helm 的方式部署在 dataset-system 命名空间里。
 
-4. datasets.dataset.baizeai.io 的 cr 以 **"app.kubernetes.io/part-of"** 为 key 的 label 来区分是由 baize 还是 hydra 创建的
+4. `datasets.dataset.baizeai.io` 的 CR 以 `"app.kubernetes.io/part-of"` 为 Key 的 Label 来区分是由 baize 还是 hydra 创建。
 
 #### 升级步骤
 
-1. 升级 Global 集群的 baize 的 apiserver, 升级后暂时在页面看不到 dataset, 因为 apiserver 查询的是新版本的 cr。
+1. 升级 Global 集群的 baize 的 apiserver，升级后暂时在页面看不到 Dataset，因为 apiserver 查询的是新版本的 CR。
 
-2. 停止运行 **baize-agent-cluster-controller** 和 **baize-agent-jobset-controller** 这两个 deployment, 保留 **kueue-controller-manager**。
+2. 停止运行 `baize-agent-cluster-controller` 和 `baize-agent-jobset-controller` 这两个 Deployment，保留 `kueue-controller-manager`。
 
     !!! note
 
-        目前不要升级 worker 集群的 baize-agent, 避免旧版的 crd 被删除。
+        目前不要升级 Worker 集群的 baize-agent，避免旧版的 CRD 被删除。
 
-3. 在 worker 集群安装[BaizeAI/dataset](https://github.com/BaizeAI/dataset)的 helm 应用，安装完成后,在 **dataset-system** 命名空间里把唯一的 deployment 停止。
+3. 在 Worker 集群安装 [BaizeAI/dataset](https://github.com/BaizeAI/dataset) 的 Helm 应用，安装完成后，在 `dataset-system` 命名空间里把唯一的 Deployment 停止。
 
-4. 这个时候 worker 集群会有两个版本的 crd 并存的情况, 这个时候不要创建任何新的 dataset, 不论是从页面还是调 API 接口。
+4. 这个时候 Worker 集群会有两个版本的 CRD 并存的情况，这个时候不要创建任何新的 Dataset，不论是从页面还是调 API 接口。
 
     ```bash
     kubectl get crd | grep dataset
@@ -44,11 +47,10 @@ baize 使用的 dataset 的 crd 从 **datasets.dataset.baize.io** 变为 **datas
     datasets.dataset.baizeai.io                            2026-03-05T09:10:29Z
     ```
 
-5. 如果是支持预热类型的(非 pvc 和 nfs)的 dataset 执行下面的脚本, 第一个参数是命名空间, 第二个参数是 dataset 的名字
+5. 如果是支持预热类型的（非 PVC 和 NFS）的 Dataset 执行下面的脚本，第一个参数是命名空间，第二个参数是 Dataset 的名字。
 
-    !!! note
-
-        这个脚本会把 **dataset-datasetname-round-1** 的 job 删除, 如果这个 job 和其对应的 pod 的日志有意义的话，先保存。
+    <details>
+    <summary>展开查看完整的升级脚本</summary>
 
     ```bash
     #!/bin/bash
@@ -225,36 +227,36 @@ baize 使用的 dataset 的 crd 从 **datasets.dataset.baize.io** 变为 **datas
     else
         echo "Step 4: Creating Job..."
         kubectl delete job "$JOB_NAME" -n "$NAMESPACE" 2>/dev/null || true
-        cat <<-EOF | kubectl apply -f -
-	apiVersion: batch/v1
-	kind: Job
-	metadata:
-	  name: $JOB_NAME
-	  namespace: $NAMESPACE
-	  ownerReferences:
-	  - apiVersion: dataset.baizeai.io/v1alpha1
-	    kind: Dataset
-	    name: $DATASET_NAME
-	    uid: $DATASET_UID
-	    controller: true
-	    blockOwnerDeletion: true
-	spec:
-	  template:
-	    spec:
-	      containers:
-	      - name: main
-	        image: 10.6.178.191:5000/demo/busybox:latest
-	        command: ["sh", "-c", "sleep 1"]
-	        resources:
-	          requests:
-	            memory: "16Mi"
-	            cpu: "10m"
-	          limits:
-	            memory: "32Mi"
-	            cpu: "50m"
-	      restartPolicy: Never
-	  backoffLimit: 2
-	EOF
+        cat <<EOF | kubectl apply -f -
+        apiVersion: batch/v1
+        kind: Job
+        metadata:
+          name: $JOB_NAME
+          namespace: $NAMESPACE
+          ownerReferences:
+          - apiVersion: dataset.baizeai.io/v1alpha1
+            kind: Dataset
+            name: $DATASET_NAME
+            uid: $DATASET_UID
+            controller: true
+            blockOwnerDeletion: true
+        spec:
+          template:
+            spec:
+              containers:
+              - name: main
+                image: 10.6.178.191:5000/demo/busybox:latest
+                command: ["sh", "-c", "sleep 1"]
+                resources:
+                  requests:
+                    memory: "16Mi"
+                    cpu: "10m"
+                  limits:
+                    memory: "32Mi"
+                    cpu: "50m"
+              restartPolicy: Never
+          backoffLimit: 2
+    EOF
 
         if [ $? -ne 0 ]; then
             echo "Error: Failed to create Job"
@@ -276,24 +278,28 @@ baize 使用的 dataset 的 crd 从 **datasets.dataset.baize.io** 变为 **datas
     echo "Success! All resources created/updated."
     ```
 
-7. 所有的 dataset 都用这个脚本执行完成后, 可以升级 baize-agent。
-8. 确认 baize-agent 升级完成后, 可以删除旧版的 cr 及 crd(看需求, 也可以留着不删)
-9. 恢复 **dataset-system** 里的 deployment, 查看页面上的数据空间里的列表项状态是否正常
+    </details>
 
     !!! note
 
-        如果类型是 NFS, 脚本会修改 pvc 及 pvc 对应的 pv 的 label 和 ownerReferences, 其他类型只会修改 pvc
+        这个脚本会把 `dataset-datasetname-round-1` 的 Job 删除，如果这个 Job 和其对应的 Pod 的日志有意义的话，先保存。
 
-
-### 升级 kueue
-
-从 Baize v0.25.1 版本起，kueue 组件从 baize-agent 中独立出来，作为一个单独的插件(addon)部署在 **kueue-system** 命名空间下。目的是为了让 baize 和 hydra 两个系统能够共享使用 kueue 组件。下文将详细介绍升级操作步骤。
-
-1. 升级到 v0.25.1 版本后，执行以下脚本:
+6. 所有的 Dataset 都用这个脚本执行完成后，可以升级 baize-agent。
+7. 确认 baize-agent 升级完成后，可以删除旧版的 CR 及 CRD（看需求，也可以留着不删）。
+8. 恢复 `dataset-system` 里的 Deployment，查看页面上的数据空间里的列表项状态是否正常。
 
     !!! note
 
-        注意此脚本需要保证所有的 workload 都被 admitted。
+        如果类型是 NFS，脚本会修改 PVC 及 PVC 对应的 PV 的 Label 和 ownerReferences，其他类型只会修改 PVC。
+
+### 升级 Kueue
+
+从 baize v0.25.1 版本起，Kueue 组件从 baize-agent 中独立出来，作为一个单独的插件（Addon）部署在 `kueue-system` 命名空间下。目的是为了让 baize 和 hydra 两个系统能够共享使用 Kueue 组件。下文将详细介绍升级操作步骤。
+
+1. 升级到 v0.25.1 版本后，执行以下脚本：
+
+    <details>
+    <summary>展开查看完整的 Kueue 迁移脚本</summary>
 
     ```bash
     #!/bin/bash
@@ -413,7 +419,13 @@ baize 使用的 dataset 的 crd 从 **datasets.dataset.baize.io** 变为 **datas
     echo "请立即执行: kueue的安装与baize-agent的升级。"
     ```
 
-2. 进入工作集群 的 **Helm 应用** -> **Helm 模板** 页面，找到 **kueue** 插件并安装。
-3. 进入工作集群的 **Helm 应用** -> **Helm 应用** 页面，找到 **baize-agent** ，执行更新操作。
+    </details>
 
-以上操作完成后，kueue 组件即可正常使用。
+    !!! note
+
+        注意此脚本需要保证所有的 Workload 都被 Admitted。
+
+2. 进入 Worker 集群的 **Helm 应用** -> **Helm 模板** 页面，找到 `kueue` 插件并安装。
+3. 进入 Worker 集群的 **Helm 应用** -> **Helm 应用** 页面，找到 `baize-agent`，执行更新操作。
+
+以上操作完成后，Kueue 组件即可正常使用。

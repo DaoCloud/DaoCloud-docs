@@ -129,7 +129,7 @@ Here is an example of a traffic limiting policy. You can add a corresponding tra
 
 ### Test the flow control policy
 
-By accessing the service address, we can see that if the number of requests in one minute is more than 2, the subsequent requests will be intercepted. It automatically recovers after more than 1 minute.
+As shown in the screenshot, the flow control threshold type is QPS, the threshold is 2, and the control effect is Fast Fail. Requests exceeding 2 per second are rejected. Normal flow control resumes when the request rate falls below the threshold; there is no fixed one-minute recovery delay.
 
 ## Expose the API and access the application
 

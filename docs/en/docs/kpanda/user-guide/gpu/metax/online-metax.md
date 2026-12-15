@@ -4,7 +4,9 @@ This section provides guidance on installing the Metax `metax-gpu-extensions` an
 
 ## Prerequisites
 
-1. A prepared DCE base environment.
+- The [Container Management platform](../../../../install/index.md) is deployed and running normally.
+- Container Management has an [integrated](../../clusters/integrate-cluster.md) or [created](../../clusters/create-cluster.md) Kubernetes cluster whose UI is accessible.
+- GPUs in the cluster have not been virtualized and are not in use by other applications.
 
 ## Component Overview
 
@@ -40,7 +42,7 @@ Similar to installing gpu-extensions, search for __metax-operator__ and start th
 
 ## Using the GPU
 
-After installation, you can [use the Metax GPU in workloads](../../workloads/create-deployment.md#_5).
+After installation, you can [use the Metax GPU in workloads](../../workloads/create-deployment.md#service-settings).
 When enabling GPU support, be sure to select **Metax GPU** as the GPU type.
 
 ![Using GPU](../images/metax-use.png)

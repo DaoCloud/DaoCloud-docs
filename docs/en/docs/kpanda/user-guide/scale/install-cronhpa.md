@@ -11,7 +11,7 @@ This section describes how to install the __kubernetes-cronhpa-controller__ plug
 
 !!! note
 
-    In order to use CornHPA, not only the __kubernetes-cronhpa-controller__ plugin needs to be installed, but also [install the __metrics-server__ plugin](install-metrics-server.md).
+    To use CronHPA, install both the __kubernetes-cronhpa-controller__ plugin and the [__metrics-server__ plugin](install-metrics-server.md).
 
 ## Prerequisites
 
@@ -56,8 +56,9 @@ Refer to the following steps to install the __kubernetes-cronhpa-controller__ pl
 
     !!! warning
 
-    If you need to delete the __kubernetes-cronhpa-controller__ plugin, you should go to the __Helm Apps__ list page to delete it completely.
+        To delete the __kubernetes-cronhpa-controller__ plugin completely, go to the __Helm Apps__ list page.
 
-    If you delete the plug-in under the __Auto Scaling__ tab of the workload, this only deletes the workload copy of the plug-in, and the plug-in itself is still not deleted, and an error will be prompted when the plug-in is reinstalled later.
+        Deleting the plugin under the workload's __Auto Scaling__ tab only deletes its workload copy.
+        The plugin itself remains installed, and an error will occur if you try to reinstall it.
 
 6. Go back to the __Auto Scaling__ tab under the workload details page, and you can see that the interface displays __Plug-in installed__ . Now it's time to start creating CronHPA policies.

@@ -1,6 +1,6 @@
 # Offline Upgrade of Security Management Module
 
-This page explains how to install or upgrade the security management module after [downloading it from the Download Center](../../../download/modules/dowl.md).
+This page explains how to install or upgrade the security management module after [downloading it from the Download Center](https://docs.daocloud.io/en/download/modules/dowl/).
 
 !!! info
 
@@ -73,7 +73,15 @@ First, find a node that can connect to both the image repository and the Helm re
 
 Uncompress and load the image files.
 
-1. Uncompress the tar bundle.
+1. Extract the outer archive.
+
+    ```shell
+    tar xvf dowl.amd64.tar
+    ```
+
+    This produces `dowl.bundle.tar`.
+
+2. Extract the bundle.
 
     ```shell
     tar xvf dowl.bundle.tar
@@ -85,7 +93,7 @@ Uncompress and load the image files.
     - images.tar
     - original-chart
 
-2. Load the images from the local directory into Docker or containerd.
+3. Load the images from the local directory into Docker or containerd.
 
     === "Docker"
 

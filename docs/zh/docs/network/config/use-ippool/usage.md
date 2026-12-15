@@ -52,15 +52,19 @@ hide:
 
     **手动选择已有的 IP 池**
 
-    手动选择 IP 池需要提前创建 IP 池，可选择 IP 池范围为： [已关联所选择 的Multus CNI 配置的 IPPool](../../config/ippool/createpool.md) ，可以是：`共享 IP 池`，以及添加了`当前应用亲和性`、 `命名空间亲和性`、`节点亲和性`的 IP 池。
+    手动选择 IP 池需要提前创建 IP 池，可选择[已关联所选 Multus CNI 配置的 IP 池](../../config/ippool/createpool.md)，包括共享 IP 池，以及添加了当前应用亲和性、命名空间亲和性或节点亲和性的 IP 池。
 
     ![手动选择](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/useippool03.png)
 
-    注意：如果 所选择的 [IP 池创建时](../../config/ippool/createpool.md) 加了节点亲和性如：`zone:beijing`，请在创建工作负载时，加上对应的标签 `zone:beijing`。[使用说明](../../config/ippool/ippoolusage.md)![zone-beijing](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/zone-beijing.jpg)
+    当集群节点可用的子网不同时，所选 IP 池可能仅适用于部分节点。请在创建工作负载的 **高级配置** -> **调度策略** 中手动配置 **必须满足** 的[节点亲和性](../../../kpanda/user-guide/workloads/pod-config/scheduling-policy.md)，使 Pod 只能调度到可使用所选 IP 池的节点。例如，IP 池的节点选择器为 `zone: beijing` 时，工作负载应匹配具有该标签的节点，而不是给工作负载本身添加标签。请与管理员确认节点标签和子网的对应关系。
+
+    IP 池的节点亲和性用于在 Pod 已调度的节点上筛选可用 IP 池，不等同于工作负载的调度约束。如果节点不匹配所选 IP 池，则无法从该池分配 IP；如果没有符合工作负载调度约束的节点，Pod 将无法调度。更多场景请参阅 [IP 池的使用说明](../ippool/ippoolusage.md)。
+
+    ![zone-beijing](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/zone-beijing.jpg)
 
     **自动创建固定 IP 池**
 
-    仅需要选择对应的子网，即可自动创建固定 IP 池。
+    仅需要选择对应的子网，即可自动创建固定 IP 池。如果该子网仅适用于部分节点，也应按上述方式配置工作负载的节点亲和性，使 Pod 调度到可使用该子网的节点。
 
     ![自动创建](https://docs.daocloud.io/daocloud-docs-images/docs/zh/docs/network/images/useippool04.png)
 

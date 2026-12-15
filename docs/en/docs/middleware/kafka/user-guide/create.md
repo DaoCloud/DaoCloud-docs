@@ -20,7 +20,7 @@ In the Kafka message queue, follow these steps to create a Kafka instance.
 
         When deploying for the first time, you can click **Deploy Now**.
 
-        <!--add screenshot later-->
+        <!-- ![Create an instance](../images/create011.png) -->
 
 2. On the __Create Kafka Instance__ page, after setting the basic information, click __Next__.
 

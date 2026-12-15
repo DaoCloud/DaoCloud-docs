@@ -46,6 +46,6 @@ If you no longer use a certain code repository, you can delete it following the 
 
     ![Delete](../../images/import05.png)
 
-2. Click __Delete__ in the second confirmation pop-up window.
+2. Enter the repository name in the second confirmation pop-up window, then click __Delete__.
 
     ![Delete Confirmation](../../images/import06.png)

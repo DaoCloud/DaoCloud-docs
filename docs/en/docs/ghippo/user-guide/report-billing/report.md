@@ -11,7 +11,7 @@ Report management visually displays statistical data across clusters, nodes, pod
 
 ## Features
 
-- Supports custom queries for statistical data within a year
+- Supports queries for statistical data within a custom time range
 - Allows exporting reports in CSV and Excel formats
 - Supports enabling/disabling individual reports; once toggled, the platform will start/stop data collection within 20 minutes, but previously collected data will still be displayed.
 - Displays maximum, minimum, and average values for CPU utilization, memory utilization, storage utilization, and GPU memory utilization

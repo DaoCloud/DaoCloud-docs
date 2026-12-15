@@ -19,7 +19,7 @@ workload deployments. Similar operations can be performed for other rules.
 
 Before adding RBAC rules to system roles, the following prerequisites must be met:
 
-- Container management v0.27.0 and above.
+- Container management v0.27.0 through v0.30.2, or v0.38.0 and later.
 - [Integrated Kubernetes cluster](../clusters/integrate-cluster.md) or
   [created Kubernetes cluster](../clusters/create-cluster.md), and able to access the cluster's UI interface.
 - Completed creation of a [namespace](../namespaces/createns.md) and [user account](../../../ghippo/user-guide/access-control/user.md),
@@ -33,8 +33,9 @@ Before adding RBAC rules to system roles, the following prerequisites must be me
     - RBAC rules **can only be added** in the Global Cluster. RBAC rules added in subclusters 
       will be overridden by the system role permissions of the Global Cluster.
     - Only ClusterRoles with fixed Label are supported for adding rules. Replacing or deleting rules 
-      is not supported, nor is adding rules by using role. The correspondence between built-in roles and 
-      ClusterRole Label created by users is as follows.
+      is not supported, nor is adding rules by using a Role. Every ClusterRole must have the label
+      `rbac.kpanda.io/source: "append"` and the appropriate role-specific label.
+      The correspondence between built-in roles and user-created ClusterRole labels is as follows.
 
         ```output
         cluster-admin: rbac.kpanda.io/role-template-cluster-admin: "true"
@@ -74,6 +75,7 @@ Before adding RBAC rules to system roles, the following prerequisites must be me
       name: append-ns-view # (1)!
       labels:
         rbac.kpanda.io/role-template-ns-view: "true" # (2)!
+        rbac.kpanda.io/source: "append"
     rules:
       - apiGroups: [ "apps" ]
         resources: [ "deployments" ]

@@ -67,7 +67,7 @@ which covers the components involved in the infrastructure and the product featu
 | components.insight-agent | Data collection component for observability |
 | components.mspider | Service mesh |
 | components.leopard | Wallet |
-| components.crane | Cockpit, disabled by default |
+| components.crane | Business Cockpit, disabled by default |
 | components.zestu | Compute market |
 | components.baize | AI Lab |
 | components.hydra | LLM Studio, enabled by default |

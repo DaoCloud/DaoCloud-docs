@@ -67,16 +67,16 @@ spec:
 This address is concatenated directly with the `/agentclaw/<instanceID>/...` prefix to form the access link handed to
 users, so it must be **the address the user's browser actually reaches**, not an in-cluster address.
 
-### Option 1: Set the Annotation Explicitly (Recommended)
+=== "Option 1: Set the Annotation Explicitly (Recommended)"
 
-Once the annotation exists it takes precedence and `status.addresses` is no longer consulted. The format must be
-`scheme://host[:port]`. An invalid value makes the entire Gateway unusable (fallback to NodePort).
+    Once the annotation exists it takes precedence and `status.addresses` is no longer consulted. The format must be
+    `scheme://host[:port]`. An invalid value makes the entire Gateway unusable (fallback to NodePort).
 
-### Option 2: Omit the Annotation and Derive Automatically
+=== "Option 2: Omit the Annotation and Derive Automatically"
 
-The first non-empty `value` in `status.addresses` is taken and combined into `<lowercase listener protocol>://<value>`.
-The `:<port>` suffix is appended only when the listener port is not the default port for that protocol (HTTP 80 /
-HTTPS 443); IPv6 addresses are bracketed automatically.
+    The first non-empty `value` in `status.addresses` is taken and combined into `<lowercase listener protocol>://<value>`.
+    The `:<port>` suffix is appended only when the listener port is not the default port for that protocol (HTTP 80 /
+    HTTPS 443); IPv6 addresses are bracketed automatically.
 
 ## How a Gateway Is Chosen When There Are Several
 

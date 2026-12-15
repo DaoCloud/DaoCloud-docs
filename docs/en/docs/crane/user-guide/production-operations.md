@@ -5,11 +5,11 @@ The Production Operations page is intended for operations staff. It brings toget
 ## How to Open
 
 1. Log in to the Token Factory console.
-2. In the product navigation, open **Cockpit** and select **Production Operations**.
+2. In the product navigation, open **Business Cockpit** and select **Production Operations**.
 
 ![Production Operations page](../images/crane-03.png)
 
-Whether the menu is displayed depends on whether the user has permission to view the Production Operations page. If the menu is not visible, contact the administrator to check the Cockpit permissions.
+Whether the menu is displayed depends on whether the user has permission to view the Production Operations page. If the menu is not visible, contact the administrator to check the Business Cockpit permissions.
 
 ## Filtering Data
 
@@ -50,6 +50,6 @@ When hotspot model, hotspot GPU pool, or trend data is temporarily missing, the 
 
 ## Related Documents
 
-- [What Is Cockpit](../intro/index.md)
+- [What Is Business Cockpit](../intro/index.md)
 - [Business Overview Panel](./singlepage.md)
 - [Billing Center](../../leopard/index.md)

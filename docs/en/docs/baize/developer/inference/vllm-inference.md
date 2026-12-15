@@ -21,11 +21,11 @@ Prepare model data: Manage the model code in dataset management and ensure that 
 
     This guide uses the ChatGLM3 model for creating the inference service.
 
-    <!-- add screenshot later -->
+    <!-- ![Model selection](../../images/vllm-infer-0.png) -->
 
 2. Configure the resources for the inference service and adjust the parameters for running the inference service.
 
-    <!-- add screenshot later -->
+    <!-- ![Data selection](../../images/vllm-infer-1.png) -->
 
     | Parameter Name | Description |
     | -- | -- |
@@ -46,4 +46,5 @@ Once the inference service is created, click the name of the inference service t
 
 Copy the `curl` command from the details and execute it in the terminal to send a model inference request. The expected output should be:
 
-<!-- add screenshot later -->
+<!-- ![Inference endpoint](../../images/vllm-infer-2.png) -->
+

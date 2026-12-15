@@ -6,9 +6,52 @@
 *[Ghippo]: DCE 全局管理的开发代号
 *[insight-agent]: DCE 实现可观测性 Insight 能力的必需组件，默认安装在 insight-system 命名空间
 *[Kangaroo]: DCE 镜像仓库的开发代号
-*[Kpanda]: DCE 容器管理的开发代号
+*[Kpanda]: 容器管理的开发代号
 *[Skoala]: DCE 微服务引擎的开发代号
 *[Hydra]: DCE 大模型服务平台的开发代号
+
+## 2026-11-30
+
+### v1.47.0
+
+!!! note
+
+     安装器版本号由 v0.46.0 跃升至 v1.47.0，完成从 0 到 1 的跨越，标志着 d.run 与 DCE 进入成熟运营阶段。
+
+- **优化** 默认 Kubernetes 升级到 v1.36.5
+
+!!! note
+
+    - Kubean 的默认 spray-job 镜像要求节点使用 Python 3.9 至 3.14（含）。安装、升级或重置集群前，系统会检查各节点的 Python 版本。若节点当前使用的 Python 版本低于 3.9，需先将其升级至支持范围，或另行安装受支持的版本，并通过节点级变量 ansible_python_interpreter 指定对应的解释器路径。
+    - 不兼容变更：manifest 中 middlewares 的键名现须与对应的 operator Chart 名称一致。升级前请检查并更新旧 manifest 中的键名，例如将 mysql 改为 mysql-operator。继续使用旧键名会导致 manifest 解析失败。
+
+## 2026-10-31
+
+### v0.46.0
+
+- **新增** 支持 SUSE SLES 15 SP7 系统部署
+- **新增** 支持 openEuler 24.03 LTS 系统部署
+- **新增** 支持同一个 managed-clusters Git 仓库管理多个子集群
+- **新增** 支持 GitOps 模式使用外接 GitLab
+- **新增** 支持 Baize Agent、Skoala Agent、Insight Agent GitOps 模式
+- **修复** Kpanda MySQL 的 pvcSizeClusterPedia 配置不生效的问题
+- **修复** 前置工具使用硬链接导致跨文件系统安装失败的问题
+- **修复** GitOps 首次安装 Ghippo 时管理员默认值与 Helm 不一致的问题
+- **修复** 火种升级时 Kubean 组件未生效的问题，并在 Token Factory manifest 中默认启用 Kubean
+
+## 2026-09-30
+
+### v0.45.0
+
+- **新增** 支持 Zestu GitOps 安装模式
+- **新增** 支持 Skoala GitOps 安装模式
+- **新增** 支持 Agent 组件 GitOps 安装模式
+- **新增** 支持 Copilot 安装、GitOps 安装模式和 ExistingSecret
+- **新增** 支持 Insight 使用 ExistingSecret
+- **新增** 支持 Ghippo 凭证使用 Existing Secret
+- **修复** 离线镜像导入使用不兼容的 --local 参数导致安装失败问题
+- **修复** Kind 使用 Podman 时 Service Unit 启动失败问题
+- **修复** 升级 Redis Cluster Operator 时 kubectl 镜像仓库配置未同步问题
 
 ## 2026-08-31
 

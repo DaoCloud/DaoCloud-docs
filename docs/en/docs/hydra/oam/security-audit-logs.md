@@ -15,7 +15,7 @@ Use this page together with [Security Policy Management](./security-policy.md). 
 1. Sign in to the platform and open the **Admin Console**.
 2. In the left navigation, choose **Security** → **Security Audit Logs**.
 
-![Security audit logs](images/security-audit-logs.png)
+<!-- ![Security audit logs](images/security-audit-logs.png) -->
 
 ## Filters
 
@@ -50,6 +50,10 @@ Audit logs are shown in a table. The main fields are:
 !!! note
 
     The UI shows audit records in a list and does not provide a separate detail page. Exported files may include additional fields that are not shown in the table for offline analysis.
+
+!!! note
+
+    For content safety detection policies, the policy type in the logs may appear as **External Detection**, which corresponds to **Content Safety Detection** on the policy management page.
 
 ## Export Logs
 

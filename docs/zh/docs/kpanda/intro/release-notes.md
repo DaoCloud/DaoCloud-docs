@@ -4,13 +4,44 @@
 
 *[kpanda]: DaoCloud 容器管理的内部开发代号
 
+## 2026-11-30
+
+### v0.52.0
+
+- **新增** 集群 GPU 资源概览，GPU 卡列表可查看每张卡上运行的 Pod（支持昇腾和 NVIDIA HAMi）
+- **新增** 容器日志支持查看上一个容器实例的日志
+- **新增** Ingress 列表展示外部访问地址
+- **新增** CloudShell 会话支持续期 1、3 或 6 小时，并显示剩余时间
+- **新增** 支持通过 API 查询集群中的 GPU 厂商和型号，并新增跨集群 GPU 配置查询接口 `ListClusterGPUSetting`
+- **新增** GPU 配置支持昇腾统一资源名 `huawei.com/npu` 的整卡类型 `Ascend-NPU`，适配 Ascend 950DT 等型号
+- **新增** Helm Chart 同时以 OCI 格式发布，可通过 `oci://release.daocloud.io/kpanda/charts/kpanda` 拉取
+- **修复** 昇腾 910B、昇腾 Ascend 950DT 节点的资源使用情况中 GPU 指标为空的问题。GPU 利用率和显存利用率改用 `kpanda_gpu_device_*` 指标，需同时将 Insight Agent 升级至 v1.46.0
+- **修复** 文件夹管理员为命名空间授权时，用户列表没有按当前集群和命名空间过滤的问题
+- **修复** 卸载没有 HelmApp 的 Helm 应用（如通过 Helm CLI 或安装器直接部署的应用）时，报错 `spec.chart: Required value` 的问题
+- **修复** 子集群的 ingress-nginx 配置 `--watch-namespace` 后，跨集群查询 IngressClass 结果为空的问题
+- **修复** GPU 配置中寒武纪 `MLU-VGPU` 和天数智芯 vGPU 类型的算力、显存范围及单位错误的问题
+- **修复** 未安装 Insight 或缺少相关指标时，节点内存分配率被放大 10 倍的问题
+- **修复** 工作负载详情页跳转失败的问题
+- **升级** Clusterpedia 至 v0.9.1，Chart 内置 Redis 初始化容器使用的 busybox 至 v1.38.0
+- **升级** GPU 插件 nvidia-vgpu（HAMi 社区版）至 v2.11.0、nvidia-vgpu-commercial（HAMi 企业版）至 v2.11.0-r0、gpu-operator 至 v26.3.3
+
 ## 2026-10-30
 
 ### v0.51.0
 
-- **新增** 容器日志支持查看上一个容器实例的日志
-- **新增** CloudShell 增加续期按钮
-- **新增** Ingress 列表展示外部访问地址
+- **新增** GPU 配置支持天数智芯 BI-V150 vGPU（`Iluvatar-vgpu-bi-v150`），以及新版设备插件上报的整卡类型 `Iluvatar-gpu-com`
+- **新增** GPU 配置支持昇腾 Ascend 910C 整卡（`Ascend-910C`）和 vNPU 切分（`Ascend-910C-VNPU`）
+- **新增** 节点标签 `node.kpanda.io/gpu-product`，记录节点上的 GPU 型号
+- **新增** 可选的 Argo CD 集群自动注册，默认关闭。启用后自动同步已纳管、新创建和新接入的子集群，并持续更新访问地址和短期凭据
+- **新增** CloudShell 接口支持 `previous_logs` 类型，用于获取容器上一次终止实例的日志
+- **新增** `kpanda-shell` 镜像内置 `openssl` 命令行工具
+- **优化** 创建 Helm 仓库时先校验连通性，校验不通过将直接拒绝创建
+- **优化** `CreateResource` 接口的报错信息中增加资源所在的命名空间
+- **修复** 使用 OCI 前缀地址创建 Helm 仓库时，校验提示失败但仓库状态显示运行中的问题；OCI Registry 全量扫描时，单个仓库失败不再中断整个扫描
+- **修复** 使用 Helm v3.9 安装或升级时，字符串形式的 Clusterpedia 外部数据库 DSN 导致失败的问题
+- **修复** 节点详情中的已分配 Pod 数计入已结束（`Succeeded`、`Failed`）Pod 的问题
+- **修复** 集群内组件（如 AI Lab）调用 GPU 设备列表接口时返回 `Unauthenticated` 的问题
+- **修复** `kpanda-shell` 镜像中的 CRITICAL 漏洞，基础镜像升级至 `cloudtty/cloudshell:v0.8.10`
 
 ## 2026-08-30
 
@@ -25,9 +56,9 @@
 ### v0.49.0
 
 - **新增** 支持阿里 PPU 异构 GPU 卡
-- **新增** HAMI 社区版升级 2.9.0 版本
+- **新增** HAMi 社区版升级至 v2.9.0
 - **新增** etcd 备份支持对接 https 的对象存储
-- **优化** 命名空间列表页添加列GPU用量与显存用量
+- **优化** 命名空间列表页添加 GPU 用量与显存用量列
 - **优化** 指定 GPU 卡需要 insight-agent 已安装
 - **优化** 节点检查超时优化
 
@@ -36,7 +67,7 @@
 ### v0.48.0
 
 - **新增** 支持阿里 PPU 异构 GPU 卡
-- **新增** HAMI 社区版升级 2.9.0 版本
+- **新增** HAMi 社区版升级至 v2.9.0
 - **新增** 支持 Gateway API
 - **优化** 联合全局管理等模块优化剩余可用 GPU 逻辑
 
@@ -302,7 +333,7 @@
 
 - **修复** GPU driver Pod 对应进程的 GPU 显存使用和应用里查看的信息显示不一致的问题
 - **修复** vGPU 模式的情况下，关机重启 vm 后，变成整卡模式的问题
-- **修复** NPU 开启虚拟化之后节点上的 lable 丢失的问题
+- **修复** NPU 开启虚拟化之后节点上的 label 丢失的问题
 - **修复** GPU Pod 仪表盘 Pod GPU 算力使用率显示有误的问题
 - **修复** GPU Pod 仪表盘中的 GPU Pod 显存使用量/使用率显示有误的问题
 - **修复** 使用 Ascend 卡创建工作负载，监控指标没有数据展示的问题
@@ -777,7 +808,7 @@
 
 - **修复** 在创建集群时，填写自定义参数，如果 value 为 0 或者 1，会被错误转换为 true 或者 false 的问题
 - **修复** 在离线环境创建集群时，无法写入 containerd 账号密码配置的问题
-- **修复** 对 1.26 及以上版本的集群进行升级时，由于 kubernetes 镜像仓库更改的原因，导致集群升级失败的问题
+- **修复** 对 v1.26 及以上版本的集群进行升级时，由于 Kubernetes 镜像仓库更改导致集群升级失败的问题
 - **修复** 命名空间级用户无法使用 StorageClasses 创建 PV 相关问题
 - **修复** 创建路由时指定命名空间不生效的问题
 - **修复** 集群升级后，日期返回错误问题
@@ -969,7 +1000,7 @@
 - **优化** Pod 列表支持查看容器组总数和运行中数量，以及支持查看容器类型
 - **优化** 工作负载增加手动扩缩容窗口，简化用户手动扩缩负载流程
 - **优化** 容器日志支持查看 init container 和 ephemeral container，提供更友好的运维体验
-- **优化** 节点详情，注解 vaule 值未正确展示问题
+- **优化** 节点详情中注解的 value 值未正确展示的问题
 - **优化** 操作提示反馈，给予用户操作以正确的反馈
 
 #### 修复

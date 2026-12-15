@@ -13,11 +13,10 @@ solutions for certain errors encountered during use.
 
 !!! warning
 
-    This documentation is only applicable to version DCE. If you encounter issues with
-    the use of AI Lab, please refer to this troubleshooting guide first.
+    If you encounter issues with AI Lab, please refer to this troubleshooting guide first.
 
-In DCE, the module name for AI Lab is `baize`,
-which offers one-stop solutions for model training, inference, model management, and more.
+The code name of AI Lab is `baize`. It offers one-stop solutions for model training,
+inference, model management, and more.
 
 ## Common Troubleshooting Cases
 

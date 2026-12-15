@@ -53,7 +53,7 @@ hide:
 
 <div class="tf-arch tf-arch--compact">
   <div class="tf-arch-layer tf-arch-layer--model">
-    <div class="tf-arch-layer-label">南北向流量 · 微服务网关</div>
+    <div class="tf-arch-layer-label">微服务网关</div>
     <div class="tf-arch-cards">
       <a class="tf-arch-card tf-arch-card--model" href="../gateway/">
         <span class="tf-arch-card-title">网关管理</span>
@@ -75,7 +75,7 @@ hide:
   </div>
   <div class="tf-arch-arrow">▲</div>
   <div class="tf-arch-layer tf-arch-layer--compute">
-    <div class="tf-arch-layer-label">东西向流量 · 云原生微服务</div>
+    <div class="tf-arch-layer-label">云原生微服务</div>
     <div class="tf-arch-cards">
       <a class="tf-arch-card tf-arch-card--compute" href="../cloud-ms/traffic-control/">
         <span class="tf-arch-card-title">服务治理</span>
@@ -93,7 +93,7 @@ hide:
   </div>
   <div class="tf-arch-arrow">▲</div>
   <div class="tf-arch-layer tf-arch-layer--compute">
-    <div class="tf-arch-layer-label">东西向流量 · 传统微服务</div>
+    <div class="tf-arch-layer-label">传统微服务</div>
     <div class="tf-arch-cards">
       <a class="tf-arch-card tf-arch-card--compute" href="../trad-ms/hosted/">
         <span class="tf-arch-card-title">注册配置中心</span>
@@ -113,7 +113,7 @@ hide:
   <div class="tf-arch-layer tf-arch-layer--ops">
     <div class="tf-arch-layer-label">公共支撑</div>
     <div class="tf-arch-cards">
-      <a class="tf-arch-card tf-arch-card--ops" href="../plugins/intro/">
+      <a class="tf-arch-card tf-arch-card--ops" href="../plugins/">
         <span class="tf-arch-card-title">插件中心</span>
         <span class="tf-arch-card-tip">Wasm 插件与一键启停</span>
       </a>
@@ -160,8 +160,8 @@ hide:
     ---
 
     - [示例应用体验微服务治理](../best-practice/use-skoala-01.md)
-    - [在云原生微服务中使用 JWT 插件](../best-practice/plugins/jwt.md)
-    - [微服务网关接入认证服务器](../best-practice/auth-server.md)
+    - [在云原生微服务中使用 JWT 插件](../plugins/jwt-ms.md)
+    - [微服务网关接入认证服务器](../plugins/auth-server.md)
     - [网关 API 策略](../best-practice/gateway02.md)
 
 -   :material-engine:{ .lg .middle } __云原生微服务__
@@ -200,16 +200,17 @@ hide:
 ## 学习路径
 
 <style>
-.skoala-path{display:flex;gap:0.75rem;margin:1.25rem 0 1.75rem;align-items:stretch;flex-wrap:wrap}
-.skoala-path-step{flex:1 1 165px;min-width:160px;display:flex;flex-direction:column;gap:0.35rem;padding:0.85rem 0.9rem;border:1px solid var(--md-default-fg-color--lightest);border-top:3px solid var(--path-c,#2196f3);border-radius:12px;background:linear-gradient(180deg,rgba(33,150,243,0.04),transparent);color:inherit!important;text-decoration:none!important;position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.skoala-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem;margin:1.25rem 0 1.75rem}
+.skoala-path-step{display:flex;flex-direction:column;gap:0.35rem;padding:0.85rem 0.9rem;border:1px solid var(--md-default-fg-color--lightest);border-top:3px solid var(--path-c,#2196f3);border-radius:12px;background:linear-gradient(180deg,rgba(33,150,243,0.04),transparent);color:inherit!important;text-decoration:none!important;position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .skoala-path-step:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.10);border-color:var(--path-c,#2196f3)}
 .skoala-path-step::after{content:"›";position:absolute;right:-0.65rem;top:50%;transform:translateY(-50%);font-size:1.35rem;font-weight:700;color:var(--md-default-fg-color--light);z-index:1}
-.skoala-path-step:last-child::after{display:none}
+.skoala-path-step:nth-child(3n)::after,.skoala-path-step:last-child::after{display:none}
 .skoala-path-num{width:1.55rem;height:1.55rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:#fff;background:var(--path-c,#2196f3)}
 .skoala-path-title{font-weight:700;font-size:0.95rem}
 .skoala-path-desc{font-size:0.78rem;color:var(--md-default-fg-color--light);line-height:1.5}
 .skoala-path-go{margin-top:auto;font-size:0.75rem;font-weight:600;color:var(--path-c,#2196f3)}
-@media screen and (max-width: 768px){.skoala-path-step::after{display:none}}
+@media screen and (max-width: 768px){.skoala-path{grid-template-columns:repeat(2,minmax(0,1fr))}.skoala-path-step::after{display:none}}
+@media screen and (max-width: 520px){.skoala-path{grid-template-columns:1fr}}
 </style>
 
 <div class="skoala-path">
@@ -217,37 +218,37 @@ hide:
     <span class="skoala-path-num">1</span>
     <span class="skoala-path-title">部署引擎组件</span>
     <span class="skoala-path-desc">安装微服务引擎管理组件</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
   <a class="skoala-path-step" style="--path-c:#00acc1" href="../quickstart/skoala-init/">
     <span class="skoala-path-num">2</span>
     <span class="skoala-path-title">初始化托管组件</span>
     <span class="skoala-path-desc">安装集群初始化组件 skoala-init</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
   <a class="skoala-path-step" style="--path-c:#43a047" href="../quickstart/select-workspace/">
     <span class="skoala-path-num">3</span>
     <span class="skoala-path-title">选择工作空间</span>
     <span class="skoala-path-desc">为微服务和网关划定管理边界</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
   <a class="skoala-path-step" style="--path-c:#fb8c00" href="../trad-ms/integrated/">
     <span class="skoala-path-num">4</span>
     <span class="skoala-path-title">接入微服务</span>
     <span class="skoala-path-desc">接入注册中心，纳管传统与云原生微服务</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
   <a class="skoala-path-step" style="--path-c:#8e24aa" href="../cloud-ms/traffic-control/">
     <span class="skoala-path-num">5</span>
     <span class="skoala-path-title">治理流量</span>
     <span class="skoala-path-desc">Sentinel / Mesh 治理东西向流量</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
   <a class="skoala-path-step" style="--path-c:#e53935" href="../gateway/">
     <span class="skoala-path-num">6</span>
     <span class="skoala-path-title">配置网关</span>
     <span class="skoala-path-desc">创建网关实例，管理南北向 API</span>
-    <span class="skoala-path-go">前往 →</span>
+    <span class="skoala-path-go">Go →</span>
   </a>
 </div>
 

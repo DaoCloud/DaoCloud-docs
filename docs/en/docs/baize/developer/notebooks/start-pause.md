@@ -13,7 +13,7 @@ After a Notebook is successfully created, it typically has several states:
 
 If a Notebook is in the **Stopped** state, click the **┇** on the right side in the list, then choose **Start** from the dropdown menu.
 
-<!-- add image later -->
+<!-- ![Start](../../images/nb-start01.png) -->
 
 This Notebook will move into the running queue, and its status will change to **Pending**. If everything is normal, its status will change to **Running** after a moment.
 

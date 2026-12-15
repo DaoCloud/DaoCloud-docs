@@ -21,11 +21,11 @@ Before configuring a vertical scaling policy for deployment, the following prere
 
 - In the [Container Management](../../intro/index.md) module [Integrate Kubernetes Cluster](../clusters/integrate-cluster.md) or [Create Kubernetes Cluster](../clusters/create-cluster.md), and can access the cluster UI interface.
 
-- Create a [namespace](../namespaces/createns.md), [user](../../../ghippo/user-guide/access-control/user.md), [Deployments](../workloads/create-deployment.md) or [Statefulsets](../workloads/create-statefulset.md).
+- Create a [namespace](../namespaces/createns.md), [user](../../../ghippo/user-guide/access-control/user.md), [Deployment](../workloads/create-deployment.md), or [StatefulSet](../workloads/create-statefulset.md).
 
 - The current operating user should have [NS Editor](../permissions/permission-brief.md#ns-editor) or higher permissions, for details, refer to [Namespace Authorization](../namespaces/createns.md).
 
-- The current cluster has installed [ __metrics-server__ ](install-metrics-server.md) and [ __VPA__ ](install-vpa.md) plugins.
+- The current cluster has the [__metrics-server__](install-metrics-server.md) and [__VPA__](install-vpa.md) plugins installed.
 
 ## Steps
 
@@ -55,7 +55,7 @@ Refer to the following steps to configure the built-in index auto scaling policy
 
 5. After completing the parameter configuration, click the __OK__ button to automatically return to the scaling details page. Click __┇__ on the right side of the list to perform edit and delete operations.
 
-    ![Successfully Configurate](../images/createVpaScale02.png)
+    ![Configuration completed](../images/createVpaScale02.png)
 
 !!! note
 

@@ -8,7 +8,7 @@ hide:
 
 The Kubernetes Community packages a small version every quarter, and the maintenance cycle of each version is only about 9 months. Some major bugs or security holes will not be updated after the version stops maintenance. Manually upgrading cluster operations is cumbersome and places a huge workload on administrators.
 
-In DCE, you can upgrade the Kubernetes cluster with one click through the web UI interface.
+In DCE, you can upgrade a worker cluster's Kubernetes version online through the web UI. For offline upgrades, see [Upgrade a worker cluster offline](../../best-practice/update-offline-cluster.md).
 
 !!! danger
 
@@ -20,7 +20,8 @@ In DCE, you can upgrade the Kubernetes cluster with one click through the web UI
     - Cluster upgrades across minor versions are not allowed, e.g. a direct upgrade from 1.23 to 1.25 is not possible.
     - **Access clusters do not support version upgrades. If there is no "cluster upgrade" in the left navigation bar, please check whether the cluster is an access cluster. **
     - The global service cluster can only be upgraded through the terminal.
-    - When upgrading a worker cluster, the [Management Cluster](cluster-role.md#management-clusters) of the worker cluster should have been connected to the container management module and be running normally.
+    - When upgrading a worker cluster, the [Management Cluster](cluster-role.md#management-cluster) of the worker cluster should have been connected to the container management module and be running normally.
+    - To change cluster parameters, you can upgrade to the same version as described below.
 
 1. Click the name of the target cluster in the cluster list.
 

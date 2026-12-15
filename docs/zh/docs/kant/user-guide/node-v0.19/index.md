@@ -19,7 +19,7 @@ graph TB
 start1([开始]) --> require[了解边缘节点接入要求] --> config[配置边缘节点] -->oam[运维边缘节点] --> end1([结束])
 
 click require "https://docs.daocloud.io/kant/user-guide/node/join-rqmt.html"
-click config "https://docs.daocloud.io/kant/user-guide/node/access-guide.html"
+click config "https://docs.daocloud.io/kant/user-guide/node-v0.19/access-guide/"
 click oam "https://docs.daocloud.io/kant/user-guide/node/manage-node.html"
 ```
 

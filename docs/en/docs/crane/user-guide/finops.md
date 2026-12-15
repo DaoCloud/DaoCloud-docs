@@ -5,7 +5,7 @@ The Financial Operations (FinOps) page is intended for enterprise financial oper
 ## How to Open
 
 1. Log in to the Token Factory console.
-2. In the product navigation, open **Cockpit** and select **Financial Operations**.
+2. In the product navigation, open **Business Cockpit** and select **Financial Operations**.
 
 ![Financial Operations page](../images/crane-02.png)
 
@@ -54,5 +54,5 @@ Different accounting scopes affect how revenue and cost are aggregated. When com
 
 - [Business Value](./business-value.md)
 - [Business Overview Panel](./singlepage.md)
-- [What Is Cockpit](../intro/index.md)
-- [Cockpit Release Notes](../intro/release-notes.md)
+- [What Is Business Cockpit](../intro/index.md)
+- [Business Cockpit Release Notes](../intro/release-notes.md)

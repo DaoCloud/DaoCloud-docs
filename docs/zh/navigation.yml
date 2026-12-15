@@ -4,19 +4,22 @@ nav:
   - DaoCloud Enterprise:
       - 概览: dce/index.md
       - 探索和安装:
-          - DCE 介绍:
+          - 产品介绍:
               - 申请社区免费体验: dce/license0.md
               - 功能和优势: dce/features.md
               - 适用场景: dce/scenario.md
               - 我们是 K8s 认证服务商: dce/kcsp.md
-              - DCE Release Notes:
+              - Release Notes:
+                  - 索引: dce/dce-rn/index.md
+                  - v1.47.0-20261130 发布: dce/dce-rn/20261130.md
+                  - v0.46.0-20261031 发布: dce/dce-rn/20261031.md
                   - v0.45.0-20260930 发布: dce/dce-rn/20260930.md
                   - v0.44.0-20260831 发布: dce/dce-rn/20260831.md
                   - v0.43.0-20260731 发布: dce/dce-rn/20260731.md
-                  - v0.42.0-20260630 发布: dce/dce-rn/20260630.md
-                  - v0.41.0-20260531 发布: dce/dce-rn/20260531.md
-                  - v0.40.0-20260430 发布: dce/dce-rn/20260430.md
                   - 更多历史发布:
+                      - v0.42.0-20260630 发布: dce/dce-rn/20260630.md
+                      - v0.41.0-20260531 发布: dce/dce-rn/20260531.md
+                      - v0.40.0-20260430 发布: dce/dce-rn/20260430.md
                       - v0.39.0-20260331 发布: dce/dce-rn/20260331.md
                       - v0.38.0-20260131 发布: dce/dce-rn/20260131.md
                       - v0.37.0-20251231 发布: dce/dce-rn/20251231.md
@@ -363,6 +366,7 @@ nav:
               - GPU 管理:
                   - GPU 管理概述: kpanda/user-guide/gpu/index.md
                   - GPU 支持矩阵: kpanda/user-guide/gpu/gpu_matrix.md
+                  - 异构 GPU 接入指南: kpanda/user-guide/gpu/integrate_heterogeneous_gpu.md
                   - NVIDIA GPU 管理:
                       - NVIDIA GPU模式说明: kpanda/user-guide/gpu/nvidia/index.md
                       - GPU Operator:
@@ -770,7 +774,6 @@ nav:
                   - 创建虚拟机: virtnest/quickstart/index.md
                   - 更新虚拟机: virtnest/quickstart/update.md
                   - 连接虚拟机: virtnest/quickstart/access.md
-                  - 通过 NodePort 多终端访问虚拟机: virtnest/quickstart/nodeport.md
                   - 虚拟机详情: virtnest/quickstart/detail.md
               - 虚拟机管理:
                   - 虚拟机管理概览: virtnest/vm/index.md
@@ -809,7 +812,8 @@ nav:
                   - 产品优势: insight/intro/benefits.md
                   - 应用场景: insight/intro/scenarios.md
                   - 权限说明: insight/intro/permission.md
-                  - Release Notes: insight/intro/release-notes.md
+                  - 可观测 Release Notes: insight/intro/release-notes.md
+                  - 仪表盘 Release Notes: ipavo/intro/release-notes.md
               - 快速入门:
                   - 部署资源规划:
                       - insight/quickstart/res-plan/index.md
@@ -869,6 +873,7 @@ nav:
                   - 服务拓扑: insight/user-guide/trace/topology.md
                   - 服务: insight/user-guide/trace/service.md
                   - 调用链: insight/user-guide/trace/trace.md
+                  - 慢 SQL 分析（Beta）: insight/user-guide/data-query/slow-sql.md
               - 告警:
                   - insight/user-guide/alert-center/index.md
                   - 告警策略: insight/user-guide/alert-center/alert-policy.md
@@ -958,6 +963,7 @@ nav:
                   - 注册配置中心:
                       - 托管注册中心: skoala/trad-ms/hosted/index.md
                       - 服务对接规范:
+                          - 介绍: skoala/standard/index.md
                           - 接入 Sentinel: skoala/standard/sentinel.md
                           - 接入 Nacos SDK: skoala/standard/nacos.md
                           - 接入 Sentinel 监控能力: skoala/standard/monitor.md
@@ -989,22 +995,23 @@ nav:
                       - 微服务管理: skoala/trad-ms/integrated/manage-service.md
                       - 链路追踪: skoala/trad-ms/integrated/trace.md
               - 插件中心:
-                  - 介绍: skoala/plugins/intro.md
+                  - 介绍: skoala/plugins/index.md
                   - 插件应用:
-                      - 云原生微服务使用JWT插件: skoala/best-practice/plugins/jwt.md
-                      - 云原生网关使用JWT插件: skoala/best-practice/jwt.md
-                      - 云原生网关认证服务器:
-                          - skoala/best-practice/auth-server.md
-                          - 接入 AK/SK 认证 : skoala/best-practice/ak-sk-demo.md
-                          - 接入 OIDC 认证 : skoala/best-practice/OIDC-auth.md
-                      - 云原生网关接入限流服务器: skoala/best-practice/global-ratelimit.md
+                      - 微服务 JWT 插件: skoala/plugins/jwt-ms.md
+                      - 网关 JWT 插件: skoala/plugins/jwt.md
+                      - 认证服务器:
+                          - 接入认证服务器: skoala/plugins/auth-server.md
+                          - 接入 AK/SK 认证 : skoala/plugins/ak-sk-demo.md
+                          - 接入 OIDC 认证 : skoala/plugins/OIDC-auth.md
+                      - 接入限流服务器: skoala/plugins/global-ratelimit.md
                   - 自定义插件示例:
-                      - caching: skoala/best-practice/envoy-extproc-caching-demo-go.md
-                      - anti: skoala/best-practice/envoy-extproc-anti-demo-go.md
-                      - crc32: skoala/best-practice/envoy-extproc-crc32-check-demo-go.md
-                      - conv: skoala/best-practice/envoy-extproc-method-conv-demo-go.md
-                      - payloadlimit: skoala/best-practice/envoy-extproc-payloadlimit-demo-go.md
+                      - caching: skoala/plugins/envoy-extproc-caching-demo-go.md
+                      - anti: skoala/plugins/envoy-extproc-anti-demo-go.md
+                      - crc32: skoala/plugins/envoy-extproc-crc32-check-demo-go.md
+                      - conv: skoala/plugins/envoy-extproc-method-conv-demo-go.md
+                      - payloadlimit: skoala/plugins/envoy-extproc-payloadlimit-demo-go.md
               - 最佳实践:
+                  - 介绍: skoala/best-practice/index.md
                   - 微服务治理应用示例: skoala/best-practice/use-skoala-01.md
                   - API 策略配置示例: skoala/best-practice/gateway02.md
                   - 通过网关访问微服务: skoala/best-practice/gateway01.md
@@ -1030,7 +1037,7 @@ nav:
                   - 服务网格权限说明: ghippo/permissions/mspider.md
                   - 服务网格应用接入规范: mspider/intro/app-spec.md
                   - 系统组件及架构:
-                      - 网格架构: mspider/intro/comp-archi-ui/architect.md
+                      - 网格架构: mspider/intro/comp-archi-ui/index.md
                       - 网格控制面组件: mspider/intro/comp-archi-ui/cp-component.md
                       - 系统命名空间: mspider/intro/comp-archi-ui/namespaces.md
                       - UI 支持的特性: mspider/intro/comp-archi-ui/features-on-ui.md
@@ -1369,6 +1376,7 @@ nav:
               - 安装、登录和升级:
                   - ghippo/install/index.md
                   - 离线升级全局管理: ghippo/install/offline-install.md
+                  - 回滚操作指南: ghippo/install/rollback.md
                   - 自定义反向代理服务器地址: ghippo/install/reverse-proxy.md
                   - 开启Folder/WS的隔离模式: ghippo/install/user-isolation.md
                   - 安装前使用 OEM 镜像定制全局管理: ghippo/install/oem.md
@@ -1423,8 +1431,8 @@ nav:
                       - 全局管理审计项: ghippo/user-guide/audit/gproduct-audit/ghippo.md
               - 运营管理:
                   - ghippo/user-guide/report-billing/index.md
-                  - 报表管理: ghippo/user-guide/report-billing/report.md
                   - 离线升级运营管理: ghippo/user-guide/report-billing/gmagpie-offline-install.md
+                  - 报表管理: ghippo/user-guide/report-billing/report.md
                   - 配置统计时区: ghippo/user-guide/report-billing/statistic-timezone.md
                   - 计费计量: ghippo/user-guide/report-billing/billing.md
                   - GPU 指标自定义配置: ghippo/user-guide/report-billing/gpu-metrics-config.md
@@ -1483,6 +1491,9 @@ nav:
                   - 接入设备: topohub/device/index.md
                   - 批量接入设备: topohub/device/batch-access.md
                   - 管理设备: topohub/device/manage-device.md
+          - DCE 小助手:
+              - copilot/dce-assistant/index.md
+              - 安装: copilot/dce-assistant/install.md
   - 下载中心:
       - DaoCloud 下载站:
           - download/index.md
@@ -1522,6 +1533,7 @@ nav:
               - 云原生 AI:
                   - 大模型服务平台: download/modules/hydra.md
                   - AI Lab: download/modules/baize.md
+                  - 推理加速: download/modules/inferx.md
                   - ClawOS: download/modules/agentclaw.md
               - 云边协同: download/modules/kant.md
               - 全局&运营管理:
@@ -1563,6 +1575,9 @@ nav:
   - 博客:
       - 博文索引: blogs/index.md
       - 2026:
+          - 用 PSI 诊断资源争用: blogs/2026/using-psi.md
+          - Kubernetes v1.38 抢先看: blogs/2026/k8s-v138-sneak-peek.md
+          - DaoCloud 八年 KubeCon 历程: blogs/2026/kubecon.md
           - DaoCloud 助力宁波银行 AI 转型: blogs/2026/ningbo-bank.md
           - Dynamo v1.5.0 发布: blogs/2026/dynamo-v1.5.0.md
           - cgroup v1 已死: blogs/2026/kubernetes-node-swap-ai.md
@@ -1667,7 +1682,6 @@ nav:
       - Ferry: community/ferry.md
       - HAMi: community/hami.md
       - HwameiStor: community/hwameistor.md
-      - KasmCloud: community/kasmcloud.md
       - Kdoctor: community/kdoctor.md
       - KLTS: community/klts.md
       - kube-node-tuning: community/kube-node-tuning.md
@@ -1679,8 +1693,36 @@ nav:
       - Piraeus: community/piraeus.md
       - Spiderpool: community/spiderpool.md
       - Unifabric: community/unifabric.md
-      - 公开镜像加速: community/mirror.md
+      - 镜像加速站: community/mirror.md
       - DaoCloud 开源图标库: community/icons/index.md
       - Kubean 集群集成 Karpenter AWS 弹性节点方案: native/knowledge/karpenter.md
+  - 模拟学院:
+    - game/index.md
+    - DaoCloud 工具:
+      - baizectl 命令: game/baizectl.md
+      - dce-cli 命令: game/dce-cli.md
+      - 安装器命令: game/dce-installer.md
+    - 容器与云原生:
+      - Docker 命令: game/docker.md
+      - Helm 命令: game/helm.md
+      - kubectl 命令: game/kubectl.md
+      - Kustomize 配置: game/kustomize.md
+      - YAML 配置: game/yaml.md
+    - AI 推理:
+      - Dynamo 命令: game/dynamo.md
+      - llm-d 命令: game/llm-d.md
+      - SGLang 命令: game/sglang.md
+      - vLLM 命令: game/vllm.md
+    - 开发与数据:
+      - Git 命令: game/git.md
+      - Go 语言: game/go.md
+      - Python 语言: game/python.md
+      - JSONPath及jq 查询: game/jsonpath.md
+      - PromQL 查询: game/promql.md
+      - SQL 查询: game/sql.md
+    - 系统与运维:
+      - Linux 命令: game/linux.md
+      - CRI 容器排障: game/cri.md
+      - CSI 存储排障: game/csi.md
+      - CNI 网络排障: game/network.md
   - DaoCloud 官网: https://daocloud.io/
-

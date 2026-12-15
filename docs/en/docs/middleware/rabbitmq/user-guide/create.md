@@ -17,8 +17,8 @@ In the RabbitMQ message queue, do the following:
 
 3. After configuring the specifications, click __Next__ .
 
-    - Version: The version number of RabbitMQ, currently only supports RabbitMQ 3.7.20.
-    - Number of copies: 1, 3, 5, 7 copies are supported.
+    - Version: Select an available RabbitMQ version.
+    - Number of replicas: 1, 3, 5, or 7 replicas are supported.
     - Resource Quota: Select the rules according to the actual situation.
     - Storage Volume: Select the storage volume and the total amount of storage space for the RabbitMQ instance.
 

@@ -119,17 +119,23 @@ MinIO 专为大规模、多数据中心云存储服务而设计。
 
 参照以下步骤部署 minio operator。
 
-1. 复制 minio operator 仓库到本地。
+1. 克隆 MinIO Operator 仓库到本地。
 
     ```sh
-    git clone <https://github.com/minio/operator.git>
+    git clone https://github.com/minio/operator.git
     ```
 
-    ![helm-repo-list](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/helm-repo-list.png)
+    克隆完成后，当前目录中会出现 `operator` 目录。
 
     ![ls-operator](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/ls-opeartor.png)
 
-2. 进入 helm operator 目录：`/root/operator/helm/operator`。
+2. 进入 Helm operator 目录。
+
+    ```sh
+    cd operator/helm/operator
+    ```
+
+    下图示例中，仓库克隆在 `/root` 目录下。
 
     ![ls-pwd](https://docs.daocloud.io/daocloud-docs-images/docs/storage/hwameistor/application/minio/ls-pwd.png)
 

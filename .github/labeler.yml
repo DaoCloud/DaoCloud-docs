@@ -42,6 +42,10 @@ eco:
   - "docs/en/docs/community/**/*"
   - "docs/zh/docs/community/**/*"
 
+game:
+  - "docs/en/docs/game/**/*"
+  - "docs/zh/docs/game/**/*"
+
 ghippo:
   - "docs/en/docs/ghippo/**/*"
   - "docs/zh/docs/ghippo/**/*"

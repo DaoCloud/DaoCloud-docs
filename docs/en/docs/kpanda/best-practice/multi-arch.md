@@ -35,23 +35,24 @@ __clusterConfig.yaml__ file used during the DCE deployment is available.
 !!! note
 
     The latest version can be downloaded from the [Download Center](https://docs.daocloud.io/download/dce5/).
+    This capability requires Container Management v0.31 or later and installer v0.21.0 or later.
 
 | CPU Architecture | Version | Download Link |
 | :--------------- | :------ | :------------ |
-| AMD64 | v0.18.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.18.0-amd64.tar> |
-| ARM64 | v0.18.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.18.0-arm64.tar> |
+| AMD64 | v0.21.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.21.0-amd64.tar> |
+| ARM64 | v0.21.0 | <https://qiniu-download-public.daocloud.io/DaoCloud_Enterprise/dce5/offline-v0.21.0-arm64.tar> |
 
 After downloading, extract the offline package:
 
 ```bash
-tar -xvf offline-v0.18.0-arm64.tar
+tar -xvf offline-v0.21.0-arm64.tar
 ```
 
 #### ISO Offline Package (Kylin v10 sp2)
 
 | CPU Architecture | Operating System Version | Download Link |
 | :--------------- | :----------------------- | :------------ |
-| ARM64 | Kylin Linux Advanced Server release V10 (Sword) SP2 | <https://www.kylinos.cn/support/trial.html> |
+| ARM64 | Kylin Linux Advanced Server release V10 (Sword) SP2 | [Kylin trial application](https://www.kylinos.cn/download.html) |
 
 !!! note
 
@@ -64,7 +65,7 @@ for different operating systems. Visit <https://github.com/kubean-io/kubean/rele
 
 | Operating System Version | Download Link |
 | :----------------------- | :------------ |
-| Kylin Linux Advanced Server release V10 (Sword) SP2 | <https://github.com/kubean-io/kubean/releases/download/v0.16.3/os-pkgs-kylinv10-v0.16.3.tar.gz> |
+| Kylin Linux Advanced Server release V10 (Sword) SP2 | <https://github.com/kubean-io/kubean/releases/download/v0.18.5/os-pkgs-kylin-v10sp2-v0.18.5.tar.gz> |
 
 !!! note
 
@@ -79,7 +80,7 @@ Run the import-artifact command:
 ./offline/dce5-installer import-artifact -c clusterConfig.yaml \
     --offline-path=/root/offline \
     --iso-path=/root/Kylin-Server-10-SP2-aarch64-Release-Build09-20210524.iso \
-    --os-pkgs-path=/root/os-pkgs-kylinv10-v0.7.4.tar.gz
+    --os-pkgs-path=/root/os-pkgs-kylin-v10sp2-v0.18.5.tar.gz
 ```
 
 !!! note
@@ -103,7 +104,7 @@ After a successful import command execution, the offline package will be uploade
     the following steps to integrate heterogeneous nodes.
 
 Make sure you are logged into the management node of the DCE
-[Global Service Cluster](../user-guide/clusters/cluster-role.md#global-service-cluster).
+[Management Cluster](../user-guide/clusters/cluster-role.md#management-cluster).
 
 #### Modify the Host Manifest
 

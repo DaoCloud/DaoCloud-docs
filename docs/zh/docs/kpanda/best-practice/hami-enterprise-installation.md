@@ -14,7 +14,7 @@
 ### 系统要求
 
 - 已成功部署 DCE 平台
-- Kubernetes 集群版本 1.20 或更高
+- Kubernetes 集群版本 v1.20 或更高
 - 集群中至少有一个配置了 GPU 的节点 （本文以 NVIDIA GPU 卡为例）
 - 具有集群管理员权限
 
@@ -452,4 +452,4 @@ HAMi 企业版安装完成后，您可以：
 
 - [HAMi 项目官网](https://project-hami.io) - HAMi 项目的官方网站和文档
 - [HAMi GitHub 仓库](https://github.com/Project-HAMi/HAMi) - 源代码和问题反馈
-- [DCE 容器管理文档](../user-guide/clusters/create-cluster.md) - DCE 集群创建和管理指南
+- [容器管理文档](../user-guide/clusters/create-cluster.md) - DCE 集群创建和管理指南

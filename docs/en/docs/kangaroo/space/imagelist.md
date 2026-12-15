@@ -23,12 +23,12 @@ private images under the tenant. There are two main sources of images:
   you can click the __Choose Image__ button to obtain all visible images under the workspace.
 - Fine-grained allocation: After integrating or creating a managed Harbor instance in the DCE Container Registry, the administrator 
   can assign different registry spaces to different workspaces by binding the registry space to the workspace.
-- Image scanning: Image list provides image scanning and analysis features. You can visually check the
-  level and distribution of bugs. Log scanning is supported for tracking bugs.
+- Image scanning: The image list provides image scanning and analysis features. You can visually check the
+  severity and distribution of vulnerabilities and view scan logs to track them.
 - Image pushing: The image can be pushed to the authorized registry space through the
   commands provided by the DCE Container Registry.
-- View details such as levels: Provides a display of detailed information such as
-  image versions, level information, creators, and create time for images within the visible range.
+- View details such as layers: Displays details such as image versions, layers, creators,
+  and creation times for visible images.
 
 **Functional advantages**
 
@@ -65,7 +65,8 @@ docker push 10.6.194.1:30010/kangaroo/REPOSITORY[:TAG]
 
 ## Delete Image
 
-1. Click __┇__ on the right side of the registry space, and then click __Delete__ in the pop-up menu.
+1. Enter the target registry space, click __┇__ on the right side of the image you want to delete,
+   and then click __Delete__ in the pop-up menu.
 
     ![Delete](../images/deleteimage.png)
 

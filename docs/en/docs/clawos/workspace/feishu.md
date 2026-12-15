@@ -48,8 +48,6 @@ Set the application name, description, and icon, then click **Create** to finish
 
     
 
-### Permission Configuration Code
-
 <details id="permission-config">
 <summary>Click to view permission configuration code</summary>
 

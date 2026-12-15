@@ -22,7 +22,7 @@ Here, we use the `baize-notebook` base image and the `associated environment` as
 
 ### Example TFJob Single
 
-<!-- add screenshot later -->
+<!-- ![TensorFlow standalone job](../../images/job06.png) -->
 
 1. Log in to the AI Lab platform and click **Job Center** in the left navigation bar
    to enter the **Jobs** page.
@@ -87,7 +87,7 @@ After the job is successfully submitted, you can enter the job details to see th
 
 #### Example Job Introduction
 
-<!-- add screenshot later -->
+<!-- ![TensorFlow standalone job](../../images/job07.png) -->
 
 This job includes three roles: `Chief`, `Worker`, and `Parameter Server (PS)`.
 

@@ -37,13 +37,13 @@ The Koordinator scheduling system supports five types of QoS:
 - If the kubelet CPU manager policy is none, the already running K8s Guaranteed Pods are equivalent to Koordinator LS.
 - Newly created K8s Guaranteed Pods without a specified Koordinator QoS are equivalent to Koordinator LS.
 
-![koordinator_qos_cpu.png](../images/koordinator_qos_cpu.png)
+<!-- ![koordinator_qos_cpu.png](../images/koordinator_qos_cpu.png) -->
 
 ## Quick Start
 
 ### Prerequisites
 
-- The DCE container management platform has been deployed and is running properly.
+- The Container Management platform has been deployed and is running properly.
 - The container management module has been integrated with a Kubernetes cluster or a Kubernetes cluster has been created, and the cluster UI can be accessed.
 - Koordinator has been installed on the current cluster and is running properly. For installation steps, refer to [Koordinator Offline Installation](./install.md).
 

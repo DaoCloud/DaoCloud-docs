@@ -156,7 +156,7 @@
 1. 检查 global 节点的 hosts 文件以及 coredns pod 配置，其中不存在并且不能存在额外的域名配置
 
     ```bash
-    cat /etc/hostes
+    cat /etc/hosts
     ```
   
     ![hosts](../images/hosts.png)
