@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="100%" role="img" aria-label="2026 年 10 月至 12 月后量子密码关键事件时间线，含国内动态">
+  <style>
+    :root{--bg:#f6f8fa;--card:#ffffff;--text:#1f2937;--muted:#5b6875;--line:#d5dce5;--accent:#1677ff;--accent-soft:#e8f2ff;--warm:#d46b08;--cool:#389e0d}
+    @media (prefers-color-scheme:dark){:root{--bg:#1c2128;--card:#252b34;--text:#e6edf3;--muted:#9aa7b4;--line:#3b434e;--accent:#69b1ff;--accent-soft:#1b3552;--warm:#ffa940;--cool:#95de64}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--text)}
+    .sub{fill:var(--muted);font-size:14px}.date{fill:var(--accent);font-size:13px;font-weight:700}
+    .title{font-size:26px;font-weight:700}.name{font-size:16px;font-weight:700}.card{fill:var(--card);stroke:var(--line);stroke-width:1}
+    .axis{stroke:var(--line);stroke-width:2}.dot{fill:var(--card);stroke:var(--accent);stroke-width:3}
+    .cn-dot{stroke:var(--warm)}.cn-date{fill:var(--warm)}
+  </style>
+  <rect width="960" height="760" fill="var(--bg)"/>
+  <text x="40" y="46" class="title">两周内，后量子迁移从“长远规划”变成“排期问题”</text>
+  <text x="40" y="74" class="sub">2026 年 10 月—12 月 · 橙色为国内动态</text>
+  <line x1="140" y1="112" x2="140" y2="720" class="axis"/>
+
+  <circle cx="140" cy="130" r="26" class="dot"/><text x="140" y="135" class="date" text-anchor="middle">10/27</text>
+  <rect x="190" y="100" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="124" class="name">NIST IR 8547 定稿</text>
+  <text x="212" y="147" class="sub">给出联邦系统迁移节奏：高价值系统 2030 年完成密钥建立、2031 年完成签名迁移</text>
+
+  <circle cx="140" cy="210" r="26" class="dot"/><text x="140" y="215" class="date" text-anchor="middle">11/30</text>
+  <rect x="190" y="180" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="204" class="name">Anthropic 发表四篇格密码论文</text>
+  <text x="212" y="227" class="sub">纯理论研究，针对 ML-KEM / ML-DSA 背后的格问题；不影响已部署系统</text>
+
+  <circle cx="140" cy="290" r="26" class="dot"/><text x="140" y="295" class="date" text-anchor="middle">12/02</text>
+  <rect x="190" y="260" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="284" class="name">NSA 催迁 + 多家科技企业联署</text>
+  <text x="212" y="307" class="sub">要求盘点密码依赖；同时明确“近期进展不构成即时、广泛威胁”</text>
+
+  <circle cx="140" cy="370" r="26" class="dot"/><text x="140" y="375" class="date" text-anchor="middle">12/03</text>
+  <rect x="190" y="340" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="364" class="name">Cloudflare 把全面后量子目标从 2029 提前到 2027</text>
+  <text x="212" y="387" class="sub">理由不是量子计算机，而是 AI 加速研究让迁移更紧迫</text>
+
+  <circle cx="140" cy="450" r="26" class="dot"/><text x="140" y="455" class="date" text-anchor="middle">12/05</text>
+  <rect x="190" y="420" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="444" class="name">OpenAI 与 Anthropic 联合声明</text>
+  <text x="212" y="467" class="sub">自身系统迁移提前至 2027 年上半年；确认不影响 NIST 后量子标准</text>
+
+  <circle cx="140" cy="530" r="26" class="dot"/><text x="140" y="535" class="date" text-anchor="middle">12/08</text>
+  <rect x="190" y="500" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="524" class="name">Anthropic 收紧 Claude 使用政策</text>
+  <text x="212" y="547" class="sub">禁止用它开发或改进针对现实密码的破解方法，涵盖现行与后量子算法</text>
+
+  <circle cx="140" cy="610" r="26" class="cn-dot dot"/><text x="140" y="615" class="cn-date date" text-anchor="middle">12/11</text>
+  <rect x="190" y="580" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="604" class="name">浏览器给出硬期限；MiniMax 发布 MIM 分级内测</text>
+  <text x="212" y="627" class="sub">2027-02/03 浏览器拒公共信任库 P-256 CA；私有 PKI 不在列；国产模型开放前沿科研能力</text>
+
+  <circle cx="140" cy="690" r="26" class="cn-dot dot"/><text x="140" y="695" class="cn-date date" text-anchor="middle">12/14</text>
+  <rect x="190" y="660" width="730" height="60" rx="10" class="card"/>
+  <text x="212" y="684" class="name">合肥量子科技和产业大会</text>
+  <text x="212" y="707" class="sub">潘建伟、彭承志谈 AI 与密码；中国电信发布 QKD + PQC 分布式密码体系</text>
+</svg>

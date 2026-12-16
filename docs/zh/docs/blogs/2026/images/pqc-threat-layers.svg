@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" role="img" aria-label="AI 对密码系统的三层影响：数学假设、实现与密钥管理、协议与证书链">
+  <style>
+    :root{--bg:#f6f8fa;--card:#ffffff;--text:#1f2937;--muted:#5b6875;--line:#d5dce5;--a:#1677ff;--a-bg:#e8f2ff;--b:#d46b08;--b-bg:#fff3e0;--c:#cf1322;--c-bg:#fff1f0;--ok:#389e0d}
+    @media (prefers-color-scheme:dark){:root{--bg:#1c2128;--card:#252b34;--text:#e6edf3;--muted:#9aa7b4;--line:#3b434e;--a:#69b1ff;--a-bg:#1b3552;--b:#ffa940;--b-bg:#4a3417;--c:#ff7875;--c-bg:#4a2326;--ok:#95de64}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--text)}
+    .title{font-size:26px;font-weight:700}.sub{font-size:14px;fill:var(--muted)}
+    .name{font-size:19px;font-weight:700}.desc{font-size:14px;fill:var(--muted)}
+    .tag{font-size:14px;font-weight:700}.band{stroke:var(--line);stroke-width:1}
+  </style>
+  <rect width="960" height="450" fill="var(--bg)"/>
+  <text x="40" y="46" class="title">AI 加速的不是“破密码”，是“找弱点”</text>
+  <text x="40" y="74" class="sub">数学假设、实现流程、协议与证书链，三层影响要分开看</text>
+
+  <rect x="40" y="98" width="880" height="82" rx="12" fill="var(--a-bg)" class="band"/>
+  <rect x="40" y="98" width="7" height="82" rx="3" fill="var(--a)"/>
+  <text x="68" y="128" class="name" fill="var(--a)">第一层 · 数学假设</text>
+  <text x="68" y="155" class="desc">RSA、椭圆曲线、格问题 —— AI 帮研究者更快连接不同领域的数学工具</text>
+  <text x="900" y="140" class="tag" fill="var(--a)" text-anchor="end">理论突破 ≠ 实际攻破</text>
+
+  <rect x="40" y="194" width="880" height="82" rx="12" fill="var(--b-bg)" class="band"/>
+  <rect x="40" y="194" width="7" height="82" rx="3" fill="var(--b)"/>
+  <text x="68" y="224" class="name" fill="var(--b)">第二层 · 实现与密钥管理</text>
+  <text x="68" y="251" class="desc">随机数、侧信道、协议交互、凭证全生命周期 —— 老问题被更快发现</text>
+  <text x="900" y="236" class="tag" fill="var(--b)" text-anchor="end">工程债要还</text>
+
+  <rect x="40" y="290" width="880" height="82" rx="12" fill="var(--c-bg)" class="band"/>
+  <rect x="40" y="290" width="7" height="82" rx="3" fill="var(--c)"/>
+  <text x="68" y="320" class="name" fill="var(--c)">第三层 · 协议与证书链</text>
+  <text x="68" y="347" class="desc">TLS 1.3、密钥交换组、CA 链算法 —— 这里已经有浏览器拒绝的明确日期</text>
+  <text x="900" y="332" class="tag" fill="var(--c)" text-anchor="end">现在就要做</text>
+
+  <rect x="40" y="392" width="880" height="40" rx="10" fill="var(--card)" class="band"/>
+  <text x="68" y="418" class="desc">结论：NIST 已发布的 ML-KEM（FIPS 203）与 ML-DSA（FIPS 204）标准不受此次发现影响；先解决第三层，再推进前两层。</text>
+</svg>
