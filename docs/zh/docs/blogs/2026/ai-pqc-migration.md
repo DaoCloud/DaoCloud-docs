@@ -14,14 +14,14 @@
 
 | 日期 | 事件 | 要点 |
 | --- | --- | --- |
-| 10-27 | NIST IR 8547 定稿 | 高价值系统 2030 年完成密钥建立、2031 年完成签名迁移 |
-| 11-30 | Anthropic 发表四篇格密码论文 | 针对 ML-KEM / ML-DSA 背后的格问题，属理论研究，不影响已部署系统 |
-| 12-02 | NSA 催迁，多家科技企业联署 | 要求盘点密码依赖，同时明确近期进展不构成即时、广泛威胁 |
-| 12-03 | Cloudflare 提前全面后量子目标 | 从 2029 提到 2027，理由是 AI 加速研究让迁移更紧迫 |
-| 12-05 | OpenAI 与 Anthropic 联合声明 | 自身系统迁移提前至 2027 年上半年，确认不影响 NIST 后量子标准 |
-| 12-08 | Anthropic 收紧 Claude 使用政策 | 禁止用于开发或改进针对现实密码的破解方法，含现行与后量子算法 |
-| 12-11 | 浏览器给出硬期限；MiniMax 发布 MIM 分级内测 | 2027-02/03 浏览器拒绝公共信任库中的 P-256 CA，私有 PKI 不在列；国产模型向科研机构分级开放前沿能力 |
-| 12-14 | 合肥量子科技和产业大会 | 潘建伟、彭承志谈 AI 与密码；中国电信发布 QKD + PQC 分布式密码体系 |
+| 10-27 | [NIST IR 8547 定稿](https://csrc.nist.gov/pubs/ir/8547/final) | 高价值系统 2030 年完成密钥建立、2031 年完成签名迁移 |
+| 11-30 | [Anthropic 发表四篇格密码论文](https://github.com/anthropics/formal-math/tree/main/lattices) | 针对 ML-KEM / ML-DSA 背后的格问题，属理论研究，不影响已部署系统 |
+| 12-02 | [NSA 催迁，多家科技企业联署](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430) | 要求盘点密码依赖，同时明确近期进展不构成即时、广泛威胁 |
+| 12-03 | [Cloudflare 提前全面后量子目标](https://blog.cloudflare.com/project-quantum-leap/) | 从 2029 提到 2027，理由是 AI 加速研究让迁移更紧迫 |
+| 12-05 | [OpenAI 与 Anthropic 联合声明](https://openai.com/zh-Hans-CN/index/joint-statement-recent-advances-cryptography/) | 自身系统迁移提前至 2027 年上半年，确认不影响 NIST 后量子标准 |
+| 12-08 | [Anthropic 收紧 Claude 使用政策](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | 禁止用于开发或改进针对现实密码的破解方法，含现行与后量子算法 |
+| 12-11 | [浏览器给出硬期限](https://blog.cloudflare.com/pq-your-domain/)；[MiniMax 发布 MIM 分级内测](https://www.qbitai.com/2026/12/516558.html) | 2027-02/03 浏览器拒绝公共信任库中的 P-256 CA，私有 PKI 不在列；国产模型向科研机构分级开放前沿能力 |
+| 12-14 | [合肥量子科技和产业大会](https://news.cyol.com/gb/keji/articles/2026-12/14/content_Q4Ep0jfpM0.html) | 潘建伟、彭承志谈 AI 与密码；中国电信发布 QKD + PQC 分布式密码体系 |
 
 ## 国内这几天的动静 {#china}
 
