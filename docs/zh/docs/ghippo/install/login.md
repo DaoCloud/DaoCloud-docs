@@ -27,8 +27,8 @@ judge -.错误.->fail[提示错误]
 
 ## 通过调整导航顺序设置登录后的默认入口
 
-用户从 DCE 平台首页登录后，系统会按导航顺序选择默认入口。
-本节以「容器管理 → 集群列表」为例，介绍如何通过自定义资源调整导航顺序。
+用户登录 d.run 或 DCE 后，系统会按导航顺序选择默认入口。
+本节以 **容器管理** -> **集群列表** 为例，介绍如何通过自定义资源调整导航顺序。
 自定义资源独立于 Helm 管理的内置资源，左侧导航会按新的顺序展示。
 
 1. 查看 Kubernetes 上下文，将下文的 `[你的集群]` 替换为目标集群对应的 `NAME`。
@@ -37,18 +37,18 @@ judge -.错误.->fail[提示错误]
     kubectl config get-contexts
     ```
 
-2. 查询「容器管理」的一级入口和所属分类。
+2. 查询 **容器管理** 的一级入口和所属分类。
 
     ```shell
     kubectl --context "[你的集群]" get gproductnavigators.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,DISPLAY_ZH:.spec.localizedName.zh-CN,CATEGORY:.spec.category,ORDER:.spec.order,URL:.spec.url"
     kubectl --context "[你的集群]" get navigatorcategories.ghippo.io -o "custom-columns=RESOURCE:.metadata.name,ORDER:.spec.order"
     ```
 
-    在第一条命令的 `DISPLAY_ZH` 列找到「容器管理」，记下其 `RESOURCE` 和 `CATEGORY`。
+    在第一条命令的 `DISPLAY_ZH` 列找到 **容器管理**，记下其 `RESOURCE` 和 `CATEGORY`。
     再根据 `CATEGORY` 在第二条命令的输出中找到对应的分类资源名和排序值。
-    DCE 按 `order` 从大到小排列分类及同级菜单。
+    按 `order` 从大到小排列分类及同级菜单。
 
-3. 将「容器管理」所在的分类移到最上方。
+3. 将 **容器管理** 所在的分类移到最上方。
 
     1. **确定分类资源名和新排序值。** 将 `[分类资源名]` 替换为第 2 步查到的分类资源名。
        将 `110` 替换为大于所有现有分类排序值的整数。
@@ -77,10 +77,10 @@ judge -.错误.->fail[提示错误]
         kubectl --context "[你的集群]" patch navigatorcategories.ghippo.io "[分类资源名]-custom" --type=merge -p "spec: {order: 110}"
         ```
 
-4. 按需将「容器管理」移到所属分类的首位。
+4. 按需将 **容器管理** 移到所属分类的首位。
 
-    如果「容器管理」已排在所属分类的首位，可以跳过本步。
-    将 `[一级入口资源名]` 替换为第 2 步中「容器管理」所在行的 `RESOURCE`，
+    如果 **容器管理** 已排在所属分类的首位，可以跳过本步。
+    将 `[一级入口资源名]` 替换为第 2 步中 **容器管理** 所在行的 `RESOURCE`，
     将 `110` 替换为大于同分类下其他一级入口排序值的整数。
 
     ```shell
@@ -110,10 +110,10 @@ judge -.错误.->fail[提示错误]
       --type=merge -p "spec: {order: 110}"
     ```
 
-5. 从 DCE 平台首页重新登录并验证。
+5. 从平台首页重新登录并验证。
 
-    确认登录后进入「容器管理」。如果该模块的默认路由指向集群列表，
-    登录后会打开「集群列表」（`/kpanda/clusters`）。
+    确认登录后进入 **容器管理**。如果该模块的默认路由指向 **集群列表**，
+    登录后会打开 **集群列表**（`/kpanda/clusters`）。
 
     如需恢复排序，删除本次新建的自定义资源。
     如果更新了已有的自定义资源，请将其排序值恢复为原值。
