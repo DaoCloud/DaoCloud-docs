@@ -67,7 +67,11 @@ BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
   syncSwaggerTheme();
   // Catch palette resolution that happens after this bootstrap runs.
   if (typeof MutationObserver === "function") {
-    new MutationObserver(syncSwaggerTheme).observe(document.body, {
+    if (window.__swaggerIframeThemeObserver) {
+      window.__swaggerIframeThemeObserver.disconnect();
+    }
+    window.__swaggerIframeThemeObserver = new MutationObserver(syncSwaggerTheme);
+    window.__swaggerIframeThemeObserver.observe(document.body, {
       attributes: true,
       attributeFilter: ["data-md-color-scheme"]
     });
