@@ -46,7 +46,8 @@ BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
     var media = body.getAttribute("data-md-color-media");
     if (scheme === darkName || media === "(prefers-color-scheme: dark)") return true;
     if (media === "(prefers-color-scheme: light)") return false;
-    if (scheme && scheme !== "default") return false;
+    // An explicit `default` means light; only an absent scheme falls back to OS.
+    if (scheme) return false;
     try {
       var palette = window.__md_get && window.__md_get("__palette");
       if (palette && palette.color && palette.color.scheme) {
