@@ -91,6 +91,7 @@ hooks:
   - ../../scripts/tf_nav_hook.py
   - ../../scripts/drun_nav_hook.py
   - ../../scripts/og_meta_hook.py
+  - ../../scripts/fix_swagger_iframe_race.py
 plugins:
   - search:
       jieba_dict: dict.txt.small
