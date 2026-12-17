@@ -40,17 +40,27 @@ BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
       frame.style.height = height;
     };
   }
-  if (typeof window.__init_is_dark_mode === "undefined") {
+  function swaggerIsDark() {
     var body = document.body;
-    var schemeAttr = body.getAttribute("data-md-color-scheme");
-    var isMediaPrefersScheme =
-      body.getAttribute("data-md-color-media") === "(prefers-color-scheme: dark)";
-    if (!isMediaPrefersScheme) {
-      window.__init_is_dark_mode = schemeAttr === darkName;
-    } else {
-      window.__init_is_dark_mode =
-        window.getComputedStyle(body).getPropertyValue("color-scheme").trim() === "dark";
-    }
+    var scheme = body.getAttribute("data-md-color-scheme");
+    var media = body.getAttribute("data-md-color-media");
+    if (scheme === darkName || media === "(prefers-color-scheme: dark)") return true;
+    if (media === "(prefers-color-scheme: light)") return false;
+    if (scheme && scheme !== "default") return false;
+    try {
+      var palette = window.__md_get && window.__md_get("__palette");
+      if (palette && palette.color && palette.color.scheme) {
+        return palette.color.scheme === darkName;
+      }
+    } catch (e) {}
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  if (typeof window.__init_is_dark_mode === "undefined") {
+    window.__init_is_dark_mode = swaggerIsDark();
+  }
+  // mkdocs-swagger-ui-tag 0.6.1 reads the legacy `parent.scheme` variable.
+  if (typeof window.scheme === "undefined") {
+    window.scheme = window.__init_is_dark_mode ? darkName : "default";
   }
 })();
 </script>"""
