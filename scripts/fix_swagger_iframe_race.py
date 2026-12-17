@@ -29,7 +29,6 @@ IFRAME_RE = re.compile(
 BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
 (function () {
   var darkName = __DARK_SCHEME__;
-  var autoPalette = __AUTO_PALETTE__;
   if (typeof window.update_swagger_ui_iframe_height !== "function") {
     window.update_swagger_ui_iframe_height = function (id) {
       var frame = document.getElementById(id);
@@ -45,29 +44,33 @@ BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
     var body = document.body;
     var scheme = body.getAttribute("data-md-color-scheme");
     var media = body.getAttribute("data-md-color-media");
-    if (scheme === darkName || media === "(prefers-color-scheme: dark)") return true;
+    // Trust the parent's rendered scheme. Material versions differ in how
+    // automatic mode resolves, and may update this attribute after parsing.
+    if (scheme) return scheme === darkName;
+    if (media === "(prefers-color-scheme: dark)") return true;
     if (media === "(prefers-color-scheme: light)") return false;
-
-    // Material's automatic palette also starts as `default` before it resolves
-    // the OS preference. Only that unresolved initial state may fall through.
-    var automaticInitial = autoPalette && scheme === "default" && !media;
-    if (scheme && !automaticInitial) return false;
-
-    try {
-      var palette = window.__md_get && window.__md_get("__palette");
-      if (palette && palette.color && palette.color.scheme &&
-          palette.color.media !== "(prefers-color-scheme)") {
-        return palette.color.scheme === darkName;
-      }
-    } catch (e) {}
     return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
-  if (typeof window.__init_is_dark_mode === "undefined") {
-    window.__init_is_dark_mode = swaggerIsDark();
+  function syncSwaggerTheme() {
+    var dark = swaggerIsDark();
+    window.__init_is_dark_mode = dark;
+    // mkdocs-swagger-ui-tag 0.6.1 reads the legacy `parent.scheme` variable.
+    window.scheme = dark ? darkName : "default";
+    var frames = document.getElementsByClassName("swagger-ui-iframe");
+    for (var i = 0; i < frames.length; i++) {
+      var view = frames[i].contentWindow;
+      if (!view) continue;
+      if (dark && typeof view.enable_dark_mode === "function") view.enable_dark_mode();
+      if (!dark && typeof view.disable_dark_mode === "function") view.disable_dark_mode();
+    }
   }
-  // mkdocs-swagger-ui-tag 0.6.1 reads the legacy `parent.scheme` variable.
-  if (typeof window.scheme === "undefined") {
-    window.scheme = window.__init_is_dark_mode ? darkName : "default";
+  syncSwaggerTheme();
+  // Catch palette resolution that happens after this bootstrap runs.
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(syncSwaggerTheme).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-md-color-scheme"]
+    });
   }
 })();
 </script>"""
@@ -89,15 +92,5 @@ def on_post_page(output: str, *, page, config) -> str:
     except Exception:
         pass
 
-    palette = config["theme"].get("palette", [])
-    if isinstance(palette, dict):
-        palette = list(palette.values())
-    auto_palette = bool(
-        palette
-        and isinstance(palette[0], dict)
-        and palette[0].get("media") == "(prefers-color-scheme)"
-    )
-
     script = BOOTSTRAP.replace("__DARK_SCHEME__", json.dumps(dark_name), 1)
-    script = script.replace("__AUTO_PALETTE__", json.dumps(auto_palette), 1)
     return output[: match.start()] + script + output[match.start() :]
