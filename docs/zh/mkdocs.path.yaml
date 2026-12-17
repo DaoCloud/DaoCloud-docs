@@ -277,3 +277,4 @@ markdown_extensions:
 
 hooks:
   - ../../scripts/og_meta_hook.py
+  - ../../scripts/fix_swagger_iframe_race.py
