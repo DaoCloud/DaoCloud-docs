@@ -29,6 +29,7 @@ IFRAME_RE = re.compile(
 BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
 (function () {
   var darkName = __DARK_SCHEME__;
+  var autoPalette = __AUTO_PALETTE__;
   if (typeof window.update_swagger_ui_iframe_height !== "function") {
     window.update_swagger_ui_iframe_height = function (id) {
       var frame = document.getElementById(id);
@@ -46,11 +47,16 @@ BOOTSTRAP = """<script data-swagger-iframe-bootstrap>
     var media = body.getAttribute("data-md-color-media");
     if (scheme === darkName || media === "(prefers-color-scheme: dark)") return true;
     if (media === "(prefers-color-scheme: light)") return false;
-    // An explicit `default` means light; only an absent scheme falls back to OS.
-    if (scheme) return false;
+
+    // Material's automatic palette also starts as `default` before it resolves
+    // the OS preference. Only that unresolved initial state may fall through.
+    var automaticInitial = autoPalette && scheme === "default" && !media;
+    if (scheme && !automaticInitial) return false;
+
     try {
       var palette = window.__md_get && window.__md_get("__palette");
-      if (palette && palette.color && palette.color.scheme) {
+      if (palette && palette.color && palette.color.scheme &&
+          palette.color.media !== "(prefers-color-scheme)") {
         return palette.color.scheme === darkName;
       }
     } catch (e) {}
@@ -83,5 +89,15 @@ def on_post_page(output: str, *, page, config) -> str:
     except Exception:
         pass
 
+    palette = config["theme"].get("palette", [])
+    if isinstance(palette, dict):
+        palette = list(palette.values())
+    auto_palette = bool(
+        palette
+        and isinstance(palette[0], dict)
+        and palette[0].get("media") == "(prefers-color-scheme)"
+    )
+
     script = BOOTSTRAP.replace("__DARK_SCHEME__", json.dumps(dark_name), 1)
+    script = script.replace("__AUTO_PALETTE__", json.dumps(auto_palette), 1)
     return output[: match.start()] + script + output[match.start() :]
