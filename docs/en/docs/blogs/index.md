@@ -12,6 +12,10 @@ technologies, sorted by date by default.
 
 ## 2026
 
+- [Kubernetes v1.38: The Lotus of the Heart](2026/k8s-1.38-release.md)
+
+    Of the 69 enhancements in Kubernetes v1.38, 12 graduate to Stable — including pod-level resources, DRA partitionable devices, and WebSocket streaming in kubectl — while workload-aware scheduling and dynamic Pods advance. The release also covers the changes to check before upgrading.
+
 - [Kubernetes v1.38 Sneak Peek](2026/k8s-v138-sneak-peek.md)
 
     As Kubernetes v1.38 approaches, legacy kubectl configuration options are removed and the kubelet requires container runtimes to report the cgroup driver via CRI, while kuberc, pod-level resources, and DRA partitionable devices are expected to graduate to stable. Plan your cgroup v1 migration and swap-related compatibility checks before upgrading.
