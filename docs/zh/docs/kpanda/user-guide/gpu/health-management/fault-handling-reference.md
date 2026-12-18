@@ -4,13 +4,13 @@
 
 !!! note "数据来源说明"
 
-    本文中的建议动作与高频错误码映射均对齐当前平台集成的 GPU 健康监测组件内置的 **NVIDIA 官方 XID Catalog**（适用于 A100 / H100 / B100 / GB200）及 **DCGM 错误映射规则**。不同组件版本的默认映射可能略有差异，实际处置时请以控制台页面展示的 `RecommendedAction` 为准；长尾错误码及随驱动版本演进的最新说明，请以文末的 [NVIDIA 官方参考文档](#nvidia-official-docs) 为准。
+    本文中的建议动作与高频错误码映射均对齐当前平台集成的 GPU 健康监测组件内置的 **NVIDIA 官方 XID Catalog** 及 **DCGM 错误映射规则**。不同组件版本的默认映射可能略有差异，实际处置时请以控制台页面展示的 `RecommendedAction` 为准；长尾错误码及随驱动版本演进的最新说明，请以文末的 [NVIDIA 官方参考文档](#nvidia-official-docs) 为准。
 
 ## 通用排查与取证步骤
 
 无论触发哪类 GPU 故障，执行恢复操作前建议先完成以下三步，避免重启后丢失现场：
 
-1. **记录平台事件上下文**：在 GPU 健康管理页面确认故障节点、GPU UUID / PCI Bus ID、错误码（`XID` / `SXID` / `DCGM_FR_*`）、建议动作（`RecommendedAction`）及受影响的 Pod。
+1. **记录平台事件上下文**：在 GPU 健康管理页面确认故障节点、GPU UUID / PCI Bus ID、错误码（`XID` / `SXID` / `DCGM_FR_*`）和建议动作（`RecommendedAction`）。
 2. **先隔离节点再迁移业务**：确认故障节点已设为不可调度（Cordon 或同等调度隔离），然后再迁移或驱逐受影响业务，避免新 Pod 在迁移或恢复期间再次调度到异常 GPU。
 3. **登录节点采集诊断信息**：
 
@@ -53,7 +53,7 @@ sudo nvidia-bug-report.sh
 
 ### 高频 XID 错误
 
-下表摘自 NVIDIA 官方 `Xid-Catalog`（适用于 A100 / H100 / B100 / GB200）及平台实际动作映射：
+下表摘自 NVIDIA 官方 `Xid-Catalog` 及平台实际动作映射：
 
 | 错误码 | 官方描述 | 官方 Immediate / Investigatory 建议 | 平台建议动作 | 处置说明 |
 | --- | --- | --- | --- | --- |

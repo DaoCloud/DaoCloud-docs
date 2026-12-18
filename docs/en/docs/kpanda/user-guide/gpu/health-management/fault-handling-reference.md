@@ -4,13 +4,13 @@ This guide helps platform administrators and operators respond to GPU fault even
 
 !!! note "Data Source"
 
-    The recommended actions and common error mappings in this document are aligned with the built-in **NVIDIA Official XID Catalog** (for A100 / H100 / B100 / GB200 GPUs) and the **DCGM error mapping rules** shipped in the platform's GPU health monitoring components. Because default mappings may vary across component versions, always follow the `RecommendedAction` displayed in the console. For the complete list of error codes and driver-specific updates, refer to the [NVIDIA Official Documentation](#nvidia-official-docs) at the end of this page.
+    The recommended actions and common error mappings in this document are aligned with the built-in **NVIDIA Official XID Catalog** and the **DCGM error mapping rules** shipped in the platform's GPU health monitoring components. Because default mappings may vary across component versions, always follow the `RecommendedAction` displayed in the console. For the complete list of error codes and driver-specific updates, refer to the [NVIDIA Official Documentation](#nvidia-official-docs) at the end of this page.
 
 ## General Investigation and Diagnostics Collection
 
 Before performing any recovery action, complete the following three steps to preserve diagnostic context before a reset or reboot clears it:
 
-1. **Record Event Context**: In the GPU Health Management console, note the affected node, GPU UUID / PCI Bus ID, error code (`XID`, `SXID`, or `DCGM_FR_*`), `RecommendedAction`, and impacted Pods.
+1. **Record Event Context**: In the GPU Health Management console, note the affected node, GPU UUID / PCI Bus ID, error code (`XID`, `SXID`, or `DCGM_FR_*`), and `RecommendedAction`.
 2. **Cordon Before Migrating Workloads**: Ensure the affected node is cordoned (unschedulable) or otherwise isolated from scheduling before migrating or draining workloads, so replacement Pods are not scheduled back onto the faulty GPU.
 3. **Collect Node Diagnostics**:
 
@@ -53,7 +53,7 @@ Although underlying monitors track hundreds of error codes (100+ active XIDs and
 
 ### Common XID Errors
 
-The table below is extracted from the official NVIDIA `Xid-Catalog` (for A100 / H100 / B100 / GB200) and the platform's action mapping:
+The table below is extracted from the official NVIDIA `Xid-Catalog` and the platform's action mapping:
 
 | Error Code | Official Description | NVIDIA Immediate / Investigatory Action | Platform RecommendedAction | Handling Notes |
 | --- | --- | --- | --- | --- |
