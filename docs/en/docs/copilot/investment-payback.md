@@ -20,7 +20,9 @@ You can also state the initial conditions when making the request:
 
 After Copilot opens the calculator, you can choose a reference plan or customize the model, servers, and calculation parameters based on your actual project.
 
-The calculator provides three built-in reference plans — GLM5.3 × H200, GLM5.2 × PPU (Zhenwu M890), and Kimi-K3 × B200 — based on actually verified data to help you start quickly. The operating conditions and costs of the project can be adjusted as needed.
+The calculator provides three built-in reference plans covering different model and server configurations to help you start quickly.
+
+> These plans are provided for illustration of calculation assumptions only and do not constitute procurement recommendations or supply commitments. For actual projects, recalculate based on legally obtainable compute resources, taking into account business workload, operating time, and cost conditions. The operating conditions and costs of the project can be adjusted as needed.
 
 ## Adjust Parameters Through Conversation
 
