@@ -7,11 +7,11 @@ hide:
 
 本页说明 DaoCloud 产品支持的 GPU 及操作系统适配矩阵。
 
-> 表中的「适配 OS（在线）」与「适配内核」为各厂商支持的 OS 和内核组合；「推荐 OS 及内核」为建议优先使用的具体组合。未列出的组合请参阅对应厂商最新文档。
+> 表中的「适配 OS」与「适配内核」为各厂商支持的 OS 和内核组合；「推荐 OS 及内核」为建议优先使用的具体组合。未列出的组合请参阅对应厂商最新文档。
 
 ## NVIDIA GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | NVIDIA GPU | NVIDIA Fermi（2.1）架构、GeForce 400 系列、Quadro 4000 系列、Tesla 20 系列、Ampere 架构系列（A100、A800、H100） | CentOS 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | CentOS 7.9；Kernel 3.10.0-1160 | [GPU Operator 离线安装](./nvidia/install_nvidia_driver_of_operator.md) |
 | | | CentOS 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
@@ -34,7 +34,7 @@ hide:
 
 ## 昇腾（Ascend）NPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Ascend 310 | 310 | Ubuntu 20.04 | Kernel 5.4.0-26 及以上 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 | | | Ubuntu 22.04 | Kernel 5.15.0-60 | | |
@@ -79,7 +79,7 @@ hide:
 
 ## 天数智芯（Iluvatar）GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Iluvatar | BI-V100（天垓 100）、BI-V150（天垓 150）、MR-V100（智铠 100）、MR-V50（智铠 50） | CentOS 7 | Kernel 3.10.0-957.el7.x86_64 ~ 3.10.0-1160.42.2.el7.x86_64 | CentOS 7.9；Kernel 3.10.0-1160 | [App 使用天数智芯（Iluvatar）GPU](./Iluvatar_usage.md) |
 | | | CentOS 8 | Kernel 4.18.0-80.el8.x86_64 ~ 4.18.0-305.19.1.el8_4.x86_64 | | |
@@ -93,7 +93,7 @@ hide:
 
 ## 沐曦（Metax）GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Metax GPU | 曦云 C500 系列（C500、C500X、C550）、C280、C290；曦思 N260 | Ubuntu 18.04 | Kernel 5.4.0-42-generic<br>Kernel 5.4.0-131-generic<br>Kernel 5.4.0-148-generic | Ubuntu 22.04；Kernel 5.15.0-72-generic | [沐曦 GPU 组件安装与使用](./metax/online-metax.md) |
 | | | Ubuntu 20.04 | Kernel 5.4.0-26-generic<br>Kernel 5.4.0-42-generic<br>Kernel 5.4.0-144-generic<br>Kernel 5.4.0-176-generic<br>Kernel 5.15.0-58-generic | | |
@@ -114,7 +114,7 @@ hide:
 
 ## 燧原（Enflame）GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Enflame GPU | 云燧 S60 | Ubuntu 20.04 | Kernel 5.4<br>Kernel 5.11<br>Kernel 5.13<br>Kernel 5.15 | Ubuntu 22.04；Kernel 5.15 | 参阅 [TopsRider 安装综述](https://support.enflame-tech.com/onlinedoc_dev_3.7/2-install/sw_install/content/source/topsinstaller.html) |
 | | | Ubuntu 22.04 | Kernel 5.15 | | |
@@ -146,7 +146,7 @@ hide:
 
 ## 壁仞（Birentech）GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Birentech GPU | Biren 110E | Ubuntu 22.04.4 LTS | Kernel 5.15.0-97-generic | Ubuntu 22.04.4 LTS；Kernel 5.15.0-97-generic | 参阅[壁仞开发者社区文档中心](https://developers.birentech.com/doc)（BIRENSUPA Driver 安装指南） |
 | | | Ubuntu 20.04.1 LTS | Kernel 5.4.0-139-generic | | |
@@ -157,7 +157,7 @@ hide:
 
 ## 寒武纪（MLU）
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | MLU | MLU270、MLU370、MLU590 | CentOS 7.4、7.6 | Kernel 3.10.0-693<br>Kernel 3.10.0-957 | Ubuntu 20.04；Kernel 5.4.0-80 | [使用寒武纪 GPU](./mlu/use-mlu.md) |
 | | | Ubuntu 16.04、18.04、20.04 | Kernel 4.4.0-112<br>Kernel 4.15.0-32<br>Kernel 5.4.0-80 | | |
@@ -168,7 +168,7 @@ hide:
 
 ## 阿里巴巴（Alibaba）vPPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alibaba vPPU | PPU 810E、M890、M890P、M890L | Ubuntu 18.04 | Kernel 4.15 | Ubuntu 22.04；Kernel 5.15 | 参阅[阿里云 PPU SDK Release Note](https://help.aliyun.com/document_detail/2879820.html) |
 | | | Ubuntu 20.04 | Kernel 5.4 | | |
@@ -177,7 +177,7 @@ hide:
 
 ## 海光（Hygon）DCU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | hygon-gpu | Z100、Z100L、K100、K100-AI、BW100、BW150、BW1000、BW1100 | CentOS 7.6 | Kernel 3.10.0-957.el7.x86_64 | Ubuntu 20.04.1；Kernel 5.4.0-42-generic | 参阅[光合开发者社区驱动安装指南](https://developer.sourcefind.cn/developer-channel) |
 | | | CentOS 8.5 | Kernel 4.18.0-348.el8.x86_64 | | |
@@ -191,7 +191,7 @@ hide:
 
 ## 瀚博（Vastai）GPU
 
-| 类型 | 支持的型号 | 适配 OS（在线） | 适配内核 | 推荐 OS 及内核 | 安装文档 |
+| 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | vasta-gpu | VA10、VA10L、VA1L、VA16、VA1A | Ubuntu 22.04 | 参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | Ubuntu 22.04（x86_64）；Kernel 版本参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | 参阅[瀚博开发者中心驱动](https://developer.vastaitech.com/home)与 [VastStream 文档](https://www.vastaitech.com/software/vaststream) |
 | | | Kylin、UOS、Anolis OS、openEuler | | | |
