@@ -3,6 +3,55 @@ hide:
   - toc
 ---
 
+<style>
+/* 固定本页表格列宽，避免“支持的型号”列被长内容撑宽 */
+.gpu-matrix {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.gpu-matrix table {
+  min-width: 56rem;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.gpu-matrix th:nth-child(1),
+.gpu-matrix td:nth-child(1) {
+  width: 12%;
+}
+
+.gpu-matrix th:nth-child(2),
+.gpu-matrix td:nth-child(2) {
+  width: 22%;
+}
+
+.gpu-matrix th:nth-child(3),
+.gpu-matrix td:nth-child(3) {
+  width: 13%;
+}
+
+.gpu-matrix th:nth-child(4),
+.gpu-matrix td:nth-child(4) {
+  width: 23%;
+}
+
+.gpu-matrix th:nth-child(5),
+.gpu-matrix td:nth-child(5) {
+  width: 14%;
+}
+
+.gpu-matrix th:nth-child(6),
+.gpu-matrix td:nth-child(6) {
+  width: 16%;
+}
+
+.gpu-matrix th,
+.gpu-matrix td {
+  overflow-wrap: anywhere;
+}
+</style>
+
 # GPU 支持矩阵
 
 本页说明 DaoCloud 产品支持的 GPU 及操作系统适配矩阵。
