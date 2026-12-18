@@ -74,8 +74,8 @@ hide:
 | Ascend 910C | 910C（Atlas A3 系列） | Ubuntu 22.04 | Kernel 5.15.0 | openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64）<br>Ubuntu 22.04；Kernel 5.15.0（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 | | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
 | | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
-| Ascend 910C VNPU | 910C 切分出的 vNPU<br>（容器管理 v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
-| Ascend NPU | 310、310P、910、910B、910C<br>（按节点标签识别具体型号） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| Ascend 910C VNPU | 910C 切分出的 vNPU<br>（[容器管理 v0.51.0](../../intro/release-notes.md#v0510) 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md) |
+| Ascend NPU | 950DT（容器管理 v0.52.0 起支持） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 
 ## 天数智芯（Iluvatar）GPU
 
