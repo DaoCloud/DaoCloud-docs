@@ -75,7 +75,7 @@ This page describes the GPU and operating system compatibility matrix supported 
 | | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
 | | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
 | Ascend 910C VNPU | vNPUs split from 910C<br>(supported since [Container Management v0.51.0](../../intro/release-notes.md#v0510)) | Same as Ascend 910C | Same as Ascend 910C | Same as Ascend 910C | [Enable Ascend virtualization](./ascend/vnpu.md) |
-| Ascend NPU | 950DT (supported since Container Management v0.52.0) | Same as the row for the corresponding model | Same as the row for the corresponding model | Same as the row for the corresponding model | [Ascend NPU component installation](./ascend/ascend_driver_install.md) |
+| Ascend NPU | 950DT (supported since Container Management v0.52.0) | openEuler 24.03 LTS SP4 (aarch64) | See the [Ascend compatibility assistant](https://www.hiascend.com/hardware/compatibility) | openEuler 24.03 LTS SP4 (aarch64); for the kernel version, see the [Ascend compatibility assistant](https://www.hiascend.com/hardware/compatibility) | [Ascend NPU component installation](./ascend/ascend_driver_install.md); for supported OSes, see the [openEuler AI Computing Zone compatibility list](https://www.openeuler.org/en/compatibility/ai) |
 
 ## Iluvatar GPU
 
@@ -164,7 +164,7 @@ This page describes the GPU and operating system compatibility matrix supported 
 | | | Debian 10.11 | Kernel 4.19.0-18 | | |
 | | | Kylin V10, UOS, Rocky Linux, openEuler, Anolis OS, CTyunOS, BCLinux, Linx | Use the kernels supported by the official linux-driver 5.10.22 driver package | | |
 | MLU Share | MLU270, MLU370, MLU590<br>(full-card sharing) | Same as above | Same as MLU | Same as MLU | [Use Cambricon GPUs](./mlu/use-mlu.md) |
-| MLU VGPU | MLU270, MLU370, MLU590<br>(virtualization partitioning) | Same as above | Same as MLU | Same as MLU | [Use Cambricon GPUs](./mlu/use-mlu.md) |
+| MLU VGPU | MLU270, MLU370, MLU590<br>(Dynamic SMLU virtualization partitioning) | Same MLU OS list, but use the compatibility list for Driver >= 5.10.27 | Dynamic SMLU requires Driver >= 5.10.27 and CNDev >= 3.9.0 (see [Cambricon Device Plugin prerequisites](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin)) | Same as MLU, but Driver >= 5.10.27 | [Use Cambricon GPUs](./mlu/use-mlu.md) |
 
 ## Alibaba vPPU
 

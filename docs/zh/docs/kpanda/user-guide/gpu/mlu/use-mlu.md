@@ -8,7 +8,9 @@
 - 容器管理模块[已接入 Kubernetes 集群](../../clusters/integrate-cluster.md)或者[已创建 Kubernetes 集群](../../clusters/create-cluster.md)，且能够访问集群的 UI 界面。
 - 当前集群已安装寒武纪固件、驱动以及DevicePlugin组件，安装详情请参考官方文档：
     - [驱动固件安装](https://www.cambricon.com/docs/sdk_1.15.0/driver_5.10.22/user_guide/index.html)
-    - [DevicePlugin 安装](https://github.com/Cambricon/cambricon-k8s-device-plugin/blob/master/device-plugin/README.md)
+    - [DevicePlugin 安装](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin)
+
+> Dynamic SMLU 模式要求 Driver ≥ 5.10.27、CNDev ≥ 3.9.0，参阅 [Cambricon Device Plugin 前置条件](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin)。OS 与内核组合应查阅所选驱动版本的官方兼容性列表。
 
 在安装 DevicePlugin 时请关闭 **--enable-device-type** 参数，否则 DCE5.0 将无法正确识别寒武纪 GPU。
 

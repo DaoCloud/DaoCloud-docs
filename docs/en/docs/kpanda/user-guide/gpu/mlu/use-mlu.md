@@ -9,7 +9,9 @@ This document describes how to use Cambricon GPUs in DCE.
 * The current cluster has installed the Cambricon firmware, drivers, and DevicePlugin component. For installation details, please refer to the official documentation:
 
     * [Driver and Firmware Installation](https://www.cambricon.com/docs/sdk_1.15.0/driver_5.10.22/user_guide/index.html)
-    * [DevicePlugin Installation](https://github.com/Cambricon/cambricon-k8s-device-plugin/blob/master/device-plugin/README.md)
+    * [DevicePlugin Installation](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin)
+
+> Dynamic SMLU requires Driver >= 5.10.27 and CNDev >= 3.9.0. See the [Cambricon Device Plugin prerequisites](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin). Select OS and kernel combinations from the compatibility list for your driver version.
 
 > **Note:** When installing the DevicePlugin, make sure to disable the `--enable-device-type` parameter; otherwise, DCE will not be able to recognize Cambricon GPUs correctly.
 

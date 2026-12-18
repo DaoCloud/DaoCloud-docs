@@ -75,7 +75,7 @@ hide:
 | | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
 | | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
 | Ascend 910C VNPU | 910C 切分出的 vNPU<br>（[容器管理 v0.51.0](../../intro/release-notes.md#v0510) 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md) |
-| Ascend NPU | 950DT（容器管理 v0.52.0 起支持） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| Ascend NPU | 950DT（容器管理 v0.52.0 起支持） | openEuler 24.03 LTS SP4（aarch64） | 参阅[昇腾兼容性查询助手](https://www.hiascend.com/hardware/compatibility) | openEuler 24.03 LTS SP4（aarch64）；内核版本参阅[昇腾兼容性查询助手](https://www.hiascend.com/hardware/compatibility) | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md)；OS 支持列表参阅[openEuler AI 算力专区兼容性列表](https://openeuler.org/zh/compatibility/ai) |
 
 ## 天数智芯（Iluvatar）GPU
 
@@ -164,7 +164,7 @@ hide:
 | | | Debian 10.11 | Kernel 4.19.0-18 | | |
 | | | Kylin V10、UOS、Rocky Linux、openEuler、Anolis OS、CTyunOS、BCLinux、Linx | 使用官方 linux-driver 5.10.22 驱动包对应内核 | | |
 | MLU Share | MLU270、MLU370、MLU590<br>（整卡共享） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
-| MLU VGPU | MLU270、MLU370、MLU590<br>（虚拟化切分） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
+| MLU VGPU | MLU270、MLU370、MLU590<br>（Dynamic SMLU 虚拟化切分） | 同 MLU，但需使用 Driver ≥ 5.10.27 对应的兼容性列表 | Dynamic SMLU 要求 Driver ≥ 5.10.27、CNDev ≥ 3.9.0（参阅 [Cambricon Device Plugin 前置条件](https://pkg.go.dev/github.com/Cambricon/cambricon-k8s-device-plugin/device-plugin)） | 同 MLU，但驱动版本需 ≥ 5.10.27 | [使用寒武纪 GPU](./mlu/use-mlu.md) |
 
 ## 阿里巴巴（Alibaba）vPPU
 
