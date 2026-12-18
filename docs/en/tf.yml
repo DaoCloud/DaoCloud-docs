@@ -312,6 +312,7 @@ nav:
                       - Offline Install MetaX GPU Management: tf/kpanda/user-guide/gpu/metax/offline-metax.md
                   - Cambricon GPU Management: tf/kpanda/user-guide/gpu/mlu/use-mlu.md
                   - Pod and GPU Card Occupation: tf/kpanda/user-guide/gpu/gpupod.md
+                  - GPU Health Management: tf/kpanda/user-guide/gpu/health-management/fault-handling-reference.md
                   - GPU FAQs: tf/kpanda/user-guide/gpu/FAQ.md
               - Best Practices:
                   - Deploy HAMi Enterprise Edition: tf/kpanda/best-practice/hami-enterprise-installation.md

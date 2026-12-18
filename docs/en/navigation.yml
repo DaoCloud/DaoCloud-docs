@@ -412,6 +412,7 @@ nav:
                       - Offline Install Metax GPUs: kpanda/user-guide/gpu/metax/offline-metax.md
                   - MLU GPUs: kpanda/user-guide/gpu/mlu/use-mlu.md
                   - Pod and GPU: kpanda/user-guide/gpu/gpupod.md
+                  - GPU Health Management: kpanda/user-guide/gpu/health-management/fault-handling-reference.md
                   - GPU FAQs: kpanda/user-guide/gpu/FAQ.md
               - Best Practices:
                   - Install HAMi Enterprise: kpanda/best-practice/hami-enterprise-installation.md
