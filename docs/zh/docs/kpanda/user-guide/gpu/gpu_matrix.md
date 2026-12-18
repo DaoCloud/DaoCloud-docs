@@ -19,7 +19,7 @@ hide:
 | | | Ubuntu 22.04 | Kernel 5.19 | | |
 | | | RHEL 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | | |
 | | | RHEL 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
-| NVIDIA vGPU | 支持 vGPU 的 NVIDIA GPU（参阅 [NVIDIA vGPU 软件兼容列表](https://docs.nvidia.com/vgpu/gpus-supported-by-vgpu.html)） | CentOS 7<br>CentOS 8<br>Ubuntu 20.04<br>Ubuntu 22.04<br>RHEL 7<br>RHEL 8 | Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348<br>Kernel 5.4<br>Kernel 5.19<br>Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348 | CentOS 7.9；Kernel 3.10.0-1160 | [安装商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md) |
+| NVIDIA vGPU | NVIDIA 全部型号（参阅[商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md)） | CentOS 7<br>CentOS 8<br>Ubuntu 20.04<br>Ubuntu 22.04<br>RHEL 7<br>RHEL 8 | Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348<br>Kernel 5.4<br>Kernel 5.19<br>Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348 | CentOS 7.9；Kernel 3.10.0-1160 | [安装商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md) |
 | NVIDIA MIG | NVIDIA Ampere 架构系列（A100、A800、H100） | CentOS 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | CentOS 7.9；Kernel 3.10.0-1160 | [开启 MIG 功能](./nvidia/mig/create_mig.md) |
 | | | CentOS 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
 | | | Ubuntu 20.04 | Kernel 5.4 | | |
@@ -43,7 +43,7 @@ hide:
 | Ascend 910B4 VNPU | 910B4（20 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B4-1 VNPU | 910B4-1 切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910C | 910C（Atlas A3 系列） | Ubuntu 22.04<br>openEuler 22.03 LTS<br>Kylin V10 SP3 | Kernel 5.15.0<br>Kernel 5.10.0-60.18.0.50<br>Kernel 4.19.90-52.22 | openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64）<br>Ubuntu 22.04；Kernel 5.15.0（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
-| Ascend 910C VNPU | 910C 切分出的 vNPU | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md) |
+| Ascend 910C VNPU | 910C 切分出的 vNPU（DCE v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
 | Ascend NPU | 310、310P、910、910B、910C（按节点标签识别具体型号） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 
 ## 天数智芯（Iluvatar）GPU
