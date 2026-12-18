@@ -43,7 +43,7 @@ hide:
 | Ascend 910B4 VNPU | 910B4（20 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B4-1 VNPU | 910B4-1 切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910C | 910C（Atlas A3 系列） | Ubuntu 22.04<br>openEuler 22.03 LTS<br>Kylin V10 SP3 | Kernel 5.15.0<br>Kernel 5.10.0-60.18.0.50<br>Kernel 4.19.90-52.22 | openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64）<br>Ubuntu 22.04；Kernel 5.15.0（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
-| Ascend 910C VNPU | 910C 切分出的 vNPU（DCE v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
+| Ascend 910C VNPU | 910C 切分出的 vNPU（容器管理 v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
 | Ascend NPU | 310、310P、910、910B、910C（按节点标签识别具体型号） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 
 ## 天数智芯（Iluvatar）GPU

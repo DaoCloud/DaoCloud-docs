@@ -14,7 +14,7 @@
     - Ascend 910b（20 核），已验证
     - Ascend 910（32 核），官方介绍支持，未实际验证
     - Ascend 910（30 核），官方介绍支持，未实际验证
-    - Ascend 910C，DCE v0.51.0 起支持
+    - Ascend 910C，容器管理 v0.51.0 起支持
     
     更多细节参阅 [MindCluster 5.0.0 vNPU 使用说明](https://www.hiascend.com/document/detail/zh/mindcluster/500/clustersched/usage/aviug/cpaug_017.html)，并核对所用组件版本。
 
