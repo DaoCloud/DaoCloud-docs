@@ -7,9 +7,11 @@ hide:
 
 本页说明 DaoCloud 产品支持的 GPU 及操作系统适配矩阵。
 
-> 表中的「适配 OS」与「适配内核」为各厂商支持的 OS 和内核组合；「推荐 OS 及内核」为建议优先使用的具体组合。未列出的组合请参阅对应厂商最新文档。
+> 表中的 OS 与内核版本取自各厂商官方驱动安装指南及兼容性列表；未列出的组合请参阅对应厂商最新文档。
 
 ## NVIDIA GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -32,7 +34,11 @@ hide:
 | | | RHEL 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | | |
 | | | RHEL 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
 
+</div>
+
 ## 昇腾（Ascend）NPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -77,7 +83,11 @@ hide:
 | Ascend 910C VNPU | 910C 切分出的 vNPU（容器管理 v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
 | Ascend NPU | 310、310P、910、910B、910C（按节点标签识别具体型号） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 
+</div>
+
 ## 天数智芯（Iluvatar）GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -91,7 +101,11 @@ hide:
 | Iluvatar VGPU BI V100 | BI-V100（天垓 100） | 同 Iluvatar | 同 Iluvatar | 同 Iluvatar | [App 使用天数智芯（Iluvatar）GPU](./Iluvatar_usage.md) |
 | Iluvatar VGPU BI V150 | BI-V150（天垓 150） | 同 Iluvatar | 同 Iluvatar | 同 Iluvatar | [App 使用天数智芯（Iluvatar）GPU](./Iluvatar_usage.md) |
 
+</div>
+
 ## 沐曦（Metax）GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -112,7 +126,11 @@ hide:
 | | | OpenCloudOS 8、9 | Kernel 5.4.241-30.0017.19.oc8<br>Kernel 6.6.104-41.oc9 | | |
 | | | Kylin V10（aarch64） | Kernel 5.15.0-1.10.6.v2307.ky10h.aarch64 | | |
 
+</div>
+
 ## 燧原（Enflame）GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -144,7 +162,11 @@ hide:
 | | | Anolis OS 8.2 | Kernel 4.18.0 | | |
 | | | Anolis OS 8.6 | Kernel 4.19.90 | | |
 
+</div>
+
 ## 壁仞（Birentech）GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -155,7 +177,11 @@ hide:
 | | Biren 106M | 同 Biren 110E | 同 Biren 110E | 同 Biren 110E | 同上 |
 | | Biren 106B、106C | 同 Biren 110E | 同 Biren 110E | 同 Biren 110E | 同上 |
 
+</div>
+
 ## 寒武纪（MLU）
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -166,7 +192,11 @@ hide:
 | MLU Share | MLU270、MLU370、MLU590（整卡共享） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
 | MLU VGPU | MLU270、MLU370、MLU590（虚拟化切分） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
 
+</div>
+
 ## 阿里巴巴（Alibaba）vPPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -175,7 +205,11 @@ hide:
 | | | Ubuntu 22.04 | Kernel 5.15 | | |
 | | | Ubuntu 24.04 | Kernel 6.8 | | |
 
+</div>
+
 ## 海光（Hygon）DCU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -189,12 +223,18 @@ hide:
 | | | OpenCloudOS 9 | Kernel 6.6 | | |
 | hygon-vdcu | 支持 SR-IOV 虚拟化的 DCU 型号（Z100、K100、K100-AI 等） | 同上 | 同 hygon-gpu | 同 hygon-gpu | 参阅[光合开发者社区驱动安装指南](https://developer.sourcefind.cn/developer-channel) |
 
+</div>
+
 ## 瀚博（Vastai）GPU
+
+<div class="gpu-matrix" markdown>
 
 | 类型 | 支持的型号 | 适配 OS | 适配内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | vasta-gpu | VA10、VA10L、VA1L、VA16、VA1A | Ubuntu 22.04 | 参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | Ubuntu 22.04（x86_64）；Kernel 版本参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | 参阅[瀚博开发者中心驱动](https://developer.vastaitech.com/home)与 [VastStream 文档](https://www.vastaitech.com/software/vaststream) |
 | | | Kylin、UOS、Anolis OS、openEuler | | | |
+
+</div>
 
 !!! note "说明"
 
