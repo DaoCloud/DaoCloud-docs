@@ -19,7 +19,12 @@ hide:
 | | | Ubuntu 22.04 | Kernel 5.19 | | |
 | | | RHEL 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | | |
 | | | RHEL 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
-| NVIDIA vGPU | NVIDIA 全部型号（参阅[商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md)） | CentOS 7<br>CentOS 8<br>Ubuntu 20.04<br>Ubuntu 22.04<br>RHEL 7<br>RHEL 8 | Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348<br>Kernel 5.4<br>Kernel 5.19<br>Kernel 3.10.0-123 ~ 3.10.0-1160<br>Kernel 4.18.0-80 ~ 4.18.0-348 | CentOS 7.9；Kernel 3.10.0-1160 | [安装商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md) |
+| NVIDIA vGPU | NVIDIA 全部型号（参阅[商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md)） | CentOS 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | CentOS 7.9；Kernel 3.10.0-1160 | [安装商业版 HAMi NVIDIA vGPU Addon](./nvidia/vgpu/busi-hami.md) |
+| | | CentOS 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
+| | | Ubuntu 20.04 | Kernel 5.4 | | |
+| | | Ubuntu 22.04 | Kernel 5.19 | | |
+| | | RHEL 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | | |
+| | | RHEL 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
 | NVIDIA MIG | NVIDIA Ampere 架构系列（A100、A800、H100） | CentOS 7 | Kernel 3.10.0-123 ~ 3.10.0-1160 | CentOS 7.9；Kernel 3.10.0-1160 | [开启 MIG 功能](./nvidia/mig/create_mig.md) |
 | | | CentOS 8 | Kernel 4.18.0-80 ~ 4.18.0-348 | | |
 | | | Ubuntu 20.04 | Kernel 5.4 | | |
@@ -31,18 +36,44 @@ hide:
 
 | 类型 | 支持的型号 | 适配 OS（在线） | 推荐内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Ascend 310 | 310 | Ubuntu 20.04<br>Ubuntu 22.04<br>CentOS 7.6<br>CentOS 8.2<br>Kylin V10 SP1<br>Kylin V10 SP2<br>Kylin V10 SP3<br>openEuler 20.03 LTS<br>openEuler 22.03 LTS | Kernel 5.4.0-26 及以上<br>Kernel 5.15.0-60<br>Kernel 3.10.0-957<br>Kernel 4.18.0-193<br>Kernel 4.19.90-17<br>Kernel 4.19.90-24.4<br>Kernel 4.19.90-52.22<br>Kernel 4.19.90-2003<br>Kernel 5.10.0-60.18.0.50 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
-| Ascend 310P | 310P | Ubuntu 20.04<br>Ubuntu 22.04<br>CentOS 7.6<br>CentOS 8.2<br>Kylin V10 SP1<br>Kylin V10 SP2<br>Kylin V10 SP3<br>openEuler 20.03 LTS<br>openEuler 22.03 LTS | Kernel 5.4.0-26 及以上<br>Kernel 5.15.0-60<br>Kernel 3.10.0-957<br>Kernel 4.18.0-193<br>Kernel 4.19.90-17<br>Kernel 4.19.90-24.4<br>Kernel 4.19.90-52.22<br>Kernel 4.19.90-2003<br>Kernel 5.10.0-60.18.0.50 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| Ascend 310 | 310 | Ubuntu 20.04 | Kernel 5.4.0-26 及以上 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| | | Ubuntu 22.04 | Kernel 5.15.0-60 | | |
+| | | CentOS 7.6 | Kernel 3.10.0-957 | | |
+| | | CentOS 8.2 | Kernel 4.18.0-193 | | |
+| | | Kylin V10 SP1 | Kernel 4.19.90-17 | | |
+| | | Kylin V10 SP2 | Kernel 4.19.90-24.4 | | |
+| | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
+| | | openEuler 20.03 LTS | Kernel 4.19.90-2003 | | |
+| | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
+| Ascend 310P | 310P | Ubuntu 20.04 | Kernel 5.4.0-26 及以上 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| | | Ubuntu 22.04 | Kernel 5.15.0-60 | | |
+| | | CentOS 7.6 | Kernel 3.10.0-957 | | |
+| | | CentOS 8.2 | Kernel 4.18.0-193 | | |
+| | | Kylin V10 SP1 | Kernel 4.19.90-17 | | |
+| | | Kylin V10 SP2 | Kernel 4.19.90-24.4 | | |
+| | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
+| | | openEuler 20.03 LTS | Kernel 4.19.90-2003 | | |
+| | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
 | Ascend 310P VIR | 310P 虚拟化实例（vir01、vir02、vir04、vir04_3c、vir04_4c_dvpp 等模板） | 同 Ascend 310P | 同 Ascend 310P | 同 Ascend 310P | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 310P VNPU | 由 310P 切分出的 vNPU | 同 Ascend 310P | 同 Ascend 310P | 同 Ascend 310P | [启用昇腾虚拟化](./ascend/vnpu.md) |
-| Ascend 910 | 910、910A、910B、910B2/B3/B4/B4-1 | Ubuntu 20.04<br>Ubuntu 22.04<br>CentOS 7.6<br>CentOS 8.2<br>Kylin V10 SP1<br>Kylin V10 SP2<br>Kylin V10 SP3<br>openEuler 20.03 LTS<br>openEuler 22.03 LTS | Kernel 5.4.0-26 及以上<br>Kernel 5.15.0-60<br>Kernel 3.10.0-957<br>Kernel 4.18.0-193<br>Kernel 4.19.90-17<br>Kernel 4.19.90-24.4<br>Kernel 4.19.90-52.22<br>Kernel 4.19.90-2003<br>Kernel 5.10.0-60.18.0.50 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| Ascend 910 | 910、910A、910B、910B2/B3/B4/B4-1 | Ubuntu 20.04 | Kernel 5.4.0-26 及以上 | Ubuntu 22.04；Kernel 5.15.0-60（x86_64）<br>openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| | | Ubuntu 22.04 | Kernel 5.15.0-60 | | |
+| | | CentOS 7.6 | Kernel 3.10.0-957 | | |
+| | | CentOS 8.2 | Kernel 4.18.0-193 | | |
+| | | Kylin V10 SP1 | Kernel 4.19.90-17 | | |
+| | | Kylin V10 SP2 | Kernel 4.19.90-24.4 | | |
+| | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
+| | | openEuler 20.03 LTS | Kernel 4.19.90-2003 | | |
+| | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
 | Ascend 910 VIR | 910 虚拟化实例（vir02、vir04、vir08、vir16 等模板） | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910A VNPU | 910A（30/32 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B2 VNPU | 910B2（24 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B3 VNPU | 910B3（20 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B4 VNPU | 910B4（20 个 AI Core）切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
 | Ascend 910B4-1 VNPU | 910B4-1 切分出的 vNPU | 同 Ascend 910 | 同 Ascend 910 | 同 Ascend 910 | [启用昇腾虚拟化](./ascend/vnpu.md) |
-| Ascend 910C | 910C（Atlas A3 系列） | Ubuntu 22.04<br>openEuler 22.03 LTS<br>Kylin V10 SP3 | Kernel 5.15.0<br>Kernel 5.10.0-60.18.0.50<br>Kernel 4.19.90-52.22 | openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64）<br>Ubuntu 22.04；Kernel 5.15.0（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| Ascend 910C | 910C（Atlas A3 系列） | Ubuntu 22.04 | Kernel 5.15.0 | openEuler 22.03 LTS；Kernel 5.10.0-60.18.0.50（aarch64）<br>Ubuntu 22.04；Kernel 5.15.0（aarch64） | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
+| | | openEuler 22.03 LTS | Kernel 5.10.0-60.18.0.50 | | |
+| | | Kylin V10 SP3 | Kernel 4.19.90-52.22 | | |
 | Ascend 910C VNPU | 910C 切分出的 vNPU（容器管理 v0.51.0 起支持） | 同 Ascend 910C | 同 Ascend 910C | 同 Ascend 910C | [启用昇腾虚拟化](./ascend/vnpu.md)（参阅[容器管理 Release Notes](../../intro/release-notes.md#v0510)） |
 | Ascend NPU | 310、310P、910、910B、910C（按节点标签识别具体型号） | 同对应型号行 | 同对应型号行 | 同对应型号行 | [昇腾 NPU 组件安装](./ascend/ascend_driver_install.md) |
 
@@ -94,8 +125,24 @@ hide:
 | | | Anolis OS 8.2、8.6 | Kernel 4.18.0（仅驱动在 Host 上适配）<br>Kernel 4.19.90（仅驱动在 Host 上适配） | | |
 | | | Ubuntu 22.04（aarch64） | Kernel 5.15.0 | | |
 | | | Kylin V10（aarch64） | Kernel 4.19.90（仅驱动在 Host 上适配） | | |
-| | 云燧 T 系列（T20、T21） | Ubuntu 18.04<br>Ubuntu 20.04<br>Ubuntu 22.04<br>CentOS 7.9<br>Kylin V10<br>UOS 20 Server<br>openEuler<br>Anolis OS 8.2<br>Anolis OS 8.6 | Kernel 4.15.0、5.4<br>Kernel 5.4、5.11、5.13、5.15<br>Kernel 5.15<br>Kernel 3.10<br>Kernel 4.19.0<br>Kernel 4.19.0<br>Kernel 5.10.0<br>Kernel 4.18.0<br>Kernel 4.19.90 | Ubuntu 20.04；Kernel 5.4 | 参阅 [TopsRider 3.0.10.1 发布说明](https://www.enflame-tech.com/news/324) |
-| | 云燧 I 系列（i20） | Ubuntu 18.04<br>Ubuntu 20.04<br>Ubuntu 22.04<br>CentOS 7.9<br>Kylin V10<br>UOS 20 Server<br>openEuler<br>Anolis OS 8.2<br>Anolis OS 8.6 | Kernel 4.15.0、5.4<br>Kernel 5.4、5.11、5.13、5.15<br>Kernel 5.15<br>Kernel 3.10<br>Kernel 4.19.0<br>Kernel 4.19.0<br>Kernel 5.10.0<br>Kernel 4.18.0<br>Kernel 4.19.90 | Ubuntu 20.04；Kernel 5.4 | 参阅 [TopsRider 3.0.10.1 发布说明](https://www.enflame-tech.com/news/324) |
+| | 云燧 T 系列（T20、T21） | Ubuntu 18.04 | Kernel 4.15.0、5.4 | Ubuntu 20.04；Kernel 5.4 | 参阅 [TopsRider 3.0.10.1 发布说明](https://www.enflame-tech.com/news/324) |
+| | | Ubuntu 20.04 | Kernel 5.4、5.11、5.13、5.15 | | |
+| | | Ubuntu 22.04 | Kernel 5.15 | | |
+| | | CentOS 7.9 | Kernel 3.10 | | |
+| | | Kylin V10 | Kernel 4.19.0 | | |
+| | | UOS 20 Server | Kernel 4.19.0 | | |
+| | | openEuler | Kernel 5.10.0 | | |
+| | | Anolis OS 8.2 | Kernel 4.18.0 | | |
+| | | Anolis OS 8.6 | Kernel 4.19.90 | | |
+| | 云燧 I 系列（i20） | Ubuntu 18.04 | Kernel 4.15.0、5.4 | Ubuntu 20.04；Kernel 5.4 | 参阅 [TopsRider 3.0.10.1 发布说明](https://www.enflame-tech.com/news/324) |
+| | | Ubuntu 20.04 | Kernel 5.4、5.11、5.13、5.15 | | |
+| | | Ubuntu 22.04 | Kernel 5.15 | | |
+| | | CentOS 7.9 | Kernel 3.10 | | |
+| | | Kylin V10 | Kernel 4.19.0 | | |
+| | | UOS 20 Server | Kernel 4.19.0 | | |
+| | | openEuler | Kernel 5.10.0 | | |
+| | | Anolis OS 8.2 | Kernel 4.18.0 | | |
+| | | Anolis OS 8.6 | Kernel 4.19.90 | | |
 
 ## 壁仞（Birentech）GPU
 
@@ -123,7 +170,10 @@ hide:
 
 | 类型 | 支持的型号 | 适配 OS（在线） | 推荐内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Alibaba vPPU | PPU 810E、M890、M890P、M890L | Ubuntu 18.04<br>Ubuntu 20.04<br>Ubuntu 22.04<br>Ubuntu 24.04 | Kernel 4.15<br>Kernel 5.4<br>Kernel 5.15<br>Kernel 6.8 | Ubuntu 22.04；Kernel 5.15 | 参阅[阿里云 PPU SDK Release Note](https://help.aliyun.com/document_detail/2879820.html) |
+| Alibaba vPPU | PPU 810E、M890、M890P、M890L | Ubuntu 18.04 | Kernel 4.15 | Ubuntu 22.04；Kernel 5.15 | 参阅[阿里云 PPU SDK Release Note](https://help.aliyun.com/document_detail/2879820.html) |
+| | | Ubuntu 20.04 | Kernel 5.4 | | |
+| | | Ubuntu 22.04 | Kernel 5.15 | | |
+| | | Ubuntu 24.04 | Kernel 6.8 | | |
 
 ## 海光（Hygon）DCU
 
