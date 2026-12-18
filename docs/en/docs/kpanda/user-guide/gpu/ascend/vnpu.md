@@ -20,6 +20,7 @@ This document describes how to enable and use Ascend static virtualization capab
     - Ascend 910b (20 cores), verified
     - Ascend 910 (32 cores), officially supported but not verified
     - Ascend 910 (30 cores), officially supported but not verified
+    - Ascend 910C, supported since Container Management v0.51.0
 
     For more details, see the [MindCluster 5.0.0 vNPU guide](https://www.hiascend.com/document/detail/zh/mindcluster/500/clustersched/usage/aviug/cpaug_017.html) and check the component version you use.
 
