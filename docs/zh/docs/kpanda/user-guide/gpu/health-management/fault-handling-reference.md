@@ -4,14 +4,14 @@
 
 !!! note "数据来源说明"
 
-    本文中的建议动作与高频错误码映射均对齐 GPU 健康监测组件内置的 **NVIDIA 官方 XID Catalog**（适用于 A100 / H100 / B100 / GB200）及 **DCGM 错误映射规则**。长尾错误码及随驱动版本演进的最新说明，请以文末的 [NVIDIA 官方参考文档](#nvidia-official-docs) 为准。
+    本文中的建议动作与高频错误码映射均对齐当前平台集成的 GPU 健康监测组件内置的 **NVIDIA 官方 XID Catalog**（适用于 A100 / H100 / B100 / GB200）及 **DCGM 错误映射规则**。不同组件版本的默认映射可能略有差异，实际处置时请以控制台页面展示的 `RecommendedAction` 为准；长尾错误码及随驱动版本演进的最新说明，请以文末的 [NVIDIA 官方参考文档](#nvidia-official-docs) 为准。
 
-## 一、通用排查与取证步骤
+## 通用排查与取证步骤
 
 无论触发哪类 GPU 故障，执行恢复操作前建议先完成以下三步，避免重启后丢失现场：
 
 1. **记录平台事件上下文**：在 GPU 健康管理页面确认故障节点、GPU UUID / PCI Bus ID、错误码（`XID` / `SXID` / `DCGM_FR_*`）、建议动作（`RecommendedAction`）及受影响的 Pod。
-2. **确认节点调度状态**：确认故障节点已隔离（不可调度）或业务已迁移，避免新任务继续调度到异常 GPU。
+2. **先隔离节点再迁移业务**：确认故障节点已设为不可调度（Cordon 或同等调度隔离），然后再迁移或驱逐受影响业务，避免新 Pod 在迁移或恢复期间再次调度到异常 GPU。
 3. **登录节点采集诊断信息**：
 
 ```bash
@@ -28,7 +28,7 @@ dmesg -T | grep -iE "NVRM|Xid|SXid|nvswitch" | tail -n 100
 sudo nvidia-bug-report.sh
 ```
 
-## 二、建议动作（RecommendedAction）处置手册
+## 建议动作（RecommendedAction）处置手册
 
 尽管底层错误码超过数百条（100+ 有效 XID、130+ DCGM 错误码），但平台最终都会将其收敛为以下标准 **建议动作**。运维人员优先按页面展示的建议动作执行处置即可：
 
@@ -44,11 +44,14 @@ sudo nvidia-bug-report.sh
 
 !!! warning "复检注意事项"
 
-    节点或 GPU 恢复后，推荐运行 `dcgmi health -c`（被动检查）与 `dcgmi diag -r 2`（主动诊断）确认无残留故障。执行 `dcgmi diag` 会占用 GPU 算力与显存，**务必在节点处于隔离且无业务运行时执行**。
+    节点或 GPU 恢复后，推荐结合被动健康检查与主动诊断确认无残留故障：
 
-## 三、高频故障速查表
+    - `dcgmi health -c` 仅评估当前已启用的健康监测项（Health Watches）；若节点重启或 `nv-hostengine` 重启后未配置监测项，请先通过 `dcgmi health -f` 确认（必要时执行 `dcgmi health -s a` 开启）并等待采样积累，再运行 `dcgmi health -c`。
+    - `dcgmi diag -r 2` 主动诊断会占用 GPU 算力与显存，**务必在节点处于隔离且无业务运行时执行**。
 
-### 3.1 高频 XID 错误
+## 高频故障速查表
+
+### 高频 XID 错误
 
 下表摘自 NVIDIA 官方 `Xid-Catalog`（适用于 A100 / H100 / B100 / GB200）及平台实际动作映射：
 
@@ -72,7 +75,7 @@ sudo nvidia-bug-report.sh
 | **XID 140** | ECC Unrecovered Error | `RESET_GPU` / `CONTACT_SUPPORT` | `COMPONENT_RESET` | 不可恢复 ECC 错误导致无法正常执行页下线/行重映射，执行 GPU Reset，复现即报修 |
 | **XID 154** | GPU Recovery Action Changed | `XID_154`（按日志内动作） | 视日志动作而定 | 伴随其他 XID 出现，汇总驱动要求的恢复动作（`None` / `Drain P2P` / `Drain and Reset` / `GPU Reset Required` / `Node Reboot Required`），按 `nvidia-smi -q` 中 `GPU Recovery Action` 执行 |
 
-### 3.2 GPU 掉卡与 NVSwitch SXID
+### GPU 掉卡与 NVSwitch SXID
 
 | 故障类型 | 检测来源 | 平台建议动作 | 处置说明 |
 | --- | --- | --- | --- |
@@ -80,7 +83,7 @@ sudo nvidia-bug-report.sh
 | **Non-Fatal SXID** | `syslog-health-monitor`（`sxid`） | `NONE` | NVSwitch 非致命错误，不中断当前任务；保留 `/var/log/fabricmanager.log` 持续观察 |
 | **Fatal SXID** | `syslog-health-monitor`（`sxid`） | `CONTACT_SUPPORT` | NVSwitch 致命错误，常伴随 XID 74 / 45 导致任务中止；隔离节点，收集 Fabric Manager 与 `nvidia-bug-report.sh` 日志，按需尝试 GPU Reset 或重启节点并联系厂商支持 |
 
-### 3.3 常见 DCGM 健康告警
+### 常见 DCGM 健康告警
 
 下表摘自 `gpu-health-monitor` 内置的 `dcgmerrorsmapping.csv`：
 
@@ -99,7 +102,7 @@ sudo nvidia-bug-report.sh
 | `DCGM_FR_NVSWITCH_NVLINK_DOWN` / `DCGM_FR_FABRIC_MANAGER_TRAINING_ERROR` | NVSwitch 链路断开或 Fabric Manager 训练失败 | `CONTACT_SUPPORT` | 检查 Fabric Manager 服务日志与互联硬件，联系厂商支持 |
 | `DCGM_FR_VOLATILE_SBE_DETECTED` / `DCGM_FR_CLOCK_THROTTLE_THERMAL` / `DCGM_FR_CLOCK_THROTTLE_POWER` | 单比特可纠正 ECC 或温控/功耗降频 | `NONE` | 属于可纠正或提示类事件，持续观察指标趋势即可 |
 
-## 四、NVIDIA 官方参考文档 {#nvidia-official-docs}
+## NVIDIA 官方参考文档 {#nvidia-official-docs}
 
 如需查询完整的 100+ 有效 XID、NVLink 5 子码（XID 144–150）或全部 130+ DCGM 错误码，请参考 NVIDIA 官方文档：
 

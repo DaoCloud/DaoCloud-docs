@@ -4,14 +4,14 @@ This guide helps platform administrators and operators respond to GPU fault even
 
 !!! note "Data Source"
 
-    The recommended actions and common error mappings in this document are aligned with the built-in **NVIDIA Official XID Catalog** (for A100 / H100 / B100 / GB200 GPUs) and the **DCGM error mapping rules** used by the GPU health monitoring components. For the complete list of error codes and driver-specific updates, refer to the [NVIDIA Official Documentation](#nvidia-official-docs) at the end of this page.
+    The recommended actions and common error mappings in this document are aligned with the built-in **NVIDIA Official XID Catalog** (for A100 / H100 / B100 / GB200 GPUs) and the **DCGM error mapping rules** shipped in the platform's GPU health monitoring components. Because default mappings may vary across component versions, always follow the `RecommendedAction` displayed in the console. For the complete list of error codes and driver-specific updates, refer to the [NVIDIA Official Documentation](#nvidia-official-docs) at the end of this page.
 
-## 1. General Investigation and Diagnostics Collection
+## General Investigation and Diagnostics Collection
 
 Before performing any recovery action, complete the following three steps to preserve diagnostic context before a reset or reboot clears it:
 
 1. **Record Event Context**: In the GPU Health Management console, note the affected node, GPU UUID / PCI Bus ID, error code (`XID`, `SXID`, or `DCGM_FR_*`), `RecommendedAction`, and impacted Pods.
-2. **Verify Node Scheduling State**: Confirm that the affected node is cordoned (unschedulable) or that workloads have been migrated so new Pods are not scheduled onto the faulty GPU.
+2. **Cordon Before Migrating Workloads**: Ensure the affected node is cordoned (unschedulable) or otherwise isolated from scheduling before migrating or draining workloads, so replacement Pods are not scheduled back onto the faulty GPU.
 3. **Collect Node Diagnostics**:
 
 ```bash
@@ -28,7 +28,7 @@ dmesg -T | grep -iE "NVRM|Xid|SXid|nvswitch" | tail -n 100
 sudo nvidia-bug-report.sh
 ```
 
-## 2. RecommendedAction Playbook
+## RecommendedAction Playbook
 
 Although underlying monitors track hundreds of error codes (100+ active XIDs and 130+ DCGM error codes), the platform normalizes them into a compact set of standard **RecommendedAction** values. Follow the playbook corresponding to the action shown in the console:
 
@@ -44,11 +44,14 @@ Although underlying monitors track hundreds of error codes (100+ active XIDs and
 
 !!! warning "Validation Caution"
 
-    After recovering a GPU or node, run `dcgmi health -c` (passive check) and `dcgmi diag -r 2` (active diagnostics) to confirm no residual faults remain. Because `dcgmi diag` consumes GPU compute and memory, **always run it while the node is cordoned and idle**.
+    After recovering a GPU or node, combine passive health checks and active diagnostics to confirm no residual faults remain:
 
-## 3. Common Fault Quick Reference
+    - `dcgmi health -c` only evaluates enabled health watches. After a node or `nv-hostengine` restart, verify watches with `dcgmi health -f` (enable them with `dcgmi health -s a` if needed) and allow samples to accumulate before relying on `dcgmi health -c` to uncordon the node.
+    - Because `dcgmi diag -r 2` consumes GPU compute and memory, **always run it while the node is cordoned and idle**.
 
-### 3.1 Common XID Errors
+## Common Fault Quick Reference
+
+### Common XID Errors
 
 The table below is extracted from the official NVIDIA `Xid-Catalog` (for A100 / H100 / B100 / GB200) and the platform's action mapping:
 
@@ -72,7 +75,7 @@ The table below is extracted from the official NVIDIA `Xid-Catalog` (for A100 / 
 | **XID 140** | ECC Unrecovered Error | `RESET_GPU` / `CONTACT_SUPPORT` | `COMPONENT_RESET` | Uncorrectable ECC error prevented page offlining or row remapping. Reset the GPU and contact support if it persists. |
 | **XID 154** | GPU Recovery Action Changed | `XID_154` (per log payload) | Dynamic (per log payload) | Appears alongside other XIDs and summarizes the driver-required recovery action (`None`, `Drain P2P`, `Drain and Reset`, `GPU Reset Required`, or `Node Reboot Required`). Follow `GPU Recovery Action` in `nvidia-smi -q`. |
 
-### 3.2 GPU Fallen Off Bus and NVSwitch SXID
+### GPU Fallen Off Bus and NVSwitch SXID
 
 | Fault Type | Detection Source | Platform RecommendedAction | Handling Notes |
 | --- | --- | --- | --- |
@@ -80,7 +83,7 @@ The table below is extracted from the official NVIDIA `Xid-Catalog` (for A100 / 
 | **Non-Fatal SXID** | `syslog-health-monitor` (`sxid`) | `NONE` | Non-fatal NVSwitch error that does not abort running jobs. Retain `/var/log/fabricmanager.log` and monitor error frequency. |
 | **Fatal SXID** | `syslog-health-monitor` (`sxid`) | `CONTACT_SUPPORT` | Fatal NVSwitch error that typically aborts workloads alongside XID 74/45. Cordon the node, collect Fabric Manager logs and `nvidia-bug-report.sh`, attempt GPU reset or node reboot if appropriate, and contact vendor support. |
 
-### 3.3 Common DCGM Health Alerts
+### Common DCGM Health Alerts
 
 The table below is extracted from the built-in `dcgmerrorsmapping.csv` used by `gpu-health-monitor`:
 
@@ -99,7 +102,7 @@ The table below is extracted from the built-in `dcgmerrorsmapping.csv` used by `
 | `DCGM_FR_NVSWITCH_NVLINK_DOWN` / `DCGM_FR_FABRIC_MANAGER_TRAINING_ERROR` | NVSwitch link down or Fabric Manager training failure | `CONTACT_SUPPORT` | Inspect Fabric Manager logs and interconnect hardware; contact vendor support. |
 | `DCGM_FR_VOLATILE_SBE_DETECTED` / `DCGM_FR_CLOCK_THROTTLE_THERMAL` / `DCGM_FR_CLOCK_THROTTLE_POWER` | Correctable single-bit ECC or thermal/power clock throttling | `NONE` | Correctable or informational event; continue monitoring metrics trends. |
 
-## 4. NVIDIA Official Documentation {#nvidia-official-docs}
+## NVIDIA Official Documentation {#nvidia-official-docs}
 
 For the complete set of 100+ active XIDs, NVLink 5 subcodes (XID 144–150), or all 130+ DCGM error codes, consult the official NVIDIA documentation:
 
