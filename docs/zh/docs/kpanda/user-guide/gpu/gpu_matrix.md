@@ -116,8 +116,8 @@ hide:
 | | | Ubuntu 16.04、18.04、20.04 | Kernel 4.4.0-112<br>Kernel 4.15.0-32<br>Kernel 5.4.0-80 | | |
 | | | Debian 10.11 | Kernel 4.19.0-18 | | |
 | | | Kylin V10、UOS、Rocky Linux、openEuler、Anolis OS、CTyunOS、BCLinux、Linx | 使用官方 linux-driver 5.10.22 驱动包对应内核 | | |
-| MLU Share | MLU270、MLU370、MLU590（整卡共享） | 同上 | | | |
-| MLU VGPU | MLU270、MLU370、MLU590（虚拟化切分） | 同上 | | | |
+| MLU Share | MLU270、MLU370、MLU590（整卡共享） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
+| MLU VGPU | MLU270、MLU370、MLU590（虚拟化切分） | 同上 | 同 MLU | 同 MLU | [使用寒武纪 GPU](./mlu/use-mlu.md) |
 
 ## 阿里巴巴（Alibaba）vPPU
 
@@ -137,14 +137,14 @@ hide:
 | | | UOS 20 1021e | Kernel 4.19.90-2109.1.0.0108.up2.uel20.x86_64 | | |
 | | | openEuler 22.03 | Kernel 5.10.0-60.18.0.50.oe2203.x86_64 | | |
 | | | OpenCloudOS 9 | Kernel 6.6 | | |
-| hygon-vdcu | 支持 SR-IOV 虚拟化的 DCU 型号（Z100、K100、K100-AI 等） | 同上 | | | |
+| hygon-vdcu | 支持 SR-IOV 虚拟化的 DCU 型号（Z100、K100、K100-AI 等） | 同上 | 同 hygon-gpu | 同 hygon-gpu | 参阅[光合开发者社区驱动安装指南](https://developer.sourcefind.cn/developer-channel) |
 
 ## 瀚博（Vastai）GPU
 
 | 类型 | 支持的型号 | 适配 OS（在线） | 推荐内核 | 推荐 OS 及内核 | 安装文档 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | vasta-gpu | VA10、VA10L、VA1L、VA16、VA1A | Ubuntu 22.04 | 参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | Ubuntu 22.04（x86_64）；Kernel 版本参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | 参阅[瀚博开发者中心驱动](https://developer.vastaitech.com/home)与 [VastStream 文档](https://www.vastaitech.com/software/vaststream) |
-| | | Kylin、UOS、Anolis OS、openEuler | 参阅[瀚博驱动安装指南](https://developer.vastaitech.com/home) | | |
+| | | Kylin、UOS、Anolis OS、openEuler | | | |
 
 !!! note "说明"
 
